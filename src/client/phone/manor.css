@@ -1,0 +1,61 @@
+.manor-idle .time-bar { visibility: hidden; }
+[data-game=manor] .mapp-art svg svg { position: static; border-radius: 0; }
+[data-game=manor] .mapp-spot { width: 24.4% !important; height: 31.5% !important; border-radius: 8px; }
+[data-game=manor] .mapp-spot i { border-radius: 8px; border-width: 3px; }
+[data-game=manor] .mapp-spot.picked i { border-width: 5px; }
+.manor-plan { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.manor-below { flex: none; }
+.manor-pocket { display: flex; flex-wrap: wrap; justify-content: center; margin: calc(6px * var(--fit)) 0 0; }
+.manor-pocket span { display: flex; align-items: center; margin: 0 4px; font-weight: 800; font-size: calc(20px * var(--fit)); line-height: 1; }
+.manor-pocket i { width: calc(32px * var(--fit)); height: calc(32px * var(--fit)); margin-right: 3px; }
+.manor-pocket svg, .manor-tricks svg, .manor-arms svg, .manor-step svg, .manor-status svg { display: block; width: 100%; height: 100%; }
+.manor-pocket .manor-sore { font-size: calc(17px * var(--fit)); color: #ffb3a1; }
+.manor-tell { min-height: calc(40px * var(--fit)); margin: calc(7px * var(--fit)) 0; font-size: calc(16.5px * var(--fit)); line-height: 1.15; text-align: center; }
+.manor-tricks { display: flex; justify-content: center; margin-bottom: calc(8px * var(--fit)); }
+.manor-tricks[hidden] { display: none; }
+.manor-tricks button { display: flex; align-items: center; flex: 1; min-width: 0; max-width: 170px; min-height: 44px; margin: 0 3px; padding: 3px 5px; border-radius: 10px; background: rgba(0, 0, 0, .35); font-weight: 800; font-size: calc(14.5px * var(--fit)); line-height: 1; text-align: left; }
+.manor-tricks i { flex: none; width: 32px; height: 32px; margin-right: 5px; }
+.manor-tricks .chosen { background: var(--sun); color: var(--ink); }
+.manor-go { flex: none; display: block; width: 100%; min-height: 50px; padding: 6px 8px 2px; border-radius: 12px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 20px; line-height: 1.05; }
+.manor-go:disabled { opacity: .55; }
+
+.manor-arms { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 104px); grid-gap: calc(8px * var(--fit)); align-content: center; }
+.manor-arms button { min-width: 0; min-height: 44px; display: flex; align-items: center; padding: 4px 12px 4px 6px; border-radius: 12px; background: var(--paper); color: var(--ink); text-align: left; }
+.manor-arms .right { background: var(--sun); }
+.manor-arms i { flex: none; width: calc(58px * var(--fit)); height: calc(56px * var(--fit)); margin-right: 10px; }
+.manor-arms span { flex: 1; min-width: 0; font-weight: 800; font-size: calc(19px * var(--fit)); line-height: 1.05; }
+.manor-arms small { font-size: 14px; }
+.manor-arms b { margin-left: 8px; font-size: calc(36px * var(--fit)); color: #b8321d; }
+.manor-leave { flex: none; min-height: 46px; margin-top: calc(9px * var(--fit)); border-radius: 12px; background: rgba(0, 0, 0, .35); font-weight: 800; font-size: 19px; }
+
+.manor-need { flex: none; display: flex; align-items: center; padding: calc(10px * var(--fit)) 14px; border-radius: 14px; background: rgba(0, 0, 0, .3); }
+.manor-need b { flex: none; min-width: 60px; margin-right: 12px; font-size: calc(52px * var(--fit)); text-align: center; color: #ff8a72; }
+.manor-need span { font-size: calc(18px * var(--fit)); line-height: 1.15; }
+.manor-give { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.manor-step { display: flex; align-items: center; justify-content: center; }
+.manor-step button { width: calc(82px * var(--fit)); height: calc(82px * var(--fit)); padding-top: 6px; border-radius: 50%; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(50px * var(--fit)); line-height: 1; }
+.manor-step button:disabled { opacity: .35; }
+.manor-step div { display: flex; align-items: center; justify-content: center; width: calc(140px * var(--fit)); font-size: calc(58px * var(--fit)); }
+.manor-step i { width: calc(48px * var(--fit)); height: calc(48px * var(--fit)); margin-right: 6px; }
+.manor-left { margin-top: calc(14px * var(--fit)); text-align: center; font-size: calc(17px * var(--fit)); }
+
+.manor-status { flex: 1; min-height: 0; margin-top: 10px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 16px; background: rgba(0, 0, 0, .25); text-align: center; }
+.manor-status.seen { background: #a5382a; }
+.manor-status.unseen { background: #1d6b57; }
+.manor-status i { flex: none; width: calc(84px * var(--fit)); height: calc(84px * var(--fit)); margin-bottom: calc(12px * var(--fit)); }
+.manor-status .manor-old { width: calc(74px * var(--fit)); height: calc(136px * var(--fit)); }
+.manor-status b { font-weight: 800; font-size: calc(28px * var(--fit)); line-height: 1.08; }
+.manor-status p { margin-top: calc(10px * var(--fit)); font-size: calc(18px * var(--fit)); line-height: 1.2; }
+.manor-words { margin-top: 5vh; text-align: center; font-size: 19px; }
+.manor-words .avatar { width: 100px; margin: 0 auto 16px; }
+.manor-words b { display: block; margin-top: 10px; font-weight: 800; font-size: 28px; line-height: 1.15; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .manor-plan { flex-direction: row; }
+  .manor-below { width: 262px; margin-left: 12px; display: flex; flex-direction: column; justify-content: center; }
+  .manor-below .manor-tricks { flex-wrap: wrap; }
+  .manor-tricks button { flex: 1 1 45%; margin-bottom: 4px; }
+  .manor-arms { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .manor-status { flex-wrap: wrap; }
+  .manor-status i, .manor-status .manor-old { height: calc(64px * var(--fit)); width: calc(64px * var(--fit)); margin-bottom: 6px; }
+}

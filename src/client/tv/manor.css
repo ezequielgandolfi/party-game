@@ -1,0 +1,214 @@
+.stage[data-game=manor] .hills { display: none; }
+[data-scene=manor-intro] .game-title { margin-top: 90px; font-size: 120px; white-space: nowrap; }
+.manor-scene [hidden] { display: none; }
+.manor-scene svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.manor-house svg svg, .manor-stage svg, .manor-photo > div svg { overflow: hidden; }
+.manor-scene.manor-plot > .timer { right: 36px; top: 238px; }
+.manor-scene > .timer { right: 40px; top: 28px; width: 124px; height: 124px; font-size: 54px; z-index: 6; }
+.manor-scene:not(.timed) > .timer { visibility: hidden; }
+.manor-sky { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.manor-clouds { animation: manor-drift 40s ease-in-out infinite alternate; }
+@keyframes manor-drift { to { transform: translateX(160px); } }
+.manor-bolt { opacity: 0; animation: manor-bolt 11s linear infinite; }
+@keyframes manor-bolt { 0%, 90%, 92%, 94%, 100% { opacity: 0; } 91%, 93% { opacity: 1; } }
+.manor-flame { transform-origin: 50% 100%; transform-box: fill-box; animation: manor-flame .5s ease-in-out infinite alternate; }
+@keyframes manor-flame { to { transform: scale(.8, 1.2); } }
+.manor-steam, .manor-bubbles { animation: manor-steam 1.6s ease-in-out infinite; }
+@keyframes manor-steam { 0% { opacity: 0; transform: translateY(8px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+.manor-face { transform-origin: 59px 98px; animation: manor-nod 4s ease-in-out infinite; }
+.manor-count { transform-origin: 60px 215px; animation: manor-sway 3s ease-in-out infinite; }
+@keyframes manor-nod { 50% { transform: rotate(5deg); } }
+@keyframes manor-sway { 50% { transform: rotate(-1.6deg) scale(1.01, .99); } }
+
+/* The house */
+.manor-house { position: absolute; left: 34px; top: 150px; background: #33243c; }
+.manor-house > svg { position: absolute; left: 0; top: 0; }
+.manor-room { position: absolute; transition: background-color .5s; }
+.manor-room::after { content: ''; position: absolute; left: 8px; right: 8px; top: 0; bottom: 15px; border: 6px solid transparent; transition: border-color .4s, background-color .4s; }
+.manor-room.soon::after { border-color: var(--sun); animation: manor-glow 1.2s ease-in-out infinite; }
+@keyframes manor-glow { 50% { opacity: .35; } }
+.manor-room.off { background: rgba(20, 12, 34, .72); }
+.manor-dark .manor-room { background: rgba(16, 10, 34, .62); }
+.manor-plate { position: absolute; left: 12px; top: 8px; z-index: 1; padding: 5px 12px 1px 5px; border-radius: 8px; background: rgba(20, 12, 34, .84); font-weight: 800; font-size: 24px; line-height: 30px; white-space: nowrap; }
+.manor-plate b { display: inline-block; min-width: 32px; margin-right: 8px; border-radius: 5px; background: var(--sun); color: var(--ink); text-align: center; }
+.manor-sign { position: absolute; right: 48px; top: 6px; z-index: 1; width: 52px; height: 52px; padding: 7px; border-radius: 50%; background: var(--paper); border: 4px solid var(--ink); }
+.manor-soon { position: absolute; left: 0; right: 0; top: 64px; z-index: 2; text-align: center; font-weight: 800; font-size: 27px; line-height: 32px; }
+.manor-soon > div { display: inline-block; margin: 0 4px 6px; padding: 5px 14px 1px; border-radius: 18px; background: var(--sun); color: var(--ink); }
+.manor-soon .manor-coming { background: var(--sky); font-size: 24px; }
+.manor-hat { display: inline-block; position: relative; width: 20px; height: 22px; margin: 0 12px 0 4px; background: var(--ink); vertical-align: -1px; }
+.manor-hat::after { content: ''; position: absolute; left: -7px; right: -7px; bottom: -3px; height: 5px; background: var(--ink); }
+.manor-people { position: absolute; left: 0; top: 0; }
+.manor-piece { position: absolute; left: 0; top: 0; }
+.manor-guest { z-index: 3; }
+.manor-him { z-index: 2; }
+.manor-appear { animation: manor-appear 1.4s ease-out; }
+@keyframes manor-appear { 0%, 40% { opacity: 0; } }
+.manor-eye { position: absolute; left: 50%; top: -34px; width: 40px; height: 40px; margin-left: -20px; transition: opacity .3s; }
+[data-phase=walk] .manor-eye { opacity: 0; }
+.manor-pop { position: absolute; left: 50%; top: -92px; width: 130px; margin-left: -65px; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 38px; text-shadow: 0 3px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 -3px 0 var(--ink); }
+.manor-pop > * { animation: manor-pop .5s cubic-bezier(.3, 1.8, .5, 1) both; }
+.manor-pop i { width: 50px; height: 50px; margin-left: 4px; }
+@keyframes manor-pop { from { transform: translateY(60px) scale(0); } }
+.manor-event { position: absolute; left: 0; top: 0; width: 1280px; height: 705px; z-index: 5; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.manor-event > div { width: 460px; padding: 34px 30px 24px; border-radius: 26px; background: var(--paper); color: var(--ink); text-align: center; box-shadow: 0 0 0 10px var(--ink), 0 24px 60px rgba(0, 0, 0, .6); animation: pop-in .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.manor-event i { display: block; width: 260px; height: 260px; margin: 0 auto 16px; }
+.manor-event b { font-size: 48px; }
+
+/* What happens, and to whom */
+.manor-panel { position: absolute; right: 34px; top: 28px; width: 536px; bottom: 28px; }
+.manor-top { display: flex; align-items: center; height: 124px; }
+.manor-time { font-size: 60px; }
+.manor-angels { display: flex; align-items: center; margin-left: 14px; font-size: 24px; line-height: 1.1; }
+.manor-angels i { width: 54px; height: 54px; margin-right: -4px; }
+.manor-angels span { width: 110px; color: var(--sun); font-weight: 800; }
+.manor-news { height: 246px; padding-top: 12px; }
+.manor-title { font-size: 47px; }
+.manor-title.long { font-size: 38px; }
+.manor-note { margin-top: 10px; font-size: 30px; line-height: 1.18; }
+.manor-note b { color: var(--sun); font-weight: 800; }
+.manor-rows { position: absolute; left: 0; right: 0; top: 370px; bottom: 0; }
+.manor-head { display: flex; justify-content: flex-end; height: 34px; font-size: 24px; opacity: .85; }
+.manor-head span { width: 84px; text-align: center; }
+.manor-row { display: flex; align-items: center; height: 96px; margin-bottom: 10px; padding: 4px 0 0 10px; border-radius: 14px; background: rgba(20, 12, 34, .5); border: 4px solid transparent; }
+.manor-rows[data-count='6'] .manor-row { height: 86px; margin-bottom: 7px; }
+.manor-rows[data-count='7'] .manor-row { height: 73px; margin-bottom: 6px; }
+.manor-rows[data-count='8'] .manor-row { height: 64px; margin-bottom: 5px; }
+.manor-row .avatar { flex: none; width: 62px; margin-top: -8px; }
+.manor-rows[data-count='7'] .avatar, .manor-rows[data-count='8'] .avatar { width: 50px; }
+.manor-name { flex: 1; min-width: 0; margin-left: 12px; font-weight: 800; font-size: 31px; line-height: 1; white-space: nowrap; overflow: hidden; }
+.manor-rows[data-count] .manor-name { font-size: 28px; }
+.manor-row > i, .manor-row > b { flex: none; width: 84px; text-align: center; font-size: 36px; line-height: 1; }
+.manor-row > i { height: 48px; }
+.manor-row > i svg { width: 48px; margin: 0 auto; }
+.manor-row > .manor-grudge { color: #ff9a82; }
+.manor-row.ready { border-color: var(--mint); }
+.manor-row.now { border-color: var(--sun); background: rgba(255, 198, 58, .22); }
+
+/* A plan */
+.manor-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 970px; background: #33243c; }
+.manor-plot { background: #241a33; }
+.manor-shade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(rgba(20, 12, 34, .82), rgba(20, 12, 34, .5) 260px, rgba(20, 12, 34, .28) 600px, rgba(20, 12, 34, .5)); }
+.manor-plan-by { position: absolute; left: 60px; top: 40px; font-weight: 800; font-size: 42px; }
+.manor-plan-name { position: absolute; left: 60px; top: 90px; width: 1240px; font-size: 76px; color: var(--sun); white-space: nowrap; }
+.manor-plan-name.long { font-size: 60px; line-height: 1.2; }
+.manor-plan-note { position: absolute; left: 60px; top: 178px; width: 1230px; font-size: 32px; line-height: 1.15; }
+.manor-villain { position: absolute; left: 90px; top: 634px; width: 236px; }
+.manor-victim { position: absolute; left: 740px; top: 470px; width: 226px; height: 414px; }
+.manor-victim > div { height: 100%; transform-origin: 50% 100%; }
+.manor-weapon { position: absolute; left: 300px; top: 560px; width: 220px; height: 212px; animation: manor-held 1.4s ease-in-out infinite alternate; }
+@keyframes manor-held { from { transform: rotate(-4deg); } to { transform: translateY(-14px) rotate(5deg); } }
+.manor-act, .manor-ghost, .manor-angel { position: absolute; opacity: 0; }
+.manor-act { left: 640px; top: 560px; width: 420px; height: 380px; transform-origin: 50% 60%; }
+.manor-ghost { left: 760px; top: 330px; width: 190px; height: 270px; }
+.manor-angel { left: 530px; top: 380px; width: 210px; height: 210px; }
+.manor-luck { position: absolute; left: 420px; top: 262px; width: 860px; }
+.manor-luck > div { display: flex; align-items: center; min-height: 178px; padding: 16px 24px; border-radius: 22px; background: var(--paper); color: var(--ink); box-shadow: 0 12px 0 rgba(0, 0, 0, .35); animation: manor-turn .45s ease-out both; }
+@keyframes manor-turn { from { transform: perspective(900px) rotateX(-90deg); } }
+.manor-luck > div > i { flex: none; width: 136px; height: 136px; padding: 12px; border-radius: 18px; background: #6b4f7c; }
+.manor-luck p { flex: 1; margin: 0 20px; font-weight: 800; font-size: 40px; line-height: 1.08; }
+.manor-from { flex: none; width: 92px; text-align: center; font-size: 42px; color: #1d7f4a; }
+.manor-from .avatar { width: 84px; }
+.manor-lucky > div { animation: manor-dodge .6s ease-in-out; }
+@keyframes manor-dodge { 30% { transform: translate(-50px, -20px) rotate(-9deg); } 60% { transform: translate(34px, 0) rotate(6deg); } }
+.manor-said { position: absolute; left: 1010px; top: 330px; width: 290px; }
+.manor-said p { padding: 20px 22px 14px; border-radius: 24px 24px 24px 4px; background: #fff; color: var(--ink); font-weight: 800; font-size: 32px; line-height: 1.12; animation: pop-in .4s cubic-bezier(.3, 1.6, .5, 1) 2.2s both; transform-origin: 0 100%; }
+[data-result=angel] .manor-said { left: 1000px; top: 380px; }
+[data-result=angel] .manor-said p { animation-delay: 4.1s; }
+
+.manor-side { position: absolute; right: 0; top: 0; width: 580px; height: 1080px; padding: 40px 36px; background: rgba(20, 12, 34, .84); }
+.manor-strength { display: flex; height: 200px; }
+.manor-strength > div { width: 190px; font-weight: 800; font-size: 32px; }
+.manor-strength .display { display: block; margin-top: 8px; font-size: 100px; line-height: 1; color: var(--tomato); }
+.manor-strength ul { width: 300px; margin: 4px 0 0 18px; padding: 0; list-style: none; font-size: 26px; line-height: 40px; }
+.timed .manor-strength ul { padding-top: 0; }
+.manor-strength li b { float: right; font-weight: 800; }
+.manor-meter { width: 360px; margin-top: 6px; }
+.manor-bar { height: 46px; border-radius: 23px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.manor-bar i { display: block; height: 100%; background: #3fc26b; transform-origin: 0 0; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.manor-sum { display: flex; align-items: center; margin-top: 12px; font-size: 40px; }
+.manor-sum i { width: 52px; height: 52px; margin-right: 12px; }
+.manor-helpers { position: absolute; left: 20px; right: 20px; top: 400px; display: grid; grid-template-columns: repeat(2, 1fr); grid-gap: 12px 8px; }
+.manor-helpers[data-count='5'], .manor-helpers[data-count='6'], .manor-helpers[data-count='7'] { grid-template-columns: repeat(3, 1fr); }
+.manor-helper { position: relative; min-width: 0; padding: 10px 0 4px; border: 4px solid transparent; border-radius: 18px; background: rgba(255, 255, 255, .08); text-align: center; font-weight: 800; font-size: 24px; letter-spacing: -.6px; line-height: 1.1; }
+.manor-helper .avatar { width: 88px; margin: 0 auto 6px; }
+.manor-helpers[data-count='2'] .avatar, .manor-helpers[data-count='3'] .avatar, .manor-helpers[data-count='4'] .avatar { width: 150px; }
+.manor-helper span { display: block; overflow: hidden; }
+.manor-helper.ready { border-color: var(--mint); background: rgba(63, 199, 160, .22); }
+.manor-gave { height: 44px; padding-top: 4px; font-size: 40px; line-height: 1; color: #7ff0a4; }
+.manor-helper.lazy .manor-gave { font-size: 28px; color: #ff9a82; }
+
+/* How it ends: the weapon arrives after .9s. Without luck it hits, and otherwise the count has just moved. */
+[data-stage=result] .manor-weapon { animation: manor-fly .9s cubic-bezier(.5, 0, .9, .6) both; }
+[data-stage=result][data-act=squash] .manor-weapon { animation: manor-drop 1.1s both; }
+@keyframes manor-fly { to { transform: translate(442px, 60px) rotate(360deg); } }
+@keyframes manor-drop { 0% { transform: none; } 45% { transform: translate(442px, -620px) scale(1.7); } 80% { transform: translate(442px, -640px) scale(1.7) rotate(-6deg); } 100% { transform: translate(442px, 46px) scale(1.7); } }
+[data-stage=result] .manor-act { animation: manor-bang .9s ease-out .9s both; }
+@keyframes manor-bang { 0% { opacity: 0; transform: scale(.1); } 25% { opacity: 1; transform: scale(1.25); } 100% { opacity: 0; transform: scale(1.4) rotate(12deg); } }
+[data-stage=result][data-act=boom] .manor-weapon, [data-stage=result][data-act=poison] .manor-weapon { animation: manor-eaten 1.3s ease-in both; }
+@keyframes manor-eaten { 0% { transform: none; opacity: 1; } 75% { transform: translate(442px, 0) rotate(20deg); opacity: 1; } 100% { transform: translate(442px, 0) scale(.2); opacity: 0; } }
+[data-result=saved] .manor-victim > div { animation: manor-aside 1.1s ease-in-out both; }
+@keyframes manor-aside { 0%, 35% { transform: none; } 60% { transform: translate(130px, -30px) rotate(12deg); } 100% { transform: translate(250px, 0); } }
+[data-result=saved] .manor-said { left: 1020px; top: 300px; }
+[data-stage=result] { --hit: manor-flat .22s ease-in 1s both; }
+[data-stage=result][data-act=boom] { --hit: manor-soot 1s ease-out 1s both; }
+[data-stage=result][data-act=poison] { --hit: manor-sick 1.7s ease-in 1.1s both; }
+[data-stage=result][data-act=zap] { --hit: manor-shock 1.5s linear .9s both; }
+[data-stage=result][data-act=fall] { --hit: manor-away 1.4s cubic-bezier(.3, 0, .8, .6) .9s both; }
+[data-result=gone] .manor-victim > div { animation: var(--hit); }
+[data-result=angel] .manor-victim > div { animation: var(--hit), manor-back .7s ease-out 3.5s forwards; }
+[data-result=angel] .manor-weapon { opacity: 0; transition: opacity .4s 3.3s; }
+@keyframes manor-back { to { transform: none; filter: none; } }
+@keyframes manor-flat { to { transform: scale(1.6, .1); } }
+@keyframes manor-soot { 0% { filter: none; } 10% { filter: brightness(.12); transform: translateY(-190px) rotate(-14deg); } 50%, 80% { filter: brightness(.12); transform: none; } 100% { filter: brightness(.12); transform: rotate(86deg) translate(-40px, 60px); } }
+@keyframes manor-sick { 0% { filter: none; } 20% { filter: hue-rotate(80deg) saturate(1.4); transform: rotate(-8deg); } 40% { filter: hue-rotate(80deg) saturate(1.4); transform: rotate(8deg); } 60% { filter: hue-rotate(80deg) saturate(1.4); transform: rotate(-10deg) scale(1.06, .94); } 100% { filter: hue-rotate(80deg) saturate(1.4); transform: rotate(-88deg) translate(40px, 60px); } }
+@keyframes manor-shock { 0%, 20%, 40%, 60% { filter: invert(1); transform: translateX(-10px) scale(1.05); } 10%, 30%, 50% { filter: none; transform: translateX(10px); } 75% { filter: brightness(.3); transform: none; } 100% { filter: brightness(.3); transform: rotate(88deg) translate(-40px, 60px); } }
+@keyframes manor-away { 0% { transform: none; } 20% { transform: translate(40px, -160px) rotate(-120deg); } 100% { transform: translate(420px, -1300px) rotate(-900deg); } }
+[data-result=gone] .manor-ghost { animation: manor-rise 3.4s ease-out 2.3s both; }
+@keyframes manor-rise { 0% { opacity: 0; transform: translateY(330px) scale(.6); } 25% { opacity: 1; } 100% { opacity: 1; transform: translateY(0); } }
+[data-result=angel] .manor-angel { animation: manor-help 1.2s cubic-bezier(.3, 1.4, .5, 1) 2.3s both; }
+@keyframes manor-help { 0% { opacity: 0; transform: translateY(-500px); } 100% { opacity: 1; transform: none; } }
+
+/* Before and after */
+.manor-heading { position: absolute; left: 0; right: 0; top: 44px; text-align: center; font-size: 76px; }
+.manor-motives .manor-heading { left: 520px; }
+.manor-portrait { position: absolute; left: 90px; top: 90px; width: 410px; height: 700px; padding: 40px 80px 0; border: 26px solid #e0a93a; box-shadow: 0 0 0 6px var(--ink), inset 0 0 0 6px var(--ink), 14px 20px 0 rgba(0, 0, 0, .4); background: #5a4a6e; text-align: center; }
+.manor-portrait > div { height: 480px; margin: 0 -30px; }
+.manor-portrait b { display: block; margin: 34px -70px 0; padding: 10px 0 4px; background: #e0a93a; color: var(--ink); font-size: 34px; }
+.manor-reasons { position: absolute; left: 590px; right: 70px; top: 176px; height: 690px; display: flex; flex-direction: column; justify-content: center; }
+.manor-reasons[data-many] { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 18px; align-content: center; }
+.manor-reason { display: flex; align-items: center; min-height: 146px; margin-bottom: 18px; padding: 14px 24px 8px; border-radius: 10px 18px 12px 16px; background: var(--paper); color: var(--ink); box-shadow: 8px 10px 0 rgba(0, 0, 0, .3); animation: pop-in .4s cubic-bezier(.3, 1.4, .5, 1) calc(var(--i) * .5s + .4s) both; }
+[data-many] .manor-reason { min-height: 154px; margin: 0; padding: 12px 16px 6px; }
+.manor-reason .avatar { flex: none; width: 104px; margin-right: 22px; }
+[data-many] .manor-reason .avatar { width: 84px; margin-right: 16px; }
+.manor-reason b { font-size: 30px; font-weight: 800; color: #8d2f3a; }
+.manor-reason p { font-weight: 800; font-size: 40px; line-height: 1.1; }
+[data-many] .manor-reason b { font-size: 26px; }
+[data-many] .manor-reason p { font-size: 31px; }
+.manor-wall { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: repeating-linear-gradient(#c9bfae 0 6px, #ded5c4 6px 96px); }
+.manor-wall::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: #5b4a3a; }
+.manor-case .manor-heading { color: var(--ink); }
+.manor-line { position: absolute; left: 60px; right: 60px; top: 150px; height: 706px; display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-gap: 10px 26px; justify-items: center; align-items: end; }
+.manor-suspect { width: 100%; max-width: 480px; text-align: center; animation: pop-in .4s cubic-bezier(.3, 1.4, .5, 1) calc(var(--i) * .7s + .3s) both; }
+.manor-suspect p { position: relative; margin-bottom: 26px; padding: 26px 26px 18px; border-radius: 24px; background: #fff; color: var(--ink); font-weight: 800; font-size: 44px; line-height: 1.12; box-shadow: 0 6px 0 rgba(0, 0, 0, .25); }
+.manor-suspect p::after { content: ''; position: absolute; left: 50%; top: 100%; border: 16px solid transparent; border-top-color: #fff; }
+.manor-suspect .avatar { width: 290px; margin: 0 auto; }
+.manor-suspect b { display: inline-block; min-width: 200px; margin-top: -6px; padding: 10px 18px 5px; background: var(--ink); color: var(--paper); font-weight: 800; font-size: 32px; }
+[data-many] .manor-suspect p { margin-bottom: 18px; padding: 12px 14px 7px; font-size: 29px; }
+[data-many] .manor-suspect .avatar { width: 126px; }
+[data-many] .manor-suspect b { font-size: 26px; padding: 6px 14px 2px; }
+.manor-hunter { position: absolute; left: 74px; top: 866px; width: 172px; height: 92px; }
+.manor-paper { position: absolute; left: 330px; top: 26px; width: 1270px; height: 860px; padding: 26px 46px; background: #f3ead6; color: var(--ink); box-shadow: 14px 20px 0 rgba(0, 0, 0, .4); transform: rotate(-1.2deg); animation: manor-print .9s cubic-bezier(.3, 1, .5, 1) both; }
+@keyframes manor-print { from { transform: rotate(-1080deg) scale(.05); } }
+.manor-mast { font-size: 74px; text-align: center; }
+.manor-date { display: flex; justify-content: space-between; margin-top: 8px; padding: 9px 4px 3px; border-top: 5px solid; border-bottom: 5px solid; font-size: 26px; }
+.manor-headline { margin: 24px 0 22px; font-size: 80px; text-align: center; white-space: nowrap; }
+.manor-headline.long { font-size: 60px; }
+.manor-columns { display: flex; }
+.manor-photo { position: relative; flex: none; width: 560px; height: 490px; margin-right: 34px; border: 6px solid var(--ink); overflow: hidden; }
+.manor-photo > div { height: 100%; filter: sepia(.75) brightness(.8); }
+.manor-photo > i { position: absolute; left: 180px; bottom: 26px; width: 220px; height: 212px; }
+.manor-photo > em { position: absolute; left: 330px; top: 24px; width: 170px; height: 240px; }
+.manor-story > p { margin-bottom: 14px; font-size: 32px; line-height: 1.16; }
+.manor-fact { display: flex; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 3px solid rgba(0, 0, 0, .3); font-size: 28px; line-height: 1.1; }
+.manor-fact .avatar { flex: none; width: 76px; margin-right: 18px; }
+.manor-fact b { display: block; font-weight: 800; }

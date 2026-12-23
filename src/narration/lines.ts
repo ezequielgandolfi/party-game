@@ -18,6 +18,11 @@ import { trainLines } from './games/train.ts';
 import { waitersLines } from './games/waiters.ts';
 import { boardLines } from './games/board.ts';
 import { rentLines } from './games/rent.ts';
+import { gremlinLines } from './games/gremlin.ts';
+import { smellLines } from './games/smell.ts';
+import { grandmaLines } from './games/grandma.ts';
+import { manorLines } from './games/manor.ts';
+import { islandLines } from './games/island.ts';
 import { knowsLines } from './games/knows.ts';
 import { fiveLines } from './games/five.ts';
 import { costumeLines } from './games/costume.ts';
@@ -1460,6 +1465,11 @@ export const LINES = {
   ...costumeLines,
   ...fiveLines,
   ...knowsLines,
+  ...islandLines,
+  ...manorLines,
+  ...grandmaLines,
+  ...smellLines,
+  ...gremlinLines,
   ...rentLines,
   ...boardLines,
   ...waitersLines,
@@ -1491,6 +1501,11 @@ export const BUNDLED: LineKey[] = [
   'costumeIntro',
   'fiveIntro',
   'knowsIntro',
+  'islandIntro',
+  'manorIntro',
+  'grandmaIntro',
+  'smellIntro',
+  'gremlinIntro',
   'rentIntro',
   'boardIntro',
   'waitersIntro',

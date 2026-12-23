@@ -1,0 +1,8 @@
+.mapp { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.mapp-sheet { position: relative; flex: none; }
+.mapp-art svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 10px; }
+.mapp-spot { position: absolute; padding: 0; border-radius: 50%; background: none; transform: translate(-50%, -50%); }
+.mapp-spot i { position: absolute; left: 0; right: 0; top: 0; bottom: 0; border: 4px solid transparent; border-radius: 50%; }
+.mapp-spot.can i { border-color: var(--paper); animation: mapp-can 1.2s ease-in-out infinite; }
+.mapp-spot.picked i { border: 6px solid var(--sun); animation: none; opacity: 1; }
+@keyframes mapp-can { 50% { transform: scale(.88); opacity: .55; } }

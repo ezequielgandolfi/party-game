@@ -46,6 +46,11 @@
   --waiters: #1f7a8c;
   --board: #8a4fae;
   --rent: #c2452d;
+  --gremlin: #2b4a7f;
+  --smell: #29503f;
+  --grandma: #b3486b;
+  --manor: #4b2f57;
+  --island: #1c7d8f;
 }
 /* The colour of each game, used by both screens */
 [data-game=bluff], [data-id=bluff] { --game: var(--bluff); }
@@ -84,6 +89,11 @@
 [data-game=waiters], [data-id=waiters] { --game: var(--waiters); }
 [data-game=board], [data-id=board] { --game: var(--board); }
 [data-game=rent], [data-id=rent] { --game: var(--rent); }
+[data-game=gremlin], [data-id=gremlin] { --game: var(--gremlin); }
+[data-game=smell], [data-id=smell] { --game: var(--smell); }
+[data-game=grandma], [data-id=grandma] { --game: var(--grandma); }
+[data-game=manor], [data-id=manor] { --game: var(--manor); }
+[data-game=island], [data-id=island] { --game: var(--island); }
 * { box-sizing: border-box; margin: 0; }
 body { font-family: Grandstander, sans-serif; font-weight: 600; color: var(--ink); }
 .display { font-family: Chango, sans-serif; font-weight: 400; line-height: 1.02; }

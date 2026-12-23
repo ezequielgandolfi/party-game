@@ -1,7 +1,7 @@
 export type GameId =
   | 'bluff' | 'ship' | 'brain' | 'doodle' | 'agents' | 'monster'
   | 'dial' | 'rooms' | 'count' | 'dice' | 'clues' | 'tasks' | 'defuse' | 'sheep'
-  | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends' | 'gifts' | 'funeral' | 'queue' | 'dungeon' | 'lift' | 'quip' | 'story' | 'percent' | 'trolley' | 'snails' | 'train' | 'waiters' | 'board' | 'rent';
+  | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends' | 'gifts' | 'funeral' | 'queue' | 'dungeon' | 'lift' | 'quip' | 'story' | 'percent' | 'trolley' | 'snails' | 'train' | 'waiters' | 'board' | 'rent' | 'gremlin' | 'smell' | 'grandma' | 'manor' | 'island';
 
 /** What the lead player can filter the games by, in the order of the buttons. */
 export const TAGS = {
@@ -120,9 +120,10 @@ export type Sfx =
   | 'coin' | 'door' | 'card' | 'rattle' | 'shutter' | 'beep' | 'baa' | 'ding'
   | 'paper' | 'lift' | 'overload' | 'organ' | 'chop' | 'clang' | 'trombone'
   | 'applause' | 'boo' | 'tram' | 'crash'
-  | 'slime' | 'whistle' | 'punch' | 'robot' | 'dice' | 'stomp' | 'splash';
+  | 'slime' | 'whistle' | 'punch' | 'robot' | 'dice' | 'stomp' | 'splash'
+  | 'creak' | 'sniff' | 'leak' | 'storm' | 'scream' | 'lock';
 
-export type Music = 'lobby' | 'think' | 'ship' | 'spooky' | 'calm' | 'tense' | 'farm' | 'race' | 'west' | 'none';
+export type Music = 'lobby' | 'think' | 'ship' | 'spooky' | 'calm' | 'tense' | 'farm' | 'race' | 'west' | 'sneak' | 'island' | 'none';
 
 export type ToTv =
   | TvState

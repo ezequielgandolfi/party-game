@@ -67,3 +67,20 @@ export interface BallotPhone {
   /** Option ids, gold first. */
   given?: number[];
 }
+
+export interface AccusationPhone {
+  /** Whoever this player may accuse. Empty without a vote. */
+  suspects: string[];
+  nobody: boolean;
+  vote?: string;
+}
+
+export interface AccusationTv {
+  suspects: { id: string; by: string[] }[];
+  /** Who accuses nobody, if that is possible. */
+  nobody?: string[];
+  voted: string[];
+  waiting: string[];
+  /** Before this, `by` is empty. */
+  shown: boolean;
+}

@@ -8,7 +8,8 @@ Bluff** (3-8), **Secret Agents** (3-10), **Monster Trivia** (2-10), **Hot or Not
 High Places** (3-6), **Regifting** (3-6), **Full Lift** (2-10), **A Lovely Funeral** (3-5), **Next, Please** (2-5),
 **After You** (2-4), **Quip Battle** (3-10), **What Happened Next** (3-10), **Percent Panic** (2-10), **Wrong Track**
 (3-10), **Snail Derby** (3-8), **The Worst Train Robbery** (3-6), **Robot Waiters** (2-6), **Norbert's Board Game**
-(2-8) and **Monster Rent** (2-6).
+(2-8), **Monster Rent** (2-6), **Gremlin on the Night Shift** (3-10), **It Can Smell You** (3-7), **Where Is Grandma?**
+(3-6), **Nobody Saw Anything** (3-8) and **Nobody Gets Off This Island** (3-10).
 
 We usually play with 3 people, sometimes 6, and rarely 10, so each idea says how it feels at those sizes.
 Themes stay free of sexual content. What players type is up to them.
@@ -20,26 +21,20 @@ Themes stay free of sexual content. What players type is up to them.
 | Doodle Telephone | 4-10 | Weak | Great | Great | Yes | Medium |
 | One Line Each | 5-10 | No | Great | Great | Yes | Medium |
 | Crime Scene | 3-10 | Co-op | Great | Great | No, murder theme | Medium |
-| Nobody Gets Off This Island | 3-10 | Good | Great | Great | OK, but people get voted out | High |
 | Nothing to Declare | 3-6 | Weak | Great | No | OK | Medium |
 | The Heist | 4-10 | No | Great | Good | No, players aim guns | Medium |
-| Gremlin on the Night Shift | 3-10 | Good | Great | Great | Yes | High |
-| Where Is Grandma? | 3-6 | Good | Good | No | Yes | Medium |
-| Nobody Saw Anything | 3-8 | Good | Great | No | No, murder theme | Medium |
 | One Bad Night | 3-10 | OK | Great | Good | No, fast lying | Medium |
-| It Can Smell You | 3-7 | Great | Great | No | No, horror | Medium |
 | The Board of Directors | 3-6 | Good | Great | No | No, bribes and broken promises | Medium |
 | Fake Masterpiece | 3-5 | Good | No | No | OK, but hard to value | Medium |
 | The Village Committee | 5-10 | No | Great | Great | No, long arguments | Medium |
 
 ## Groups to build
 
-The 16 games in 4 groups that share parts. Each group is playable before the next one starts. Groups that are good with
+The 11 games in 3 groups that share parts. Each group is playable before the next one starts. Groups that are good with
 3 players come first, and nothing needs a part from a later group.
 
 | Group | Games | Shared parts to build | Reuses | New sounds |
 |---|---|---|---|---|
-| 4. Maps and hiding | Gremlin on the Night Shift, It Can Smell You, Where Is Grandma?, Nobody Saw Anything, Nobody Gets Off This Island | A map with places to pick in secret, clues about who was where, an accusation vote | Pieces from group 3, cards from group 1 | Creaking floor, sniffing, broken pipe, storm, scream |
 | 5. Money and deals | Nothing to Declare, The Board of Directors, Fake Masterpiece, The Heist | Private offers between two phones, wallets, auctions, a reveal of all choices at once | Cards from group 1 | Cash register, auction hammer, suitcase, shot |
 | 6. Drawing | Doodle Telephone, One Line Each, Shirt Factory | One canvas shared by all phones, playback of a chain, tournament | Easel from Doodle Bluff, accusation vote from group 4, votes from group 2 | Pencil, crumpled paper, sewing machine |
 | 7. Secret roles | The Impostor, One Bad Night, The Village Committee, Crime Scene | A role that shows only while you hold the screen, secret actions at night, a long argument with a clock | Accusation vote from group 4, cards from group 1 | Wolf, church bell, gavel, heartbeat |
@@ -77,22 +72,9 @@ player doesn't know what it is and has to blend in. Then all vote for the fake, 
 different one. All answers appear on the TV, then everyone argues and votes. Works from 4, best from 5.
 - **Needs:** 120 question pairs.
 
-### Gremlin on the Night Shift
-*In the style of Among Us.* Everyone works in a hotel that is falling apart, and one of them may be a gremlin. Each
-round, everyone secretly picks a room and does a short repair task on their phone. The gremlin's phone looks the same,
-but can sabotage. The TV shows only the results, such as "Kitchen: 2 people went in, 1 repair failed", and Norbert adds
-witness reports that may be wrong. Then all vote, and the suspect spends a round locked in the pantry.
-- **At 3:** some games have no gremlin, only bad repairs, so nobody can be sure. Nobody is ever eliminated.
-- **Needs:** a hotel map, 8 repair tasks, and witness reports that are fair to both sides.
-
 ## Board games
 
 A board on the TV, and secret choices on the phones. None of them needs a list of questions.
-
-### Where Is Grandma?
-*In the style of Scotland Yard.* One player moves secretly around town while the others hunt them. The TV shows how
-Grandma travelled, and where she was every few turns. Grandma changes each round.
-- **Needs:** a town map with several kinds of transport, balanced by number of hunters.
 
 ## More for the new games
 
@@ -118,11 +100,6 @@ murderer secretly picks one of each. A forensic expert knows the answer, but can
 - **At 3:** co-op. The game picks the solution, and two detectives work with one expert.
 - **Needs:** 100 weapons, 200 pieces of evidence and 30 clue tiles.
 
-### Nobody Gets Off This Island
-*In the style of Hellapagos.* Everyone is shipwrecked and collects food, water and wood for a raft. When supplies run
-short, the group votes someone out. Survivors must leave before the storm, and the raft may not have room for all.
-- **Needs:** item cards, supplies balanced by number of players, and something to do for those voted out.
-
 ### Nothing to Declare
 *In the style of Sheriff of Nottingham.* Pack a suitcase and tell the customs officer what's inside. The officer can
 open it, let it through or take a bribe. The officer changes each round. Best with 4 or 5.
@@ -133,20 +110,10 @@ open it, let it through or take a bribe. The officer changes each round. Best wi
 Players can back out before the shots. Those left standing split the loot.
 - **Needs:** loot art, and an aiming screen on the phone. It needs no list of questions.
 
-### Nobody Saw Anything
-*In the style of Kill Doctor Lucky.* Everyone wants to murder the same rich old count, but only when nobody is
-watching. He wanders around the mansion on the TV, and the others secretly spend cards to make an attempt fail.
-- **Needs:** a mansion map with lines of sight, weapons, and failed attempts that make the next one stronger.
-
 ### One Bad Night
 *In the style of One Night Ultimate Werewolf.* Each phone gives a secret role, and some roles swap during the night, so
 players may have changed sides without knowing. One argument of five minutes, then one vote.
 - **Needs:** about 12 roles, and a good set of them for each number of players.
-
-### It Can Smell You
-*In the style of Not Alone.* One player is the creature and the rest are stranded. Everyone secretly picks a place to
-hide, and the creature guesses where. Being caught costs willpower, and nobody is eliminated.
-- **Needs:** 10 places with different effects, balanced by number of players.
 
 ### The Board of Directors
 *In the style of Intrigue and I'm the Boss!* Everyone runs part of a terrible company and needs the others to approve
@@ -180,7 +147,8 @@ Shared parts: `src/server/timed.ts` (timed phases), `turns.ts` (one player at a 
 `src/client/phone/easel.ts` for drawing, `src/client/lib/cards.ts` and `src/client/phone/hand.ts` for cards,
 `src/client/tv/fly.ts` to move something across the TV, `src/client/tv/pieces.ts` for pieces that walk on a board,
 `src/client/lib/tumble.ts` for rolling dice, `src/client/phone/plan.ts` to plan moves in order, `playChallenge` in
-`src/client/phone/five.ts` for tiny challenges, `ctx.stream` for real-time movement (see Sneaky Sheep), and `upload`
+`src/client/phone/five.ts` for tiny challenges, `src/server/accusation.ts` with the `accuse.ts` files for TV and phone to
+vote for a suspect, `src/client/phone/map.ts` to pick a place on a map, `ctx.stream` for real-time movement (see Sneaky Sheep), and `upload`
 and `photo` in a `Game` for photos from the phones (see Silly Tasks).
 
 1. Create `src/games/<id>/server.ts` that exports a `GameDefinition`, and add its id to `GameId` in

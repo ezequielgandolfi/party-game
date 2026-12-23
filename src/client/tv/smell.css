@@ -1,0 +1,156 @@
+.smell-sub { margin-top: 14px; font-size: 38px; text-align: center; }
+.smell-host { width: 350px; margin: 24px auto 0; animation: breathe 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.smell-host svg, .smell-body svg, .smell-ground svg, .smell-camp svg, .smell-puddle svg, .smell-marker svg, .smell-tile svg, .smell-art svg, .smell-card svg, .smell-half svg, .smell-portrait svg, .smell-picture svg { display: block; width: 100%; overflow: visible; }
+.smell-answer { min-height: 40px; margin-top: 4px; font-weight: 800; font-size: 28px; }
+.smell-answer.hungry { color: var(--sun); }
+[data-scene=smell-planet]:not(.timed) > .timer { visibility: hidden; }
+
+.smell-title { position: absolute; left: 40px; top: 26px; width: 1210px; font-weight: 800; font-size: 54px; line-height: 1.05; white-space: nowrap; }
+.smell-title.long { font-size: 43px; line-height: 1.32; }
+.smell-title.longest { font-size: 36px; line-height: 1.6; }
+.smell-note { position: absolute; left: 40px; top: 88px; width: 1210px; font-size: 30px; line-height: 1.1; white-space: nowrap; }
+
+.smell-track { position: absolute; top: 140px; width: 590px; height: 90px; }
+.smell-rescue { left: 40px; }
+.smell-dinner { left: 660px; }
+.smell-track-name { font-weight: 800; font-size: 26px; line-height: 1; }
+.smell-track-name b { margin-left: 14px; font-size: 26px; color: var(--sun); }
+.smell-rail { position: absolute; left: 0; right: 40px; top: 42px; }
+.smell-cells { display: flex; height: 28px; }
+.smell-cells i { flex: 1; margin-right: 4px; border-radius: 6px; background: rgba(0, 0, 0, .35); transition: background .5s; }
+.smell-rescue .on { background: #5cb8ff; }
+.smell-dinner .on { background: var(--tomato); }
+.smell-marker { position: absolute; top: -20px; width: 84px; margin-left: -20px; transition: left .9s cubic-bezier(.4, 0, .3, 1.2); }
+.smell-dinner .smell-marker { width: 62px; top: -16px; margin-left: -30px; }
+.smell-track.moved .smell-marker { animation: smell-bump .9s; }
+.smell-track.close .smell-track-name { animation: smell-alarm 1s ease-in-out infinite; }
+@keyframes smell-bump { 40% { transform: scale(1.35) rotate(-6deg); } }
+@keyframes smell-alarm { 50% { opacity: .45; } }
+
+.smell-map { position: absolute; left: 40px; top: 240px; width: 1210px; height: 640px; }
+.smell-ground { position: absolute; left: 0; top: 0; width: 1210px; height: 640px; }
+.smell-map.smell-shake { animation: smell-shake .5s; }
+@keyframes smell-shake { 20%, 60% { transform: translate(-12px, 6px); } 40%, 80% { transform: translate(12px, -6px); } }
+.smell-half { position: absolute; left: 0; width: 1210px; height: 320px; opacity: 0; transition: opacity .4s; }
+.smell-half.north { top: 0; border-radius: 30px 30px 0 0; background: rgba(198, 240, 74, .3); }
+.smell-half.south { top: 320px; border-radius: 0 0 30px 30px; background: rgba(198, 240, 74, .3); }
+.smell-half.on { opacity: 1; animation: smell-glow 1.2s ease-in-out infinite; }
+.smell-half i { position: absolute; top: 90px; width: 150px; margin-left: -75px; opacity: .5; animation: smell-rise 2.4s ease-in-out infinite; }
+@keyframes smell-glow { 50% { opacity: .65; } }
+@keyframes smell-rise { from { transform: translateY(50px); opacity: 0; } 50% { opacity: .6; } to { transform: translateY(-50px); opacity: 0; } }
+.smell-compass { position: absolute; left: 26px; font-size: 34px; opacity: .75; }
+.smell-compass.north { top: 238px; }
+.smell-compass.south { top: 352px; }
+.smell-camp { position: absolute; left: 540px; top: 272px; width: 100px; }
+.smell-place { position: absolute; width: 230px; text-align: center; transform-origin: 50% 60%; }
+.smell-art { width: 158px; height: 122px; margin: 0 auto; }
+.smell-place b { display: block; margin-top: 4px; font-weight: 800; font-size: 27px; line-height: 1; }
+.smell-place span { display: block; margin-top: 2px; font-size: 24px; line-height: 1; color: var(--sun); white-space: nowrap; }
+[data-beat=creature] .smell-place, [data-beat=creature] .smell-compass { visibility: hidden; }
+[data-scene=smell-intro] .game-title { font-size: 146px; }
+.smell-place.acts { animation: smell-acts 1.1s ease-in-out infinite; }
+.smell-place.acts::before, .smell-place.hit::before { content: ''; position: absolute; left: 4px; right: 4px; top: -8px; bottom: -8px; border: 6px solid var(--sun); border-radius: 24px; }
+.smell-place.hit::before { border-color: var(--tomato); }
+@keyframes smell-acts { 50% { transform: scale(1.07); } }
+.smell-puddle { position: absolute; width: 190px; opacity: 0; transform: scale(.2); }
+.smell-puddle.on { opacity: 1; transform: none; transition: transform .6s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; }
+.smell-pawn, .smell-beast { position: absolute; left: 0; top: 0; }
+.smell-pawn .avatar { width: 82px; margin: -43px 0 0 -41px; }
+.smell-pawn.ready::after { content: ''; position: absolute; left: 14px; top: -48px; width: 26px; height: 26px; border: 4px solid var(--ink); border-radius: 50%; background: var(--mint); }
+.smell-body { width: 176px; margin: -84px 0 0 -88px; transform-origin: 50% 100%; animation: breathe 2.4s ease-in-out infinite; }
+.smell-beast.sniffs .smell-nose { animation-duration: .7s; }
+.smell-beast.chomps .smell-body { animation: smell-chomp .45s ease-in-out 3; }
+@keyframes smell-chomp { 30% { transform: scale(1.35, 1.1) translateY(-14px); } 60% { transform: scale(1.15, .85); } }
+.smell-dark { position: absolute; left: 0; top: 0; width: 1210px; height: 640px; border-radius: 30px; background: #0b0820; opacity: 0; transition: opacity .8s; }
+[data-beat=night] .smell-dark { opacity: .55; }
+[data-beat=sniff] .smell-dark { opacity: .3; }
+
+.smell-overlay { position: absolute; left: 0; top: 0; width: 1210px; height: 640px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.smell-card { position: relative; width: 420px; padding: 24px 28px; border-radius: 22px; background: var(--paper); color: var(--ink); text-align: center; line-height: 1.1; box-shadow: 0 14px 0 rgba(0, 0, 0, .35); animation: smell-flip .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+.smell-card.hunt { background: #d9c8ff; }
+.smell-card small { font-size: 26px; font-weight: 800; opacity: .7; }
+.smell-card i { display: block; width: 210px; margin: 12px auto; }
+.smell-card b { display: block; font-weight: 800; font-size: 44px; }
+.smell-card span { display: block; margin-top: 8px; font-size: 30px; }
+.smell-card.off i, .smell-card.off b, .smell-card.off span { opacity: .3; }
+.smell-taped { position: absolute; left: -30px; right: -30px; top: 190px; padding: 14px 0 8px; background: #c3cedb; font-size: 60px; transform: rotate(-9deg); }
+@keyframes smell-flip { from { transform: rotateY(90deg) scale(.6); } }
+.smell-brief { display: flex; align-items: center; width: 1130px; padding: 30px 40px; border-radius: 26px; background: rgba(18, 12, 38, .92); }
+.smell-portrait { flex: none; position: relative; width: 400px; margin-right: 44px; }
+.smell-portrait .avatar { position: absolute; right: -20px; bottom: -34px; width: 150px; }
+.smell-tip { margin: 18px 0; line-height: 1.15; }
+.smell-tip b { display: block; font-size: 38px; color: var(--sun); }
+.smell-tip span { display: block; margin-top: 4px; font-size: 30px; }
+
+.smell-hunter { position: absolute; left: 1280px; top: 44px; width: 400px; display: flex; align-items: center; line-height: 1.1; }
+.smell-hunter .avatar { flex: none; width: 104px; margin-right: 18px; }
+.smell-hunter small { display: block; font-size: 25px; font-weight: 800; color: #c9a4ff; }
+.smell-hunter span { font-size: 24px; }
+.smell-name { font-weight: 800; font-size: 28px; line-height: 1.1; white-space: nowrap; }
+.smell-hunter .smell-name { font-size: 40px; }
+.smell-seats { position: absolute; left: 1270px; top: 188px; width: 622px; }
+.smell-seat { position: relative; display: flex; align-items: center; margin-bottom: 10px; padding: 0 8px; border: 4px solid transparent; border-radius: 20px; background: rgba(0, 0, 0, .3); }
+.smell-seat > .avatar { flex: none; width: 74px; margin-right: 10px; }
+.smell-who { flex: 1; min-width: 0; }
+.smell-seat .smell-name { font-size: 26px; }
+.smell-info { font-size: 25px; line-height: 1.12; }
+.smell-info > div { display: flex; }
+.smell-info .smell-stink { margin-left: 8px; }
+.smell-scent { font-size: 24px; line-height: 1.1; white-space: nowrap; opacity: .85; }
+.smell-seat.ready .smell-scent { color: var(--mint); font-weight: 800; opacity: 1; }
+.smell-tiles { flex: none; width: 325px; height: 100%; max-height: 136px; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; grid-gap: 5px; padding: 6px 0; }
+.smell-tile { position: relative; min-height: 0; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: #5d8a4e; transition: opacity .4s, background .4s; }
+.smell-tile svg { height: 100%; }
+.smell-tile.used { background: rgba(0, 0, 0, .4); }
+.smell-tile.used svg { opacity: .28; filter: grayscale(1); }
+.smell-tile.used::after { content: ''; position: absolute; left: 6px; right: 6px; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: var(--tomato); transform: rotate(-32deg); }
+.smell-tile.unknown { background: rgba(0, 0, 0, .25); }
+.smell-tile.unknown svg { visibility: hidden; }
+.smell-tile.unknown::after { content: '?'; position: absolute; font-weight: 800; font-size: 30px; line-height: 1; opacity: .4; }
+.smell-tile.ruled { opacity: .22; }
+/* With few passengers there is room for bigger cards */
+.roomy.smell-seats .smell-seat { flex-wrap: wrap; padding: 6px 14px; }
+.roomy .smell-seat > .avatar { width: 80px; }
+.roomy .smell-seat .smell-name { font-size: 32px; }
+.roomy .smell-info { display: flex; align-items: center; font-size: 30px; }
+.roomy .smell-scent { margin-left: 22px; font-size: 28px; }
+.roomy .smell-tiles { width: 100%; height: calc(100% - 92px); max-height: none; grid-gap: 7px; padding: 0 0 4px; }
+.roomy .smell-news { top: 46px; }
+.smell-seat.now { border-color: var(--sun); }
+.smell-seat.trailed { border-color: #c6f04a; background: rgba(70, 90, 10, .7); }
+.smell-seat.caught { background: rgba(150, 40, 25, .6); }
+.smell-news { position: absolute; right: 6px; top: 50%; padding: 8px 16px 4px; border-radius: 12px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 27px; line-height: 1.1; transform: translateY(-50%) rotate(-2deg); }
+.smell-news:empty { display: none; }
+.smell-news:not(:empty) { animation: smell-news 3.6s ease-in both; }
+@keyframes smell-news { 0% { transform: translateY(-50%) scale(0); } 8%, 85% { transform: translateY(-50%) rotate(-2deg); opacity: 1; } 100% { transform: translateY(-50%); opacity: 0; } }
+
+.smell-picture { position: absolute; left: 60px; top: 215px; width: 1000px; height: 680px; }
+.smell-picture > div:first-child { position: absolute; left: 0; top: 0; width: 1000px; }
+.smell-leaving { position: absolute; left: 170px; top: 30px; width: 690px; animation: smell-hover 3s ease-in-out infinite; }
+@keyframes smell-hover { 50% { transform: translate(14px, -16px) rotate(-2deg); } }
+.smell-windows { position: absolute; left: 110px; top: 148px; width: 430px; display: flex; justify-content: center; padding: 8px 14px; border: 8px solid #c3cedb; border-radius: 66px; background: #5cb8ff; }
+.smell-windows .avatar { flex: 0 1 100px; min-width: 0; height: 104px; margin: 0 2px; }
+.smell-left { z-index: 1; position: absolute; left: 640px; top: 400px; width: 270px; }
+.smell-left i { position: absolute; z-index: -1; left: -84px; top: 56px; width: 130px; transform-origin: 80% 100%; animation: smell-wave .9s ease-in-out infinite; }
+.smell-left i svg { transform: scaleX(-1); }
+@keyframes smell-wave { 50% { transform: rotate(18deg); } }
+.smell-full { position: absolute; left: 180px; top: 24px; width: 640px; height: 640px; transform-origin: 50% 100%; animation: breathe 2.2s ease-in-out infinite; }
+.smell-full > div:first-child { width: 440px; margin: 0 auto; }
+.smell-belly { position: absolute; left: 0; top: 350px; width: 640px; height: 290px; display: flex; align-items: center; justify-content: center; padding: 0 76px; border: 26px solid #7a57c4; border-radius: 50%; background: #2a1840; box-shadow: inset 0 0 0 12px #9c7be0; }
+.smell-belly .avatar { flex: 0 1 110px; min-width: 0; height: 100px; margin: 0 2px; }
+.smell-burp { position: absolute; left: 672px; top: 70px; padding: 20px 26px 12px; border-radius: 40px 40px 40px 6px; background: #c6f04a; color: var(--ink); font-size: 48px; transform: rotate(6deg); animation: pop-in .6s cubic-bezier(.3, 1.7, .5, 1) 1s both; }
+.smell-awards { position: absolute; left: 1100px; top: 215px; width: 760px; }
+.smell-award { display: flex; align-items: center; height: 158px; margin-bottom: 16px; padding: 0 30px; border-radius: 22px; background: var(--paper); color: var(--ink); line-height: 1.1; animation: pop-in .5s cubic-bezier(.3, 1.4, .5, 1) calc(1s + var(--i) * .9s) both; }
+.smell-award .avatar { flex: none; width: 112px; margin-right: 26px; }
+.smell-award b { display: block; font-size: 38px; color: var(--game); }
+.smell-award span { font-size: 28px; }
+
+.smell-glow { animation: smell-alarm 1.6s ease-in-out infinite; }
+.smell-blink { animation: smell-blink 4s steps(1) infinite; }
+@keyframes smell-blink { 0%, 90% { opacity: 1; } 92%, 98% { opacity: 0; } }
+.smell-smoke { animation: smell-drift 3s ease-in-out infinite; }
+@keyframes smell-drift { 50% { transform: translateY(-8px); opacity: .6; } }
+.smell-float { animation: smell-drift 4s ease-in-out infinite; }
+.smell-zed { animation: smell-drift 2.4s ease-in-out infinite; }
+.smell-fire { transform-box: fill-box; transform-origin: 50% 100%; animation: smell-fire .4s ease-in-out infinite alternate; }
+@keyframes smell-fire { from { transform: scale(1, .9); } to { transform: scale(.94, 1.08); } }

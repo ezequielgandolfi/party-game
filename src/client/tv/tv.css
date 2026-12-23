@@ -94,6 +94,9 @@ body.dev #app { position: relative; flex: 1; height: auto; min-height: 0; }
 /* Bluff Facts */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 48px; margin-top: 90px; }
 .step { padding: 40px; min-height: 270px; background: var(--paper); color: var(--ink); line-height: 1.25; box-shadow: 8px 12px 0 rgba(0, 0, 0, .22); border-radius: 8px 18px 10px 14px; animation: drop-in .6s cubic-bezier(.3, 1.4, .5, 1) calc(var(--i) * 1.6s) both; }
+.game-title.tight { margin-top: 64px; font-size: 158px; }
+.steps.tight { margin-top: 76px; }
+.steps.tight .step { padding: 28px 36px; min-height: 240px; }
 .step-title { font-size: 72px; margin-bottom: 14px; color: var(--game); }
 .round-tag { font-size: 34px; }
 .round-tag b { margin-left: 22px; padding: 8px 20px 4px; background: var(--sun); color: var(--ink); border-radius: 8px; }
@@ -145,6 +148,7 @@ body.dev #app { position: relative; flex: 1; height: auto; min-height: 0; }
 .finalist > .avatar { margin-bottom: -14px; transform-origin: 50% 100%; }
 .finalist.winner { width: 200px; }
 .pedestal { min-height: 190px; padding: 26px 8px 0; background: var(--paper); color: var(--ink); text-align: center; font-size: calc(40.5px - 1.5px * var(--n)); border-radius: 8px 10px 0 0; }
+.finalist:not(.winner) .pedestal { margin: 0 calc(2px * var(--n) - 20px); }
 .piano { position: absolute; left: 50%; width: 330px; margin-left: -165px; z-index: 2; animation: plummet 1.7s cubic-bezier(.7, 0, 1, .7) both; }
 @keyframes plummet { 0% { transform: translateY(-1100px) rotate(-14deg); } 35% { transform: translateY(-900px) rotate(10deg); } 100% { transform: none; } }
 .squashed > .avatar { transform: scale(1.7, .16); }

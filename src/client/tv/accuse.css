@@ -1,0 +1,15 @@
+.accuse-board { display: flex; justify-content: center; align-items: flex-end; --face: 190px; --vote: 74px; }
+.accuse-board[data-size=medium] { --face: 160px; --vote: 62px; }
+.accuse-board[data-size=small] { --face: 122px; --vote: 50px; }
+.accuse-seat { display: flex; flex-direction: column; align-items: center; width: calc(var(--face) * 1.35); padding: 12px 0 14px; border-radius: 24px; text-align: center; }
+.accuse-seat > .avatar { width: var(--face); }
+.accuse-seat b { max-width: 100%; margin-top: 10px; font-size: calc(var(--face) * .19); font-size: max(24px, calc(var(--face) * .19)); line-height: 1.05; overflow-wrap: anywhere; }
+.accuse-seat small { height: 32px; margin-top: 4px; font-size: 26px; opacity: .75; }
+.accuse-seat small.hide { visibility: hidden; }
+.accuse-votes { display: flex; flex-wrap: wrap-reverse; justify-content: center; min-height: calc(var(--vote) * 2.3); margin-bottom: 14px; align-content: flex-start; }
+.accuse-votes i { width: var(--vote); height: calc(var(--vote) * 1.08); margin: 3px; padding: 5px; border-radius: 50%; background: var(--paper); animation: accuse-land .3s cubic-bezier(.3, 1.6, .5, 1) both; }
+.accuse-nobody { display: flex; align-items: center; justify-content: center; width: var(--face); height: calc(var(--face) * 1.05); border-radius: 50%; background: rgba(255, 246, 224, .16); font-size: calc(var(--face) * .6); }
+.accuse-seat.guilty { background: rgba(214, 48, 49, .85); animation: accuse-guilty .5s cubic-bezier(.3, 1.6, .5, 1) var(--late) backwards; }
+@keyframes accuse-land { from { transform: translateY(-140px) scale(1.7); opacity: 0; } }
+@keyframes accuse-guilty { from { background: transparent; transform: none; } 50% { transform: scale(1.12); } }
+.accuse-board[data-size=small] b { letter-spacing: -.8px; }

@@ -1,0 +1,130 @@
+.gma-title { position: absolute; left: 40px; top: 30px; width: 1290px; font-size: 54px; line-height: 62px; white-space: nowrap; }
+.gma-title.long { font-size: 42px; }
+.gma-title.fresh { animation: gma-in .25s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 0 50%; }
+@keyframes gma-in { from { transform: scale(.88); opacity: 0; } }
+.gma-why { position: absolute; left: 40px; top: 92px; width: 1300px; font-size: 32px; white-space: nowrap; }
+.gma-why b { font-weight: 800; color: var(--sun); }
+.gma-head { position: absolute; left: 1366px; top: 66px; line-height: 1.25; }
+.gma-head span { display: block; font-size: 31px; }
+.gma-head b { font-weight: 800; font-size: 40px; }
+[data-scene=grandma-town]:not(.timed) > .timer { visibility: hidden; }
+
+/* The town */
+.gma-map { position: absolute; left: 40px; top: 160px; border-radius: 22px; box-shadow: 0 0 0 7px #1d1a2f, 0 18px 0 7px rgba(0, 0, 0, .22); }
+.gma-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.gma-layer > svg, .gma-pin svg, .gma-dog svg, .gma-thing svg, .gma-token svg, .gma-walker svg, .gma-ticket svg, .gma-look svg, .gma-trick svg, .gma-gadgets svg, .gma-tool svg, .gma-figure svg, .gma-free svg, .gma-idol svg, .gma-wigged svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.gma-water { animation: gma-water 4s linear infinite; }
+@keyframes gma-water { to { stroke-dashoffset: -64; } }
+.gma-glow { position: absolute; width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--sun); border-radius: 50%; box-shadow: 0 0 0 4px var(--ink), 0 0 26px 14px rgba(255, 236, 160, .9); animation: gma-glow 1.1s ease-in-out infinite; }
+@keyframes gma-glow { 50% { transform: scale(1.12); } }
+.gma-pin { position: absolute; left: 0; top: 0; z-index: 2; }
+.gma-pin > div { position: absolute; left: -31px; top: -100px; width: 62px; height: 62px; }
+.gma-pin i { position: absolute; left: 0; top: 0; width: 62px; height: 62px; border: 4px solid var(--ink); border-radius: 50% 50% 4px 50%; background: var(--c); transform: rotate(45deg); }
+.gma-pin .avatar { position: absolute; left: 10px; top: 8px; width: 42px; }
+.gma-pin.won > div { animation: gma-win .5s ease-in-out infinite; }
+@keyframes gma-win { 50% { transform: translateY(-16px) scale(1.15); } }
+.gma-pin.faint, .gma-dog.faint { opacity: .5; }
+.gma-dog { position: absolute; left: 0; top: 0; z-index: 3; }
+.gma-dog svg { position: absolute; left: 16px; top: -10px; width: 78px; height: 62px; }
+.gma-dog.left svg { transform: scaleX(-1); }
+.gma-tail { transform-origin: -26px -4px; animation: gma-tail .5s ease-in-out infinite; }
+@keyframes gma-tail { 50% { transform: rotate(24deg); } }
+.gma-dog.barks svg { animation: gma-bark .3s ease-in-out infinite; }
+@keyframes gma-bark { 50% { margin-top: -14px; } }
+.gma-thing { position: absolute; width: 58px; height: 58px; margin: 12px 0 0 -62px; }
+.gma-thing.biscuits { margin-top: 14px; }
+.gma-thing b { position: absolute; left: -12px; top: -8px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 24px; line-height: 33px; text-align: center; }
+.gma-token { position: absolute; z-index: 5; animation: gma-pop .45s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes gma-pop { from { transform: scale(0); } }
+.gma-token > div { position: absolute; left: -75px; top: -154px; width: 150px; height: 155px; padding: 14px; border-radius: 50% 50% 50% 50%; background: var(--paper); box-shadow: 0 0 0 7px var(--tomato), 0 0 0 11px var(--ink); }
+.gma-token b { position: absolute; left: 50px; top: -170px; padding: 9px 18px 5px; border-radius: 14px; background: var(--sun); color: var(--ink); font-size: 38px; white-space: nowrap; transform: rotate(6deg); }
+.gma-token.low > div { top: 32px; }
+.gma-token.low b { top: 40px; left: 70px; }
+.gma-veil { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 22px; overflow: hidden; opacity: 0; transition: opacity .3s; }
+.gma-veil.on { opacity: 1; }
+.gma-veil i { position: absolute; left: -1500px; top: -1500px; width: 3000px; height: 3000px; background: radial-gradient(circle, rgba(29, 26, 47, 0) 75px, rgba(29, 26, 47, .84) 100px); }
+.gma-big { position: absolute; left: 0; right: 0; top: 210px; display: flex; justify-content: center; animation: gma-big 2.2s ease-in-out both; z-index: 6; }
+@keyframes gma-big { 0% { transform: translateY(-120px) scale(.2) rotate(-14deg); opacity: 0; } 14%, 80% { transform: none; opacity: 1; } 100% { transform: translate(700px, 60px) scale(.2); opacity: 0; } }
+.gma-stub { width: 280px; margin: 0 16px; padding: 24px 24px 14px; border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 7px var(--ink), 0 16px 0 7px rgba(0, 0, 0, .25); text-align: center; font-size: 46px; }
+.gma-stub .gma-ticket { width: 232px; height: 190px; margin-bottom: 12px; padding: 14px; }
+.gma-stamp { position: absolute; left: 380px; top: 270px; padding: 18px 44px 8px; border: 13px solid var(--tomato); border-radius: 22px; background: var(--paper); color: var(--tomato); font-size: 118px; transform: rotate(-8deg); z-index: 4; animation: gma-stamp .35s cubic-bezier(.3, 1.4, .5, 1) .5s both; }
+.gma-stamp.free { left: 620px; z-index: 7; border-color: #12694f; color: #12694f; }
+@keyframes gma-stamp { from { transform: rotate(20deg) scale(4); opacity: 0; } }
+.gma-free { position: absolute; left: 130px; top: 60px; width: 560px; height: 634px; z-index: 6; animation: gma-run 1.1s cubic-bezier(.2, .8, .4, 1) both; }
+@keyframes gma-run { from { transform: translateX(-900px); } }
+.gma-leg-a, .gma-leg-b { animation: gma-leg .5s ease-in-out infinite; transform-origin: 0 -110px; }
+.gma-leg-b { animation-direction: reverse; }
+@keyframes gma-leg { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
+
+/* Who is who */
+.gma-side { position: absolute; left: 1366px; top: 204px; width: 514px; height: 790px; display: flex; flex-direction: column; }
+.gma-her { flex: none; display: flex; align-items: center; height: 116px; padding: 0 14px; border-radius: 18px; background: rgba(0, 0, 0, .3); }
+.gma-wigged { flex: none; position: relative; width: 80px; }
+.gma-wigged > div:last-child { position: absolute; left: 5%; top: -32%; width: 90%; }
+.gma-her .gma-wigged { margin-top: 20px; }
+.gma-who { flex: 1; min-width: 0; margin-left: 14px; font-size: 25px; line-height: 1.15; }
+.gma-who b { display: block; font-weight: 800; font-size: 29px; }
+.gma-tricks { display: flex; }
+.gma-trick { width: 58px; margin-left: 8px; text-align: center; font-size: 26px; line-height: 1; }
+.gma-trick i { display: block; width: 58px; height: 52px; margin-bottom: 6px; padding: 5px; border-radius: 10px; background: #cdbfe0; }
+.gma-trick:nth-child(2) i { background: var(--ink); }
+.gma-trick.used { opacity: .35; }
+.gma-tickets { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); grid-gap: 10px 8px; margin: 14px 0; }
+.gma-slot { position: relative; display: flex; align-items: center; justify-content: center; height: 86px; border: 3px dashed rgba(255, 246, 224, .5); border-radius: 12px; font-size: 32px; }
+.gma-slot em { font-style: normal; opacity: .75; }
+.gma-slot.now { border: 5px solid var(--sun); }
+.gma-slot.eye { background: rgba(255, 198, 58, .3); padding-bottom: 24px; }
+.gma-slot > b { position: absolute; left: 0; right: 0; bottom: 0; height: 25px; border-radius: 0 0 8px 8px; background: var(--sun); color: var(--ink); font-size: 23px; line-height: 28px; text-align: center; white-space: nowrap; }
+.gma-ticket { width: 80px; height: 66px; padding: 5px; border-radius: 9px; background: #e8d8f2; }
+.gma-slot .gma-ticket { width: 100%; height: 100%; padding: 6px; border-radius: 8px; }
+.gma-slot.two .gma-ticket { width: 50%; padding: 2px; }
+.gma-ticket.stamped { animation: gma-pop .4s cubic-bezier(.3, 1.6, .5, 1) 1.7s both; }
+.gma-family { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.gma-row { flex: 1; min-height: 0; max-height: 116px; margin-bottom: 9px; display: flex; align-items: center; padding: 0 12px; border-radius: 16px; background: rgba(0, 0, 0, .28); }
+.gma-row.away { opacity: .45; }
+.gma-look { flex: none; width: 68px; height: 68px; padding: 6px 9px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 4px var(--ink); }
+.gma-look.pup { padding: 12px 8px; }
+.gma-gadgets { flex: none; display: flex; }
+.gma-gadgets i { width: 56px; height: 56px; padding: 5px; border-radius: 10px; background: #cfeadd; }
+.gma-ready { flex: none; width: 94px; margin-left: 10px; font-size: 27px; font-weight: 800; text-align: center; }
+.gma-ready.on { padding: 8px 0 3px; border-radius: 10px; background: var(--mint); color: var(--ink); }
+
+/* A new Grandma */
+.gma-round { position: absolute; left: 96px; top: 56px; font-size: 34px; }
+.gma-name { position: absolute; left: 640px; top: 104px; width: 1240px; font-size: 68px; white-space: nowrap; }
+.gma-wish { position: absolute; left: 640px; top: 196px; width: 1220px; font-size: 38px; line-height: 1.2; }
+.gma-wish b { color: var(--sun); font-weight: 800; }
+.gma-figure { position: absolute; left: 60px; top: 190px; width: 520px; height: 640px; animation: gma-run 1s cubic-bezier(.2, .8, .4, 1) both; }
+.gma-sign { position: absolute; left: 470px; top: 96px; width: 140px; }
+.gma-sign .gma-wigged { width: 140px; }
+.gma-cards { position: absolute; left: 640px; top: 300px; width: 1220px; height: 540px; display: flex; flex-direction: column; justify-content: center; }
+.gma-card { flex: 1; min-height: 0; max-height: 130px; margin: 5px 0; display: flex; align-items: center; padding: 0 22px; border-radius: 18px; background: rgba(0, 0, 0, .28); animation: gma-slide .5s cubic-bezier(.2, 1.2, .4, 1) calc(.3s + .12s * var(--i)) both; }
+@keyframes gma-slide { from { transform: translateX(1300px); } }
+.gma-card > b { flex: none; width: 240px; margin-left: 18px; font-weight: 800; font-size: 34px; }
+.gma-tool { flex: 1; display: flex; align-items: center; font-size: 27px; line-height: 1.15; }
+.gma-tool i { flex: none; width: 72px; height: 72px; margin-right: 18px; padding: 6px; border-radius: 12px; background: #cfeadd; }
+.gma-tool span b { display: block; font-weight: 800; font-size: 31px; }
+.gma-plan { position: absolute; left: 640px; top: 846px; width: 1220px; font-size: 32px; font-weight: 800; color: var(--sun); }
+.gma-asks { margin-top: 60px; font-size: 76px; text-align: center; }
+.gma-ask { margin-top: 24px; text-align: center; font-size: 38px; }
+.gma-idol { width: 340px; height: 350px; margin: 50px auto 0; }
+
+/* Her whole way */
+.gma-trail path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.gma-edge { stroke: #fff; stroke-width: 25; }
+.gma-line { stroke: #7a2fb0; stroke-width: 15; }
+.gma-when { position: absolute; min-width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 3px solid #fff; border-radius: 20px; background: #7a2fb0; font-weight: 800; font-size: 25px; line-height: 38px; text-align: center; animation: gma-pop .3s cubic-bezier(.3, 1.8, .5, 1) .7s both; }
+.gma-walker { position: absolute; left: 0; top: 0; z-index: 6; }
+.gma-walker svg { position: absolute; left: -48px; top: -112px; width: 96px; height: 99px; }
+.gma-close { position: absolute; z-index: 5; width: 104px; height: 104px; margin: -52px 0 0 62px; padding: 13px 18px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 6px var(--ink); animation: gma-pop .35s cubic-bezier(.3, 1.8, .5, 1) .6s both; }
+.gma-legs { position: absolute; left: 1366px; top: 200px; width: 514px; display: grid; grid-template-columns: 1fr 1fr; grid-gap: 8px; }
+.gma-leg { display: flex; align-items: center; height: 60px; padding: 0 10px; border-radius: 12px; background: rgba(0, 0, 0, .25); font-size: 27px; opacity: .3; white-space: nowrap; }
+.gma-leg.on { opacity: 1; }
+.gma-leg.now { box-shadow: 0 0 0 5px var(--sun); }
+.gma-leg em { width: 36px; font-style: normal; font-weight: 800; }
+.gma-leg .gma-ticket { width: 54px; height: 44px; margin-right: 12px; padding: 3px; }
+.gma-points { position: absolute; left: 1366px; top: 625px; width: 514px; display: grid; grid-template-columns: 1fr 1fr; grid-gap: 10px; }
+.gma-gain { display: flex; align-items: center; height: 112px; padding: 0 12px; border-radius: 14px; background: rgba(0, 0, 0, .3); animation: gma-pop .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.gma-gain > div:last-child { min-width: 0; margin-left: 12px; }
+.gma-gain b { display: block; font-weight: 800; font-size: 25px; line-height: 1.05; }
+.gma-gain b.display { margin-top: 4px; font-weight: 400; font-size: 42px; color: var(--sun); }

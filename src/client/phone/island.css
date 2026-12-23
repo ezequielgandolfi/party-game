@@ -1,0 +1,64 @@
+.isl-idle .time-bar { visibility: hidden; }
+.isl-top { flex: none; }
+.isl-stats { display: flex; justify-content: space-between; margin-bottom: calc(8px * var(--fit)); font-weight: 800; font-size: 14px; white-space: nowrap; }
+.isl-stats span { display: flex; align-items: center; padding: 4px 6px 2px; border-radius: 9px; background: rgba(0, 0, 0, .26); }
+.isl-stats .isl-icon { margin-right: 5px; margin-top: -2px; }
+.isl-main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.isl-main h2 { margin: 0 0 calc(8px * var(--fit)); font-size: calc(20px * var(--fit)); line-height: 1.12; text-align: center; }
+.isl-text { margin: calc(14px * var(--fit)) 0; font-size: calc(21px * var(--fit)); line-height: 1.22; text-align: center; }
+.isl-jobs { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 190px); grid-gap: calc(9px * var(--fit)); align-content: center; }
+.isl-job { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; border-radius: 16px; background: var(--paper); color: var(--ink); line-height: 1.08; }
+.isl-job .isl-icon { width: calc(64px * var(--fit)); height: calc(64px * var(--fit)); }
+.isl-job b { margin-top: 5px; font-size: calc(19px * var(--fit)); }
+.isl-job small { margin-top: 2px; font-size: calc(15px * var(--fit)); }
+.isl-job:disabled { opacity: .45; }
+.isl-logs { flex: 1; min-height: 0; max-height: 200px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; }
+.isl-logs .isl-icon { width: calc(62px * var(--fit)); height: calc(62px * var(--fit)); margin: 3px; }
+.isl-buttons { flex: none; display: flex; margin-top: auto; padding-top: calc(8px * var(--fit)); }
+.isl-buttons button { flex: 1; min-width: 0; min-height: 46px; padding: 6px 8px 3px; border-radius: 13px; font-weight: 800; font-size: calc(18px * var(--fit)); line-height: 1.05; }
+.isl-buttons button + button { margin-left: 8px; }
+.isl-tall { flex-direction: column; }
+.isl-tall button + button { margin: 8px 0 0; }
+.isl-go { background: var(--sun); color: var(--ink); }
+.isl-back { background: rgba(0, 0, 0, .36); }
+.isl-buttons .isl-on { background: var(--mint); color: var(--ink); }
+.isl-buttons button:disabled { opacity: .75; }
+.isl-later { flex: 1.6; margin-left: 10px; font-size: 17px; line-height: 46px; text-align: center; }
+.isl-bag { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 62px); grid-gap: calc(6px * var(--fit)); align-content: start; }
+.isl-row { min-width: 0; min-height: 0; display: flex; align-items: center; padding: 2px 10px; border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(18px * var(--fit)); line-height: 1.05; text-align: left; }
+.isl-row span { flex: 1; min-width: 0; }
+.isl-row .isl-icon { width: calc(38px * var(--fit)); height: calc(38px * var(--fit)); margin-right: 10px; }
+.isl-secret { padding-right: 4px; }
+.isl-mini { flex: none; height: 36px; margin-left: 5px; padding: 4px 9px 0; border-radius: 9px; background: var(--ink); color: var(--paper); font-weight: 800; font-size: 14px; }
+.isl-empty { grid-column: 1 / -1; padding: 20px 0; font-size: 19px; text-align: center; }
+.isl-card { flex: 1; min-height: 0; max-height: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 18px; background: var(--paper); color: var(--ink); text-align: center; }
+.isl-card .isl-icon { width: calc(92px * var(--fit)); height: calc(92px * var(--fit)); }
+.isl-card b { margin-top: 8px; font-size: calc(24px * var(--fit)); line-height: 1.05; }
+.isl-card p { margin-top: 6px; font-size: calc(18px * var(--fit)); line-height: 1.2; }
+.isl-notes-box { flex: none; margin-bottom: calc(7px * var(--fit)); padding: 7px 12px 4px; border-radius: 12px; background: var(--ink); font-size: calc(15px * var(--fit)); line-height: 1.18; }
+.isl-notes-box p + p { margin-top: 5px; }
+.isl-people { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; grid-auto-rows: minmax(0, 72px); grid-gap: 7px; align-content: center; }
+.isl-people[data-many] { grid-template-columns: 1fr 1fr; }
+.isl-one { display: flex; align-items: center; min-width: 0; min-height: 0; padding: 3px 8px; border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(17px * var(--fit)); line-height: 1.05; text-align: left; }
+.isl-one .avatar { flex: none; width: calc(42px * var(--fit)); margin-right: 8px; }
+.isl-one span { min-width: 0; overflow-wrap: anywhere; }
+.isl-goals { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 150px); grid-gap: calc(9px * var(--fit)); align-content: center; }
+.isl-goal { min-width: 0; min-height: 0; padding: 8px 14px 5px; border-radius: 15px; background: var(--paper); color: var(--ink); font-size: calc(18px * var(--fit)); line-height: 1.15; }
+.isl-goal b { display: block; margin-bottom: 4px; font-size: calc(21px * var(--fit)); }
+.isl-deeds { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 74px); grid-gap: calc(7px * var(--fit)); align-content: center; }
+.isl-deed { min-width: 0; min-height: 0; display: flex; align-items: center; padding: 2px 12px; border-radius: 13px; background: #ffd9c4; color: var(--ink); line-height: 1.08; text-align: left; }
+.isl-deed.kind { background: #c9f0dd; }
+.isl-deed .isl-icon { width: calc(44px * var(--fit)); height: calc(44px * var(--fit)); margin-right: 12px; }
+.isl-deed b { font-size: calc(18px * var(--fit)); }
+.isl-deed small { font-size: calc(15px * var(--fit)); }
+.isl-spied { flex: none; margin-top: calc(8px * var(--fit)); padding: 8px 12px 5px; border-radius: 12px; background: var(--ink); font-size: calc(16px * var(--fit)); line-height: 1.2; text-align: center; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .isl-jobs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .isl-bag, .isl-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .isl-deeds, .isl-people, .isl-people[data-many] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .isl-card { display: block; }
+  .isl-card .isl-icon { float: left; width: 84px; height: 84px; margin-right: 12px; }
+  .isl-card { overflow: hidden; text-align: left; }
+  .isl-card b { display: block; }
+}

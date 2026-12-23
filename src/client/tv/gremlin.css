@@ -1,0 +1,196 @@
+[data-scene=gremlin-intro] .game-title { font-size: 118px; }
+.gremlin-layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.gremlin-far .gremlin-house { left: 0; top: 0; transform: scale(.5); transform-origin: 0 0; }
+.gremlin-far { position: absolute; left: 1180px; top: 276px; }
+.gremlin-layer.far .gremlin-moon { transform: translate(90px, 170px); }
+.gremlin-layer.low { transform: translateY(135px); }
+.gremlin-layer svg, .gremlin-spot svg, .gremlin-panel svg, .gremlin-key svg, .gremlin-strip svg { display: block; width: 100%; height: 100%; }
+.gremlin-layer ~ * { z-index: 1; }
+.gremlin-layer ~ .timer { z-index: 5; }
+.gremlin-dawn { opacity: 0; transition: opacity 3s; }
+.gremlin-day .gremlin-dawn, [data-stage=morning] .gremlin-dawn { opacity: 1; }
+[data-stage=morning] .gremlin-sun { animation: gremlin-rise 3.5s ease-out both; }
+@keyframes gremlin-rise { from { transform: translateY(400px); } }
+.gremlin-layer ~ .timer { visibility: hidden; }
+.gremlin-timed .timer, [data-scene=gremlin-roles] .timer { visibility: visible; }
+
+.gremlin-title { position: absolute; left: 372px; width: 1180px; top: 14px; font-size: 50px; text-align: center; white-space: nowrap; color: var(--sun); text-shadow: 0 5px 0 rgba(29, 26, 47, .6); }
+.gremlin-note { position: absolute; left: 372px; width: 1180px; top: 76px; font-size: 32px; line-height: 1.1; text-align: center; text-shadow: 0 2px 4px var(--ink); }
+[data-stage=morning] .gremlin-note { color: var(--ink); text-shadow: none; }
+
+/* Building */
+.gremlin-house { position: absolute; left: 380px; top: 128px; width: 1160px; height: 735px; }
+.gremlin-spot { position: absolute; border: 5px solid var(--ink); background: var(--ink); overflow: hidden; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; }
+.gremlin-spot[data-room=roof] { border-color: transparent; background: none; }
+.gremlin-pic { position: absolute; left: 0; top: 0; right: 0; bottom: 0; transition: filter .3s; }
+.gremlin-spot.dim .gremlin-pic { opacity: .45; }
+.gremlin-spot.focus { z-index: 4; border-color: var(--sun); overflow: visible; transform: scale(1.28); }
+.gremlin-spot.focus[data-room=roof] { background: #34508c; transform: translateY(24px) scale(1.06); }
+.gremlin-spot.focus[data-room=ballroom], .gremlin-spot.focus[data-room=kitchen] { transform-origin: 20% 50%; }
+.gremlin-spot.focus[data-room=laundry], .gremlin-spot.focus[data-room=lobby] { transform-origin: 80% 50%; }
+.gremlin-spot.focus[data-room=boiler] { transform-origin: 20% 100%; }
+.gremlin-spot.focus[data-room=pool] { transform-origin: 90% 100%; }
+.gremlin-spot.worse { border-color: var(--tomato); animation: gremlin-worry .5s ease-in-out infinite; }
+.gremlin-spot.gremlin-hit { animation: gremlin-hit .5s; }
+@keyframes gremlin-worry { 50% { transform: translateX(3px) rotate(.4deg); } }
+@keyframes gremlin-hit { 0%, 50%, 100% { transform: translate(0, 0); } 15%, 65% { transform: translate(-9px, 5px) rotate(-1deg); } 35%, 85% { transform: translate(9px, -4px) rotate(1deg); } }
+.gremlin-name { position: absolute; left: 0; top: 0; padding: 7px 14px 2px; border-radius: 0 0 12px 0; background: var(--ink); font-size: 26px; line-height: 1; }
+.gremlin-spot .gremlin-cracks { position: absolute; right: 0; top: 0; display: flex; padding: 5px 8px; border-radius: 0 0 0 12px; background: var(--tomato); }
+.gremlin-spot .gremlin-cracks:empty { display: none; }
+.gremlin-spot .gremlin-cracks i { width: 24px; height: 32px; }
+.gremlin-people { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: flex-end; }
+.gremlin-spot[data-room=roof] .gremlin-people { left: 510px; }
+.gremlin-porter { position: relative; flex: none; }
+.gremlin-porter.in { animation: gremlin-enter .4s cubic-bezier(.3, 1.5, .5, 1) both; }
+.gremlin-porter > i { display: block; }
+.gremlin-porter svg { height: auto; }
+.gremlin-porter em { position: absolute; left: 50%; top: -14%; width: 46px; margin-left: -23px; animation: pop-in .35s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes gremlin-enter { from { transform: translateY(130px); } }
+.gremlin-c1, .gremlin-c2, .gremlin-c3 { display: none; }
+[data-cracks="1"] .gremlin-c1, [data-cracks="2"] .gremlin-c1, [data-cracks="2"] .gremlin-c2, [data-cracks="3"] .gremlin-c1, [data-cracks="3"] .gremlin-c2, [data-cracks="3"] .gremlin-c3 { display: inline; }
+
+.gremlin-flicker { animation: gremlin-flicker 3.7s linear infinite; }
+.gremlin-drop { animation: gremlin-drop 1.2s ease-in infinite; }
+.gremlin-spark { animation: gremlin-flicker .6s steps(2) infinite; }
+.gremlin-smoke { animation: gremlin-smoke 3s ease-out infinite; }
+.gremlin-spin { animation: gremlin-spin 1.4s linear infinite; }
+.gremlin-bob, .gremlin-wave { animation: gremlin-bob 2.6s ease-in-out infinite; }
+@keyframes gremlin-flicker { 0%, 46%, 54%, 100% { opacity: 1; } 48%, 52% { opacity: .25; } 50% { opacity: .9; } }
+@keyframes gremlin-drop { from { transform: translateY(0); } 80% { opacity: 1; } to { transform: translateY(80px); opacity: 0; } }
+@keyframes gremlin-smoke { to { transform: translate(10px, -24px); opacity: 0; } }
+@keyframes gremlin-spin { to { transform: rotate(360deg); } }
+@keyframes gremlin-bob { 50% { transform: translateY(6px); } }
+
+/* Left: health and the hours */
+.gremlin-panel { position: absolute; left: 28px; top: 28px; width: 324px; }
+.gremlin-panel > b { font-size: 32px; line-height: 1; }
+.gremlin-amount { margin-top: 4px; font-size: 104px; color: var(--sun); text-shadow: 0 6px 0 rgba(29, 26, 47, .6); }
+.gremlin-change { position: absolute; right: 8px; top: 60px; font-size: 68px; color: var(--tomato); text-shadow: 0 4px 0 var(--ink); }
+.gremlin-change.good { color: var(--mint); }
+.gremlin-change.pop { animation: pop-in .4s cubic-bezier(.3, 1.8, .5, 1) both; }
+.gremlin-bar { height: 34px; margin: 8px 0 30px; border: 5px solid var(--ink); border-radius: 12px; background: rgba(29, 26, 47, .6); overflow: hidden; }
+.gremlin-bar i { display: block; height: 100%; background: var(--mint); transform-origin: 0 0; transition: transform .8s; }
+.gremlin-bar i.low { background: var(--tomato); }
+.gremlin-row { display: flex; align-items: center; height: 74px; margin-bottom: 10px; padding: 0 6px 0 14px; border: 4px solid transparent; border-radius: 14px; background: #1d2747; }
+.gremlin-row.now { border-color: var(--sun); }
+.gremlin-row.later { opacity: .5; }
+.gremlin-row span { width: 118px; font-size: 25px; font-weight: 800; }
+.gremlin-row > i { width: 28px; height: 28px; }
+.gremlin-row > b { width: 30px; padding-left: 6px; font-size: 30px; line-height: 1; padding-top: 5px; }
+.gremlin-jail { position: relative; width: 56px; height: 56px; margin-left: auto; }
+.gremlin-jail .avatar { width: 52px; }
+.gremlin-jail > i { position: absolute; right: -2px; bottom: -4px; width: 25px; }
+
+/* Right: the staff, or what the guests say */
+.gremlin-staff { position: absolute; left: 1562px; top: 214px; width: 336px; display: grid; grid-template-columns: 1fr 1fr; grid-gap: 16px 4px; }
+.gremlin-staff.hidden { display: none; }
+.gremlin-member { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.gremlin-member .avatar { width: 122px; transition: opacity .3s; }
+.gremlin-staff[data-many] { grid-gap: 8px 4px; }
+.gremlin-staff[data-many] .avatar { width: 84px; }
+.gremlin-member b, .gremlin-crew b { margin-top: 6px; font-size: 25px; line-height: 1; }
+.gremlin-member.ready b, .gremlin-crew .ready b { color: var(--mint); }
+.gremlin-key { display: none; position: absolute; left: 50%; bottom: 24px; width: 46px; margin-left: 14px; }
+.gremlin-member.locked .gremlin-key { display: block; }
+[data-stage=morning] .gremlin-staff b { color: var(--ink); }
+.gremlin-reports { position: absolute; left: 1556px; top: 206px; width: 350px; }
+.gremlin-report { display: flex; align-items: center; padding: 30px 40px; border-radius: 10px 20px 12px 16px; background: var(--paper); color: var(--ink); box-shadow: 8px 10px 0 rgba(0, 0, 0, .3); }
+.gremlin-report > i { flex: none; width: 180px; margin-right: 34px; }
+.gremlin-report svg { display: block; width: 100%; }
+.gremlin-quote { font-size: 40px; line-height: 1.15; }
+.gremlin-fact { margin: 14px 0 12px; font-size: 44px; font-weight: 800; line-height: 1.08; color: #b5331f; }
+.gremlin-guest { font-size: 30px; line-height: 1.15; }
+.gremlin-guest b { white-space: nowrap; }
+.gremlin-big { position: absolute; left: 330px; top: 150px; width: 1260px; }
+.gremlin-big .gremlin-report { margin-bottom: 26px; min-height: 300px; animation: drop-in .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+.gremlin-big .gremlin-report + .gremlin-report { animation-delay: 1.6s; }
+.gremlin-reports .gremlin-report { display: block; margin-bottom: 14px; padding: 14px 18px 10px; }
+.gremlin-reports .gremlin-report > i { float: left; width: 72px; margin: 0 12px 4px 0; }
+.gremlin-reports .gremlin-quote { font-size: 24px; }
+.gremlin-reports .gremlin-fact { clear: left; margin: 8px 0 6px; font-size: 27px; }
+.gremlin-reports .gremlin-guest { font-size: 24px; }
+[data-stage=report] .gremlin-house { opacity: .35; }
+
+.gremlin-quake .gremlin-house { animation: gremlin-hit .6s; }
+[data-stage=collapse] .gremlin-spot { animation: gremlin-fall 1.3s cubic-bezier(.6, 0, 1, .6) 1s both; }
+[data-stage=collapse] .gremlin-spot:nth-child(2n) { --turn: -9deg; animation-delay: 1.15s; }
+[data-stage=collapse] .gremlin-spot:nth-child(3n) { --turn: 14deg; animation-delay: .9s; }
+.gremlin-spot[data-room=roof] { --fall: 480px; }
+.gremlin-spot[data-room=ballroom], .gremlin-spot[data-room=laundry] { --fall: 330px; }
+.gremlin-spot[data-room=lift] { --fall: 230px; }
+.gremlin-spot[data-room=kitchen], .gremlin-spot[data-room=lobby] { --fall: 170px; }
+[data-stage=collapse] .gremlin-spot[data-room=roof] { z-index: 3; }
+@keyframes gremlin-fall { 0%, 20% { transform: translateX(-6px); } 10%, 30% { transform: translateX(6px); } to { transform: translateY(var(--fall, 60px)) rotate(var(--turn, 6deg)) scaleY(.62); } }
+.gremlin-dust { display: none; position: absolute; left: 340px; top: 560px; width: 1240px; height: 330px; }
+[data-stage=collapse] .gremlin-dust { display: block; }
+.gremlin-dust i { position: absolute; bottom: 0; width: 210px; height: 210px; border-radius: 50%; background: #cbb9a6; opacity: .55; animation: gremlin-puff 2.6s ease-out both; }
+@keyframes gremlin-puff { from { transform: scale(0); opacity: 1; } }
+
+/* Roles */
+.gremlin-head { position: absolute; left: 60px; right: 260px; top: 56px; font-size: 76px; text-align: center; text-shadow: 0 7px 0 rgba(29, 26, 47, .6); }
+.gremlin-sides { position: absolute; left: 130px; right: 130px; top: 200px; display: grid; grid-template-columns: 1fr 1fr; grid-gap: 50px; }
+.gremlin-side-card { display: flex; align-items: center; padding: 26px 36px; border-radius: 10px 20px 14px 18px; background: var(--paper); color: var(--ink); font-size: 38px; line-height: 1.15; box-shadow: 8px 12px 0 rgba(0, 0, 0, .3); }
+.gremlin-side-card i { flex: none; width: 210px; margin-right: 34px; }
+.gremlin-side-card b { display: block; margin-bottom: 14px; font-size: 50px; color: var(--game); }
+.gremlin-side-card svg { display: block; width: 100%; }
+.gremlin-maybe { position: absolute; left: 100px; right: 100px; top: 578px; font-size: 38px; text-align: center; }
+.gremlin-crew { position: absolute; left: 130px; right: 130px; top: 690px; display: flex; justify-content: center; }
+.gremlin-crew > div { width: 164px; text-align: center; }
+.gremlin-crew .avatar { width: 116px; margin: 0 auto; }
+
+/* Votes */
+.gremlin-strip { position: absolute; left: 100px; right: 270px; top: 166px; display: flex; justify-content: center; }
+.gremlin-strip .gremlin-row { width: 294px; margin: 0 6px; }
+.gremlin-strip .gremlin-row.now { border-color: transparent; }
+.gremlin-strip .gremlin-row.later { display: none; }
+.gremlin-court { position: absolute; left: 60px; right: 60px; bottom: 212px; padding: 0 10px; }
+.gremlin-facts { position: absolute; left: 90px; right: 90px; top: 268px; display: flex; flex-wrap: wrap; justify-content: center; transition: opacity .4s; }
+.gremlin-facts > div { margin: 5px 8px; padding: 9px 20px 4px; border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 27px; line-height: 1.1; }
+.gremlin-facts b { color: #b5331f; }
+.gremlin-facts small { margin-left: 12px; font-size: 24px; opacity: .75; }
+[data-stage=count] .gremlin-facts, [data-stage=verdict] .gremlin-facts { opacity: 0; }
+.gremlin-court .accuse-seat { padding-left: 0; padding-right: 0; text-shadow: 0 2px 5px var(--ink); }
+
+/* The truth */
+.gremlin-light { position: absolute; left: 460px; top: 0; width: 1000px; height: 900px; background: linear-gradient(rgba(255, 233, 168, .05), rgba(255, 233, 168, .5)); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+.gremlin-verdict { position: absolute; left: 40px; right: 40px; top: 54px; font-size: 100px; text-align: center; color: var(--sun); text-shadow: 0 9px 0 rgba(29, 26, 47, .6); }
+.gremlin-suspects { position: absolute; left: 100px; right: 100px; top: 240px; height: 560px; display: flex; justify-content: center; align-items: flex-end; }
+.gremlin-suspect { position: relative; width: 640px; text-align: center; }
+.gremlin-suspect .avatar { position: relative; width: 340px; margin: 0 auto; }
+.gremlin-suspect b { display: block; margin-top: 16px; font-size: 50px; }
+.gremlin-suspect.evil .avatar { margin-left: 40px; }
+.gremlin-suspect > i { position: absolute; right: 0; bottom: 60px; width: 390px; animation: gremlin-jump .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+.gremlin-suspect > i.gremlin-honest { position: static; display: block; width: 340px; margin: 0 auto; }
+.gremlin-suspect svg, .gremlin-one svg { display: block; width: 100%; overflow: visible; }
+.gremlin-riddle { font-size: 380px; color: var(--paper); }
+[data-stage=doubt] .gremlin-suspect { animation: gremlin-worry .3s ease-in-out infinite; }
+@keyframes gremlin-jump { from { transform: translateY(300px) scale(.3); } }
+.gremlin-reason { position: absolute; left: 100px; right: 100px; top: 820px; font-size: 42px; text-align: center; }
+
+.gremlin-diary { position: absolute; left: 50px; right: 50px; top: 190px; display: flex; justify-content: center; }
+.gremlin-page { width: 350px; min-height: 480px; margin: 0 8px; padding: 24px 22px; border-radius: 6px 14px 8px 12px; background: var(--paper); color: var(--ink); box-shadow: 6px 9px 0 rgba(0, 0, 0, .3); animation: drop-in .6s cubic-bezier(.3, 1.4, .5, 1) calc(var(--i) * 1.4s) both; }
+.gremlin-page > b { display: block; margin-bottom: 18px; font-size: 42px; color: var(--game); }
+.gremlin-deed { display: flex; align-items: center; margin-bottom: 14px; padding: 12px; border-radius: 12px; background: rgba(29, 26, 47, .1); font-size: 28px; font-weight: 800; line-height: 1.08; }
+.gremlin-deed.bad { background: var(--tomato); color: var(--paper); }
+.gremlin-deed .avatar { flex: none; width: 76px; margin-right: 14px; }
+.gremlin-luck { margin-top: 22px; font-size: 25px; line-height: 1.2; }
+.gremlin-luck strong { font-weight: 800; font-size: 27px; }
+
+.gremlin-ending { position: absolute; left: 60px; right: 60px; top: 176px; font-size: 42px; text-align: center; text-shadow: 0 2px 6px var(--ink); }
+.gremlin-stars { position: absolute; left: 60px; width: 1080px; top: 330px; display: flex; justify-content: center; }
+.gremlin-stars > div { margin: 0 34px; text-align: center; }
+.gremlin-stars i { display: inline-block; width: 128px; margin: 0 6px; animation: pop-in .5s cubic-bezier(.3, 1.8, .5, 1) .5s both; }
+.gremlin-stars svg { display: block; width: 100%; }
+.gremlin-stars b { display: block; font-size: 30px; text-shadow: 0 2px 6px var(--ink); }
+.gremlin-team { position: absolute; left: 60px; right: 60px; bottom: 212px; display: flex; justify-content: center; align-items: flex-start; }
+.gremlin-one { position: relative; width: 270px; padding: 8px 4px; text-align: center; text-shadow: 0 2px 6px var(--ink); }
+.gremlin-one .avatar { position: relative; width: 190px; margin: 0 auto; }
+.gremlin-one > i { position: absolute; left: 56%; top: -56px; width: 130px; }
+.gremlin-one b { display: block; margin-top: 8px; font-size: 34px; line-height: 1.05; }
+.gremlin-one span { display: block; font-size: 27px; line-height: 1.1; }
+.gremlin-one.evil b { color: var(--sun); }
+.gremlin-team[data-many] .gremlin-one { width: 180px; }
+.gremlin-team[data-many] .avatar { width: 124px; }
+.gremlin-team[data-many] .gremlin-one > i { width: 96px; top: -44px; }
+.gremlin-team[data-many] b { font-size: 28px; }
+.gremlin-team[data-many] span { font-size: 24px; }

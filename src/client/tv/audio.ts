@@ -40,6 +40,7 @@ const EFFECTS: Sfx[] = [
   'roar', 'chomp', 'ghost', 'coin', 'door', 'card', 'rattle', 'shutter', 'beep', 'baa', 'ding',
   'paper', 'lift', 'overload', 'organ', 'chop', 'clang', 'trombone', 'applause', 'boo', 'tram', 'crash',
   'slime', 'whistle', 'punch', 'robot', 'dice', 'stomp', 'splash',
+  'creak', 'sniff', 'leak', 'storm', 'scream', 'lock',
 ];
 export const preload = () => EFFECTS.forEach((name) => load(`/audio/sfx/${name}.mp3`));
 

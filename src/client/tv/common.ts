@@ -5,12 +5,20 @@ import { h } from '../lib/dom.ts';
 import { PIANO } from './art.ts';
 import { byId, confetti, type Scene } from './scenes.ts';
 
-export const introScene = (title: string, steps: [title: string, text: string][]): Scene => (root) =>
-  void root.append(
-    h('h1.game-title.display', {}, title),
-    h('div.steps', {}, ...steps.map(([name, text], i) =>
-      h('div.step', { style: `--i:${i + 1}` }, h('div.step-title.display', {}, name), h('div', {}, text)))),
-  );
+/** Where the subtitles of Norbert start. */
+const SPEECH_TOP = 890;
+
+export const introScene = (title: string, steps: [title: string, text: string][]): Scene => (root) => {
+  const cards = h('div.steps', {}, ...steps.map(([name, text], i) =>
+    h('div.step', { style: `--i:${i + 1}` }, h('div.step-title.display', {}, name), h('div', {}, text))));
+  const head = h('h1.game-title.display', {}, title);
+  root.append(head, cards);
+  const fit = () => {
+    if (cards.offsetTop + cards.offsetHeight > SPEECH_TOP) [head, cards].forEach((el) => el.classList.add('tight'));
+  };
+  requestAnimationFrame(fit);
+  document.fonts?.ready.then(fit);
+};
 
 export const roundTag = (text: string, multiplier = 1) =>
   h('div.round-tag', {}, text, multiplier > 1 && h('b', {}, `${multiplier}x points`));

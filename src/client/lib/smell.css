@@ -1,0 +1,12 @@
+.smell-hearts, .smell-stink { display: inline-flex; align-items: center; }
+.smell-hearts i { width: 1em; margin-right: .12em; }
+.smell-hearts svg, .smell-stink svg { display: block; width: 100%; }
+.smell-gone { opacity: .22; filter: grayscale(1) brightness(1.6); }
+.smell-stink { font-weight: 800; color: #c6f04a; }
+.smell-stink i { width: 1em; margin-right: .2em; }
+.smell-bag { color: var(--paper); }
+.smell-clean { opacity: .55; }
+.smell-eyes { transform-origin: 130px 70px; animation: blink 4.3s linear infinite; }
+.smell-pupil { animation: look 6s ease-in-out infinite; }
+.smell-nose { transform-origin: 130px 126px; animation: smell-sniff 2.2s ease-in-out infinite; }
+@keyframes smell-sniff { 0%, 50%, 100% { transform: none; } 60%, 80% { transform: scale(1.08, .94) translateY(-3px); } 70%, 90% { transform: scale(.97, 1.04); } }

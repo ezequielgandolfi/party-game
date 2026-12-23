@@ -40,6 +40,11 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | **Robot Waiters** | 2-6 | Program a robot to deliver soup. Then all robots move, and most of the soup is spilled |
 | **Norbert's Board Game** | 2-8 | Roll the dice, land on something terrible, and win tiny challenges on your phone |
 | **Monster Rent** | 2-6 | Giant monsters roll dice to hit each other, heal, and charge rent for the city |
+| **Gremlin on the Night Shift** | 3-10 | Repair a terrible hotel together. One of you may be a gremlin who breaks it |
+| **It Can Smell You** | 3-7 | One player is the creature. The others hide in secret, and it guesses where |
+| **Where Is Grandma?** | 3-6 | Grandma escapes through the town in secret, and the others hunt her together |
+| **Nobody Saw Anything** | 3-8 | Everybody wants to get rid of the same rich count, but only when nobody is watching |
+| **Nobody Gets Off This Island** | 3-10 | Find food, water and wood for a raft. When there is too little, vote somebody out |
 
 Ideas for more games: [docs/game-ideas.md](docs/game-ideas.md).
 

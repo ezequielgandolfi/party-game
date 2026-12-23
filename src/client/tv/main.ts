@@ -39,6 +39,11 @@ import { trainScenes } from './train.ts';
 import { waitersScenes } from './waiters.ts';
 import { boardScenes } from './board.ts';
 import { rentScenes } from './rent.ts';
+import { gremlinScenes } from './gremlin.ts';
+import { smellScenes } from './smell.ts';
+import { grandmaScenes } from './grandma.ts';
+import { manorScenes } from './manor.ts';
+import { islandScenes } from './island.ts';
 import { knowsScenes } from './knows.ts';
 import { lobby } from './lobby.ts';
 import { monsterScenes } from './monster.ts';
@@ -69,6 +74,11 @@ const SCENES: Record<string, Scene> = {
   ...costumeScenes,
   ...fiveScenes,
   ...knowsScenes,
+  ...islandScenes,
+  ...manorScenes,
+  ...grandmaScenes,
+  ...smellScenes,
+  ...gremlinScenes,
   ...rentScenes,
   ...boardScenes,
   ...waitersScenes,
