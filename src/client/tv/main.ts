@@ -5,8 +5,9 @@ import { matchVersion } from '../lib/version.ts';
 import { HILLS, NORBERT } from './art.ts';
 import * as audio from './audio.ts';
 import { bluffFinal, bluffIntro, bluffLie, bluffReveal, bluffScores, bluffVote } from './bluff.ts';
+import { devBar, devMode } from './dev.ts';
 import { lobby } from './lobby.ts';
-import type { Scene } from './scenes.ts';
+import { logo, type Scene } from './scenes.ts';
 import { shipClear, shipFly, shipIntro, shipLost, shipWon } from './ship.ts';
 import { updatePanel } from './update.ts';
 import './tv.css';
@@ -38,6 +39,11 @@ const updates = updatePanel(() => socket.send({ t: 'update' }));
 stage.append(h('div.hills', { html: HILLS }), scenes, host, roomTag, updates.root, notice, offline);
 const app = document.getElementById('app')!;
 app.append(stage);
+const dev = devBar((a, v) => socket.send({ t: 'dev', a, v }));
+if (devMode) {
+  document.body.classList.add('dev');
+  document.body.prepend(dev.root);
+}
 
 /**
  * Everything is laid out for 1920x1080 and scaled, so it looks the same on any TV. Measures #app because TV browsers
@@ -59,6 +65,7 @@ function render(state: TvState) {
   stage.dataset.game = state.game;
   document.body.dataset.game = state.game;
   updates.render(state);
+  dev.render(state);
   roomTag.textContent = state.game === 'lobby' ? '' : `Room ${state.room}`;
   if (state.view.scene !== current) {
     current = state.view.scene;
@@ -75,7 +82,7 @@ function render(state: TvState) {
 }
 
 const socket = new Socket<ToTv>(
-  (): FromClient => ({ t: 'tv', room: sessionStorage.getItem(ROOM_KEY) ?? undefined }),
+  (): FromClient => ({ t: 'tv', room: sessionStorage.getItem(ROOM_KEY) ?? undefined, dev: devMode }),
   (msg) => {
     if (msg.t === 'state') {
       matchVersion(msg.version);
@@ -106,6 +113,7 @@ function begin() {
 if (audio.unlocked()) begin();
 else {
   const start = h('div.unlock', {},
+    logo(),
     h('div.norbert-asleep', { html: NORBERT }),
     h('button.display', {}, 'Wake Norbert'),
     h('p', {}, 'Click the button, or press OK on the remote'));
@@ -116,7 +124,7 @@ else {
     // Sound can be slow to start, and Norbert's first line would be lost. Never wait forever, though.
     const giveUp = new Promise((r) => setTimeout(r, 3000));
     Promise.race([audio.unlock(), giveUp]).then(begin, begin);
-    document.documentElement.requestFullscreen?.().catch(() => {});
+    if (!devMode) document.documentElement.requestFullscreen?.().catch(() => {});
   };
   // Anywhere on the page counts, in case the remote's pointer misses the button.
   addEventListener('click', wake);

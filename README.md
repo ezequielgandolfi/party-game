@@ -1,4 +1,4 @@
-# Norbert's Game Night
+# Gandolfi's Game Night
 
 Party games on the TV, with phones as controllers. Norbert, a robot who would rather be elsewhere, is the host.
 
@@ -77,9 +77,18 @@ gh workflow run release.yml -f bump=minor
 |---|---|
 | `npm run dev` | Rebuilds and restarts on every change |
 | `npm test` | Tests the rules of both games |
+| `http://localhost:4700/?dev` | Host page in dev mode, see below |
 | `npm run bots -- CODE 3` | Adds 3 simulated players to room CODE. With `GAME=bluff` or `GAME=ship` in front, they start that game |
 | `npm run sfx` | Regenerates the sound effects and music in `scripts/generate-sfx.ts` |
 | `npm run voice` | Records new or changed lines. Run `npm install` in `tools/voice` once first |
+
+**Test alone:** add `?dev` to the host page's address, also on an installed copy. A bar at the top then lets you:
+
+- Add virtual players, who play by themselves, badly.
+- Open a phone in another tab. You're the lead player, so start a game from there.
+- Choose who wins a round or the game in Bluff Facts. In Ship Happens, clear a sector, send meteors, win or lose.
+
+In Ship Happens the bar also shows what the virtual players need from your controls, since they can't shout.
 
 The recordings are part of the project, so the server never needs the voice tools.
 

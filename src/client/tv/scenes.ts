@@ -12,6 +12,8 @@ export const byId = (state: TvState, id: string): PublicPlayer => state.players.
 export const crewMember = (p: PublicPlayer, mood?: Mood) =>
   h('div.member', { 'data-id': p.id }, avatar(p, mood), h('div.nick', {}, p.nick), h('div.real', {}, p.name));
 
+export const logo = () => h('h1.logo.display', {}, h('span', {}, "Gandolfi's"), h('span', {}, 'Game Night'));
+
 /** A pie-shaped countdown that ticks through the last ten seconds. */
 export function timerBadge(root: HTMLElement) {
   const label = h('div.timer-num.display');

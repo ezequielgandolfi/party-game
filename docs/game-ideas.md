@@ -119,4 +119,6 @@ players who are "eaten" come back as ghosts who can still win.
    `src/shared/protocol.ts`.
 2. Register it in `createRoom` in `src/server/index.ts`.
 3. Add its TV screens in `src/client/tv/` and phone screens in `src/client/phone/`, using `<id>:<scene>` as the key.
-4. Add Norbert's lines to `src/narration/lines.ts` and run `npm run voice`.
+4. For [dev mode](../README.md#develop), let virtual players act in `autoplay` and add shortcuts to the results in
+   `devActions` and `dev`.
+5. Add Norbert's lines to `src/narration/lines.ts` and run `npm run voice`.

@@ -1,4 +1,4 @@
-# Norbert's Game Night
+# Gandolfi's Game Night
 
 Jackbox-like party games: a TV host screen, phones as controllers, and a Node.js server. See `README.md` for commands
 and `docs/game-ideas.md` for the next games and how to add one.

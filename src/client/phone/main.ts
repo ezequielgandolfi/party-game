@@ -77,7 +77,7 @@ function joinForm() {
   const code = h('input', { value: room, maxlength: 4, autocapitalize: 'characters', autocomplete: 'off', id: 'code', required: true }) as HTMLInputElement;
   const who = h('input', { value: name, maxlength: 12, autocomplete: 'off', id: 'name', required: true }) as HTMLInputElement;
   const form = h('form.join', {},
-    h('h1.display', {}, "Norbert's Game Night"),
+    h('h1.display', {}, "Gandolfi's Game Night"),
     h('label', { for: 'code' }, 'Room code'), code,
     h('label', { for: 'name' }, 'Your name'), who,
     h('button.big', { type: 'submit' }, 'Join'));

@@ -1,4 +1,4 @@
-import type { GameInfo, Music, SceneView, Sfx } from '../shared/protocol.ts';
+import type { DevAction, GameInfo, Music, SceneView, Sfx } from '../shared/protocol.ts';
 import type { Part } from './narrator.ts';
 
 export interface Player {
@@ -9,6 +9,8 @@ export interface Player {
   look: number;
   junior: boolean;
   connected: boolean;
+  /** Added in dev mode and played by the server. */
+  virtual?: boolean;
 }
 
 export interface GameContext {
@@ -32,6 +34,11 @@ export interface Game {
   canSkip(): boolean;
   skip(): void;
   dispose(): void;
+  /** Called every second for each virtual player. */
+  autoplay(player: Player): void;
+  devActions(): DevAction[];
+  dev(action: string, player?: Player): void;
+  shouts?(): string[];
 }
 
 export interface GameDefinition extends GameInfo {

@@ -1,7 +1,7 @@
 import type { Game, GameContext, GameDefinition, Player } from '../../server/game.ts';
 import { Step } from '../../server/game.ts';
-import { shuffle } from '../../server/random.ts';
-import type { SceneView } from '../../shared/protocol.ts';
+import { pick, shuffle } from '../../server/random.ts';
+import type { DevAction, SceneView } from '../../shared/protocol.ts';
 import type { Fact } from './facts.ts';
 import { drawFacts } from './history.ts';
 import type { BluffPhone, BluffTv, RevealView, ScoreView } from './view.ts';
@@ -14,6 +14,10 @@ const VOTE_MS = 40_000;
 const HURRY_MS = 15_000;
 const MIN_OPTIONS = 5;
 const MAX_LIE_LENGTH = 40;
+const VIRTUAL_LIES = [
+  'a very polite goose', 'seventeen spoons', 'my uncle', 'soup', 'a haunted sandwich', 'tiny trousers', 'the moon',
+  'competitive napping', 'a wet sock', 'jazz', 'cheese with opinions', 'a suspicious potato',
+];
 
 type Phase = 'intro' | 'lie' | 'vote' | 'reveal' | 'scores' | 'final';
 
@@ -263,6 +267,41 @@ class BluffGame implements Game {
       return;
     }
     this.submitLie(player, idea);
+  }
+
+  autoplay(player: Player) {
+    if (Math.random() > 0.3) return;
+    if (this.phase === 'lie') this.submitLie(player, pick([...this.fact.decoys, ...VIRTUAL_LIES]));
+    else if (this.phase === 'vote') this.action(player, 'vote', pick(this.options.filter((o) => o.author !== player)).id);
+  }
+
+  devActions(): DevAction[] {
+    if (this.phase === 'final') return [];
+    const round = { id: 'round', label: 'Wins the round', player: true };
+    return [...(this.phase === 'scores' ? [] : [round]), { id: 'game', label: 'Wins the game', player: true }];
+  }
+
+  dev(action: string, winner?: Player) {
+    if (!winner) return;
+    this.hurry.cancel();
+    this.ctx.music('none');
+    if (this.phase !== 'scores') this.fakeRound(winner);
+    if (action === 'round') {
+      this.showScores();
+      return;
+    }
+    const best = Math.max(...this.scores.values());
+    if (this.ranking()[0].id !== winner.id || this.ranking()[1].score === best) this.scores.set(winner, best + FOOL_POINTS);
+    this.round = this.facts.length - 1;
+    this.showFinal();
+  }
+
+  /** Replaces whatever happened in this round with a made-up result. */
+  private fakeRound(winner: Player) {
+    for (const [p, points] of this.gained) this.scores.set(p, this.scores.get(p)! - points);
+    this.gained.clear();
+    this.award(winner, TRUTH_POINTS * this.multiplier);
+    for (const p of this.ctx.players) if (p !== winner && Math.random() < 0.5) this.award(p, FOOL_POINTS * this.multiplier);
   }
 
   presence() {

@@ -1,7 +1,7 @@
 import type { Game, GameContext, GameDefinition, Player } from '../../server/game.ts';
 import { Step } from '../../server/game.ts';
 import { pick } from '../../server/random.ts';
-import type { SceneView } from '../../shared/protocol.ts';
+import type { DevAction, SceneView } from '../../shared/protocol.ts';
 import { buildPanels, newTarget, operate, orderText, type Control, type Target } from './controls.ts';
 import type { ShipCommon, ShipPhone, ShipTv, Twist } from './view.ts';
 
@@ -257,6 +257,47 @@ class ShipGame implements Game {
       this.hull = MAX_HULL;
       this.dealPanels();
       this.fly();
+    }
+  }
+
+  autoplay(player: Player) {
+    if (this.phase !== 'fly') return;
+    if (this.taps) {
+      for (let i = 0; i < 3; i++) this.tap(player);
+      return;
+    }
+    if (Math.random() > 0.3) return;
+    const order = [...this.orders.values()].find((o) => this.panels.get(player)!.includes(o.control));
+    if (order) this.operate(player, { id: order.control.id, to: order.target });
+  }
+
+  /** Only what a real player has to do: virtual ones already know each other's orders. */
+  shouts() {
+    const real = this.ctx.players.filter((p) => !p.virtual).flatMap((p) => this.panels.get(p) ?? []);
+    return [...this.orders].filter(([p, o]) => p.virtual && real.includes(o.control)).map(([p, o]) => `${p.name}: ${o.text}`);
+  }
+
+  devActions(): DevAction[] {
+    if (this.phase === 'won' || this.phase === 'lost') return [];
+    const flying = [
+      { id: 'clear', label: 'Clear the sector' },
+      { id: 'hit', label: 'Damage the ship' },
+      ...(this.taps ? [] : [{ id: 'meteors', label: 'Send meteors' }]),
+    ];
+    return [...(this.phase === 'fly' ? flying : []), { id: 'win', label: 'Win the game' }, { id: 'lose', label: 'Lose the game' }];
+  }
+
+  dev(action: string) {
+    if (action === 'meteors') this.startMeteor();
+    else if (action === 'clear') this.sectorDone();
+    else if (action === 'hit') {
+      if (!this.damage(1)) this.ctx.push();
+    } else {
+      this.step.cancel();
+      if (action === 'win') {
+        this.sector = SECTORS.length - 1;
+        this.sectorDone();
+      } else this.damage(this.hull);
     }
   }
 

@@ -1,12 +1,13 @@
 import { randomBytes } from 'node:crypto';
 import type { WebSocket } from 'ws';
 import { NICKNAMES } from '../narration/lines.ts';
-import type { FromClient, PublicPlayer, SceneView, Sfx, ToPhone, ToTv, UpdateView } from '../shared/protocol.ts';
+import type { DevAction, FromClient, PublicPlayer, SceneView, Sfx, ToPhone, ToTv, UpdateView } from '../shared/protocol.ts';
 import type { Game, GameDefinition, Player } from './game.ts';
 import type { Narrator, Part } from './narrator.ts';
 import { pick } from './random.ts';
 
 export const MAX_PLAYERS = 10;
+const VIRTUAL_NAMES = ['Ana', 'Ben', 'Cleo', 'Dan', 'Eva', 'Finn', 'Gus', 'Hana', 'Ivo', 'Jo'].map((n) => `${n} (bot)`);
 
 interface RoomOptions {
   code: string;
@@ -23,9 +24,11 @@ export class Room {
   lastActive = Date.now();
   private players: Player[] = [];
   private tvs = new Set<WebSocket>();
+  private devTvs = new WeakSet<WebSocket>();
   private phones = new Map<string, WebSocket>();
   private game?: { def: GameDefinition; run: Game; players: Player[] };
   private gameCount = 0;
+  private autoplay?: NodeJS.Timeout;
 
   constructor(private options: RoomOptions) {
     this.code = options.code;
@@ -43,13 +46,14 @@ export class Room {
     this.push();
   }
 
-  addTv(ws: WebSocket) {
+  addTv(ws: WebSocket, dev: boolean) {
     this.tvs.add(ws);
+    if (dev) this.devTvs.add(ws);
     ws.on('close', () => {
       this.tvs.delete(ws);
       this.lastActive = Date.now();
     });
-    this.send(ws, this.tvState());
+    this.send(ws, this.tvState(dev));
     if (this.game) return;
     this.send(ws, { t: 'music', name: 'lobby' });
     if (this.players.length === 0) this.say('hello');
@@ -82,24 +86,63 @@ export class Room {
       this.remove(gone);
     }
 
+    const player = this.addPlayer(cleanName);
+    this.attach(ws, player);
+    this.welcome(player);
+    return true;
+  }
+
+  private addPlayer(name: string, virtual = false) {
     const freeNicks = NICKNAMES.map((_, i) => i).filter((i) => !this.players.some((p) => p.nick === i));
     const looks = Array.from({ length: MAX_PLAYERS }, (_, i) => i);
     const player: Player = {
       id: randomBytes(4).toString('hex'),
       token: randomBytes(16).toString('hex'),
-      name: cleanName,
+      name,
       nick: pick(freeNicks),
       look: looks.find((i) => !this.players.some((p) => p.look === i)) ?? 0,
       junior: false,
       connected: true,
+      virtual,
     };
     this.players.push(player);
-    this.attach(ws, player);
-    if (!this.game) {
-      this.sfx('join');
-      this.say('welcome', { nick: player.nick });
+    return player;
+  }
+
+  private welcome(player: Player) {
+    if (this.game) return;
+    this.sfx('join');
+    this.say('welcome', { nick: player.nick });
+  }
+
+  private devActions(): DevAction[] {
+    if (this.game) {
+      const skip = this.game.run.canSkip() ? [{ id: 'skip', label: 'Skip' }] : [];
+      return [...skip, ...this.game.run.devActions(), { id: 'end', label: 'Back to the lobby' }];
     }
-    return true;
+    const add = this.players.length < MAX_PLAYERS ? [{ id: 'add', label: 'Add a virtual player' }] : [];
+    const clear = this.players.some((p) => p.virtual) ? [{ id: 'clear', label: 'Remove virtual players' }] : [];
+    return [...add, ...clear];
+  }
+
+  dev(ws: WebSocket, action: string, value: unknown) {
+    if (!this.devTvs.has(ws) || !this.devActions().some((a) => a.id === action)) return;
+    this.lastActive = Date.now();
+    if (this.game) {
+      if (action === 'skip') this.skip();
+      else if (action === 'end') this.exitGame();
+      else this.game.run.dev(action, this.game.players.find((p) => p.id === value));
+      return;
+    }
+    if (action === 'add') {
+      this.welcome(this.addPlayer(VIRTUAL_NAMES.find((n) => !this.players.some((p) => p.name === n))!, true));
+    } else for (const p of this.players.filter((x) => x.virtual)) this.remove(p);
+    this.push();
+  }
+
+  private skip() {
+    this.say();
+    this.game?.run.skip();
   }
 
   private attach(ws: WebSocket, player: Player) {
@@ -144,10 +187,7 @@ export class Room {
         if (vip && this.game) this.exitGame();
         return;
       case 'room:skip':
-        if (vip && this.game?.run.canSkip()) {
-          this.say();
-          this.game.run.skip();
-        }
+        if (vip && this.game?.run.canSkip()) this.skip();
         return;
       case 'room:junior':
         if (this.game) return;
@@ -188,12 +228,13 @@ export class Room {
     });
     this.gameCount++;
     this.game = { def, run, players };
+    this.autoplay = setInterval(() => players.forEach((p) => p.virtual && run.autoplay(p)), 1000);
     run.start();
     this.push();
   }
 
   private exitGame() {
-    this.game?.run.dispose();
+    this.dispose();
     this.game = undefined;
     this.toTvs({ t: 'music', name: 'lobby' });
     this.say('backToLobby');
@@ -208,11 +249,12 @@ export class Room {
   }
 
   dispose() {
+    clearInterval(this.autoplay);
     this.game?.run.dispose();
   }
 
   private vip() {
-    return this.players.find((p) => p.connected);
+    return this.players.find((p) => p.connected && !p.virtual);
   }
 
   private publicPlayer = (p: Player): PublicPlayer => ({
@@ -233,11 +275,12 @@ export class Room {
     return { ...view, scene: `${this.gameCount}:${view.scene}` };
   }
 
-  private tvState(): ToTv {
+  private tvState(dev: boolean): ToTv {
     return {
       t: 'state',
       version: this.options.version,
       update: this.options.update(),
+      dev: dev ? { actions: this.devActions(), shouts: this.game?.run.shouts?.() ?? [] } : undefined,
       room: this.code,
       joinUrl: this.options.joinUrl,
       qr: this.options.qr,
@@ -264,8 +307,7 @@ export class Room {
   }
 
   private push() {
-    const tv = this.tvState();
-    for (const ws of this.tvs) this.send(ws, tv);
+    for (const ws of this.tvs) this.send(ws, this.tvState(this.devTvs.has(ws)));
     for (const player of this.players) {
       const ws = this.phones.get(player.id);
       if (ws) this.send(ws, this.phoneState(player));

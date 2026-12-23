@@ -69,3 +69,20 @@ test('no built-in decoy is secretly the truth or repeated', () => {
     for (const alt of f.alts) assert.ok(!f.decoys.map(normalize).includes(normalize(alt)), f.id);
   }
 });
+
+test('virtual players finish a round, and dev mode decides who wins', () => {
+  const { players, game } = begin(10);
+  for (const phase of ['lie', 'vote']) {
+    for (let i = 0; i < 1000 && game.tvView().scene.startsWith(phase); i++) players.forEach((p) => game.autoplay(p));
+  }
+  assert.match(game.tvView().scene, /^reveal/);
+
+  game.dev('round', players[4]);
+  assert.match(game.tvView().scene, /^scores/);
+  assert.equal(game.tvView().data.scores[0].id, 'p4');
+  game.skip();
+  game.dev('game', players[7]);
+  assert.equal(game.tvView().scene, 'final');
+  assert.equal(game.tvView().data.scores[0].id, 'p7');
+  assert.ok(game.tvView().data.scores[0].score > game.tvView().data.scores[1].score);
+});

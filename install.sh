@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs Norbert's Game Night as a service on Debian, Ubuntu or Raspberry Pi OS (x86_64 or aarch64).
+# Installs Gandolfi's Game Night as a service on Debian, Ubuntu or Raspberry Pi OS (x86_64 or aarch64).
 #
 #   curl -fsSL https://raw.githubusercontent.com/ezequielgandolfi/party-game/main/install.sh | sudo bash
 #   curl -fsSL https://raw.githubusercontent.com/ezequielgandolfi/party-game/main/install.sh | sudo bash -s -- --port 4800

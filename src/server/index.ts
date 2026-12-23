@@ -124,9 +124,16 @@ wss.on('connection', (ws, req) => {
       ws.off('message', hello);
       const wanted = String(msg.room ?? '');
       const room = rooms.get(wanted) ?? (await createRoom(req, wanted));
-      room.addTv(ws);
+      room.addTv(ws, msg.dev === true);
       ws.on('message', (data) => {
-        if (String(data) === '{"t":"update"}') startUpdate(ws);
+        let action: FromClient;
+        try {
+          action = JSON.parse(String(data));
+        } catch {
+          return;
+        }
+        if (action?.t === 'update') startUpdate(ws);
+        else if (action?.t === 'dev') room.dev(ws, String(action.a), action.v);
       });
       void updater.check();
     } else if (msg?.t === 'join') {

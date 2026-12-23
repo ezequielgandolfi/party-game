@@ -84,3 +84,31 @@ test('meteors freeze orders and only hurt when a shield is missing', () => {
   assert.equal(tv().meteor, undefined);
   assert.equal(tv().hull, before);
 });
+
+test('virtual players shout what a real player has to do, and carry out the rest', () => {
+  const { players, game, tv } = begin(3);
+  players.slice(1).forEach((p) => (p.virtual = true));
+  for (let i = 0; i < 2000 && game.tvView().scene.startsWith('fly-0'); i++) {
+    players.slice(1).forEach((p) => game.autoplay(p));
+    const own = game.playerView(players[0]).data;
+    for (const shout of game.shouts!()) assert.ok(own.controls.some((c: any) => shout.includes(` the ${c.name}`)));
+    if (game.shouts!().length === 2) break;
+  }
+  assert.ok(tv().progress > 0);
+});
+
+test('dev mode reaches every ending', () => {
+  const win = begin(2);
+  win.game.dev('hit');
+  win.game.dev('clear');
+  assert.match(win.game.tvView().scene, /^clear-1/);
+  win.game.dev('win');
+  assert.match(win.game.tvView().scene, /^won/);
+
+  const lose = begin(2);
+  lose.game.dev('meteors');
+  lose.game.dev('lose');
+  mock.timers.tick(60_000);
+  assert.match(lose.game.tvView().scene, /^lost/);
+  assert.equal(lose.tv().hull, 0);
+});

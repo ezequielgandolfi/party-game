@@ -37,10 +37,24 @@ export interface UpdateView {
   step?: string;
 }
 
+/** A button in the host page's dev mode. `player` ones also send the chosen player's id. */
+export interface DevAction {
+  id: string;
+  label: string;
+  player?: boolean;
+}
+
+export interface DevView {
+  actions: DevAction[];
+  /** Orders that virtual players would be saying out loud. */
+  shouts: string[];
+}
+
 export interface TvState {
   t: 'state';
   version: string;
   update?: UpdateView;
+  dev?: DevView;
   room: string;
   joinUrl: string;
   qr: string;
@@ -89,7 +103,8 @@ export type ToPhone =
   | { t: 'buzz'; ms: number };
 
 export type FromClient =
-  | { t: 'tv'; room?: string }
+  | { t: 'tv'; room?: string; dev?: boolean }
+  | { t: 'dev'; a: string; v?: unknown }
   | { t: 'update' }
   | { t: 'join'; room: string; name?: string; token?: string }
   | { t: 'act'; a: string; v?: unknown };

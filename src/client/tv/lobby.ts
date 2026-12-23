@@ -1,11 +1,11 @@
 import { h, replace } from '../lib/dom.ts';
-import { crewMember, type Scene } from './scenes.ts';
+import { crewMember, logo, type Scene } from './scenes.ts';
 
 export const lobby: Scene = (root, first) => {
   const crowd = h('div.crowd');
   const hint = h('div.lobby-hint');
   root.append(
-    h('h1.logo.display', {}, h('span', {}, "Norbert's"), h('span', {}, 'Game Night')),
+    logo(),
     h('div.join-card', {},
       h('div.qr', { html: first.qr }),
       h('div.join-how', {}, 'Scan to join, or open'),

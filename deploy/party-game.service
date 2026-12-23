@@ -1,5 +1,5 @@
 [Unit]
-Description=Norbert's Game Night
+Description=Gandolfi's Game Night
 After=network-online.target
 Wants=network-online.target
 
