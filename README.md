@@ -108,5 +108,5 @@ In Ship Happens the bar also shows what the virtual players need from your contr
 **Voice:** run `npm install` in `tools/voice` once, or Norbert only has subtitles for most lines.
 
 **Change what he says:** edit `src/narration/lines.ts`, or `src/games/bluff/facts.ts` for questions. The server records
-the changes when it starts. Only the lobby lines, the nicknames and the introduction of each game come with the
-project, so run `npm run voice` after changing one of those.
+the changes when it starts. Only the nicknames, and the first three of the lobby lines and of each game's introduction,
+come with the project, so run `npm run voice` after changing one of those.

@@ -20,6 +20,7 @@ const same = (a: VoiceSettings, b: VoiceSettings) => JSON.stringify(cleanSetting
 let settings = DEFAULT_VOICE;
 let view: VoiceView;
 const player = new Audio();
+const SILENCE = 'data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
 
 const select = h('select', { id: 'voice', onchange: () => change({ voice: select.value }) },
   ...Object.entries(VOICES).map(([label, voices]) =>
@@ -75,7 +76,8 @@ function render(message?: string) {
 }
 
 async function preview() {
-  // Phones only allow sound that starts from a tap, so claim the player before waiting for the server.
+  // Phones only allow sound that starts from a tap, so play silence now and the voice when the server has it.
+  player.src = SILENCE;
   player.play().catch(() => {});
   tryIt.textContent = 'Norbert is clearing his throat...';
   render();

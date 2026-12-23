@@ -3,6 +3,8 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { LINES } from '../src/narration/lines.ts';
+import { Narrator } from '../src/server/narrator.ts';
 import type { Job } from '../src/server/voice/recorder.ts';
 import { textKey } from '../src/server/voice/files.ts';
 import { VoiceStudio } from '../src/server/voice/studio.ts';
@@ -85,4 +87,12 @@ test('waiting for lines ends when they are ready, late, or impossible', async ()
   await broken;
   assert.equal(studio.view().state, 'failed');
   studio.stop();
+});
+
+test('Norbert says every line of a kind before repeating one, and never the same one twice in a row', () => {
+  const narrator = new Narrator(begin().studio);
+  const count = LINES.shipDamage.length;
+  const said = Array.from({ length: count * 3 }, () => narrator.clips(['shipDamage'])[0].text);
+  assert.equal(new Set(said.slice(0, count)).size, count);
+  assert.ok(said.every((text, i) => text !== said[i - 1]));
 });

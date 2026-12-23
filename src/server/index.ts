@@ -9,7 +9,7 @@ import { bluff } from '../games/bluff/server.ts';
 import { ship } from '../games/ship/server.ts';
 import type { FromClient } from '../shared/protocol.ts';
 import { cleanSettings } from '../shared/voice.ts';
-import { generalLines, Narrator, spoken } from './narrator.ts';
+import { extraLines, mainLines, Narrator, spoken } from './narrator.ts';
 import { pick } from './random.ts';
 import { Room } from './room.ts';
 import { Updater } from './updater.ts';
@@ -47,8 +47,8 @@ const studio = new VoiceStudio({
   recorder: existsSync(join(VOICE_TOOLS, 'node_modules/kokoro-js'))
     ? new RecorderProcess(join(APP_ROOT, 'voice-worker.js'), [VOICE_TOOLS, VOICE_DATA])
     : undefined,
-  general: generalLines(),
-  background: games.flatMap((game) => game.lines ?? []).map(spoken),
+  general: mainLines(),
+  background: [...extraLines(), ...games.flatMap((game) => game.lines ?? []).map(spoken)],
 });
 const narrator = new Narrator(studio);
 studio.pinned = () => [...rooms.values()].filter((r) => !r.empty).flatMap((r) => narrator.texts(r.parts()));
