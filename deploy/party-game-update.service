@@ -1,0 +1,7 @@
+[Unit]
+Description=Party game updater
+
+[Service]
+Type=oneshot
+ExecStart=/opt/party-game/bin/party-game-update
+TimeoutStartSec=30min

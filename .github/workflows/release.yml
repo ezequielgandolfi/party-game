@@ -1,0 +1,54 @@
+# Publishes a release from main. install.sh and the host screen's updater download it.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version to bump
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+
+concurrency: release
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: deploy/node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck && npm test
+
+      - name: Pick the version and write the notes
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          latest="$(git tag -l 'v*' | sed 's/^v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || true)"
+          IFS=. read -r major minor patch <<< "${latest:-0.0.0}"
+          case "$BUMP" in
+            major) version="$((major + 1)).0.0" ;;
+            minor) version="$major.$((minor + 1)).0" ;;
+            *) version="$major.$minor.$((patch + 1))" ;;
+          esac
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          git log --format='- %s' ${latest:+"v$latest..HEAD"} > "$RUNNER_TEMP/notes.md"
+
+      - run: scripts/build-release.sh "$VERSION"
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "v$VERSION" "release/party-game-$VERSION.tar.gz" "release/party-game-$VERSION.tar.gz.sha256"
+          --target "$GITHUB_SHA" --title "Version $VERSION" --notes-file "$RUNNER_TEMP/notes.md"

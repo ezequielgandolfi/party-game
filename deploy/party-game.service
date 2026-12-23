@@ -4,13 +4,20 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-User=party
-WorkingDirectory=/opt/party-game
-Environment=PORT=3000
+User=party-game
+Group=party-game
 Environment=DATA_DIR=/var/lib/party-game
-StateDirectory=party-game
-ExecStart=/usr/bin/node dist/server.js
+Environment=UPDATE_REQUEST=/var/lib/party-game/update-request
+Environment=UPDATE_STATUS=/opt/party-game/status.json
+EnvironmentFile=/etc/party-game/party-game.env
+WorkingDirectory=/opt/party-game/current
+ExecStart=/opt/party-game/node/bin/node app/server.js
 Restart=always
+RestartSec=3
+TimeoutStopSec=10
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
 
 [Install]
 WantedBy=multi-user.target

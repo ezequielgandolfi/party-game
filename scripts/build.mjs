@@ -2,6 +2,7 @@ import { cpSync, mkdirSync, rmSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { context } from 'esbuild';
 
+const define = { __VERSION__: JSON.stringify(process.env.APP_VERSION ?? 'dev') };
 const watch = process.argv.includes('--watch');
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/web/fonts', { recursive: true });
@@ -32,6 +33,7 @@ const web = await context({
   entryPoints: { tv: 'src/client/tv/main.ts', phone: 'src/client/phone/main.ts' },
   bundle: true,
   minify: !watch,
+  define,
   target: 'chrome69',
   external: ['/fonts/*'],
   outdir: 'dist/web',
@@ -42,7 +44,9 @@ const server = await context({
   bundle: true,
   platform: 'node',
   format: 'esm',
-  packages: 'external',
+  define,
+  // Bundles the dependencies too, so releases don't need npm. They're CommonJS and call require().
+  banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" },
   outdir: 'dist',
   plugins: [restart],
 });

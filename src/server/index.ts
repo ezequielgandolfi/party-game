@@ -11,8 +11,11 @@ import type { FromClient } from '../shared/protocol.ts';
 import { Narrator } from './narrator.ts';
 import { pick } from './random.ts';
 import { Room } from './room.ts';
+import { Updater } from './updater.ts';
 
-const PORT = Number(process.env.PORT ?? 3000);
+declare const __VERSION__: string;
+
+const PORT = Number(process.env.PORT ?? 4700);
 const WEB_ROOT = join(dirname(fileURLToPath(import.meta.url)), 'web');
 const IDLE_ROOM_MS = 60 * 60 * 1000;
 // No vowels or look-alikes, so codes never spell a word and are easy to type.
@@ -31,6 +34,12 @@ const MIME: Record<string, string> = {
 
 const narrator = new Narrator(join(WEB_ROOT, 'audio/voice/manifest.json'));
 const rooms = new Map<string, Room>();
+const updater = new Updater({
+  version: __VERSION__,
+  requestFile: process.env.UPDATE_REQUEST,
+  statusFile: process.env.UPDATE_STATUS,
+  onChange: () => rooms.forEach((room) => room.refresh()),
+});
 
 function lanAddress() {
   const all = Object.values(networkInterfaces()).flatMap((list) => list ?? []);
@@ -54,6 +63,10 @@ const server = createServer((req, res) => {
     res.writeHead(400).end();
     return;
   }
+  if (path === '/version') {
+    res.writeHead(200, { 'content-type': 'text/plain' }).end(__VERSION__);
+    return;
+  }
   if (path === '/') path = '/tv.html';
   else if (path === '/join' || /^\/[a-z]{4}$/i.test(path)) path = '/phone.html';
 
@@ -72,6 +85,13 @@ const server = createServer((req, res) => {
   else createReadStream(file).pipe(res);
 });
 
+/** Updating restarts the server, which would end any game in progress. */
+function startUpdate(ws: WebSocket) {
+  if ([...rooms.values()].some((room) => room.playing && !room.empty)) {
+    ws.send(JSON.stringify({ t: 'notice', message: 'Someone is playing. Finish that game before updating.' }));
+  } else updater.start();
+}
+
 /** Reusing the code a TV already shows lets everyone rejoin by themselves after a server restart. */
 async function createRoom(req: IncomingMessage, wanted: string) {
   let code = wanted;
@@ -80,7 +100,7 @@ async function createRoom(req: IncomingMessage, wanted: string) {
   }
   const joinUrl = `${publicBase(req)}/${code}`;
   const qr = await QRCode.toString(joinUrl, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' });
-  const room = new Room({ code, joinUrl, qr, games: [bluff, ship], narrator });
+  const room = new Room({ code, joinUrl, qr, games: [bluff, ship], narrator, version: __VERSION__, update: () => updater.view() });
   rooms.set(code, room);
   return room;
 }
@@ -105,6 +125,10 @@ wss.on('connection', (ws, req) => {
       const wanted = String(msg.room ?? '');
       const room = rooms.get(wanted) ?? (await createRoom(req, wanted));
       room.addTv(ws);
+      ws.on('message', (data) => {
+        if (String(data) === '{"t":"update"}') startUpdate(ws);
+      });
+      void updater.check();
     } else if (msg?.t === 'join') {
       const room = rooms.get(String(msg.room ?? '').toUpperCase());
       if (!room) {
@@ -136,7 +160,7 @@ setInterval(() => {
   }
 }, 8000);
 
-server.listen(PORT, () => {
+server.listen(PORT, process.env.HOST || undefined, () => {
   console.log(`TV:     http://${lanAddress() ?? 'localhost'}:${PORT}`);
   console.log(`Phones: scan the QR code on the TV`);
 });

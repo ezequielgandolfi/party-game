@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "party-game", "runtimeExecutable": "npm", "runtimeArgs": ["start"], "port": 3000 }
+    { "name": "party-game", "runtimeExecutable": "npm", "runtimeArgs": ["start"], "port": 4700 }
   ]
 }

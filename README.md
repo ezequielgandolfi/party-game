@@ -19,29 +19,57 @@ npm run build
 npm start
 ```
 
-1. Open `http://<server address>:3000` on the TV and press OK once, which allows sound.
+1. Open `http://<server address>:4700` on the TV and press OK once, which allows sound.
 2. Scan the QR code with each phone. The phones must be on the same network as the server.
 3. The first player to join picks the game on their phone.
 
 **With a Chromecast:** a Chromecast with Google TV can open the page in a TV browser app. Older ones have no browser,
 so open the page in Chrome on a computer and use "Cast tab".
 
-## Install on Debian
+## Install on Linux
 
-Copy the project to `/opt/party-game`, then:
+For 64-bit Debian 10 or newer, Ubuntu and Raspberry Pi OS, with systemd:
 
 ```bash
-sudo useradd --system party
-cd /opt/party-game && npm ci && npm run build
-sudo cp deploy/party-game.service /etc/systemd/system/
-sudo systemctl enable --now party-game
+curl -fsSL https://raw.githubusercontent.com/ezequielgandolfi/party-game/main/install.sh | sudo bash
 ```
+
+It brings its own Node.js and listens on port 4700. Options go after `bash -s --`:
+
+| Option | Does |
+|---|---|
+| `--port <port>` | Port to listen on, only on the first install |
+| `--host <address>` | Address to listen on (default `0.0.0.0`), only on the first install |
+| `--version <x.y.z>` | Installs that release instead of the latest |
+| `--file <tarball>` | Installs a release from disk |
+| `--uninstall` | Removes the game and keeps its data. Add `--purge` to delete that too |
+
+**Update:** the host screen looks for a new version when it opens, and shows an **Update now** button in the lobby.
+From a terminal, use `sudo party-game update`. If the new version doesn't start, the previous one comes back.
+
+**Manage:** `party-game status`, `party-game logs`, `sudo party-game restart`, `sudo party-game uninstall`.
+
+| Path | Holds |
+|---|---|
+| `/etc/party-game/party-game.env` | Settings. `sudo party-game restart` applies them |
+| `/var/lib/party-game` | Used Bluff Facts questions. Delete the file inside to start over |
+| `/opt/party-game` | The last releases and Node.js |
 
 | Setting | Default | Use |
 |---|---|---|
-| `PORT` | `3000` | Port to listen on |
+| `PORT` | `4700` | Port to listen on |
+| `HOST` | every address | Address to listen on |
 | `PUBLIC_URL` | taken from the TV's address | Address in the QR code, for example behind a reverse proxy |
-| `DATA_DIR` | `data` | Where used Bluff Facts questions are remembered. Delete the file inside to start over |
+
+There's no login: anyone who can reach the port can play and update, so keep it on your home network.
+
+## Release
+
+Installed copies update to the latest GitHub release. Publish one from `main` with **Actions > Release > Run workflow**, or:
+
+```bash
+gh workflow run release.yml -f bump=minor
+```
 
 ## Develop
 

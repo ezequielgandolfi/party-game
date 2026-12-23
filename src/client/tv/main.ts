@@ -1,12 +1,14 @@
 import type { FromClient, ToTv, TvState } from '../../shared/protocol.ts';
 import { h, sceneName } from '../lib/dom.ts';
 import { Socket } from '../lib/socket.ts';
+import { matchVersion } from '../lib/version.ts';
 import { HILLS, NORBERT } from './art.ts';
 import * as audio from './audio.ts';
 import { bluffFinal, bluffIntro, bluffLie, bluffReveal, bluffScores, bluffVote } from './bluff.ts';
 import { lobby } from './lobby.ts';
 import type { Scene } from './scenes.ts';
 import { shipClear, shipFly, shipIntro, shipLost, shipWon } from './ship.ts';
+import { updatePanel } from './update.ts';
 import './tv.css';
 
 const SCENES: Record<string, Scene> = {
@@ -30,8 +32,10 @@ const scenes = h('div.scenes');
 const bubble = h('div.bubble');
 const host = h('div.host', {}, h('div.norbert', { html: NORBERT }), bubble);
 const offline = h('div.offline', {}, 'Looking for the server...');
+const notice = h('div.offline');
 const roomTag = h('div.room-tag');
-stage.append(h('div.hills', { html: HILLS }), scenes, host, roomTag, offline);
+const updates = updatePanel(() => socket.send({ t: 'update' }));
+stage.append(h('div.hills', { html: HILLS }), scenes, host, roomTag, updates.root, notice, offline);
 document.getElementById('app')!.append(stage);
 
 /** Everything is laid out for 1920x1080 and scaled, so it looks the same on any TV. */
@@ -48,6 +52,7 @@ let update: ((s: TvState) => void) | void;
 function render(state: TvState) {
   stage.dataset.game = state.game;
   document.body.dataset.game = state.game;
+  updates.render(state);
   roomTag.textContent = state.game === 'lobby' ? '' : `Room ${state.room}`;
   if (state.view.scene !== current) {
     current = state.view.scene;
@@ -67,11 +72,16 @@ const socket = new Socket<ToTv>(
   (): FromClient => ({ t: 'tv', room: sessionStorage.getItem(ROOM_KEY) ?? undefined }),
   (msg) => {
     if (msg.t === 'state') {
+      matchVersion(msg.version);
       sessionStorage.setItem(ROOM_KEY, msg.room);
       render(msg);
     } else if (msg.t === 'sfx') audio.sfx(msg.name);
     else if (msg.t === 'music') audio.music(msg.name);
-    else {
+    else if (msg.t === 'notice') {
+      notice.textContent = msg.message;
+      notice.classList.add('show');
+      setTimeout(() => notice.classList.remove('show'), 5000);
+    } else {
       audio.say(msg.clips, (text) => {
         host.classList.toggle('talking', Boolean(text));
         if (text) bubble.textContent = text;

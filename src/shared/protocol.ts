@@ -31,8 +31,16 @@ export interface SceneView<D = any> {
   data: D;
 }
 
+export interface UpdateView {
+  state: 'available' | 'working' | 'failed';
+  version: string;
+  step?: string;
+}
+
 export interface TvState {
   t: 'state';
+  version: string;
+  update?: UpdateView;
   room: string;
   joinUrl: string;
   qr: string;
@@ -44,6 +52,7 @@ export interface TvState {
 
 export interface PhoneState {
   t: 'state';
+  version: string;
   room: string;
   game: GameId | 'lobby' | 'waiting';
   me: PublicPlayer;
@@ -70,7 +79,8 @@ export type ToTv =
   | TvState
   | { t: 'say'; clips: Clip[] }
   | { t: 'sfx'; name: Sfx }
-  | { t: 'music'; name: Music };
+  | { t: 'music'; name: Music }
+  | { t: 'notice'; message: string };
 
 export type ToPhone =
   | PhoneState
@@ -80,5 +90,6 @@ export type ToPhone =
 
 export type FromClient =
   | { t: 'tv'; room?: string }
+  | { t: 'update' }
   | { t: 'join'; room: string; name?: string; token?: string }
   | { t: 'act'; a: string; v?: unknown };

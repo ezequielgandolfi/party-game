@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Manages an installed party game. Linked from /usr/local/bin/party-game.
+set -euo pipefail
+
+OPT=/opt/party-game
+
+usage() {
+  cat <<'EOF'
+Usage: party-game <command>
+
+  status                 Shows the version and whether it's running
+  logs                   Follows the log
+  restart                Restarts it, applying changes in /etc/party-game/party-game.env
+  update [version]       Updates to the latest release, or to the given version
+  version                Prints the installed version
+  uninstall [--purge]    Removes it; --purge also deletes its data and settings
+EOF
+}
+
+as_root() {
+  [ "$(id -u)" -eq 0 ] || {
+    echo "Run this with sudo: sudo party-game $1" >&2
+    exit 1
+  }
+}
+
+version() { cat "$OPT/current/VERSION" 2>/dev/null || echo "not installed"; }
+
+case "${1:-}" in
+  status)
+    echo "party-game $(version)"
+    systemctl --no-pager status party-game.service | grep -E 'Active:' || true
+    ;;
+  logs) journalctl -u party-game -f ;;
+  restart) as_root restart && systemctl restart party-game.service ;;
+  update) as_root update && exec "$OPT/bin/party-game-update" --update "${2:-}" ;;
+  version) version ;;
+  uninstall)
+    as_root uninstall
+    systemctl disable --now party-game-update.path party-game.service >/dev/null 2>&1 || true
+    rm -f /etc/systemd/system/party-game.service /etc/systemd/system/party-game-update.path \
+      /etc/systemd/system/party-game-update.service /usr/local/bin/party-game
+    systemctl daemon-reload
+    rm -rf "$OPT"
+    if [ "${2:-}" = "--purge" ]; then
+      rm -rf /var/lib/party-game /etc/party-game
+      userdel party-game 2>/dev/null || true
+      echo "The party game and its data were removed."
+    else
+      echo "The party game was removed. Its data is still in /var/lib/party-game and its settings in /etc/party-game."
+    fi
+    ;;
+  -h | --help | help) usage ;;
+  *) usage && exit 1 ;;
+esac

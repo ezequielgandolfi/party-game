@@ -7,7 +7,7 @@ import type { BluffPhone } from '../src/games/bluff/view.ts';
 import type { ShipPhone } from '../src/games/ship/view.ts';
 import type { PhoneState, ToPhone } from '../src/shared/protocol.ts';
 
-const [room, count = '3', server = 'ws://localhost:3000'] = process.argv.slice(2);
+const [room, count = '3', server = 'ws://localhost:4700'] = process.argv.slice(2);
 if (!room) throw new Error('Usage: npm run bots -- ROOMCODE [players] [ws://server]');
 /** Chance that a bot carries out an order in time. */
 const SKILL = Number(process.env.SKILL ?? 0.9);

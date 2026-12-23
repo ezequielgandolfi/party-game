@@ -2,6 +2,7 @@ import type { PhoneState, ToPhone } from '../../shared/protocol.ts';
 import { avatar } from '../lib/avatar.ts';
 import { h, replace, replay, sceneName } from '../lib/dom.ts';
 import { Socket } from '../lib/socket.ts';
+import { matchVersion } from '../lib/version.ts';
 import { bluffScreens } from './bluff.ts';
 import { lobby, waiting } from './lobby.ts';
 import { shipScreens } from './ship.ts';
@@ -39,8 +40,10 @@ function showToast(message: string, sticky = false) {
 const socket = new Socket<ToPhone>(
   () => (room && (name || store.get(tokenKey())) ? { t: 'join', room, name, token: store.get(tokenKey()) || undefined } : undefined),
   (msg) => {
-    if (msg.t === 'state') render(msg);
-    else if (msg.t === 'joined') {
+    if (msg.t === 'state') {
+      matchVersion(msg.version);
+      render(msg);
+    } else if (msg.t === 'joined') {
       joined = true;
       room = msg.room;
       store.set(tokenKey(), msg.token);

@@ -1,0 +1,10 @@
+# The host screen asks for an update by creating this file; the updater deletes it when it starts.
+[Unit]
+Description=Watch for party game update requests
+
+[Path]
+PathExists=/var/lib/party-game/update-request
+Unit=party-game-update.service
+
+[Install]
+WantedBy=multi-user.target

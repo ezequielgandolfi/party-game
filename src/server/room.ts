@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import type { WebSocket } from 'ws';
 import { NICKNAMES } from '../narration/lines.ts';
-import type { FromClient, PublicPlayer, SceneView, Sfx, ToPhone, ToTv } from '../shared/protocol.ts';
+import type { FromClient, PublicPlayer, SceneView, Sfx, ToPhone, ToTv, UpdateView } from '../shared/protocol.ts';
 import type { Game, GameDefinition, Player } from './game.ts';
 import type { Narrator, Part } from './narrator.ts';
 import { pick } from './random.ts';
@@ -14,6 +14,8 @@ interface RoomOptions {
   qr: string;
   games: GameDefinition[];
   narrator: Narrator;
+  version: string;
+  update: () => UpdateView | undefined;
 }
 
 export class Room {
@@ -31,6 +33,14 @@ export class Room {
 
   get empty() {
     return this.tvs.size === 0 && this.phones.size === 0;
+  }
+
+  get playing() {
+    return this.game !== undefined;
+  }
+
+  refresh() {
+    this.push();
   }
 
   addTv(ws: WebSocket) {
@@ -226,6 +236,8 @@ export class Room {
   private tvState(): ToTv {
     return {
       t: 'state',
+      version: this.options.version,
+      update: this.options.update(),
       room: this.code,
       joinUrl: this.options.joinUrl,
       qr: this.options.qr,
@@ -240,6 +252,7 @@ export class Room {
     const playing = this.game?.players.includes(player);
     return {
       t: 'state',
+      version: this.options.version,
       room: this.code,
       game: !this.game ? 'lobby' : playing ? this.game.def.id : 'waiting',
       me: this.publicPlayer(player),

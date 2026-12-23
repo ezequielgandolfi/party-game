@@ -1,4 +1,5 @@
 import type { Clip, Music, Sfx } from '../../shared/protocol.ts';
+import { versioned } from '../lib/version.ts';
 
 const MUSIC_VOLUME = 0.32;
 const DUCKED_VOLUME = 0.09;
@@ -17,7 +18,7 @@ const buffers = new Map<string, Promise<AudioBuffer | undefined>>();
 function load(url: string) {
   let buffer = buffers.get(url);
   if (!buffer) {
-    buffer = fetch(url)
+    buffer = fetch(versioned(url))
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
       .then((data) => new Promise<AudioBuffer>((ok, fail) => ctx.decodeAudioData(data, ok, fail)))
       .catch((err) => {

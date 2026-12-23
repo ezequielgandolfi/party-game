@@ -70,6 +70,17 @@ html, body { height: 100%; overflow: hidden; background: var(--ink); }
 @keyframes drop-in { from { transform: translateY(-900px) rotate(-30deg); } }
 .lobby-hint { position: absolute; right: 96px; top: 690px; width: 470px; text-align: center; font-size: 32px; line-height: 1.2; }
 
+/* Updates */
+.update-corner { display: none; position: absolute; right: 96px; bottom: 36px; width: 470px; text-align: center; }
+.update-corner.show { display: block; }
+.version { min-height: 30px; font-size: 24px; opacity: .8; }
+.update { display: none; margin-bottom: 14px; font-size: 32px; }
+.update.show { display: block; animation: pop-in .4s cubic-bezier(.3, 1.8, .5, 1) both; }
+.update b { display: block; margin-bottom: 12px; }
+.update button { padding: 16px 34px 12px; border: 0; border-radius: 18px; background: var(--sun); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 7px 0 rgba(0, 0, 0, .25); }
+.update button:focus { outline: 6px solid var(--paper); outline-offset: 4px; }
+.update.working button { display: none; }
+
 /* Timer */
 .timer { position: absolute; right: 84px; top: 48px; width: 140px; height: 140px; border-radius: 48% 52% 50% 50%; background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 62px; box-shadow: 6px 8px 0 rgba(0, 0, 0, .22); }
 .timer.hot { background: var(--sun); animation: throb .5s ease-in-out infinite; }
