@@ -8,9 +8,17 @@ import { WebSocketServer, type WebSocket } from 'ws';
 import { agents } from '../games/agents/server.ts';
 import { bluff } from '../games/bluff/server.ts';
 import { brain } from '../games/brain/server.ts';
+import { clues } from '../games/clues/server.ts';
+import { count } from '../games/count/server.ts';
+import { defuse } from '../games/defuse/server.ts';
+import { dial } from '../games/dial/server.ts';
+import { dice } from '../games/dice/server.ts';
 import { doodle } from '../games/doodle/server.ts';
 import { monster } from '../games/monster/server.ts';
+import { rooms as haunted } from '../games/rooms/server.ts';
+import { sheep } from '../games/sheep/server.ts';
 import { ship } from '../games/ship/server.ts';
+import { tasks } from '../games/tasks/server.ts';
 import type { FromClient } from '../shared/protocol.ts';
 import { cleanSettings } from '../shared/voice.ts';
 import { extraLines, mainLines, Narrator, spoken } from './narrator.ts';
@@ -43,7 +51,7 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
 };
 
-const games = [bluff, doodle, brain, agents, monster, ship];
+const games = [bluff, doodle, brain, dial, clues, agents, monster, haunted, dice, tasks, sheep, count, defuse, ship];
 const rooms = new Map<string, Room>();
 const studio = new VoiceStudio({
   data: VOICE_DATA,
@@ -54,7 +62,7 @@ const studio = new VoiceStudio({
   general: mainLines(),
   background: [...extraLines(), ...games.flatMap((game) => game.lines ?? []).map(spoken)],
 });
-const narrator = new Narrator(studio);
+const narrator = new Narrator(studio, resolve(process.env.DATA_DIR ?? 'data', 'said.json'));
 studio.pinned = () => [...rooms.values()].filter((r) => !r.empty).flatMap((r) => narrator.texts(r.parts()));
 studio.playing = () => [...rooms.values()].some((r) => r.playing && !r.empty);
 const updater = new Updater({
@@ -98,6 +106,24 @@ async function voiceApi(req: IncomingMessage, res: ServerResponse, action: strin
   return answer(200, studio.view());
 }
 
+/** Phones send photos already shrunk, so anything larger isn't one of them. */
+const MAX_PHOTO = 3 * 1024 * 1024;
+
+async function receivePhoto(req: IncomingMessage, res: ServerResponse, room: Room | undefined) {
+  const answer = (status: number) => res.writeHead(status).end();
+  if (!room || req.headers['content-type'] !== 'image/jpeg') return answer(400);
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > MAX_PHOTO) return answer(413);
+    chunks.push(chunk);
+  }
+  const photo = Buffer.concat(chunks);
+  if (photo.subarray(0, 3).toString('hex') !== 'ffd8ff') return answer(400);
+  return answer(room.upload(String(req.headers['x-token'] ?? ''), photo) ? 204 : 409);
+}
+
 const server = createServer((req, res) => {
   let path: string;
   try {
@@ -113,6 +139,21 @@ const server = createServer((req, res) => {
   const api = /^\/api\/voice(\/preview)?$/.exec(path);
   if (api) {
     voiceApi(req, res, api[1] ?? '').catch(() => res.destroy());
+    return;
+  }
+  const photo = /^\/photo\/([A-Z]{4})(?:\/([0-9a-f]+))?$/.exec(path);
+  if (photo) {
+    const room = rooms.get(photo[1]);
+    if (req.method === 'POST') {
+      receivePhoto(req, res, room).catch(() => res.destroy());
+      return;
+    }
+    const data = room?.photo(photo[2] ?? '');
+    if (!data) res.writeHead(404).end();
+    else {
+      const headers = { 'content-type': 'image/jpeg', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
+      res.writeHead(200, headers).end(data);
+    }
     return;
   }
   if (path === '/') path = '/tv.html';

@@ -1,0 +1,25 @@
+.scene[data-scene=tasks-shoot] .question { max-width: 1560px; }
+.tasks-wall { position: absolute; left: 96px; top: 50px; width: 1130px; height: 770px; display: flex; align-items: center; justify-content: center; }
+.tasks-print { padding: 22px 22px 56px; background: var(--paper); border-radius: 6px; box-shadow: 12px 16px 0 rgba(0, 0, 0, .25); transform: rotate(var(--turn)); animation: tasks-drop .5s cubic-bezier(.3, 1.3, .5, 1) both; }
+.tasks-print img { display: block; max-width: 1060px; max-height: 660px; min-height: 600px; object-fit: contain; }
+.tasks-label { position: absolute; left: 1290px; top: 130px; width: 540px; }
+.tasks-task { margin-top: 30px; font-weight: 800; font-size: 54px; line-height: 1.15; }
+.tasks-none { margin-top: 330px; font-size: 150px; text-align: center; }
+.scene[data-scene=tasks-show] > .tasks-label:first-child { left: 96px; top: 60px; width: 1728px; }
+.scene[data-scene=tasks-vote] .question, .scene[data-scene=tasks-reveal] .question { height: 116px; max-width: 1540px; margin-top: 0; font-size: 48px; }
+.tasks-grid { --h: 440px; position: absolute; left: 96px; right: 96px; top: 200px; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-gap: 24px; }
+.tasks-grid.two-rows { --h: 204px; top: 206px; }
+.tasks-cell { min-width: 0; padding: 12px 12px 0; background: var(--paper); color: var(--ink); border-radius: 6px; box-shadow: 6px 8px 0 rgba(0, 0, 0, .22); }
+.tasks-cell.best { background: var(--sun); }
+.tasks-thumb { height: var(--h); background: #2b1520; }
+.tasks-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tasks-caption { display: flex; align-items: center; height: 96px; }
+.tasks-caption .avatar { flex: none; width: 70px; margin-right: 12px; }
+.tasks-caption .nick { font-size: 24px; }
+.tasks-won { display: flex; align-items: center; margin-top: 4px; font-size: 30px; }
+.tasks-medal { width: 36px; height: 36px; margin-right: 6px; padding-top: 7px; border: 3px solid var(--ink); border-radius: 50%; font-weight: 800; font-size: 22px; line-height: 1; text-align: center; animation: pop-in .4s both; }
+.tasks-medal.gold { background: #ffd34d; }
+.tasks-medal.silver { background: #cfd8e3; }
+.tasks-foot { position: absolute; left: 1400px; width: 424px; bottom: 130px; text-align: right; }
+.tasks-foot .vote-count { margin: 0; text-align: right; }
+@keyframes tasks-drop { from { opacity: 0; transform: translateY(-200px) rotate(9deg) scale(1.2); } }

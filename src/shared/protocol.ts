@@ -1,4 +1,6 @@
-export type GameId = 'bluff' | 'ship' | 'brain' | 'doodle' | 'agents' | 'monster';
+export type GameId =
+  | 'bluff' | 'ship' | 'brain' | 'doodle' | 'agents' | 'monster'
+  | 'dial' | 'rooms' | 'count' | 'dice' | 'clues' | 'tasks' | 'defuse' | 'sheep';
 
 export interface PublicPlayer {
   id: string;
@@ -88,9 +90,10 @@ export interface Clip {
 export type Sfx =
   | 'join' | 'leave' | 'tick' | 'tock' | 'timeup' | 'submit' | 'whoosh' | 'pop' | 'drumroll' | 'stamp'
   | 'truth' | 'fanfare' | 'fall' | 'piano' | 'start' | 'good' | 'damage' | 'alarm' | 'boom' | 'warp'
-  | 'levelup' | 'roar' | 'chomp' | 'ghost';
+  | 'levelup' | 'roar' | 'chomp' | 'ghost'
+  | 'coin' | 'door' | 'card' | 'rattle' | 'shutter' | 'beep' | 'baa' | 'ding';
 
-export type Music = 'lobby' | 'think' | 'ship' | 'spooky' | 'none';
+export type Music = 'lobby' | 'think' | 'ship' | 'spooky' | 'calm' | 'tense' | 'farm' | 'none';
 
 export type ToTv =
   | TvState
@@ -98,6 +101,8 @@ export type ToTv =
   | { t: 'say'; clips: Clip[]; cut?: boolean }
   | { t: 'sfx'; name: Sfx }
   | { t: 'music'; name: Music }
+  /** Something that changes too often for the state, such as positions. The current scene gets it. */
+  | { t: 'stream'; data: any }
   | { t: 'notice'; message: string };
 
 export type ToPhone =

@@ -1,0 +1,33 @@
+.count-supplies { position: absolute; right: 84px; top: 52px; font-size: 30px; }
+.count-supplies > div { display: flex; align-items: center; justify-content: flex-end; min-height: 64px; }
+.count-supplies span { margin-right: 18px; opacity: .85; }
+.count-tokens { display: flex; }
+.count-tokens i { width: 54px; margin-left: 10px; animation: pop-in .4s both; }
+.count-tokens svg, .count-reward svg, .count-mark svg { display: block; width: 100%; }
+.count-level { margin-top: 130px; font-size: 170px; text-align: center; text-shadow: 0 9px 0 rgba(0, 0, 0, .28); }
+.count-note { margin: 34px auto 0; max-width: 1500px; font-size: 46px; line-height: 1.2; text-align: center; }
+.count-hint { margin-top: 16px; color: var(--sun); }
+.count-pile { position: absolute; left: 0; width: 1920px; top: 100px; height: 380px; }
+.count-card { position: absolute; left: 820px; top: 0; width: 280px; height: 330px; display: flex; align-items: center; justify-content: center; border-radius: 22px; background: var(--paper); color: var(--game); font-size: 124px; box-shadow: 8px 12px 0 rgba(0, 0, 0, .25), inset 0 0 0 10px var(--paper), inset 0 0 0 15px var(--sky); transform: rotate(var(--turn, 0deg)); animation: count-land .3s ease-out; }
+.count-empty { background: none; color: var(--paper); font-size: 38px; font-weight: 800; line-height: 1.2; text-align: center; padding: 30px; box-shadow: none; border: 5px dashed rgba(255, 246, 224, .5); }
+.count-by { position: absolute; left: 1140px; top: 140px; width: 420px; font-weight: 800; font-size: 40px; animation: count-by .4s both; }
+.count-words { position: absolute; left: 96px; width: 1728px; top: 452px; height: 56px; font-weight: 800; font-size: 44px; text-align: center; color: var(--sun); }
+.count-players { position: absolute; left: 96px; right: 96px; top: 590px; display: grid; grid-template-columns: repeat(var(--n), 1fr); justify-items: center; }
+.count-player { position: relative; width: 260px; text-align: center; }
+.count-player .avatar { width: 130px; margin: 0 auto 6px; }
+.count-player.away { opacity: .35; }
+.count-hand { display: flex; justify-content: center; height: 54px; margin-top: 8px; padding-left: 14px; }
+.count-hand i { flex: none; width: 36px; height: 52px; margin-left: -14px; border: 3px solid var(--paper); border-radius: 6px; background: var(--sky); }
+.count-mark { position: absolute; left: 0; width: 100%; top: -76px; height: 74px; z-index: 1; }
+.count-mark i { display: block; width: 58px; margin: 0 auto; animation: pop-in .3s both; }
+.count-mark b { display: inline-block; padding: 14px 18px 10px; border-radius: 12px; background: var(--tomato); color: var(--ink); font-size: 38px; white-space: nowrap; animation: pop-in .4s both; }
+[data-stage=focus] .count-mark b { background: var(--mint); }
+.scene[data-stage=oops] .count-card { box-shadow: 8px 12px 0 rgba(0, 0, 0, .25), inset 0 0 0 15px var(--tomato); }
+.scene[data-stage=paused] .count-pile { opacity: .4; }
+.count-reward { display: flex; align-items: center; justify-content: center; margin-top: 44px; font-weight: 800; font-size: 56px; color: var(--sun); animation: pop-in .5s .5s both; }
+.count-reward i { width: 90px; margin-right: 26px; }
+.count-crew { position: absolute; left: 96px; right: 96px; bottom: 260px; display: flex; justify-content: center; }
+.count-crew .member { margin: 0 26px; }
+@keyframes count-land { from { opacity: 0; transform: translateY(260px) scale(.7) rotate(-20deg); } }
+@keyframes count-by { from { opacity: 0; transform: translateX(-30px); } }
+.scene[data-scene=count-intro] .game-title { margin-top: 10px; font-size: 168px; }

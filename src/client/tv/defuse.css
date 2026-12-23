@@ -1,0 +1,45 @@
+.df-brief { display: flex; align-items: center; justify-content: center; margin-top: 80px; }
+.df-holder { width: 380px; margin-right: 90px; text-align: center; }
+.df-holder .nick { margin-top: 10px; font-size: 40px; }
+.df-holder .real { font-size: 34px; }
+.df-orders { width: 960px; font-size: 50px; line-height: 1.2; }
+.df-orders p { margin: 26px 0; }
+.df-orders b { font-weight: 800; color: var(--sun); overflow-wrap: anywhere; }
+.df-count { font-size: 38px; opacity: .85; }
+
+.df-bomb-scene .timer { display: none; }
+.df-tag .round-tag { display: inline-block; margin-right: 50px; }
+.df-bomb { position: absolute; left: 96px; top: 150px; width: 1060px; height: 600px; }
+.df-sticks svg { display: block; width: 100%; filter: drop-shadow(10px 14px 0 rgba(0, 0, 0, .22)); }
+.df-box { position: absolute; left: 50px; right: 50px; top: 80px; bottom: 80px; padding: 34px 26px; border: 8px solid #54677c; border-radius: 30px; background: #141a21; }
+.df-box-top { display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+.df-clock { min-width: 420px; padding: 20px 30px 12px; border-radius: 18px; background: #3a0d0a; color: #ff7a63; font-size: 116px; text-align: center; }
+.hot .df-clock { background: var(--tomato); color: var(--paper); animation: throb .8s ease-in-out infinite; }
+.df-tv-strikes i { margin-left: 24px; font-style: normal; font-size: 96px; line-height: 1; opacity: .18; }
+.df-tv-strikes .on { color: var(--tomato); opacity: 1; }
+.df-plates { display: flex; margin-top: 34px; }
+.df-plate { position: relative; flex: 1; margin: 0 8px; padding: 18px 4px 10px; border-radius: 16px; background: #40536a; font-size: 30px; line-height: 1.1; text-align: center; transition: background-color .3s; }
+.df-icon { display: block; width: 84px; margin: 0 auto 12px; }
+.df-icon svg { display: block; }
+.df-plate.solved { background: var(--mint); color: var(--ink); }
+.df-plate.solved::after { content: '✔'; position: absolute; right: -8px; top: -20px; width: 56px; height: 56px; border-radius: 50%; background: var(--paper); font-size: 38px; line-height: 58px; animation: pop-in .4s cubic-bezier(.3, 1.8, .5, 1) both; }
+.df-bomb.struck { animation: df-struck .6s; }
+@keyframes df-struck { 0%, 40%, 80% { transform: translateX(-22px) rotate(-1deg); } 20%, 60% { transform: translateX(22px) rotate(1deg); } }
+
+.df-people { position: absolute; left: 1230px; right: 80px; top: 150px; }
+.df-person { display: flex; align-items: center; margin-bottom: 14px; }
+.df-person .avatar { flex: none; width: 92px; margin-right: 24px; }
+.df-person.holder { margin-bottom: 24px; padding: 14px 20px; border-radius: 18px; background: var(--sun); color: var(--ink); }
+.df-person b { display: block; font-weight: 800; font-size: 36px; line-height: 1.1; }
+.df-person span { display: block; font-size: 30px; line-height: 1.15; }
+
+.df-levels { display: flex; justify-content: center; margin: 50px 0 40px; }
+.df-levels span { width: 110px; height: 110px; margin: 0 16px; padding-top: 6px; border-radius: 50%; background: rgba(0, 0, 0, .28); font-weight: 800; font-size: 56px; line-height: 108px; text-align: center; }
+.df-levels .on { background: var(--mint); color: var(--ink); }
+
+.df-blast { position: absolute; left: 410px; top: -40px; width: 1100px; animation: df-blast .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+.df-blast svg { display: block; }
+@keyframes df-blast { from { transform: scale(0) rotate(-40deg); } }
+.df-boom { position: absolute; left: 0; right: 0; top: 400px; color: var(--ink); font-size: 190px; text-align: center; transform: rotate(-6deg); }
+.df-after { position: absolute; right: 96px; top: 760px; width: 480px; padding: 26px 30px 20px; border-radius: 16px; background: var(--paper); color: var(--ink); font-size: 38px; line-height: 1.2; text-align: center; }
+.df-after b { display: block; font-weight: 800; }

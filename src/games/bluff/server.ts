@@ -72,7 +72,10 @@ class BluffGame extends TimedGame implements Game {
     this.lies.play(this.step, {
       truthPoints: TRUTH_POINTS * this.multiplier,
       foolPoints: FOOL_POINTS * this.multiplier,
-      lines: { truth: 'bluffTruth', allRight: 'bluffAllRight', noneRight: 'bluffNoneRight' },
+      lines: {
+        truth: 'bluffTruth', allRight: 'bluffAllRight', someRight: 'bluffSomeRight', noneRight: 'bluffNoneRight',
+        lie: 'bluffLie', liar: 'bluffLiar', robotLie: 'bluffRobotLie',
+      },
       award: (p, points) => this.scores.award(p, points),
     }, () => this.showScores());
   }

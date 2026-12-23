@@ -10,6 +10,14 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | **Doodle Bluff** | 3-8 | Draw something odd, invent titles for the other drawings, then find the real ones |
 | **Secret Agents** | 3-10 | Find your team's words from one-word clues. With 3 players, it's co-op |
 | **Monster Trivia** | 2-10 | Answer trivia, survive minigames when you're wrong, then run from the monster. Easier questions for juniors |
+| **Hot or Not Quite** | 3-10 | Place a secret spot between two opposites with one clue, and find the others' spots on your dial |
+| **Clue Machine** | 3-8 | Explain a secret with silly word tiles while the others type guesses |
+| **One More Room** | 3-10 | Leave the haunted house with your treasure, or risk one more room |
+| **Liar's Dice** | 2-8 | Raise the bid on everybody's hidden dice, or call the last player a liar |
+| **Silly Tasks** | 3-10 | Photograph something ridiculous with your phone, then give medals to the best photos |
+| **Sneaky Sheep** | 3-8 | Finish secret tasks as one sheep in a real flock, and tag the fake ones |
+| **Quiet Countdown** | 2-6 | Co-op: play all your numbers in order, without talking |
+| **Defuse It** | 3-6 | Co-op: one player sees the bomb, and the others have the manual |
 
 Ideas for more games: [docs/game-ideas.md](docs/game-ideas.md).
 
@@ -56,7 +64,7 @@ From a terminal, use `sudo party-game update`. If the new version doesn't start,
 | Path | Holds |
 |---|---|
 | `/etc/party-game/party-game.env` | Settings. `sudo party-game restart` applies them |
-| `/var/lib/party-game` | Content already played in each game (delete a `used-*.json` file to start that game over), and Norbert's recordings in `voice` |
+| `/var/lib/party-game` | Content already played in each game (delete a `used-*.json` file to start that game over), what Norbert said last (`said.json`), and his recordings in `voice` |
 | `/opt/party-game` | The last releases, Node.js and the voice tools |
 
 | Setting | Default | Use |
@@ -64,6 +72,8 @@ From a terminal, use `sudo party-game update`. If the new version doesn't start,
 | `PORT` | `4700` | Port to listen on |
 | `HOST` | every address | Address to listen on |
 | `PUBLIC_URL` | taken from the TV's address | Address in the QR code, for example behind a reverse proxy |
+
+The photos of Silly Tasks stay in the server's memory and disappear when the game ends.
 
 There's no login: anyone who can reach the port can play and update, so keep it on your home network.
 
@@ -108,12 +118,13 @@ gh workflow run release.yml -f bump=minor
 - Choose who wins a round or the game in Bluff Facts, Same Brain and Doodle Bluff.
 - In Ship Happens, clear a sector, send meteors, win or lose. In Secret Agents, win, lose or hit the trap.
 - In Monster Trivia, start any minigame or the final chase.
+- In the other games, skip to the interesting moments, such as a monster, a called bluff, a lost life or an explosion.
 
-The bar also shows what virtual players can't say: what they need in Ship Happens, and what their clues mean in
-Secret Agents.
+The bar also shows what virtual players can't say: what they need in Ship Happens, what their clues mean in
+Secret Agents, and what their manual says in Defuse It.
 
 **Voice:** run `npm install` in `tools/voice` once, or Norbert only has subtitles for most lines.
 
-**Change what he says:** edit `src/narration/lines.ts`, or the questions in `src/games/<game>/`. The server records
+**Change what he says:** edit `src/narration/lines.ts` or `src/narration/games/`, or the questions in `src/games/<game>/`. The server records
 the changes when it starts. Only the nicknames, and the first three of the lobby lines and of each game's introduction,
 come with the project, so run `npm run voice` after changing one of those.

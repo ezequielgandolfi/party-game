@@ -10,13 +10,7 @@ body.dev #app { position: relative; flex: 1; height: auto; min-height: 0; }
 .dev-bar a { color: var(--sun); }
 .dev-bar button, .dev-bar select { height: 34px; margin-right: 6px; padding: 4px 12px 0; border: 0; border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; line-height: 1; cursor: pointer; }
 .dev-bar p { min-height: 28px; margin: 0; line-height: 28px; color: var(--sun); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--lobby); color: var(--paper); font-size: 36px; transition: background-color .5s; }
-.stage[data-game=bluff] { background: var(--bluff); }
-.stage[data-game=ship] { background: var(--ship); }
-.stage[data-game=brain] { background: var(--brain); }
-.stage[data-game=doodle] { background: var(--doodle); }
-.stage[data-game=agents] { background: var(--agents); }
-.stage[data-game=monster] { background: var(--monster); }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--game, var(--lobby)); color: var(--paper); font-size: 36px; transition: background-color .5s; }
 .hills { position: absolute; left: 0; bottom: 0; width: 1920px; height: 420px; }
 .hills svg { width: 100%; height: 100%; }
 .stage[data-game=ship] .hills { display: none; }
@@ -107,11 +101,7 @@ body.dev #app { position: relative; flex: 1; height: auto; min-height: 0; }
 /* Bluff Facts */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 48px; margin-top: 90px; }
 .step { padding: 40px; min-height: 270px; background: var(--paper); color: var(--ink); line-height: 1.25; box-shadow: 8px 12px 0 rgba(0, 0, 0, .22); border-radius: 8px 18px 10px 14px; animation: drop-in .6s cubic-bezier(.3, 1.4, .5, 1) calc(var(--i) * 1.6s) both; }
-.step-title { font-size: 72px; margin-bottom: 14px; color: var(--bluff); }
-[data-game=brain] .step-title { color: var(--brain); }
-[data-game=doodle] .step-title { color: var(--doodle); }
-[data-game=agents] .step-title { color: var(--agents); }
-[data-game=monster] .step-title { color: var(--monster); }
+.step-title { font-size: 72px; margin-bottom: 14px; color: var(--game); }
 .round-tag { font-size: 34px; }
 .round-tag b { margin-left: 22px; padding: 8px 20px 4px; background: var(--sun); color: var(--ink); border-radius: 8px; }
 .question { max-width: 1480px; margin-top: 56px; font-weight: 800; font-size: 84px; line-height: 1.14; }

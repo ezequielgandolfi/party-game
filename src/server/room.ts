@@ -3,7 +3,7 @@ import type { WebSocket } from 'ws';
 import { NICKNAMES } from '../narration/lines.ts';
 import type { DevAction, FromClient, PublicPlayer, SceneView, Sfx, ToPhone, ToTv, UpdateView } from '../shared/protocol.ts';
 import type { Game, GameContext, GameDefinition, Player, Prepared } from './game.ts';
-import { nameOf, nickname, type Narrator, type Part } from './narrator.ts';
+import { linesOf, nameOf, nickname, type Narrator, type Part } from './narrator.ts';
 import { pick } from './random.ts';
 
 export const MAX_PLAYERS = 10;
@@ -54,7 +54,7 @@ export class Room {
     return [
       ...games.filter((g) => g.name === this.starting).flatMap((g) => this.opening(g)),
       ...this.players.map(nameOf),
-      ...(this.game ? this.game.lines.map(text) : games.flatMap((g) => [g.intro, ...(this.prepared.get(g)?.lines ?? []).map(text)])),
+      ...(this.game ? [...this.game.lines, ...linesOf(this.game.def.id)].map(text) : games.flatMap((g) => [g.intro, ...(this.prepared.get(g)?.lines ?? []).map(text)])),
     ];
   }
 
@@ -283,6 +283,7 @@ export class Room {
       talking: () => this.talking(),
       sfx: (name) => this.sfx(name),
       music: (name) => this.toTvs({ t: 'music', name }),
+      stream: (data) => this.toTvs({ t: 'stream', data }),
       reject: (p, message) => this.toPhone(p, { t: 'error', code: 'rejected', message }),
       buzz: (p, ms) => this.toPhone(p, { t: 'buzz', ms }),
       exit: () => this.exitGame(),
@@ -296,6 +297,18 @@ export class Room {
     run.start();
     this.push();
     this.options.narrator.studio.wake();
+  }
+
+  upload(token: string, photo: Buffer) {
+    const player = this.game?.players.find((p) => p.token === token);
+    if (!player || !this.game?.run.upload) return false;
+    this.lastActive = Date.now();
+    this.game.run.upload(player, photo);
+    return true;
+  }
+
+  photo(id: string) {
+    return this.game?.run.photo?.(id);
   }
 
   private exitGame() {

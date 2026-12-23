@@ -37,7 +37,7 @@ export const unlock = () => ctx.resume();
 const EFFECTS: Sfx[] = [
   'join', 'leave', 'tick', 'tock', 'timeup', 'submit', 'whoosh', 'pop', 'drumroll', 'stamp', 'truth',
   'fanfare', 'fall', 'piano', 'start', 'good', 'damage', 'alarm', 'boom', 'warp', 'levelup',
-  'roar', 'chomp', 'ghost',
+  'roar', 'chomp', 'ghost', 'coin', 'door', 'card', 'rattle', 'shutter', 'beep', 'baa', 'ding',
 ];
 export const preload = () => EFFECTS.forEach((name) => load(`/audio/sfx/${name}.mp3`));
 

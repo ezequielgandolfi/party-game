@@ -1,0 +1,24 @@
+.dial-line { position: relative; height: 26px; margin: 34px 6px 8px; border-radius: 13px; background: linear-gradient(90deg, var(--sky), var(--paper), var(--tomato)); }
+.dial-line i { position: absolute; top: -26px; width: 28px; height: 44px; margin-left: -14px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 45%, 50% 100%, 0 45%); }
+.dial-sides { display: flex; flex: none; justify-content: space-between; margin-bottom: 14px; font-size: 18px; line-height: 1.1; }
+.dial-sides b { width: 46%; }
+.dial-sides b + b { text-align: right; }
+.dial-hint { flex: none; margin-bottom: 10px; text-align: center; font-weight: 800; font-size: 26px; line-height: 1.05; overflow-wrap: anywhere; }
+.dial-spot { display: flex; flex: 1; min-height: 0; align-items: center; justify-content: center; }
+.dial-board { position: relative; flex: none; touch-action: none; }
+.dial-board svg { display: block; width: 100%; }
+.dial-hand { position: absolute; left: 50%; bottom: 7.4%; width: 10px; height: 74%; margin-left: -5px; border-radius: 5px; background: var(--tomato); transform-origin: 50% 100%; }
+.dial-hand::after { content: ''; position: absolute; left: -9px; bottom: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); }
+.full .dial-sides { margin: 8px 0 0; }
+.full .dial-sides + .big { flex: none; margin-top: 10px; margin-bottom: 6px; padding: 14px 16px 10px; }
+.dial-sides + .big:disabled { opacity: .6; }
+@media (max-height: 500px) {
+  .dial-line { height: 18px; margin: 26px 6px 6px; }
+  .dial-line i { top: -22px; width: 22px; height: 34px; margin-left: -11px; }
+  .dial-sides { margin-bottom: 8px; font-size: 16px; }
+  .dial-hint { margin-bottom: 4px; font-size: 21px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .full .dial-sides { margin-top: 2px; }
+  .full .dial-sides + .big { margin-top: 4px; padding: 9px 16px 6px; font-size: 20px; }
+}

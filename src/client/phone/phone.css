@@ -1,13 +1,7 @@
 @import '../lib/shared.css';
 
 html { height: 100%; -webkit-text-size-adjust: 100%; }
-body { min-height: 100%; background: var(--lobby); color: var(--paper); font-size: 18px; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-body[data-game=bluff] { background: var(--bluff); }
-body[data-game=ship] { background: var(--ship); }
-body[data-game=brain] { background: var(--brain); }
-body[data-game=doodle] { background: var(--doodle); }
-body[data-game=agents] { background: var(--agents); }
-body[data-game=monster] { background: var(--monster); }
+body { min-height: 100%; background: var(--game, var(--lobby)); color: var(--paper); font-size: 18px; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 #app { max-width: 520px; margin: 0 auto; padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); }
 button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 4px solid var(--sky); outline-offset: 2px; }
@@ -35,14 +29,8 @@ input:not([type=checkbox]), textarea { width: 100%; padding: 16px 16px 12px; bor
 .hero h1 { font-size: 34px; color: var(--sun); }
 .junior { display: flex; align-items: center; margin: 20px 0; padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, .22); line-height: 1.2; }
 .junior input { width: 28px; height: 28px; margin-right: 14px; accent-color: var(--sun); flex: none; }
-.game { display: block; width: 100%; margin-bottom: 12px; padding: 18px; border-radius: 12px; text-align: left; line-height: 1.3; box-shadow: 0 6px 0 rgba(0, 0, 0, .28); }
+.game { display: block; background: var(--game); width: 100%; margin-bottom: 12px; padding: 18px; border-radius: 12px; text-align: left; line-height: 1.3; box-shadow: 0 6px 0 rgba(0, 0, 0, .28); }
 .game b { display: block; font-size: 28px; }
-.game[data-id=bluff] { background: var(--bluff); }
-.game[data-id=ship] { background: var(--ship); }
-.game[data-id=brain] { background: var(--brain); }
-.game[data-id=doodle] { background: var(--doodle); }
-.game[data-id=agents] { background: var(--agents); }
-.game[data-id=monster] { background: var(--monster); }
 .game:disabled { opacity: .5; }
 .person { display: flex; align-items: center; margin-bottom: 8px; }
 .person .avatar { width: 40px; margin-right: 10px; }

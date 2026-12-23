@@ -1,30 +1,24 @@
 # Game ideas
 
 Games to add later. Built so far: **Bluff Facts** (3-10), **Ship Happens** (2-4), **Same Brain** (3-10),
-**Doodle Bluff** (3-8), **Secret Agents** (3-10) and **Monster Trivia** (2-10).
+**Doodle Bluff** (3-8), **Secret Agents** (3-10), **Monster Trivia** (2-10), **Hot or Not Quite** (3-10),
+**Clue Machine** (3-8), **One More Room** (3-10), **Liar's Dice** (2-8), **Silly Tasks** (3-10), **Sneaky Sheep** (3-8),
+**Quiet Countdown** (2-6) and **Defuse It** (3-6).
 
 We usually play with 3 people, sometimes 6, and rarely 10, so each idea says how it feels at those sizes.
 Themes stay free of sexual content. What players type is up to them.
 
 | Game | Players | At 3 | At 6 | At 10 | Good with a 9-year-old | Effort |
 |---|---|---|---|---|---|---|
-| Clue Machine | 3-8 | Great | Good | OK | Yes | Medium |
-| Hot or Not Quite | 3-10 | Great | Great | Great | Yes | Low |
 | Quip Battle | 5-10 | No | Great | Great | Mostly | Low |
 | The Impostor | 4-10 | No | Great | Great | Yes | Medium |
 | How Well Do You Know Us? | 3-10 | Good | Great | Great | Yes | Low |
 | Percent Panic | 2-10 | Good | Great | Great | OK | Low, but needs survey data |
 | Shirt Factory | 4-8 | No | Great | Long | Yes | High |
 | Doodle Telephone | 4-10 | Weak | Great | Great | Yes | Medium |
-| Sneaky Sheep | 3-10 | Good | Great | Great | Yes | Medium |
-| Quiet Countdown | 2-6 | Great | Good | No | Yes | Low |
-| One More Room | 3-10 | Great | Great | Great | Yes | Low |
 | Closest Wins | 3-10 | Good | Great | Great | Yes, with easy questions | Low, but needs checked facts |
 | Costume Party | 3-8 | Great | Great | No | Yes | Medium |
-| Liar's Dice | 2-8 | Great | Great | No | Yes | Low |
-| Defuse It | 3-10 | Great | Good | In teams | Yes, with simple manuals | High |
 | Five Seconds | 2-10 | Great | Great | Good | Yes | High, but grows in small parts |
-| Silly Tasks | 3-10 | Good | Great | Long | Yes | Medium |
 | What Happened Next | 3-10 | Weak | Great | Good | Yes | Low |
 | One Line Each | 5-10 | No | Great | Great | Yes | Medium |
 | Get Your Story Straight | 3-8 | Great | Good | Long | OK | Medium |
@@ -39,10 +33,10 @@ Themes stay free of sexual content. What players type is up to them.
 
 ## Suggested order
 
-1. **Hot or Not Quite**: little code, and works at every size.
-2. **How Well Do You Know Us?**: reuses writing, voting and scores.
-3. **Clue Machine**: great with 3 players.
-4. **Doodle Telephone**: reuses the drawing canvas from Doodle Bluff.
+1. **How Well Do You Know Us?**: reuses writing, voting and scores.
+2. **Skulls**: reuses the turns and bids of Liar's Dice.
+3. **Doodle Telephone**: reuses the drawing canvas from Doodle Bluff.
+4. **Costume Party**: reuses the private views of Defuse It.
 
 ## Drawing
 
@@ -64,11 +58,6 @@ player doesn't know what it is and has to blend in. Then all vote for the fake, 
 - **Reuses:** the drawing canvas from Doodle Bluff.
 
 ## Words
-
-### Clue Machine
-*In the style of Blather Round.* One player knows a secret (a place, film, animal or food) and builds clues from word
-tiles, such as "It is a very ... thing". Everyone else types guesses against the clock.
-- **Needs:** 150 secrets and tile sets by category.
 
 ### Quip Battle
 *In the style of Quiplash.* Two players answer the same silly prompt, and everyone else votes for the funnier one.
@@ -98,11 +87,6 @@ One player secretly answers a question about themself ("Which chore would you pa
 answer. Points go to good guessers and to predictable people.
 - **Needs:** 150 questions that work for both adults and children.
 
-### Hot or Not Quite
-*In the style of Wavelength.* A dial goes between two opposites, such as "useless" and "useful". One player sees the
-target and gives a clue, and the others move the dial on their phones.
-- **Needs:** 120 pairs of opposites, dial control on the phone.
-
 ### Percent Panic
 *In the style of Guesspionage.* What percentage of people sing in the shower? One player guesses, and the others bet
 on higher or lower. The numbers must come from real surveys, or from the people in the room.
@@ -114,47 +98,15 @@ on higher or lower. The numbers must come from real surveys, or from the people 
 different one. All answers appear on the TV, then everyone argues and votes. Works from 4, best from 5.
 - **Needs:** 120 question pairs.
 
-### Sneaky Sheep
-The TV shows a field with 30 sheep. Some are players, controlled by phone, and the rest are controlled by the game.
-Finish your secret tasks while acting like a normal sheep, and tag the ones you suspect.
-- **Needs:** real-time movement, sheep behaviour that looks believable.
-
 ### Costume Party
 *In the style of Boo Party.* One player is the fortune teller and sees some of the disguises for a moment. The monsters
 then have a few seconds to pick one that the teller hasn't seen. Fewer disguises are safe each round.
 - **Needs:** 30 disguises as SVG, and a private view for the teller's phone.
 
-## Luck and nerve
+## More for the new games
 
-### One More Room
-*In the style of Incan Gold and Flip 7.* The group explores a haunted house and collects treasure. Before each room,
-everyone secretly chooses to leave with their share or continue. When the same monster appears twice, all who stayed
-lose what they carried.
-- **Needs:** treasure and monster art. The rooms are random, so it needs no list of questions.
-
-### Liar's Dice
-Your dice are hidden on your phone. Raise the bid on how many of a number there are in total, or call the last player a
-liar. The loser of the call loses a die.
-- **Needs:** dice art and turns on the phones. It needs no list of questions.
-
-## Working together
-
-### Quiet Countdown
-*In the style of The Mind.* Each phone shows secret numbers. The group must play all of them from lowest to highest
-without talking or giving signs. Each level adds one more number per player.
-- **Needs:** lives and levels balanced by number of players. It needs no list of questions.
-
-### Defuse It
-*In the style of Keep Talking and Nobody Explodes.* One player sees the bomb, and each of the others has different
-pages of the manual. They must explain it to each other before time runs out.
-- **Needs:** 6 to 8 kinds of bomb module with random rules, and manual pages that are easy to read on a phone.
-
-## Around the room
-
-### Silly Tasks
-*In the style of Taskmaster.* "Photograph the most suspicious thing in this room." The photos appear on the TV and
-everyone votes.
-- **Needs:** 200 tasks, photo upload from the phone, and deleting the photos after the game.
+- **Defuse It:** two teams with the same bomb, for 7 to 10 players.
+- **Silly Tasks:** tasks for pairs, such as a photo of two people who look like one.
 
 ## Quick reactions
 
@@ -233,14 +185,18 @@ Every game should be fun to play again and again with as few repeated questions 
 ## Adding a game
 
 Shared parts: `src/server/timed.ts` (timed phases), `scoreboard.ts`, `lies.ts` (write a lie, then vote), `text.ts`, the
-`common.ts` files for TV and phone screens, and `src/client/phone/easel.ts` for drawing.
+`common.ts` files for TV and phone screens, `src/client/phone/easel.ts` for drawing, `ctx.stream` for real-time movement
+(see Sneaky Sheep), and `upload` and `photo` in a `Game` for photos from the phones (see Silly Tasks).
 
 1. Create `src/games/<id>/server.ts` that exports a `GameDefinition`, and add its id to `GameId` in
    `src/shared/protocol.ts`.
 2. Add it to `games` in `src/server/index.ts`.
-3. Add its TV screens in `src/client/tv/` and phone screens in `src/client/phone/`, using `<id>:<scene>` as the key.
+3. Add its TV screens in `src/client/tv/<id>.ts` and phone screens in `src/client/phone/<id>.ts`, using `<id>:<scene>` as
+   the key, with their styles in a CSS file next to each. Its colour goes in `src/client/lib/shared.css`.
 4. For [dev mode](../README.md#develop), let virtual players act in `autoplay` and add shortcuts to the results in
    `devActions` and `dev`.
 5. Pick its questions in `prepare`, as described in [Replaying](#replaying), and list all of them in `lines`. The server
    records them before they're needed.
-6. Add Norbert's lines to `src/narration/lines.ts` and its introduction to `BUNDLED`, then run `npm run voice`.
+6. Add Norbert's lines in `src/narration/games/<id>.ts`, include them in `src/narration/lines.ts` with the introduction in
+   `BUNDLED`, then run `npm run voice`.
+7. Test it with `endsAtEverySize` from `test/helpers.ts`, which plays it at every number of players.

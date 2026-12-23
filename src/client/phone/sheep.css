@@ -1,0 +1,38 @@
+.sheep-main { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sheep-main.hide, .sheep-picker { display: none; }
+.sheep-info { flex: none; }
+.sheep-me { margin-bottom: calc(6px * var(--fit)); font-weight: 800; font-size: 20px; line-height: 1; min-height: calc(32px * var(--fit)); }
+.sheep-me b { font-size: 30px; color: var(--sun); }
+.sheep-job { position: relative; margin-bottom: calc(6px * var(--fit)); padding: calc(9px * var(--fit)) 12px calc(5px * var(--fit)); border-radius: 8px; background: rgba(0, 0, 0, .28); font-size: calc(16px * var(--fit)); line-height: 1.15; overflow: hidden; }
+.sheep-job span { position: relative; }
+.sheep-job i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #b97e08; transform: scaleX(0); transform-origin: 0 0; }
+.sheep-job.done { background: var(--mint); color: var(--ink); text-decoration: line-through; }
+.sheep-note { min-height: 20px; font-size: 15px; line-height: 1.2; color: var(--sun); }
+.sheep-controls { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: space-between; }
+.sheep-controls.off { opacity: .35; pointer-events: none; }
+.sheep-pad { position: relative; flex: none; width: calc(210px * var(--fit)); height: calc(210px * var(--fit)); border-radius: 50%; background: rgba(0, 0, 0, .28); touch-action: none; }
+.sheep-pad i { position: absolute; left: 50%; top: 50%; width: 40%; height: 40%; margin: -20% 0 0 -20%; border-radius: 50%; background: var(--paper); box-shadow: 0 6px 0 rgba(0, 0, 0, .3); pointer-events: none; }
+.sheep-buttons { flex: 1; margin-left: 14px; }
+.sheep-buttons button { display: block; width: 100%; height: calc(84px * var(--fit)); border-radius: 14px; color: var(--ink); font-weight: 800; font-size: 24px; line-height: 1.1; box-shadow: 0 6px 0 rgba(0, 0, 0, .3); touch-action: none; }
+.sheep-buttons small { font-size: 14px; }
+.sheep-eat { margin-bottom: calc(18px * var(--fit)); background: var(--sun); }
+.sheep-eat.on { background: var(--paper); transform: translateY(5px); box-shadow: none; }
+.sheep-tag { background: var(--tomato); }
+.sheep-tag:disabled { opacity: .45; }
+.sheep-picker.show { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sheep-numbers { flex: 1; min-height: 0; max-height: 400px; display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 1fr; grid-gap: 6px; }
+.sheep-numbers button { min-width: 0; min-height: 0; padding: 4px 0 0; border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 20px; }
+.sheep-numbers button:disabled { opacity: .3; }
+.sheep-picker .quiet { flex: none; margin: 8px auto 0; padding: 10px 24px 7px; }
+
+@media (max-height: 520px) {
+  .sheep-pad { width: calc(156px * var(--fit)); height: calc(156px * var(--fit)); }
+  .sheep-buttons button { height: calc(62px * var(--fit)); font-size: 21px; }
+  .sheep-eat { margin-bottom: calc(12px * var(--fit)); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .sheep-main { flex-direction: row; }
+  .sheep-info { width: 44%; margin-right: 16px; }
+  .sheep-pad { width: calc(190px * var(--fit)); height: calc(190px * var(--fit)); }
+  .sheep-numbers { grid-template-columns: repeat(10, 1fr); }
+}

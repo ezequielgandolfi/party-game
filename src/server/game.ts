@@ -23,6 +23,8 @@ export interface GameContext {
   talking(): number;
   sfx(name: Sfx): void;
   music(name: Music): void;
+  /** Sends something small to the current TV scene, many times per second if needed. */
+  stream(data: unknown): void;
   reject(player: Player, message: string): void;
   buzz(player: Player, ms: number): void;
   exit(): void;
@@ -42,6 +44,10 @@ export interface Game {
   devActions(): DevAction[];
   dev(action: string, player?: Player): void;
   shouts?(): string[];
+  /** Receives a JPEG that a phone sent. */
+  upload?(player: Player, photo: Buffer): void;
+  /** The JPEG that the screens see at `/photo/<room>/<id>`. */
+  photo?(id: string): Buffer | undefined;
 }
 
 /** Content picked before the game starts, so there's time to record it. */

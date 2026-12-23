@@ -1,3 +1,4 @@
+import './phone.css';
 import type { PhoneState, ToPhone } from '../../shared/protocol.ts';
 import { avatar } from '../lib/avatar.ts';
 import { h, replace, replay, sceneName } from '../lib/dom.ts';
@@ -7,13 +8,22 @@ import { agentsScreens } from './agents.ts';
 import { bluffScreens } from './bluff.ts';
 import { brainScreens } from './brain.ts';
 import { doodleScreens } from './doodle.ts';
+import { dialScreens } from './dial.ts';
+import { roomsScreens } from './rooms.ts';
+import { countScreens } from './count.ts';
+import { diceScreens } from './dice.ts';
+import { cluesScreens } from './clues.ts';
+import { tasksScreens } from './tasks.ts';
+import { defuseScreens } from './defuse.ts';
+import { sheepScreens } from './sheep.ts';
 import { lobby, waiting } from './lobby.ts';
 import { monsterScreens } from './monster.ts';
 import { shipScreens } from './ship.ts';
-import './phone.css';
 
 export interface PhoneContext {
   act(a: string, v?: unknown): void;
+  /** Sends a JPEG to the game, and returns whether it arrived. */
+  upload(photo: Blob): Promise<boolean>;
 }
 export type Screen = (root: HTMLElement, state: PhoneState, ctx: PhoneContext) => ((state: PhoneState) => void) | void;
 
@@ -72,7 +82,12 @@ const socket = new Socket<ToPhone>(
   },
 );
 
-const ctx: PhoneContext = { act: (a, v) => socket.send({ t: 'act', a, v }) };
+const ctx: PhoneContext = {
+  act: (a, v) => socket.send({ t: 'act', a, v }),
+  upload: (photo) =>
+    fetch(`/photo/${room}`, { method: 'POST', headers: { 'content-type': 'image/jpeg', 'x-token': store.get(tokenKey()) }, body: photo })
+      .then((r) => r.ok, () => false),
+};
 
 function joinForm() {
   current = 'join';
@@ -104,6 +119,14 @@ const SCREENS: Record<string, Screen> = {
   ...doodleScreens,
   ...agentsScreens,
   ...monsterScreens,
+  ...dialScreens,
+  ...roomsScreens,
+  ...countScreens,
+  ...diceScreens,
+  ...cluesScreens,
+  ...tasksScreens,
+  ...defuseScreens,
+  ...sheepScreens,
 };
 
 function header(state: PhoneState) {

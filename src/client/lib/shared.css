@@ -16,7 +16,30 @@
   --doodle: #14786e;
   --agents: #2b4a5e;
   --monster: #3a1f4d;
+  --dial: #b5482a;
+  --rooms: #4a2c5c;
+  --count: #1f4f8f;
+  --dice: #8c2f39;
+  --clues: #5a6b1f;
+  --tasks: #a3376f;
+  --defuse: #33404d;
+  --sheep: #3d7a3a;
 }
+/* The colour of each game, used by both screens */
+[data-game=bluff], [data-id=bluff] { --game: var(--bluff); }
+[data-game=ship], [data-id=ship] { --game: var(--ship); }
+[data-game=brain], [data-id=brain] { --game: var(--brain); }
+[data-game=doodle], [data-id=doodle] { --game: var(--doodle); }
+[data-game=agents], [data-id=agents] { --game: var(--agents); }
+[data-game=monster], [data-id=monster] { --game: var(--monster); }
+[data-game=dial], [data-id=dial] { --game: var(--dial); }
+[data-game=rooms], [data-id=rooms] { --game: var(--rooms); }
+[data-game=count], [data-id=count] { --game: var(--count); }
+[data-game=dice], [data-id=dice] { --game: var(--dice); }
+[data-game=clues], [data-id=clues] { --game: var(--clues); }
+[data-game=tasks], [data-id=tasks] { --game: var(--tasks); }
+[data-game=defuse], [data-id=defuse] { --game: var(--defuse); }
+[data-game=sheep], [data-id=sheep] { --game: var(--sheep); }
 * { box-sizing: border-box; margin: 0; }
 body { font-family: Grandstander, sans-serif; font-weight: 600; color: var(--ink); }
 .display { font-family: Chango, sans-serif; font-weight: 400; line-height: 1.02; }

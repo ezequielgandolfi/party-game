@@ -1,3 +1,12 @@
+import { cluesLines } from './games/clues.ts';
+import { countLines } from './games/count.ts';
+import { defuseLines } from './games/defuse.ts';
+import { dialLines } from './games/dial.ts';
+import { diceLines } from './games/dice.ts';
+import { roomsLines } from './games/rooms.ts';
+import { sheepLines } from './games/sheep.ts';
+import { tasksLines } from './games/tasks.ts';
+
 /**
  * Everything Norbert can say. The server records new and changed lines by itself.
  * After editing one of the `BUNDLED` lines, also run `npm run voice`.
@@ -69,6 +78,14 @@ export const LINES = {
     'Bluff Facts. The rules are simple, so listen anyway. I show you a fact with a missing piece. You ' +
       'invent a fake answer. Then everybody tries to pick the real one. Good liars win. I am not sure what ' +
       'that says about you.',
+    'Welcome to Bluff Facts. There is a gap in every fact I show you. You write a lie to fill it, and then you ' +
+      'all look for the truth. The truth is worth points, and so is every friend who believes you. Please stay ' +
+      'friends. Or do not. It is your evening.',
+    'This is Bluff Facts, a game about facts, and about ruining them. Write a false ending that sounds true. ' +
+      'Then find the real one, while everybody else tries to trick you. I will be here, knowing the answers, ' +
+      'telling nobody.',
+    'Bluff Facts. I bring the truth, and you bring the nonsense. Fill the gap with something believable, then ' +
+      'pick the answer that you think is real. Fooling people pays. Being fooled is free.',
   ],
   bluffDouble: [
     'Points are now doubled. My enthusiasm remains the same.',
@@ -79,6 +96,8 @@ export const LINES = {
     'Double points from here. Your mistakes are now twice as interesting.',
     'Now it is worth double. If you were saving a good lie, this is the moment.',
     'Twice the points. Half the friendship.',
+    'Double points now. I have turned up the numbers. The questions are as odd as before.',
+    'From now on, a good lie pays double. It is a terrible lesson, really.',
   ],
   bluffFinal: [
     'Final question. Triple points. All your earlier effort was mostly pointless.',
@@ -88,6 +107,9 @@ export const LINES = {
     'One more question, worth triple. Then I can finally sit down. I do not have legs, but still.',
     'This is it. The big one. Triple points. I am tingling. It may be a loose wire.',
     'Final question. Triple points. Lie as if your snacks depend on it.',
+    'Last question, three times the points. If you have been losing on purpose, stop now.',
+    'Final one. Triple points. Somebody is about to be very smug.',
+    'The last question is worth triple. I would hold my breath, if I had any.',
   ],
   bluffVote: [
     'One of these is true. The rest are lies. Shameful.',
@@ -114,6 +136,16 @@ export const LINES = {
     'A few seconds left. This is where most people panic. Go ahead.',
     'Quickly now. Perfection is for robots.',
     'Time is nearly up. Write anything. Write potato.',
+    'You are running out of time. I am running out of interest.',
+    'Not to rush you, but I am rushing you.',
+    'The clock is nearly finished. Are you?',
+    'Hurry. My battery is not what it used to be.',
+    'Time is short. So is my list of compliments.',
+    'Faster, please. There are other games that want to be ignored.',
+    'The seconds are leaving. They are not saying goodbye.',
+    'Press something. It does not have to be clever. Nobody expects that.',
+    'Soon it will be too late. That is how time works.',
+    'A quick reminder that thinking is optional.',
   ],
   waitingFor: [
     'Everybody is done. Except',
@@ -125,6 +157,17 @@ export const LINES = {
     'I am not naming names. Oh wait, I am. Hurry up,',
     'One person is still thinking. Let us all look at',
     'Everybody has finished. Well, everybody but',
+    '{name} We are all waiting. No pressure. A lot of pressure.',
+    '{name} Whenever you are ready. That was a joke. Now, please.',
+    '{name} The others have finished. They are looking at you.',
+    '{name} I have grown rust since you started.',
+    '{name} It is only a game. Please end it.',
+    'One phone is still quiet. It belongs to',
+    'The group is complete, apart from',
+    'I could write a poem while we wait. It would be about',
+    'Somebody is taking the scenic route. Hello,',
+    'Everybody look patient. We are waiting for',
+    'The last one, as always, or for the first time, is',
   ],
   bluffLie: [
     'That was a lie.',
@@ -141,6 +184,12 @@ export const LINES = {
     'No. But thank you for believing in it.',
     'Fake. As fake as my enthusiasm.',
     'That is nonsense. Well written nonsense.',
+    'Not true. I would be worried if it were.',
+    'That was invented. In this room. By a person you trusted.',
+    'No. The truth is somewhere else, laughing.',
+    'A lie in nice clothes.',
+    'You fell for it. It was a comfortable fall, I hope.',
+    'Wrong. The real world is not that sensible.',
   ],
   bluffLiar: [
     'A lie. You can thank',
@@ -153,6 +202,16 @@ export const LINES = {
     'Pure nonsense, brought to you by',
     'If you picked that, go and complain to',
     'Somebody is looking very proud of themselves. It is',
+    '{name} Look at that innocent face. It is all lies.',
+    '{name} That was your lie. You should be ashamed. You are not.',
+    '{name} You made that up, and they believed it. Terrible.',
+    '{name} A natural liar. I will be locking my drawers.',
+    '{name} That is your handwriting, in a way.',
+    'The person behind this crime is',
+    'Not true at all. Please send your complaints to',
+    'A clever trap, dug by',
+    'You believed a total invention by',
+    'This fake was made by hand. The hand belongs to',
   ],
   bluffRobotLie: [
     'I made that one up. I am as surprised as you are.',
@@ -165,6 +224,10 @@ export const LINES = {
     'My own work. I will be signing copies later.',
     'Oh dear. You picked mine. I almost feel something.',
     'That was me. Never trust a robot with free time.',
+    'Mine again. I have a lot of time between games.',
+    'You believed me. Nobody ever believes me. Thank you.',
+    'I invented that. It took me less time than blinking.',
+    'That was a Norbert original. Please keep the box.',
   ],
   bluffTruth: [
     'And the truth is',
@@ -177,6 +240,8 @@ export const LINES = {
     'The correct answer. I did not make this up',
     'This is the real one. I promise',
     'Reality is odd. Look',
+    'I am sorry, but this is really true',
+    'The world is strange, and here is the proof',
   ],
   bluffAllRight: [
     'Everybody got it. How dull.',
@@ -187,6 +252,24 @@ export const LINES = {
     'Full marks for everyone. How disgustingly fair.',
     'You all found it. I shall update my opinion of you. Slightly.',
     'A perfect round. I am going to pretend I did not see it.',
+    'Everybody found it. The lies are packing their bags.',
+    'All of you were right. I will now stare at the wall for a moment.',
+    'Nobody was fooled. Your lies need more work.',
+    'Everyone was correct. That was not in my plan for this evening.',
+  ],
+  bluffSomeRight: [
+    'Some of you found it. The others found something more interesting.',
+    'A few right answers. The rest of you have a lovely imagination.',
+    'Some of you know things. I am trying to hide my surprise.',
+    'The truth has a few friends in this room. Not many.',
+    'Well done to some of you. The others know who they are.',
+    'Partly right, as a group. That is your best result yet.',
+    'Some believed the truth. Some believed each other. Never do that.',
+    'A mixed result. Like the weather, and most soups.',
+    'Somebody was paying attention. Somebody else was not.',
+    'Points for the ones who saw it. A warm glass of water for the rest.',
+    'The truth got some votes. It is very touched.',
+    'Half brilliant, half not. I will not say which half is which.',
   ],
   bluffNoneRight: [
     'Nobody found the truth. I expected this.',
@@ -198,6 +281,9 @@ export const LINES = {
     'Everybody missed it. At least you did it together.',
     'Not a single correct answer. I am keeping this one for my diary.',
     'The truth is sitting alone in the corner. Nobody picked it. I know the feeling.',
+    'Nobody saw it. The truth is used to that.',
+    'No right answers. The liars may take a bow.',
+    'Not one of you trusted the truth. I understand. It looks shifty.',
   ],
   bluffScores: [
     'Here are the scores. Please do not cry on the furniture.',
@@ -222,6 +308,8 @@ export const LINES = {
     'After careful counting, and one small nap, the winner is',
     'Glory, honour, and absolutely no prize money go to',
     'Remember this face. Never believe a word it says. The winner is',
+    '{name} You win. Please use your powers for good. Or at least for snacks.',
+    '{name} First place. I would shake your hand, but look at me.',
   ],
   bluffLoser: [
     'And in last place. Oh dear. Do not look up.',
@@ -232,6 +320,8 @@ export const LINES = {
     'Last place wins a piano. Delivery is immediate.',
     'You did your best. That is the sad part. Please stand very still.',
     'Every game needs a last place. Thank you for your service.',
+    'Last place comes with a free musical instrument.',
+    'Somebody trusted everybody. That is sweet. And very heavy.',
   ],
 
   shipIntro: [
@@ -244,6 +334,15 @@ export const LINES = {
     'Welcome to the Soggy Biscuit. I am your captain, because nobody else applied. Read your order out ' +
       'loud, because the right control may be on another phone. Listen for orders that match your controls. ' +
       'It will get loud. I have turned my ears down.',
+    'Welcome to the Soggy Biscuit. She leaks a little. You all have controls on your phones, and you all get ' +
+      'orders. Your order may belong to a control on another phone, so read it out loud. Do what the others ' +
+      'shout. Miss too many orders, and we become a firework.',
+    'This is your ship, the Soggy Biscuit. Please do not lick her. Your phone shows an order, but somebody ' +
+      'else may have the button for it. So shout, listen, and press things. If you ignore the orders, parts will ' +
+      'fall off. They like doing that.',
+    'You are now the crew of the Soggy Biscuit. There was no test. There should have been a test. Say your ' +
+      'orders out loud, and carry out the orders that match your own controls. Do it quickly. The ship is ' +
+      'patient, but physics is not.',
   ],
   shipSector: [
     'Next sector. The ship is still in one piece. Mostly.',
@@ -266,6 +365,10 @@ export const LINES = {
     'Last stretch. I can almost smell the planet. It smells like wet dog.',
     'The final sector. Whatever you have been doing, do it better.',
     'One more sector. Then you can tell your friends, and I can lie down.',
+    'The last sector. I have packed my bag. It contains a smaller bag.',
+    'This is the final part. After this, there is only landing, or not landing.',
+    'Last sector. The planet is waving at us. Or it is on fire.',
+    'One final push. Not that button. Perhaps that button.',
   ],
   shipFlip: [
     'We appear to be upside down. So are your controls. Sorry.',
@@ -274,6 +377,10 @@ export const LINES = {
     'We are flying upside down now. It is good for the hair.',
     'Up is down now. I never trusted up anyway.',
     'The ship has rolled over, like a very expensive dog.',
+    'The ship is on its head. It thinks that this helps.',
+    'Upside down again. My oil is going to my head.',
+    'Please ignore gravity for a moment. It is confused as well.',
+    'Your controls are upside down. So is my lunch.',
   ],
   shipWobble: [
     'The screws are loose. The controls may wander around a little.',
@@ -282,6 +389,10 @@ export const LINES = {
     'Something is wobbling. I think it is everything.',
     'The panel is having a little dance. Please do not encourage it.',
     'Hold on to your buttons. They are not holding on to you.',
+    'The buttons have started walking. I would follow them.',
+    'I told them to use longer screws. Nobody listens to the wall robot.',
+    'Your controls are seasick. In space. That takes talent.',
+    'The panel is loose. Aim carefully, or aim twice.',
   ],
   shipMeteor: [
     'Meteors. Everybody tap the shield. Now, please.',
@@ -294,6 +405,8 @@ export const LINES = {
     'Everybody on the shield. This is not a drill. I would have told you. Maybe.',
     'Incoming rocks. All hands on the shield. Yes, yours too.',
     'Shield. Shield. Shield. I am saying it calmly, but please hurry.',
+    'More rocks. Space really should clean up. Tap the shield.',
+    'Meteors ahead. Everybody taps. Nobody is too important to tap.',
   ],
   shipMeteorOk: [
     'We survived. I am mildly impressed.',
@@ -304,6 +417,10 @@ export const LINES = {
     'Good teamwork. I found it almost touching.',
     'The meteors have left. They seemed disappointed.',
     'All safe. You may go back to panicking normally.',
+    'Nothing broke. I will write that down, because it is rare.',
+    'The shield is warm, and we are alive. Lovely.',
+    'The rocks bounced off. I would have clapped, with hands.',
+    'We are still a ship. Good.',
   ],
   shipMeteorHit: [
     'Ouch. That was my good side.',
@@ -314,6 +431,10 @@ export const LINES = {
     'Direct hit. The meteor is fine, thank you for asking.',
     'Ouch. That rock was the size of my regrets.',
     'We needed everybody on the shield. We had almost everybody.',
+    'That went straight through the kitchen. Goodbye, soup.',
+    'Somebody forgot to tap. The meteor did not forget.',
+    'We have a new hole. It has a nice view.',
+    'Hit. I would like to speak to whoever was in charge of tapping.',
   ],
   shipDamage: [
     'Something fell off. It was probably decorative.',
@@ -331,6 +452,11 @@ export const LINES = {
     'Did you hear that order? Neither did the ship.',
     'That one was important. They are all important. That is the problem.',
     'Oh look. Our insurance just got more expensive.',
+    'Something is leaking. I hope that it is not me.',
+    'A piece of the ship has resigned.',
+    'You were a little late. The wall was not.',
+    'That order is gone now. So is the front door.',
+    'I felt that. In my left bolt.',
   ],
   shipDanger: [
     'The ship is nearly finished. And not in the good way.',
@@ -341,6 +467,10 @@ export const LINES = {
     'This is the part where you should panic. In an organised way.',
     'The ship is making a noise. I think it is goodbye.',
     'We are nearly out of ship.',
+    'We are one sneeze away from the end.',
+    'The ship is mostly memories now.',
+    'Please be careful. There is very little left to break.',
+    'I have started saying goodbye to the furniture.',
   ],
   shipWin: [
     'We made it. We actually landed. I had already written our goodbye speech.',
@@ -351,6 +481,8 @@ export const LINES = {
     'Mission complete. I would hug you, but I am mostly on the wall.',
     'That was a perfect landing. By our standards. Which are on the floor.',
     'We made it. The Soggy Biscuit is still soggy, but she is home.',
+    'We landed. The ground is there, and we are on it. Perfect.',
+    'You did it. The Soggy Biscuit made a happy noise. Or something fell off.',
   ],
   shipLose: [
     'The ship is gone. On the bright side, no more cleaning.',
@@ -361,6 +493,8 @@ export const LINES = {
     'We did not make it. I will write a very short report.',
     'Everything broke, except my spirit. That was already broken.',
     'Well. We have stopped. In every direction at once.',
+    'The ship has come apart. Some of the parts look relieved.',
+    'That was that. I will float here until somebody presses again.',
   ],
 
   brainIntro: [
@@ -370,6 +504,13 @@ export const LINES = {
       'In a flip round, it is the opposite. Then you want an answer that nobody else has. Try to keep up.',
     'Same Brain. The aim is to think exactly like the others. I know, it is a low bar. Matching answers get ' +
       'points. Lonely answers get nothing. I know how they feel.',
+    'Welcome to Same Brain. There are no right answers here, only popular ones. Write what you think that ' +
+      'everybody else writes, and score for every match. In flip rounds, you want to be alone. I am an expert in ' +
+      'that part.',
+    'Same Brain is simple. I ask, you all answer, and equal answers give points. So forget what you think, and ' +
+      'guess what the others think. Sometimes I flip it around, and only unique answers count. Do try to notice.',
+    'This game is called Same Brain, because you will have to share one. Write the most obvious answer you can ' +
+      'find. More matches, more points. In a flip round, avoid everybody. You may find that you are good at it.',
   ],
   brainFlip: [
     'This is a flip round. Now you want an answer that nobody else has.',
@@ -378,6 +519,10 @@ export const LINES = {
     'Flip round. If you think like the others now, you have a problem.',
     'Time to be special. Your parents said you were. Prove it.',
     'A flip round. Avoid the obvious. Avoid each other. That is my normal evening.',
+    'Now it is flipped. Write something that nobody else would dare to write.',
+    'Flip round. Agreeing is bad now. Some of you have trained for this all your lives.',
+    'Be different this time. Not better. Only different.',
+    'A flip round. The crowd is wrong now. Walk away from it.',
   ],
   brainFinal: [
     'Last question. It is worth double. Think like one big potato.',
@@ -386,6 +531,10 @@ export const LINES = {
     'Final question, double points. Do not be clever now. It has never helped.',
     'This is the last question. Twice the points. The same amount of thinking, I fear.',
     'One more, for double points. Look into each other\'s eyes. Now stop, it is strange.',
+    'The last question. Double points for thinking the same dull thing.',
+    'Final question. It counts twice. Please empty your heads. That was quick.',
+    'Last one, double points. Find the most boring answer in the world.',
+    'The end is near. Double points. Think like the person next to you. Sorry.',
   ],
   brainSort: [
     'Here are your answers. If two of them mean the same, join them on your phone.',
@@ -398,6 +547,8 @@ export const LINES = {
     'Here is the mess you made. Put the matching answers together.',
     'I can read, but I cannot read minds. Join the ones that mean the same.',
     'Check the answers. If two are the same, put them together. No fighting.',
+    'Some of these look like twins. Join them, if they are.',
+    'I see spelling. I see almost spelling. Join whatever belongs together.',
   ],
   brainUnique: [
     'Some of you were alone with your answer. For once, that is good.',
@@ -406,6 +557,12 @@ export const LINES = {
     'Original. Odd, but original. Points for the lonely ones.',
     'Those answers stand alone. Like me at lunch.',
     'Well done to the weird ones. You know who you are.',
+    'Somebody went their own way, and it paid. That does not happen often.',
+    'Points for the odd ones. The normal ones may think about that.',
+    'One of a kind. Nobody wanted to copy it.',
+    'Strange answers, good points. Do not make it a habit.',
+    'Unique. That is a polite word, and I am using it.',
+    'You stood alone, and won. I stand alone, and hum.',
   ],
   brainNotUnique: [
     'Nobody was unique. You are all the same person.',
@@ -414,6 +571,12 @@ export const LINES = {
     'No points at all. You were asked to be different. You were not.',
     'Now you all think alike. Now. Of all times.',
     'Zero unique answers. I have seen more variety in a box of nails.',
+    'You all hid in the same place.',
+    'Everybody had a twin. Nobody gets a point.',
+    'Each of you thought that you were special. Look at the screen.',
+    'Nothing unique at all. I could have drawn that result.',
+    'You copied each other without even looking. That is almost a talent.',
+    'No lonely answers. For once, I am the only one.',
   ],
   brainNoneSame: [
     'Not a single match. Have you met each other?',
@@ -424,6 +587,10 @@ export const LINES = {
     'You all wrote something different. Lovely. Also worthless.',
     'Not one match. Perhaps talk to each other sometimes.',
     'Zero shared thoughts. I have more in common with the toaster.',
+    'Every answer is different. You are strangers in one living room.',
+    'No matches. I will introduce you all to each other later.',
+    'Nobody agrees on anything. You could start a government.',
+    'Not one pair. Even my socks do better, and I have no feet.',
   ],
   brainAllSame: [
     'You all wrote the same. One brain, many heads. Disturbing.',
@@ -434,6 +601,10 @@ export const LINES = {
     'Everyone matched. You are now legally one person.',
     'Total agreement. Quick, somebody write it down.',
     'You think as one. Like a herd of sheep, but with snacks.',
+    'The same answer, from all of you. I would check the water.',
+    'Everybody matched. That was one thought, and you all shared it.',
+    'Full agreement. I will ring a small bell. I do not have a bell.',
+    'One answer for the whole room. How very efficient.',
   ],
   brainSomeSame: [
     'Some of you share a brain. The others are free. Free, but without points.',
@@ -446,6 +617,8 @@ export const LINES = {
     'Not bad. Some of you really do know each other.',
     'Some matched. Please thank your shared brain cell.',
     'Points for being ordinary. Congratulations, I think.',
+    'Some pairs, some loners. It looks like a school dance.',
+    'A few of you were thinking together. The others were thinking elsewhere.',
   ],
   brainScores: [
     'Here are the scores. Being normal has never paid so well.',
@@ -454,6 +627,10 @@ export const LINES = {
     'Look at the numbers. They are small, but they are yours.',
     'This is how things stand. Nobody panic. Well, the last one may.',
     'The scores so far. Some brains are clearly more shared than others.',
+    'The scores. Remember, it is good to be ordinary here. Only here.',
+    'Here is who fits in, and who does not.',
+    'Look. Numbers that measure how little you surprise anybody.',
+    'The scores, from the crowd to the lonely.',
   ],
   brainWinner: [
     'The person who thinks most like everybody else is',
@@ -463,6 +640,9 @@ export const LINES = {
     'The crown for thinking like the crowd goes to',
     'First place, for having no original thoughts, goes to',
     'It is official. The shared brain was with',
+    '{name} You think like everybody. It finally paid.',
+    '{name} A perfectly normal mind. I will put it in a museum.',
+    'First place, and not one surprising idea. Well done to',
   ],
   brainLoser: [
     'And one of you was simply too original.',
@@ -471,6 +651,10 @@ export const LINES = {
     'Somebody did not think like the others. The others have sent a piano.',
     'Last place. You are unique. Look up, please.',
     'And for the lonely brain, something from above.',
+    'Last place. A mind of its own, and a piano of its own.',
+    'One of you walks alone. Watch out for falling furniture.',
+    'You were too special for us. Please accept this piano.',
+    'The most unusual brain in the room is about to get flatter.',
   ],
 
   doodleIntro: [
@@ -480,6 +664,15 @@ export const LINES = {
       'find the real title. Good drawings win points. Good lies win points. Everything else goes on the fridge.',
     'Doodle Bluff. You will draw. I will watch. Then everybody writes a false title and tries to spot the true ' +
       'one. Fool people, and you score. Let yourself be recognised, and you score as well. Art is simple.',
+    'Welcome to Doodle Bluff. Everybody draws something silly that only they can see on their phone. Then you ' +
+      'write false titles for each other\'s drawings, and try to find the real one. You score for spotting the ' +
+      'truth, for good lies, and for drawings that somebody understands. That last one is rare.',
+    'This is Doodle Bluff. First, you draw what your phone says. After that, the others pretend to know what ' +
+      'it is. One title is real, and the rest are nonsense. Find the real one. I will be quiet about the ' +
+      'drawings. I have promised.',
+    'Doodle Bluff is art, but with lying. Draw the strange thing on your phone. Invent titles for what the ' +
+      'others drew. Then vote for the title that you believe. Points for honest artists, and points for ' +
+      'dishonest writers. Everybody is welcome.',
   ],
   doodleDraw: [
     'Look at your phone, and draw what it says. Do not show anybody. They will suffer soon enough.',
@@ -490,6 +683,10 @@ export const LINES = {
     'Your phone has a strange wish. Please draw it.',
     'Draw. Slowly, quickly, badly. I have prepared myself.',
     'Create something beautiful. Or something like it. Or something.',
+    'Draw the thing on your phone. If you cannot draw, that is fine. The others will notice anyway.',
+    'A blank page. Enjoy it. It will never look this good again.',
+    'Please draw. The world has waited long enough. It could have waited longer.',
+    'Look at your phone, sigh, and start drawing.',
   ],
   doodleAgain: [
     'Again. You have had practice now, so I expect no excuses.',
@@ -500,6 +697,10 @@ export const LINES = {
     'Once more. Your phone has another strange wish.',
     'Back to the easel. Show me that you have learned something.',
     'Another one. Try to use a second colour. Be wild.',
+    'Another round of drawing. My eyes had just recovered.',
+    'New page, same artists. I keep hoping.',
+    'Draw once more. Somebody has to fill the fridge door.',
+    'Again, please. This time, try to hold the phone the right way up.',
   ],
   doodleTitle: [
     'What is this? Write a title that sounds real.',
@@ -514,6 +715,14 @@ export const LINES = {
     'Behold. A drawing. Tell the others what it could be, and lie.',
     'I would hang this on a wall. In a dark room. Write a title.',
     'My sensors see lines. That is all I can promise. Invent a title.',
+    'Hm. I have turned it around twice. Please write a title.',
+    'Next picture. Somebody was very brave. Invent a name for it.',
+    'It is either an animal or an accident. Write a title.',
+    'Here is another one. Give it a title that somebody might believe.',
+    'I have seen better drawings on foggy windows. Write a title anyway.',
+    'This one has feelings. I do not know which. Make up a title.',
+    'Look closely. Then look away, and write a fake title.',
+    'Every drawing tells a story. This one is mumbling. Write a title.',
   ],
   doodleVote: [
     'One of these titles is real. Good luck.',
@@ -526,6 +735,16 @@ export const LINES = {
     'Pick the real one. If the artist is sweating, ignore it. Or do not.',
     'The truth is in there somewhere. So is the art, I am told.',
     'Now vote. What on Earth was this supposed to be?',
+    'Which title belongs to this? I use the word belongs very loosely.',
+    'One title is honest. Find it.',
+    'Titles are ready. The drawing still is not. Choose one.',
+    'Somebody was asked to draw one of these. Which one?',
+    'Pick a title. Look for clues. Look for a head, perhaps.',
+    'The real title is on the screen. So are the lies. Vote.',
+    'Time to choose. Imagine that the drawing is good, and work backwards.',
+    'One of these was the order. The drawing is what we got.',
+    'Do not vote for the funniest one. Unless you want to. I cannot stop you.',
+    'Choose the true title. The artist is trying very hard to look normal.',
   ],
   doodleTruth: [
     'That is the real title. Now it is obvious. No, it is not.',
@@ -536,6 +755,76 @@ export const LINES = {
     'The real title. Please apologise to the artist. Or the other way round.',
     'That is it. I can almost see it, if I turn off my eyes.',
     'True. The artist would like you to clap now.',
+    'That is what you were looking at. I am sorry that nobody warned you.',
+    'The real title. Now you cannot stop seeing it. Or start.',
+    'There it is. The phone asked for that, and the artist did this.',
+    'That is the true one. Every line was on purpose, apparently.',
+    'This was the plan. Plans change.',
+    'The truth. It looked different in the artist\'s head.',
+    'That one is real. I have checked, and I have checked again.',
+    'So that is what it was. Of course. Obviously. Hm.',
+    'The true title. The drawing would like to be left alone now.',
+    'That was the order. Points for trying are not included.',
+    'Real. As real as that leg. If it is a leg.',
+    'There is the truth. It was hiding behind the drawing.',
+  ],
+  doodleLie: [
+    'No. It only looks like that. A lot like that.',
+    'That is not the title. It is a good guess about a bad drawing.',
+    'False. The drawing had nothing to do with that.',
+    'Wrong title. The artist looks a little hurt.',
+    'That one was invented. The drawing was real, sadly.',
+    'Not true. Although I also see it now.',
+    'A fake title. It suits the picture better than the real one.',
+    'No. Somebody wrote that to trick you, and it worked.',
+    'Wrong. Nobody asked for that to be drawn. Nobody ever would.',
+    'That was a lie, painted in words.',
+    'Not the real title. Put your glasses back on.',
+    'A false label. Like the one on my box.',
+    'Incorrect. But I would buy that painting.',
+    'No. That is only what it looks like from here.',
+    'You voted for a forgery.',
+    'Made up. The museum guard has been informed.',
+    'That is not it. The artist is shaking their head very slowly.',
+    'Untrue. Some art is hard. This art is very hard.',
+    'A trick. The liar has better ideas than the artist.',
+    'Wrong. Look again. No, it does not help.',
+  ],
+  doodleLiar: [
+    '{name} You should write titles for a living. A short one.',
+    '{name} That title was yours. The artist will remember this.',
+    '{name} You looked at that drawing, and saw a chance to lie.',
+    '{name} A forger. In my own gallery.',
+    '{name} That was very convincing, and very wrong.',
+    '{name} You fooled them. The drawing helped.',
+    'That title was forged by',
+    'A lie about art. It was written by',
+    'You trusted the wrong expert. It was',
+    'Somebody understands art, or at least crime. It was',
+    'That fake title was signed, in very small letters, by',
+    'The gallery has been tricked by',
+    'Not the artist\'s idea at all. It came from',
+    'False, and rather well written, by',
+    'The guide in this museum was lying to you. It was',
+    'You may boo quietly at',
+    'That was the work of a master. A master of nonsense. It was',
+    'You have been led around the gallery by',
+    'A wonderful title for a completely different picture. Thank you,',
+    'We checked the handwriting. It belongs to',
+  ],
+  doodleRobotLie: [
+    'That title was mine. I was only being polite about the drawing.',
+    'I wrote that one. I am a critic now.',
+    'Mine. I looked at the drawing, and I panicked.',
+    'You believed my title. I have never been so moved. I cannot move.',
+    'That was me. I have seen a lot of art. I have understood none of it.',
+    'My title. Better than the real one, if you ask me. Nobody asks me.',
+    'Norbert wrote that. Norbert is not sorry.',
+    'I made that up. The drawing gave me no other choice.',
+    'You trusted a robot about art. That is where we are now.',
+    'That was mine. I will sign the back of it.',
+    'One of my own. I got the idea when I closed my eyes.',
+    'Fooled by the wall decoration again. Hello.',
   ],
   doodleAllRight: [
     'Everybody saw it. Real talent. I am as surprised as you are.',
@@ -544,6 +833,26 @@ export const LINES = {
     'Everyone found it. Hang it on the fridge. In the middle.',
     'A clear picture, understood by all. Art is over. We have finished it.',
     'Everybody knew. The liars should be ashamed. Of their bad lies.',
+    'All correct. The artist may now be unbearable for ten minutes.',
+    'Everybody got it. I will take this drawing seriously. One second. Done.',
+    'You all knew. That was either talent or very big letters.',
+    'A drawing that looks like the thing. What a bold idea.',
+    'Every single one of you. The artist should quit now, at the top.',
+    'All right. The lies never stood a chance against that picture.',
+  ],
+  doodleSomeRight: [
+    'Some of you saw it. The artist loves you now.',
+    'A few people understood. That is more than most artists get.',
+    'Some of you have good eyes. The others have good hearts, perhaps.',
+    'Half the room saw a drawing. The other half saw a puzzle.',
+    'Not everybody got it. Not everybody gets me, either.',
+    'Somebody recognised it. I will mark this day in my calendar.',
+    'A little recognition for the artist. A little is enough.',
+    'Some right, some wrong. The drawing refuses to comment.',
+    'The clever ones found it. The rest were lost in the colours.',
+    'It was clear to some of you. I would like to know how.',
+    'A partial success. Hang it in a partial frame.',
+    'A few correct votes. The picture did some of its job.',
   ],
   doodleNoneRight: [
     'Nobody recognised it. Not one person. A true modern artist.',
@@ -552,6 +861,12 @@ export const LINES = {
     'Not a single right answer. The title was real. The drawing was not.',
     'Nobody saw it. In a hundred years, this will be worth nothing.',
     'All wrong. In your defence, I have seen the drawing.',
+    'Not one correct vote. The artist is ahead of their time. Far ahead.',
+    'Nobody. Let us give the picture a moment of silence.',
+    'The real title got no votes. It was the drawing that did it.',
+    'Everybody missed it. Art is a lonely road.',
+    'Nobody understood. The artist may now sigh, loudly.',
+    'No right answers. The picture was perhaps upside down.',
   ],
   doodleScores: [
     'The scores. Talent is not included in the numbers.',
@@ -560,6 +875,10 @@ export const LINES = {
     'Let us count the points and forget the pictures.',
     'The scores. Some of you lie better than you draw. All of you, really.',
     'This is the ranking. Please do not draw it.',
+    'The scores. A pencil costs less than all of this suffering.',
+    'Let us see who can draw, who can lie, and who can do neither.',
+    'Points for the artists. Points for the forgers. Here they are.',
+    'The critics have voted. The critics are tired.',
   ],
   doodleWinner: [
     'The greatest artist in this small room is',
@@ -569,6 +888,9 @@ export const LINES = {
     'A golden pencil, which does not exist, goes to',
     'Best liar with a brush. Congratulations to',
     'The winner. A name we will see in museums. As a visitor.',
+    '{name} The best artist, or the best liar. We will never know.',
+    '{name} Please sign my wall. Not in pen.',
+    'Your mother will want this one on her fridge. First place for',
   ],
   doodleLoser: [
     'And for last place, a sculpture. It is falling.',
@@ -577,6 +899,10 @@ export const LINES = {
     'The museum has a gift for the last one. Look up.',
     'And the worst score gets a large instrument.',
     'Somebody has to be last. The piano has already chosen.',
+    'The last place was not appreciated in its lifetime. Or in the next few seconds.',
+    'Every gallery needs an empty wall. And a piano, falling past it.',
+    'Last place. The critics are throwing things. Large things.',
+    'Somebody suffered for their art, and is about to suffer more.',
   ],
 
   agentsIntro: [
@@ -588,6 +914,15 @@ export const LINES = {
       'People forget about the trap.',
     'Secret Agents. The chief gives a clue. One word, one number. The team has to understand it. That is where it ' +
       'usually goes wrong. Find all your words, leave the others alone, and never touch the trap.',
+    'Welcome to Secret Agents. There are words on the table, and some of them belong to your team. Only the ' +
+      'chiefs know which. A chief gives one word and one number, and the team points at what it could mean. Find ' +
+      'all of yours first. One word is a trap, and it ends everything. So relax.',
+    'This is Secret Agents, a game for people who whisper badly. The two chiefs know the secret map. Each ' +
+      'turn, a chief says one word and a number, and the team finds the words that fit. Take the wrong one, and ' +
+      'your turn ends. Take the trap, and your career ends.',
+    'Secret Agents. Two teams, and far too many words. Your chief may give you one word and one number, and ' +
+      'nothing else. No pointing, no coughing. Find your words before the others find theirs. And there is a ' +
+      'trap. There is always a trap.',
   ],
   agentsCoopIntro: [
     'This is Secret Agents. You are only a few, so you all work together. One of you is the chief, and gives a ' +
@@ -598,6 +933,15 @@ export const LINES = {
     'Secret Agents. Today you play together, against the board. The chief gives a clue with a number, and the ' +
       'others point at words. Find all seven with four clues. If you hit the trap, it is over. I will not ' +
       'visit you in prison.',
+    'Secret Agents. The agency is short of money, so it is only you. One of you sees the map, and gives a word ' +
+      'and a number. The rest find the words on the board. You need all seven, and you only get four clues. One ' +
+      'word is a trap. Please leave it alone.',
+    'This is Secret Agents, for a small and rather cheap team. The chief knows the seven words, and may help ' +
+      'with one word at a time. You get four clues, so make them count. If you touch the trap, I will say that I ' +
+      'have never met you.',
+    'Welcome, agents. All of you. That was quick. The chief gives a one word clue, with a number. The others ' +
+      'work out which words it means. Seven words, four clues, and one trap in the middle of it all. Nobody will ' +
+      'be angry. That is not true.',
   ],
   agentsTeams: [
     'Choose your team on your phone. Choose wisely. Or by smell.',
@@ -606,6 +950,10 @@ export const LINES = {
     'Arrange yourselves. The chief gives the clues, and gets the blame.',
     'Teams, please. Sit with people that you still like.',
     'Decide who plays with whom. I will be over here. I am always over here.',
+    'Two teams. Try to keep the sizes fair, and the arguments short.',
+    'Pick a side. You can always betray it later. Not really. The game does not do that.',
+    'Teams, please. The chief should be somebody who can keep a straight face.',
+    'Choose who you want to blame for the rest of the evening.',
   ],
   agentsClue: [
     'We need a clue from',
@@ -618,6 +966,16 @@ export const LINES = {
     'The next clue comes from',
     'All eyes on the chief. That would be',
     'Look at your map, and find a clue. Good luck,',
+    '{name} We need one word from you. A good one, if you have it.',
+    '{name} The map is yours. So is the blame.',
+    '{name} One word, one number. No eyebrows.',
+    '{name} Your team is looking at you with hope. Let us change that.',
+    '{name} Tell them something useful. In one word.',
+    'The agency needs a message from',
+    'Somebody knows the secret, and may hardly say a thing. It is',
+    'Pencils down, ears up. The next word comes from',
+    'We are all waiting for wisdom from',
+    'A short message from headquarters. That means you,',
   ],
   agentsGuess: [
     'That is the clue. Point at a word, and agree on it.',
@@ -630,6 +988,16 @@ export const LINES = {
     'A clue has arrived. Please discuss it loudly, and then be wrong.',
     'I know what it means. Of course I do. Over to you.',
     'You have the clue. Use your phones, and use your heads as well.',
+    'One word of help. That is all you get. That is more than I ever got.',
+    'The chief has spoken. Now you may misunderstand it.',
+    'Think like your chief. I know. I would not want to either.',
+    'Point at a word. Argue. Point at another one. That is the job.',
+    'Your clue is up there. Your words are down there. Connect the two.',
+    'Agents, to work. Try to agree before the summer.',
+    'That was the clue. The chief is now a piece of furniture.',
+    'Guess carefully. One of these words bites.',
+    'You have a clue and several opinions. Good luck with that.',
+    'Find the words. The chief already regrets the clue.',
   ],
   agentsRight: [
     'Correct. Keep going, if you dare.',
@@ -642,6 +1010,16 @@ export const LINES = {
     'Well found, agent. That is all the praise I have.',
     'One less to find. Carry on.',
     'Right again. I did not see that coming.',
+    'Yes. The chief just smiled. That is allowed, I think.',
+    'Correct. Somebody read the spy manual.',
+    'That is one of yours. Quick, look clever.',
+    'Good. You do listen sometimes.',
+    'Right. I will tell the agency. They will not write back.',
+    'Exactly the one. Even the lamp was impressed.',
+    'Yes. It feels strange, being right. I hear.',
+    'A hit. Now, do not spoil it.',
+    'That was correct. I have run out of insults for a moment.',
+    'Good work. Very quiet, very secret, very loud actually.',
   ],
   agentsNobody: [
     'That word belongs to nobody. A bit like me.',
@@ -654,6 +1032,16 @@ export const LINES = {
     'Wrong. The turn is over, and so is my hope.',
     'An ordinary word. Very well hidden, in plain sight.',
     'Oh dear. That was nobody\'s word.',
+    'That word was a tourist. It is only visiting.',
+    'Nobody ordered that word.',
+    'No. The chief just put their head in their hands.',
+    'Not a secret at all. That is a normal word with a normal life.',
+    'You were so sure. It was almost beautiful.',
+    'A neutral word. It would like to be left out of this.',
+    'Wrong. The clue meant something else. Something better.',
+    'That one is only here to fill the table.',
+    'Nothing there. The turn ends, and nobody makes eye contact.',
+    'No. I admire how quickly you agreed on that, though.',
   ],
   agentsRival: [
     'That one belongs to the other team. They say thank you.',
@@ -664,6 +1052,10 @@ export const LINES = {
     'The other team did nothing and got a point. I admire that.',
     'Not yours. It was theirs, and now they are happier than you.',
     'You are helping the wrong side. Classic spy mistake.',
+    'The other team would like to send you a fruit basket.',
+    'That was one of theirs. Spies usually try to avoid that.',
+    'You did their work for them. Shall I put them on your payslip?',
+    'Their word, your finger. A sad story.',
   ],
   agentsLate: [
     'Time is up. The turn is over. The world moves on.',
@@ -672,6 +1064,12 @@ export const LINES = {
     'The clock wins this turn. It usually does.',
     'Too late. The secret is still a secret.',
     'That took too long. I have aged. I did not think I could.',
+    'The time is gone. You were still discussing. Beautifully, but still.',
+    'Too late. The message has destroyed itself, out of boredom.',
+    'Your turn has run away. Unlike you, it was fast.',
+    'No more time. The enemy has finished their tea.',
+    'The clock says no. I agree with the clock.',
+    'That turn ended while you were talking. Nobody noticed but me.',
   ],
   agentsTrap: [
     'That was the trap. I said, do not touch the trap.',
@@ -682,6 +1080,10 @@ export const LINES = {
     'Oh. The trap. The chief needs a glass of water.',
     'Of all the words on the board. The trap. Beautiful.',
     'That is the end. You walked straight into it, and quite proudly.',
+    'The trap. It was very happy to see you.',
+    'And there it is. The one word in the world that you should not touch.',
+    'You touched the trap. I will turn off the lights on my way out.',
+    'That was the trap. It has been sitting there all this time, hoping.',
   ],
   agentsMissionWon: [
     'Mission complete. I will tell the government. They will not care.',
@@ -690,6 +1092,10 @@ export const LINES = {
     'A successful mission. I had already written the sad speech.',
     'Mission complete. Please pretend that it was easy.',
     'Well done. The world is safe until the next round.',
+    'You found them all. The agency has sent a sticker. One sticker. Share it.',
+    'Mission complete. Nobody saw you. I saw you. It was adequate.',
+    'All seven. I will destroy the evidence, and my low expectations.',
+    'You won. Somewhere, a villain is writing an angry letter.',
   ],
   agentsMissionLost: [
     'No clues left. The mission has failed. Gently, but completely.',
@@ -698,6 +1104,10 @@ export const LINES = {
     'Out of clues. The secret words won. They did not even move.',
     'It is over. Close, perhaps. Close does not count.',
     'The mission has failed. Give back the sunglasses.',
+    'No more clues, and still words left. The villain is having cake.',
+    'Mission failed. You were very secret about it. That is something.',
+    'The clues are gone. So are your badges.',
+    'You ran out of clues. It happens to real spies. The bad ones.',
   ],
   agentsWinner: [
     'The better spies today are',
@@ -706,6 +1116,10 @@ export const LINES = {
     'The secret service has chosen. It is',
     'Victory, medals and warm juice for',
     'It is no longer a secret. The winners are',
+    '{name} The best spies in this living room. Out of two teams.',
+    '{name} You win. The other team was only pretending to be bad. They say.',
+    'Medals go to the sneakiest people here. That is',
+    'The quietest, cleverest, luckiest team is',
   ],
   agentsAllWon: [
     'Every mission completed. You are too good. It is suspicious.',
@@ -714,6 +1128,10 @@ export const LINES = {
     'You won everything. I had nothing prepared for this.',
     'Perfect. You read each other\'s minds. Please never read mine.',
     'All of them. Every single one. I need to sit down.',
+    'Every mission. All of them. Are you sure that you are not robots?',
+    'Nothing went wrong. I have checked the whole list. It feels unnatural.',
+    'All missions complete. The villains have asked for easier opponents.',
+    'You are perfect agents. I will need new jokes.',
   ],
   agentsSomeWon: [
     'Some missions worked. Some did not. That is what I will put in the report.',
@@ -722,6 +1140,10 @@ export const LINES = {
     'You saved some of the world. We can use that part.',
     'Not bad for beginners. Not great for spies.',
     'You won some, and you lost some. Mostly you talked a lot.',
+    'Some good, some bad. The agency calls that a normal week.',
+    'You kept some secrets, and tripped over the others.',
+    'A few victories. Enough to brag, if you leave out the details.',
+    'The report says, could be worse. It is my favourite report.',
   ],
   agentsNoneWon: [
     'No missions completed. The agency says it has never heard of you.',
@@ -730,6 +1152,10 @@ export const LINES = {
     'Zero missions. Your disguise as bad spies was perfect.',
     'You are fired. All of you. Leave the hats.',
     'That was a disaster. A calm, friendly disaster.',
+    'No missions. The villains have sent you a thank you card.',
+    'You failed every time. That is very consistent.',
+    'Nothing worked. Please leave through the window, like real spies.',
+    'The agency is closing. I am sure that it is not because of you.',
   ],
 
   monsterIntro: [
@@ -742,6 +1168,15 @@ export const LINES = {
     'Monster Trivia. I ask, you answer. Those who are wrong must play a game against the monster. Those who lose ' +
       'are eaten. It does not hurt. Well, I have never asked. At the end you all run for the door. Good luck. ' +
       'The monster wishes you the same.',
+    'Welcome to my friend\'s castle. My friend is a monster. Answer the questions and you earn coins. Get one ' +
+      'wrong, and you play a small game with him downstairs. He plays to eat. Ghosts stay in the game, and in ' +
+      'the last race, everybody can still win.',
+    'Monster Trivia. It is a quiz with teeth. If you know the answer, you get rich. If you do not, you visit ' +
+      'the dungeon and try to stay whole. The eaten ones go on as ghosts, so there is no going home early. In ' +
+      'the end, you run, and the first one out wins.',
+    'This is Monster Trivia. The monster is hungry, and you are not very clever. That is how I see it, at ' +
+      'least. Right answers bring coins, wrong answers bring the dungeon. Survive down there, or float around as ' +
+      'a ghost. The last part is a race to the door.',
   ],
   monsterHard: [
     'The questions get harder now, and the coins are doubled.',
@@ -750,6 +1185,10 @@ export const LINES = {
     'That was the easy part. I am so sorry.',
     'Now the hard ones. The monster is putting on its napkin.',
     'Double coins and harder questions. Goodbye to some of you.',
+    'Now the difficult questions. The coins are doubled, and so is the smell from below.',
+    'The warm-up is over. The monster has pulled up a chair.',
+    'It gets harder from here. For you. I have the answers.',
+    'Difficult questions, double coins. It is almost an honest offer.',
   ],
   monsterAllRight: [
     'All correct. The monster goes hungry. It is looking at me now.',
@@ -758,6 +1197,12 @@ export const LINES = {
     'Everybody is safe. I did not prepare anything for this.',
     'No mistakes. The monster is eating a sandwich. It is not happy.',
     'All right answers. Somebody is cheating, or I am too kind.',
+    'You were all right. The monster has gone back to its crossword.',
+    'Not one mistake. The dungeon is having a quiet evening.',
+    'Everybody knew. The monster is eating its own hat.',
+    'All correct. I had already opened the trapdoor. Awkward.',
+    'Nobody goes downstairs. The monster has set the table for nothing.',
+    'Perfect answers. I will have to hide the monster\'s disappointment. It is big.',
   ],
   monsterNoneRight: [
     'All wrong. Everybody to the dungeon. There is room.',
@@ -766,6 +1211,12 @@ export const LINES = {
     'Everybody was wrong. The monster cannot believe its luck.',
     'No right answers at all. I will turn on the light in the dungeon.',
     'All of you. Wrong. The monster needs a bigger plate.',
+    'Nobody was right. The monster has asked for a longer table.',
+    'You all go down. Please hold the handrail. It is a little sticky.',
+    'Zero right answers. It is a feast.',
+    'All wrong. The monster is crying with happiness.',
+    'The whole group is going to the dungeon. Try to stay together, for easy serving.',
+    'Not one of you. The monster says that I am its best friend now.',
   ],
   monsterSomeRight: [
     'Some of you were right. The others may follow the smell.',
@@ -778,6 +1229,8 @@ export const LINES = {
     'A few mistakes. The monster has set the table for exactly that many.',
     'If you were wrong, say goodbye to your friends. Quickly, please.',
     'Well. Somebody has to feed it.',
+    'Some of you knew it. The rest may bring a fork.',
+    'The trapdoor is open for whoever got that wrong. It is not a long fall.',
   ],
   monsterMemory: [
     'Watch the colours, and repeat them on your phone. One mistake, and you are lunch.',
@@ -786,6 +1239,10 @@ export const LINES = {
     'The colours will light up. Copy them exactly. It is not hard. It is a little hard.',
     'Total Recall. Watch first, tap later. Panic in between.',
     'Look at the lights and remember them. Do not blink. Do not breathe. Fine, breathe.',
+    'The colours come in an order. So does dinner. Remember the first one.',
+    'Watch the lights. Then do the same with your finger. A parrot could do it. The monster ate the parrot.',
+    'Look, remember, repeat. Three things. I believe in you for two of them.',
+    'A row of colours. Learn it by heart, or lose the heart.',
   ],
   monsterDoors: [
     'Four doors. Two of them have a monster behind them. Pick one.',
@@ -794,6 +1251,10 @@ export const LINES = {
     'Bad Doors. Your friends may choose where the monster hides. Remember who they are.',
     'Pick a door, and hope. There is no skill in this. You should feel at home.',
     'Four doors, two monsters, no refunds.',
+    'Four doors. The monster is behind two of them, holding its breath.',
+    'Choose one door. I know what is behind it. My face does not move, so do not look at me.',
+    'A door is only a door. Until it chews. Pick one.',
+    'Pick a number from one to four. Two of them are fatal. It is like school.',
   ],
   monsterMash: [
     'The monster is at the door. Tap as fast as you can to shut it.',
@@ -802,6 +1263,10 @@ export const LINES = {
     'Tap your phone as if your life depends on it. It does.',
     'The door is open, and the monster is polite, but not that polite. Tap.',
     'Shut the door by tapping. Elegance is not required.',
+    'Push the door shut. With taps. I did not design it.',
+    'The monster has one foot in the door. Tap until it takes it back.',
+    'Tap quickly. Then more quickly. Then ask yourself how it came to this.',
+    'Shut that door. There is a draught, and also a monster.',
   ],
   monsterMoustache: [
     'The monster wants a moustache. Draw one. The worst artist gets eaten.',
@@ -810,6 +1275,10 @@ export const LINES = {
     'Give the monster a lovely moustache. The ugliest one is the last mistake you make.',
     'Time for art. Draw a fine moustache, or become the paint.',
     'The monster looks at itself and sighs. Help it. Draw a moustache.',
+    'The monster feels plain today. Please draw it a moustache.',
+    'A good moustache can save your life. This has never been more true.',
+    'Draw the monster a moustache. Think of a king. Do not think of a caterpillar.',
+    'It wants to look important. Give it some hair under the nose. Carefully.',
   ],
   monsterJudge: [
     'Now choose the best moustache. The monster is holding a mirror.',
@@ -818,6 +1287,10 @@ export const LINES = {
     'Look at these faces. Pick the most handsome. If you can.',
     'Choose a moustache. You are deciding over life and hair.',
     'Judge the moustaches. I have none, so I will stay out of it.',
+    'Choose the best moustache. The monster has already practised a pose.',
+    'Vote. Think of beauty. Think of teeth.',
+    'Which one would you wear to a wedding? Vote for that.',
+    'The moustaches are ready. One of them is going to be somebody\'s last work.',
   ],
   monsterClock: [
     'Stop the clock after exactly seven seconds. After three, I hide it. That is the fun part.',
@@ -826,6 +1299,10 @@ export const LINES = {
     'Press the button after seven seconds. The clock will disappear. Of course it will.',
     'The monster eats in seven seconds. Stop the clock just in time.',
     'Count to seven. I can do it in a millionth of a second, but take your time.',
+    'The monster cooks an egg for exactly seven seconds. Do not ask why. Stop the clock.',
+    'Feel the seconds. There are seven of them. Then press.',
+    'Stop the clock at seven. I will cover it, because I am unkind.',
+    'Your inner clock is all you have. I am sorry about that. Seven seconds.',
   ],
   monsterSneak: [
     'The monster is asleep. Hold the button to sneak past. Let go when it wakes up.',
@@ -834,6 +1311,10 @@ export const LINES = {
     'It is sleeping. How sweet. Sneak past, and stop when it looks.',
     'Walk quietly. Freeze when the eyes open. Try to look like a lamp.',
     'Sneak past the monster. It sleeps badly. I think it is the diet.',
+    'Shhh. It is snoring. Hold to walk, and let go when an eye opens.',
+    'Go past it quietly. If it looks, be a chair.',
+    'Hold the button to creep forward. Let go, or be breakfast.',
+    'The monster sleeps with one ear open. And sometimes both eyes.',
   ],
   monsterEaten: [
     'And that was that. Somebody has been eaten.',
@@ -846,6 +1327,8 @@ export const LINES = {
     'Crunch. I will never get used to that sound.',
     'Lunch is over. You will be missed, for a few seconds.',
     'Eaten. It happens to the best. It also happens to you.',
+    'That was one gulp. Very efficient. No chewing at all.',
+    'Somebody has become a snack. The monster gives it four stars.',
   ],
   monsterSurvived: [
     'Everybody survived. The monster is chewing on a chair.',
@@ -854,6 +1337,12 @@ export const LINES = {
     'Alive. All of you. The monster will write a bad review.',
     'You escaped, for now. The dungeon will be here next time.',
     'No snacks for the monster. It is looking at my cables.',
+    'No victims. The monster is looking at the menu again.',
+    'You all got away. The monster kicked a bucket. A real one.',
+    'Safe, every one of you. I had already ordered flowers.',
+    'Nobody was swallowed. Come back upstairs, and bring your bones.',
+    'The monster stays hungry. It says that it is fine. It is not fine.',
+    'Everybody lives. I will need to change my notes.',
   ],
   monsterRevived: [
     'Somebody is back from the dead. Awkward. We had already shared the snacks.',
@@ -862,6 +1351,12 @@ export const LINES = {
     'Welcome back to the living. The bills are still here.',
     'You are not a ghost any more. Please stop saying boo.',
     'Back to life. You look better. A little.',
+    'Somebody has a body again. Please be careful with it this time.',
+    'Back among the living. It is louder than you remember.',
+    'The ghost is a person again. I had finished the paperwork.',
+    'Alive once more. The monster remembers how you tasted.',
+    'Somebody took off the sheet. Welcome back.',
+    'Dead for a while, and now not. Doctors hate it.',
   ],
   monsterStillGhost: [
     'You are still a ghost. You cannot be eaten twice. I asked.',
@@ -870,6 +1365,12 @@ export const LINES = {
     'Still a ghost. It is a steady job, at least.',
     'The monster tried, but ghosts have no taste. Look at that sheet.',
     'You failed, and nothing happened. That is the good thing about being dead.',
+    'A ghost loses again. There is nothing left to lose. How free that must feel.',
+    'Still dead. But with experience.',
+    'The monster closed its mouth, and got a cold tooth. Still a ghost.',
+    'No change. You were see-through before, and you are see-through now.',
+    'Not alive yet. Do try again. You have eternity.',
+    'The ghost stays a ghost. The sheet suits you.',
   ],
   monsterChase: [
     'The castle door is open. Run. Solve the puzzles on your phone to move. The monster is right behind you. The ' +
@@ -882,6 +1383,14 @@ export const LINES = {
       'run too. You have nothing to lose.',
     'The exit is over there. So is freedom. Answer quickly to run. If the monster catches you, continue as a ghost.',
     'One last thing. The monster is loose. Solve puzzles, get to the door, and win. Pushing is allowed.',
+    'The door is open, and dinner is running away. That is you. Solve the puzzles to move, and do not trip. ' +
+      'The first one outside wins, with or without a body.',
+    'Everybody out. Every puzzle you solve is a step towards the door. The monster is slow, but it is very ' +
+      'motivated. Whoever leaves first wins the game.',
+    'It is time to run. Your coins gave you a head start, and your brain has to do the rest. Right answers ' +
+      'move you. Wrong answers let the monster say hello.',
+    'The last part. Between you and the garden there are some puzzles, and behind you there is a mouth. Go. ' +
+      'The first one out of the castle wins.',
   ],
   monsterWinner: [
     'Out of the castle, and still in one piece. The winner is',
@@ -891,6 +1400,9 @@ export const LINES = {
     'Escaped. The monster will miss',
     'Free at last. The winner is',
     'The fastest legs in the castle belong to',
+    '{name} You are out, and in one piece. Do not go back for your coat.',
+    '{name} Free, alive, and slightly chewed. Congratulations.',
+    'The garden is lovely tonight. Already standing in it is',
   ],
   monsterGhostWinner: [
     'Dead, but first. The winner is',
@@ -899,7 +1411,20 @@ export const LINES = {
     'Eaten, and still faster than all of you. The winner is',
     'The first one out has no legs. I am not explaining that. It is',
     'Being dead did not stop',
+    '{name} You won, and you are dead. It is a mixed evening.',
+    '{name} First out of the castle. Straight through the wall, I believe.',
+    'The winner needs no trophy. It would fall through. Well done to',
+    'The door was closed. That did not matter to',
   ],
+
+  ...dialLines,
+  ...roomsLines,
+  ...countLines,
+  ...diceLines,
+  ...cluesLines,
+  ...tasksLines,
+  ...defuseLines,
+  ...sheepLines,
 } as const satisfies Record<string, readonly string[]>;
 
 export type LineKey = keyof typeof LINES;
@@ -907,5 +1432,6 @@ export type LineKey = keyof typeof LINES;
 /** The first ones of these come recorded with the game, so a new installation can speak from the first minute. */
 export const BUNDLED: LineKey[] = [
   'hello', 'welcome', 'backToLobby', 'bluffIntro', 'shipIntro', 'brainIntro', 'doodleIntro',
-  'agentsIntro', 'agentsCoopIntro', 'monsterIntro',
+  'agentsIntro', 'agentsCoopIntro', 'monsterIntro', 'dialIntro', 'roomsIntro', 'countIntro', 'diceIntro',
+  'cluesIntro', 'tasksIntro', 'defuseIntro', 'sheepIntro',
 ];

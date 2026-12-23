@@ -1,0 +1,49 @@
+.rooms-house { color: var(--sun); font-weight: 800; }
+.rooms-coins { display: inline-flex; align-items: center; font-family: Chango, sans-serif; line-height: 1; }
+.rooms-coins i { width: 1.1em; height: 1.1em; margin-right: .2em; }
+.rooms-coins svg { display: block; width: 100%; height: 100%; }
+
+.rooms-trail { position: absolute; left: 96px; top: 136px; width: 1060px; height: 320px; display: grid; grid-template-columns: repeat(10, 98px); grid-template-rows: repeat(2, 154px); grid-gap: 12px 8px; }
+.rooms-tile { position: relative; padding: 18px 8px 0; background: #1d1a2f; border: 7px solid #7a4720; border-bottom-width: 12px; border-radius: 40px 40px 6px 6px; }
+.rooms-tile.monster-tile { background: #6d1f33; }
+.rooms-tile-art svg { display: block; width: 100%; height: auto; }
+.rooms-tile:not(.monster-tile) .rooms-tile-art { opacity: .45; }
+.rooms-left { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; font-size: 26px; color: var(--sun); }
+
+.rooms-current { position: absolute; left: 1210px; top: 52px; width: 420px; height: 440px; }
+.rooms-door { position: relative; width: 100%; height: 100%; border: 16px solid #7a4720; border-bottom-width: 22px; border-radius: 170px 170px 10px 10px; background: #1d1a2f; box-shadow: 10px 14px 0 rgba(0, 0, 0, .25); overflow: hidden; }
+.rooms-door.again { background: #a3203a; animation: rooms-shake .4s linear .9s 3; }
+.rooms-inside { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding-top: 50px; text-align: center; }
+.rooms-find { width: 262px; margin: 0 auto; animation: rooms-peek .5s cubic-bezier(.3, 1.6, .5, 1) .85s both; }
+.rooms-find svg { display: block; width: 100%; height: auto; overflow: visible; }
+.again .rooms-find { animation: rooms-jump .5s cubic-bezier(.3, 1.6, .5, 1) .85s both; }
+.rooms-label { margin-top: 18px; font-size: 38px; }
+.rooms-label .rooms-coins { font-size: 64px; color: var(--sun); }
+.rooms-panel { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(90deg, #a0622d 0, #a0622d 24%, #8a5225 24%, #8a5225 50%, #a0622d 50%, #a0622d 76%, #8a5225 76%); transform-origin: 0 50%; animation: rooms-open .7s cubic-bezier(.6, 0, .8, 1) .25s both; }
+.rooms-panel b { position: absolute; right: 34px; top: 54%; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); }
+@keyframes rooms-open { to { transform: scaleX(.04); } }
+@keyframes rooms-peek { from { transform: translateY(80px) scale(.3); } }
+@keyframes rooms-jump { from { transform: scale(.2); } to { transform: scale(1.1); } }
+@keyframes rooms-shake { 25% { transform: translateX(-14px) rotate(-1deg); } 75% { transform: translateX(14px) rotate(1deg); } }
+
+.rooms-floor { position: absolute; left: 96px; top: 478px; display: flex; align-items: center; font-size: 34px; }
+.rooms-floor .rooms-coins { margin-left: 14px; font-size: 44px; color: var(--sun); }
+.rooms-floor b { margin-left: 46px; font-size: 42px; }
+
+.rooms-crew { position: absolute; left: 80px; right: 80px; top: 548px; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 250px)); justify-content: center; justify-items: center; }
+.rooms-member { position: relative; width: 170px; text-align: center; transition: opacity .4s; }
+.rooms-member .avatar { width: 120px; margin: 0 auto 6px; transition: transform .6s; }
+.rooms-member .nick { font-size: 25px; min-height: 2.1em; }
+.rooms-member.home { opacity: .5; }
+.rooms-member.leaves { opacity: 1; }
+.rooms-member.leaves .avatar { transform: scale(1.12); }
+.rooms-sign { position: absolute; left: 50%; top: -14px; z-index: 1; padding: 7px 14px 2px; border-radius: 10px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 25px; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; }
+.rooms-sign:empty { display: none; }
+.leaves .rooms-sign { background: var(--mint); }
+.stays .rooms-sign { background: var(--sun); }
+.scared .rooms-sign { background: var(--tomato); }
+.rooms-bag { display: flex; flex-direction: column; align-items: center; margin-top: 4px; padding: 9px 4px 6px; border-radius: 12px; background: rgba(0, 0, 0, .3); font-size: 36px; color: var(--sun); }
+.rooms-bag small { margin-bottom: 2px; font-size: 21px; line-height: 1; color: var(--paper); }
+.rooms-total { margin-top: 6px; font-size: 24px; }
+[data-size=many] .rooms-member { width: 162px; }
+[data-game=rooms] .scene:not(.timed) > .timer { visibility: hidden; }

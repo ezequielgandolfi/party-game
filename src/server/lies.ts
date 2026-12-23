@@ -26,7 +26,7 @@ interface Option {
 interface RevealRules {
   truthPoints: number;
   foolPoints: number;
-  lines: Record<'truth' | 'allRight' | 'noneRight', LineKey>;
+  lines: Record<'truth' | 'allRight' | 'someRight' | 'noneRight' | 'lie' | 'liar' | 'robotLie', LineKey>;
   award(player: Player, points: number): void;
   /** Extra points for someone who can't vote, once per player who found the truth. */
   bonus?: { player: Player; points: number };
@@ -144,11 +144,11 @@ export class LieRound {
     if (option.truth) {
       this.ctx.sfx('truth');
       if (pickers.length === 0) return this.ctx.say(rules.lines.noneRight);
-      return pickers.length === this.voters.length ? this.ctx.say(rules.lines.allRight) : 0;
+      return this.ctx.say(pickers.length === this.voters.length ? rules.lines.allRight : rules.lines.someRight);
     }
     this.ctx.sfx('stamp');
-    if (!option.author) return this.ctx.say('bluffRobotLie');
-    return Math.random() < 0.5 ? this.ctx.say('bluffLiar', nameOf(option.author)) : this.ctx.say('bluffLie');
+    if (!option.author) return this.ctx.say(rules.lines.robotLie);
+    return Math.random() < 0.5 ? this.ctx.say(rules.lines.liar, nameOf(option.author)) : this.ctx.say(rules.lines.lie);
   }
 
   tv() {

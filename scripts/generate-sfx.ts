@@ -118,6 +118,22 @@ const effects: Record<Sfx, () => Track> = {
   },
   ghost: () => new Track(1.7).add({ len: 0.85, from: 330, to: 690, attack: 0.2, decay: 0.6, vibrato: 0.03, vol: 0.5 })
     .add({ at: 0.75, len: 0.9, from: 690, to: 250, attack: 0.05, decay: 1.6, vibrato: 0.03, vol: 0.5 }),
+  coin: () => new Track(0.6).add({ len: 0.09, from: hz(83), wave: 'square', dull: 0.4, decay: 3, vol: 0.4 }).add({ at: 0.08, len: 0.5, from: hz(88), wave: 'square', dull: 0.4, decay: 6, vol: 0.4 }),
+  door: () => {
+    const t = new Track(1.5);
+    for (let at = 0; at < 0.95; at += 0.045) t.add({ at, len: 0.05, from: 260 + at * 190 + (Math.round(at / 0.045) % 3) * 35, wave: 'saw', dull: 0.6, decay: 5, vol: 0.5 });
+    return t.add({ at: 1.05, len: 0.4, from: 110, to: 40, decay: 5, vol: 1 }).add({ at: 1.05, len: 0.15, wave: 'noise', dull: 0.7, decay: 6, vol: 1 });
+  },
+  card: () => new Track(0.25).add({ len: 0.12, wave: 'noise', attack: 0.03, dull: 0.35, decay: 4, vol: 0.6 }).add({ at: 0.11, len: 0.1, from: 320, to: 120, wave: 'tri', decay: 7, vol: 0.8 }),
+  rattle: () => {
+    const t = new Track(1.2);
+    for (let i = 0; i < 16; i++) t.add({ at: i * 0.055 + (i % 3) * 0.012, len: 0.06, from: 900 + (i % 5) * 240, to: 500, wave: 'tri', decay: 7, vol: 0.4 }).add({ at: i * 0.055, len: 0.03, wave: 'noise', dull: 0.4, decay: 7, vol: 0.5 });
+    return t.add({ at: 0.98, len: 0.18, from: 190, to: 70, decay: 6, vol: 1 });
+  },
+  shutter: () => new Track(0.35).add({ len: 0.05, wave: 'noise', dull: 0.2, decay: 7, vol: 0.9 }).add({ at: 0.13, len: 0.09, wave: 'noise', dull: 0.45, decay: 6, vol: 0.9 }).add({ at: 0.13, len: 0.08, from: 420, to: 180, wave: 'square', dull: 0.5, decay: 6, vol: 0.4 }),
+  beep: () => new Track(0.18).add({ len: 0.15, from: 1050, wave: 'square', dull: 0.45, decay: 1.5, vol: 0.4 }),
+  baa: () => new Track(0.95).add({ len: 0.85, from: 440, to: 330, wave: 'saw', dull: 0.72, attack: 0.05, decay: 1, vibrato: 0.09, vol: 1.2 }).add({ len: 0.85, from: 880, to: 640, wave: 'square', dull: 0.8, attack: 0.06, decay: 1.4, vibrato: 0.09, vol: 0.6 }),
+  ding: () => new Track(1.1).add({ len: 1, from: hz(91), decay: 5, vol: 0.5 }).add({ len: 0.8, from: hz(103), decay: 7, vol: 0.2 }),
 };
 
 interface Tune {
@@ -172,6 +188,22 @@ const tunes: Record<Exclude<Music, 'none'>, Tune> = {
     chords: [[62, 65, 69], [62, 65, 69], [58, 62, 65], [57, 61, 64], [62, 65, 69], [55, 58, 62], [51, 55, 58], [57, 61, 64]],
     lead: [74, _, _, 73, 74, _, _, _, 77, _, _, 76, 77, _, _, _, 74, _, 70, _, 65, _, _, _, 69, _, 73, _, _, _, _, _,
       74, _, _, 73, 74, _, 81, _, 79, _, _, 77, 74, _, _, _, 75, _, 70, _, 67, _, _, _, 69, _, 67, _, 64, _, 61, _],
+  },
+  calm: {
+    bpm: 70, hats: false, bass: [0, -1, -1, -1, 2, -1, -1, -1],
+    chords: [[60, 64, 67], [57, 60, 64], [65, 69, 72], [55, 59, 62]],
+    lead: [_, _, 79, _, _, _, 76, _, _, _, 72, _, _, _, _, _, _, _, 77, _, _, _, 81, _, _, _, 79, _, 74, _, _, _],
+  },
+  tense: {
+    bpm: 126, hats: true, bass: [0, 0, 0, 1, 0, 0, 2, 1],
+    chords: [[57, 60, 64], [57, 60, 64], [58, 62, 65], [56, 59, 64]],
+    lead: [69, _, 69, _, 72, _, 69, _, 69, _, 69, _, 75, _, 74, _, 70, _, 70, _, 74, _, 70, _, 68, _, 71, _, 76, _, 75, _],
+  },
+  farm: {
+    bpm: 116, hats: true, bass: [0, -1, 2, -1, 0, -1, 2, -1],
+    chords: [[55, 59, 62], [60, 64, 67], [55, 59, 62], [62, 66, 69], [55, 59, 62], [60, 64, 67], [62, 66, 69], [55, 59, 62]],
+    lead: [74, _, 74, 71, 74, _, 79, _, 76, _, 76, 72, 76, _, _, _, 74, _, 74, 71, 74, _, 71, _, 69, _, 71, 72, 69, _, _, _,
+      74, _, 74, 71, 74, _, 79, _, 76, _, 79, 76, 72, _, _, _, 74, 72, 71, _, 69, _, 66, _, 67, _, 71, _, 67, _, _, _],
   },
 };
 

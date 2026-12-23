@@ -7,6 +7,9 @@ import * as audio from './audio.ts';
 /** Builds a screen inside `root` and returns the function that refreshes it. */
 export type Scene = (root: HTMLElement, state: TvState) => ((state: TvState) => void) | void;
 
+/** Set `listener` while building a scene to get what the game sends with `ctx.stream`. The next scene clears it. */
+export const stream: { listener?: (data: any) => void } = {};
+
 export const byId = (state: TvState, id: string): PublicPlayer => state.players.find((p) => p.id === id)!;
 
 export const crewMember = (p: PublicPlayer, mood?: Mood) =>

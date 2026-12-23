@@ -1,0 +1,36 @@
+.die { display: inline-block; width: 1em; height: 1em; }
+.die svg { display: block; width: 100%; height: 100%; }
+
+.dice-table { position: absolute; left: 430px; top: 245px; width: 1060px; height: 410px; border: 18px solid #5f3513; border-radius: 50%; background: #1f6b4a; box-shadow: 0 18px 0 rgba(0, 0, 0, .28); }
+.dice-center { position: absolute; left: 560px; top: 270px; width: 800px; height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.dice-say { font-weight: 800; font-size: 46px; line-height: 1.1; }
+.dice-bid { display: flex; align-items: center; margin: 10px 0; font-size: 130px; color: var(--sun); animation: pop-in .35s cubic-bezier(.3, 1.6, .5, 1) both; }
+.dice-bid .die { margin-left: .2em; }
+.dice-note { display: flex; align-items: center; margin-top: 6px; font-size: 34px; }
+.dice-note .die { margin-left: 10px; font-size: 46px; }
+.dice-liar { margin: 14px 0; padding: 16px 40px 8px; border: 10px solid; border-radius: 16px; background: var(--paper); color: var(--tomato); font-size: 104px; transform: rotate(-5deg); animation: slam .28s cubic-bezier(.6, 0, 1, 1) both; }
+.dice-count { font-size: 170px; animation: dice-bump .25s; }
+.dice-count.enough { color: var(--sun); }
+@keyframes dice-bump { 40% { transform: scale(1.2); } }
+
+.dice-seat { position: absolute; width: 270px; margin-left: -135px; text-align: center; transform: translateY(-50%); transition: opacity .4s; }
+.dice-seat .avatar { width: 112px; margin: 0 auto 4px; }
+.dice-seat.turn .avatar { width: 134px; }
+.dice-seat.turn .nick { display: inline-block; padding: 7px 16px 2px; border-radius: 10px; background: var(--sun); color: var(--ink); }
+.dice-seat.out { opacity: .6; }
+.dice-seat.out .avatar { filter: grayscale(1) brightness(1.4); }
+.dice-seat.away { opacity: .4; }
+.dice-cup { display: flex; justify-content: center; min-height: 46px; margin-top: 5px; font-size: 46px; }
+.dice-cup .die { margin: 0 2px; transition: transform .2s; }
+.dice-cup .hit { transform: translateY(-7px) scale(1.12); }
+.dice-cup .hit rect { fill: var(--sun); }
+.dice-cup .lost { opacity: .25; }
+.dice-ghost { font-size: 28px; line-height: 46px; }
+.dice-last { display: flex; align-items: center; justify-content: center; min-height: 38px; margin-top: 5px; font-weight: 800; font-size: 28px; opacity: .65; }
+.dice-last .die { margin-left: 8px; font-size: 34px; }
+.dice-last.now { opacity: 1; }
+.dice-last.loses { opacity: 1; font-size: 34px; color: var(--sun); }
+
+.dice-best { margin-top: 14px; font-size: 38px; text-align: center; }
+.dice-seer { margin-top: 6px; font-size: 25px; }
+[data-game=dice] .scene:not(.timed) > .timer { visibility: hidden; }

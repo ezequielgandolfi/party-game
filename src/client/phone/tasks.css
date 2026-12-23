@@ -1,0 +1,25 @@
+.tasks-input { display: none; }
+.tasks-body, .tasks-vote { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.tasks-preview { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(0, 0, 0, .28); font-size: calc(18px * var(--fit)); overflow: hidden; }
+.tasks-preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tasks-buttons, .tasks-side { flex: none; }
+.tasks-note { min-height: 1.2em; margin-top: calc(10px * var(--fit)); font-size: calc(18px * var(--fit)); line-height: 1.2; text-align: center; }
+.tasks-body .big, .tasks-body .quiet, .tasks-side .big { margin-top: calc(10px * var(--fit)); padding: calc(16px * var(--fit)) 10px calc(11px * var(--fit)); font-size: calc(22px * var(--fit)); }
+.tasks-body .quiet { font-size: calc(18px * var(--fit)); }
+.tasks-side h2 { margin-top: calc(12px * var(--fit)); min-height: 1.2em; line-height: 1.2; text-align: center; }
+.tasks-side .big { margin-bottom: 6px; }
+.tasks-photos { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); grid-gap: 8px; }
+.tasks-photos[data-count=few] { grid-template-columns: minmax(0, 1fr); }
+.tasks-photos[data-count=some] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tasks-photo { position: relative; min-width: 0; min-height: 0; padding: 4px; border-radius: 10px; background: rgba(0, 0, 0, .3); overflow: hidden; }
+.tasks-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tasks-photo[data-medal=gold] { background: #ffd34d; }
+.tasks-photo[data-medal=silver] { background: #cfd8e3; }
+.tasks-photo[data-medal=gold]::after, .tasks-photo[data-medal=silver]::after { content: '1st'; position: absolute; right: 6px; top: 6px; padding: 7px 9px 3px; border-radius: 14px; background: #ffd34d; color: var(--ink); font-weight: 800; font-size: 17px; line-height: 1; }
+.tasks-photo[data-medal=silver]::after { content: '2nd'; background: #cfd8e3; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .tasks-body, .tasks-vote { flex-direction: row; }
+  .tasks-buttons, .tasks-side { width: 40%; margin-left: 14px; display: flex; flex-direction: column; justify-content: center; }
+  .tasks-photos[data-count=few] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,36 @@
+.die { display: inline-block; width: 1em; height: 1em; }
+.die svg { display: block; width: 100%; height: 100%; }
+.dice-idle .time-bar { visibility: hidden; }
+.dice-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.dice-side { flex: none; }
+.dice-own { display: flex; justify-content: center; font-size: calc(58px * var(--fit)); font-size: calc(min(58px, 15vw) * var(--fit)); }
+.dice-own .die { margin: 0 3px; }
+.dice-said { display: flex; align-items: center; justify-content: center; margin-top: calc(10px * var(--fit)); font-weight: 800; font-size: calc(21px * var(--fit)); text-align: center; }
+.dice-said .die { flex: none; margin-left: 8px; font-size: calc(32px * var(--fit)); }
+.dice-main { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.dice-main .lead { margin: auto 0; font-size: calc(26px * var(--fit)); }
+.dice-composer { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.dice-hint { margin-top: calc(10px * var(--fit)); padding: calc(9px * var(--fit)) 10px calc(6px * var(--fit)); border-radius: 10px; background: var(--mint); color: var(--ink); font-weight: 800; font-size: calc(16px * var(--fit)); line-height: 1.2; text-align: center; }
+.dice-hint .die { margin: 0 5px; font-size: 1.3em; vertical-align: -.25em; }
+.dice-stepper { display: flex; align-items: center; margin-top: calc(12px * var(--fit)); }
+.dice-stepper b { flex: 1.6; display: flex; align-items: center; justify-content: center; font-size: calc(38px * var(--fit)); }
+.dice-stepper .die { margin-left: 8px; font-size: calc(48px * var(--fit)); }
+.dice-stepper .quiet { flex: 1; width: auto; margin: 0; padding: calc(13px * var(--fit)) 0 calc(9px * var(--fit)); font-weight: 800; font-size: calc(30px * var(--fit)); line-height: 1; }
+.dice-stepper .quiet:disabled { opacity: .3; }
+.dice-faces { display: flex; margin-top: calc(12px * var(--fit)); }
+.dice-faces button { flex: 1; min-width: 0; margin: 0 2px; padding: calc(7px * var(--fit)) 0; border-radius: 12px; background: rgba(0, 0, 0, .25); font-size: calc(42px * var(--fit)); line-height: 0; }
+.dice-faces button.on { background: var(--sun); }
+.dice-faces button:disabled { opacity: .3; }
+.dice-buttons { display: flex; margin: calc(14px * var(--fit)) 0 8px; }
+.dice-buttons button { flex: 1; margin: 0 2px; padding: calc(17px * var(--fit)) 6px calc(12px * var(--fit)); border-radius: 12px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: calc(24px * var(--fit)); box-shadow: 0 6px 0 rgba(0, 0, 0, .28); }
+.dice-buttons .dice-call { background: var(--paper); }
+.dice-buttons button:disabled { opacity: .4; }
+.dice-judge { margin: auto 0; }
+.dice-judge h2 { text-align: center; }
+.dice-judge .choice { min-height: calc(64px * var(--fit)); margin-bottom: 10px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .dice-body { flex-direction: row; }
+  .dice-side { width: 38%; margin-right: 16px; align-self: center; }
+  .dice-own { flex-wrap: wrap; font-size: 52px; }
+  .dice-own .die { margin: 3px; }
+}

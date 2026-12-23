@@ -1,3 +1,4 @@
+import './tv.css';
 import type { FromClient, ToTv, TvState } from '../../shared/protocol.ts';
 import { h, sceneName } from '../lib/dom.ts';
 import { Socket } from '../lib/socket.ts';
@@ -9,12 +10,19 @@ import { bluffScenes } from './bluff.ts';
 import { brainScenes } from './brain.ts';
 import { devBar, devMode } from './dev.ts';
 import { doodleScenes } from './doodle.ts';
+import { dialScenes } from './dial.ts';
+import { roomsScenes } from './rooms.ts';
+import { countScenes } from './count.ts';
+import { diceScenes } from './dice.ts';
+import { cluesScenes } from './clues.ts';
+import { tasksScenes } from './tasks.ts';
+import { defuseScenes } from './defuse.ts';
+import { sheepScenes } from './sheep.ts';
 import { lobby } from './lobby.ts';
 import { monsterScenes } from './monster.ts';
-import { logo, type Scene } from './scenes.ts';
+import { logo, stream, type Scene } from './scenes.ts';
 import { shipClear, shipFly, shipIntro, shipLost, shipWon } from './ship.ts';
 import { updatePanel } from './update.ts';
-import './tv.css';
 
 const SCENES: Record<string, Scene> = {
   'lobby:lobby': lobby,
@@ -23,6 +31,14 @@ const SCENES: Record<string, Scene> = {
   ...doodleScenes,
   ...agentsScenes,
   ...monsterScenes,
+  ...dialScenes,
+  ...roomsScenes,
+  ...countScenes,
+  ...diceScenes,
+  ...cluesScenes,
+  ...tasksScenes,
+  ...defuseScenes,
+  ...sheepScenes,
   'ship:intro': shipIntro,
   'ship:fly': shipFly,
   'ship:clear': shipClear,
@@ -72,6 +88,7 @@ function render(state: TvState) {
   roomTag.textContent = state.game === 'lobby' ? '' : `Room ${state.room}`;
   if (state.view.scene !== current) {
     current = state.view.scene;
+    stream.listener = undefined;
     for (const old of [...scenes.children] as HTMLElement[]) {
       old.classList.add('leaving');
       setTimeout(() => old.remove(), 350);
@@ -93,6 +110,7 @@ const socket = new Socket<ToTv>(
       render(msg);
     } else if (msg.t === 'sfx') audio.sfx(msg.name);
     else if (msg.t === 'music') audio.music(msg.name);
+    else if (msg.t === 'stream') stream.listener?.(msg.data);
     else if (msg.t === 'notice') {
       notice.textContent = msg.message;
       notice.classList.add('show');

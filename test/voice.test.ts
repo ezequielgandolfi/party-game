@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import { LINES } from '../src/narration/lines.ts';
 import { Narrator } from '../src/server/narrator.ts';
 import type { Job } from '../src/server/voice/recorder.ts';
@@ -95,4 +95,36 @@ test('Norbert says every line of a kind before repeating one, and never the same
   const said = Array.from({ length: count * 3 }, () => narrator.clips(['shipDamage'])[0].text);
   assert.equal(new Set(said.slice(0, count)).size, count);
   assert.ok(said.every((text, i) => text !== said[i - 1]));
+});
+
+test('Norbert does not repeat the only recorded line, and remembers what he said after a restart', () => {
+  const { studio, data } = begin();
+  const [only] = LINES.shipDamage;
+  const recorded = { url: 'x', ms: 9 };
+  studio.clip = (text) => (text === only ? recorded : undefined);
+  const narrator = new Narrator(studio, join(data, 'said.json'));
+  const say = (n: Narrator) => n.clips(['shipDamage'])[0].text;
+  mock.timers.enable({ apis: ['setTimeout'] });
+  assert.equal(say(narrator), only);
+  const said = [only, say(narrator), say(narrator)];
+  assert.equal(new Set(said).size, 3);
+  mock.timers.tick(5000);
+  mock.timers.reset();
+  assert.ok(!said.includes(say(new Narrator(studio, join(data, 'said.json')))));
+});
+
+test('some lines say the name first', () => {
+  const narrator = new Narrator(begin().studio);
+  const first = LINES.bluffLiar.find((text) => text.startsWith('{name} '))!.replace('{name} ', '');
+  const said = Array.from({ length: LINES.bluffLiar.length }, () => narrator.clips(['bluffTruth', 'bluffLiar', { text: 'Ana.' }]).map((c) => c.text));
+  assert.ok(said.some((texts) => texts[1] === 'Ana.' && texts[2] === first));
+  assert.ok(said.some((texts) => texts[2] === 'Ana.'));
+  assert.ok(said.flat().every((text) => !text.includes('{name}')));
+});
+
+test('Norbert has several ways to say everything', () => {
+  for (const [kind, lines] of Object.entries(LINES)) {
+    assert.ok(lines.length >= 6, `${kind} has only ${lines.length}`);
+    assert.equal(new Set(lines).size, lines.length, `${kind} repeats a line`);
+  }
 });

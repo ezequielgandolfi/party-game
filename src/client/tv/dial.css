@@ -1,0 +1,22 @@
+[data-scene=dial-intro] .game-title { font-size: 150px; margin-top: 70px; }
+.dial-from { font-size: 34px; text-align: center; }
+.dial-clue { margin: 14px 150px 0; text-align: center; font-weight: 800; font-size: 96px; line-height: 1; overflow-wrap: break-word; }
+.dial-clue[data-size=long] { font-size: 76px; padding-top: 10px; }
+.dial-big { position: absolute; left: 460px; top: 238px; width: 1000px; height: 540px; }
+.dial-face svg { display: block; width: 1000px; height: 540px; overflow: visible; }
+.dial-big > .dial-needle { position: absolute; left: 495px; bottom: 40px; width: 10px; border-radius: 5px; background: var(--ink); transform-origin: 50% 100%; }
+.dial-big::after { content: ''; position: absolute; left: 465px; top: 465px; width: 70px; height: 70px; border-radius: 50%; background: var(--ink); }
+.dial-needle.searching { height: 420px; animation: dial-search 7s ease-in-out infinite; }
+@keyframes dial-search { 0%, 100% { transform: rotate(-70deg); } 30% { transform: rotate(20deg); } 45% { transform: rotate(-12deg); } 75% { transform: rotate(74deg); } }
+.dial-bands { transform-origin: 500px 500px; animation: dial-open .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes dial-open { from { transform: scale(0); } }
+.dial-pin { position: absolute; z-index: 1; width: 150px; margin: -40px 0 0 -75px; text-align: center; animation: pop-in .4s cubic-bezier(.3, 1.6, .5, 1) calc(var(--i) * .12s) both; }
+.dial-pin .avatar { width: 74px; height: 78px; margin: 0 auto; }
+.dial-name, .dial-points { display: table; margin: 0 auto; padding: 3px 9px 0; border-radius: 6px; background: var(--ink); color: var(--paper); font-weight: 800; font-size: 20px; line-height: 1.1; }
+.dial-points { background: var(--mint); color: var(--ink); }
+.dial-points:empty { display: none; }
+.dial-end { position: absolute; top: 790px; width: 500px; text-align: center; font-weight: 800; font-size: 46px; line-height: 1; color: var(--sun); }
+.dial-end.left { left: 230px; }
+.dial-end.right { right: 230px; }
+.dial-count { position: absolute; left: 740px; top: 790px; width: 440px; text-align: center; font-size: 32px; line-height: 1.15; }
+[data-scene=dial-write] .timer { font-size: 50px; }

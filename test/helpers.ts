@@ -1,4 +1,6 @@
-import type { GameContext, Player } from '../src/server/game.ts';
+import assert from 'node:assert/strict';
+import { mock } from 'node:test';
+import type { GameContext, GameDefinition, Player } from '../src/server/game.ts';
 
 export function crew(count: number): Player[] {
   return Array.from({ length: count }, (_, i) => ({
@@ -22,9 +24,40 @@ export function fakeContext(players: Player[], speech = 0) {
     talking,
     sfx() {},
     music() {},
+    stream() {},
     reject: (_player, message) => void rejected.push(message),
     buzz() {},
     exit() {},
   };
   return { ctx, rejected };
+}
+
+/** Plays with virtual players only, and returns the scenes that the TV showed. */
+function playThrough(definition: GameDefinition, count: number, idle: boolean, juniors: number) {
+  const players = crew(count);
+  players.slice(0, juniors).forEach((p) => (p.junior = true));
+  const { ctx } = fakeContext(players, 6000);
+  const game = definition.create(ctx, definition.prepare?.().content);
+  const scenes = new Set<string>();
+  game.start();
+  for (let second = 0; second < 7200; second++) {
+    const { scene } = game.tvView();
+    scenes.add(scene.split('-')[0]);
+    if (scene === 'final') {
+      game.dispose();
+      return scenes;
+    }
+    JSON.stringify([game.tvView(), ...players.map((p) => game.playerView(p)), game.devActions(), game.shouts?.()]);
+    if (!idle) for (const p of players) game.autoplay(p);
+    mock.timers.tick(1000);
+  }
+  assert.fail(`${definition.id} never ended with ${count} players`);
+}
+
+/** Needs mocked timers: setTimeout, setInterval and Date. */
+export function endsAtEverySize(definition: GameDefinition) {
+  for (let count = definition.min; count <= definition.max; count++) {
+    for (const juniors of [0, 1, count]) playThrough(definition, count, false, juniors);
+  }
+  playThrough(definition, definition.min, true, 0);
 }

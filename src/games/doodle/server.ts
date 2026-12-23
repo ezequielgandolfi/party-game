@@ -124,7 +124,10 @@ class DoodleGame extends TimedGame implements Game {
     this.lies!.play(this.step, {
       truthPoints: TRUTH_POINTS * this.multiplier,
       foolPoints: FOOL_POINTS * this.multiplier,
-      lines: { truth: 'doodleTruth', allRight: 'doodleAllRight', noneRight: 'doodleNoneRight' },
+      lines: {
+        truth: 'doodleTruth', allRight: 'doodleAllRight', someRight: 'doodleSomeRight', noneRight: 'doodleNoneRight',
+        lie: 'doodleLie', liar: 'doodleLiar', robotLie: 'doodleRobotLie',
+      },
       award: (p, points) => this.scores.award(p, points),
       bonus: { player: this.current!.artist, points: ARTIST_POINTS * this.multiplier },
     }, () => this.nextDrawing());

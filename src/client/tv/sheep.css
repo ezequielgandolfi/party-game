@@ -1,0 +1,36 @@
+.sheep-field { position: absolute; left: 60px; top: 200px; background: #55994a; border-radius: 26px; box-shadow: 0 0 0 10px #7a4720, 0 0 0 16px #5f3513; }
+.sheep-place { position: absolute; width: 260px; height: 260px; margin: -130px 0 0 -130px; padding-top: 34px; border-radius: 50%; background: rgba(255, 246, 224, .16); text-align: center; }
+.sheep-place svg { display: block; width: 190px; height: 152px; margin: 0 auto; }
+.sheep-place span { display: block; font-weight: 800; font-size: 26px; line-height: 1; }
+.sheep-place.ringing { background: var(--sun); color: var(--ink); animation: throb .5s ease-in-out infinite; }
+.sheep-one, .sheep-dog { position: absolute; left: 0; top: 0; width: 120px; height: 100px; will-change: transform; }
+.sheep-one svg, .sheep-dog svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sheep-one.left .sheep-body, .sheep-dog.left svg { transform: scaleX(-1); }
+.sheep-number { position: absolute; left: 0; width: 100%; top: 32px; padding-right: 12px; color: var(--ink); text-align: center; font-size: 34px; line-height: 1; }
+.sheep-one.left .sheep-number { padding: 0 0 0 12px; }
+.sheep-one.walking .sheep-body svg, .sheep-dog svg { animation: sheep-trot .36s ease-in-out infinite; }
+.sheep-dog.left svg { animation-name: sheep-trot-left; }
+.sheep-dog { display: none; width: 150px; margin-left: -15px; }
+.sheep-dog.show { display: block; }
+.sheep-head { transform-origin: 84px 46px; transition: transform .25s; }
+.sheep-one.grazing .sheep-head { transform: translate(-2px, 14px) rotate(48deg); }
+.sheep-one.innocent { opacity: .55; }
+.sheep-one.aimed::before { content: ''; position: absolute; left: -20px; top: -24px; width: 160px; height: 148px; border: 12px solid var(--tomato); border-radius: 50%; background: rgba(242, 85, 61, .25); animation: throb .4s ease-in-out infinite; }
+.sheep-baa { position: absolute; left: 50%; top: -62px; width: 130px; margin-left: -65px; padding: 12px 0 8px; border-radius: 18px; background: var(--sun); color: var(--ink); text-align: center; font-size: 34px; animation: pop-in .3s cubic-bezier(.3, 1.8, .5, 1) both; }
+.sheep-person { position: absolute; left: -20px; top: -44px; width: 160px; text-align: center; animation: pop-in .4s cubic-bezier(.3, 1.8, .5, 1) both; }
+.sheep-person .avatar { width: 104px; margin: 0 auto; }
+.sheep-person b { display: inline-block; padding: 7px 14px 3px; border-radius: 8px; background: var(--sun); color: var(--ink); font-size: 28px; line-height: 1; white-space: nowrap; }
+.sheep-one.unmasked { opacity: 1; }
+.sheep-one.unmasked .sheep-number { display: none; }
+.sheep-one.gone { visibility: hidden; }
+/* Whoever was just caught stays for a moment, without the wool. */
+.sheep-one.gone.unmasked .sheep-person { visibility: visible; animation: sheep-leave 4s ease-in both; }
+.sheep-reveal .sheep-one:not(.unmasked) { opacity: .45; }
+.sheep-news { position: absolute; left: 520px; right: 280px; top: 116px; height: 60px; line-height: 60px; text-align: center; font-weight: 800; font-size: 40px; color: var(--sun); white-space: nowrap; }
+.sheep-news.fresh { animation: pop-in .35s cubic-bezier(.3, 1.6, .5, 1) both; }
+.sheep-jobs { position: absolute; left: 96px; top: 112px; width: 420px; font-size: 28px; }
+.sheep-track { height: 22px; margin-top: 4px; border-radius: 8px; background: rgba(0, 0, 0, .25); overflow: hidden; }
+.sheep-track i { display: block; height: 100%; background: var(--sun); transform: scaleX(0); transform-origin: 0 0; transition: transform .5s; }
+@keyframes sheep-trot { 50% { transform: translateY(-7px) rotate(-3deg); } }
+@keyframes sheep-trot-left { 0%, 100% { transform: scaleX(-1); } 50% { transform: scaleX(-1) translateY(-7px) rotate(-3deg); } }
+@keyframes sheep-leave { 0% { transform: scale(0); } 8%, 80% { transform: none; opacity: 1; } 100% { transform: translateY(-60px); opacity: 0; } }
