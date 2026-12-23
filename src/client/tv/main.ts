@@ -99,15 +99,22 @@ function begin() {
 // Browsers stay silent until someone presses something, so ask for one press unless sound is already allowed.
 if (audio.unlocked()) begin();
 else {
-  const start = h('button.unlock', {}, h('span.display', {}, 'Press OK to wake Norbert'));
+  const start = h('div.unlock', {},
+    h('div.norbert-asleep', { html: NORBERT }),
+    h('button.display', {}, 'Wake Norbert'),
+    h('p', {}, 'Click the button, or press OK on the remote'));
   const wake = () => {
+    removeEventListener('click', wake);
     removeEventListener('keydown', wake);
     start.remove();
-    audio.unlock().then(begin, begin);
+    // Sound can be slow to start, and Norbert's first line would be lost. Never wait forever, though.
+    const giveUp = new Promise((r) => setTimeout(r, 3000));
+    Promise.race([audio.unlock(), giveUp]).then(begin, begin);
     document.documentElement.requestFullscreen?.().catch(() => {});
   };
-  start.addEventListener('click', wake);
+  // Anywhere on the page counts, in case the remote's pointer misses the button.
+  addEventListener('click', wake);
   addEventListener('keydown', wake);
   stage.append(start);
-  start.focus();
+  start.querySelector('button')!.focus();
 }

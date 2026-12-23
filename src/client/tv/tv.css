@@ -19,8 +19,12 @@ html, body { height: 100%; overflow: hidden; background: var(--ink); }
 .room-tag { position: absolute; right: 60px; bottom: 44px; font-size: 28px; opacity: .8; }
 .offline { position: absolute; left: 0; right: 0; top: 0; padding: 18px; text-align: center; background: var(--sun); color: var(--ink); transform: translateY(-120%); transition: transform .3s; }
 .offline.show { transform: none; }
-.unlock { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; background: var(--lobby); color: var(--paper); font-size: 84px; cursor: pointer; }
-.unlock span { display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
+.unlock { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding-top: 150px; background: var(--lobby); text-align: center; cursor: pointer; }
+.norbert-asleep { width: 380px; margin: 0 auto 30px; }
+.unlock button { padding: 44px 90px 36px; border: 0; border-radius: 36px; background: var(--sun); color: var(--ink); font-size: 84px; cursor: pointer; box-shadow: 0 14px 0 rgba(0, 0, 0, .28); animation: nudge 1.6s ease-in-out infinite; }
+.unlock button:hover { background: var(--paper); }
+.unlock button:focus { outline: none; }
+.unlock p { margin-top: 50px; font-size: 40px; }
 @keyframes nudge { 50% { transform: scale(1.05) rotate(-1deg); } }
 
 /* Norbert */

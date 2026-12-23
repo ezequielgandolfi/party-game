@@ -19,7 +19,7 @@ npm run build
 npm start
 ```
 
-1. Open `http://<server address>:4700` on the TV and press OK once, which allows sound.
+1. Open `http://<server address>:4700` on the TV and click **Wake Norbert** (or press OK), which allows sound.
 2. Scan the QR code with each phone. The phones must be on the same network as the server.
 3. The first player to join picks the game on their phone.
 
