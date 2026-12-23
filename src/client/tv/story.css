@@ -42,7 +42,7 @@
 .st-fixed { font-size: 38px; line-height: 1.16; }
 .st-gap { min-height: 62px; margin-top: 8px; padding-bottom: 4px; border-bottom: 5px dotted #9db0e8; font-size: 54px; line-height: 1.08; transform: rotate(-.7deg); }
 .st-gap[data-size=long] { font-size: 44px; }
-.alone { margin-top: 40px; }
+[data-game=story] .alone { margin-top: 40px; }
 .alone .st-fixed { font-size: 48px; }
 .alone .st-gap { margin-top: 20px; font-size: 72px; }
 .alone .st-gap[data-size=long] { font-size: 56px; }

@@ -1,0 +1,147 @@
+.snails-garden, .snails-trails { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.snails-garden svg { display: block; }
+.snails-trails path { fill: none; stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; opacity: .55; animation: snails-dry 14s linear both; }
+@keyframes snails-dry { 0%, 60% { opacity: .55; } 100% { opacity: 0; } }
+.snails-title { position: absolute; left: 60px; top: 30px; width: 860px; font-size: 56px; white-space: nowrap; }
+.snails-title.fresh { animation: snails-in .3s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 0 50%; }
+@keyframes snails-in { from { transform: scale(.85); opacity: 0; } }
+.snails-why { position: absolute; left: 60px; top: 100px; width: 870px; font-size: 30px; line-height: 1.12; }
+.snails-queue { position: absolute; left: 960px; top: 22px; width: 320px; }
+.snails-queue span { display: block; font-weight: 800; font-size: 26px; text-align: center; }
+.snails-queue div { display: flex; justify-content: space-between; }
+.snails-queue .snail-face { width: 58px; height: 58px; transition: opacity .3s, transform .3s; }
+.snails-queue .gone { opacity: .25; transform: scale(.75); }
+.snails-leg { position: absolute; left: 1322px; top: 52px; width: 350px; line-height: 1.25; }
+.snails-leg span { display: block; font-weight: 800; font-size: 38px; }
+.snails-leg b { font-weight: 600; font-size: 28px; }
+[data-scene=snails-race] > .timer { visibility: hidden; top: 20px; z-index: 3; width: 126px; height: 126px; }
+[data-scene=snails-race].timed > .timer { visibility: visible; }
+.snail-face, .snail-piece, .snail-coin { display: block; }
+.snail-coin { width: 46px; height: 46px; }
+.snail-face svg, .snail-piece svg, .snail-coin svg, .snail svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* The race */
+.snails-racer { position: absolute; left: 0; top: 0; }
+.snails-racer .snail { position: absolute; left: -72px; top: -76px; width: 144px; height: 83px; }
+.snails-racer.left .snail { transform: scaleX(-1); }
+.snail-eye { animation: blink 5s linear infinite; }
+.snail-head { animation: snails-nod 3s ease-in-out infinite; }
+@keyframes snails-nod { 50% { transform: translateY(2px) rotate(4deg); } }
+.snails-racer:nth-child(2n) .snail-head { animation-delay: -1.2s; }
+.moving .snail svg { transform-origin: 20% 100%; animation: snails-crawl .62s ease-in-out infinite; }
+@keyframes snails-crawl { 50% { transform: scale(1.1, .92); } }
+.snail-propeller { transform-origin: 0 -31px; animation: snails-spin .5s linear infinite; }
+@keyframes snails-spin { 50% { transform: scaleX(-1); } }
+.snails-plant { position: absolute; z-index: 4; }
+.snails-plant .snail-piece { position: absolute; left: -46px; top: -62px; width: 92px; height: 74px; }
+.snails-plant .avatar { position: absolute; left: 16px; top: -22px; width: 42px; }
+.snails-plant.fresh { animation: snails-drop .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes snails-drop { from { transform: translateY(-240px) rotate(-30deg); } }
+.snails-fan { animation: snails-idle 1.6s ease-in-out infinite; }
+.cheering .snails-fan { animation: snails-cheer .5s ease-in-out infinite; }
+@keyframes snails-idle { 50% { transform: translateY(-3px); } }
+@keyframes snails-cheer { 50% { transform: translateY(-20px) rotate(5deg); } }
+.snails-pot { position: absolute; z-index: 60; left: 510px; top: 424px; width: 280px; height: 222px; visibility: hidden; }
+.snails-pot > div:last-child svg { display: block; width: 280px; }
+[data-phase=draw] .snails-pot, [data-phase=drawn] .snails-pot { visibility: visible; }
+[data-phase=draw] .snails-pot > div:last-child { animation: snails-shake .16s linear infinite; }
+@keyframes snails-shake { 0%, 100% { transform: translate(-7px, 0) rotate(-4deg); } 50% { transform: translate(7px, -9px) rotate(4deg); } }
+.snails-sign > div { position: absolute; left: -110px; bottom: 170px; width: 500px; height: 230px; padding: 18px 24px; border: 8px solid #7a5a35; border-radius: 24px; background: var(--paper); color: var(--ink); animation: snails-out .4s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 100%; }
+@keyframes snails-out { from { transform: translateY(200px) scale(.2); } }
+.snails-sign .snail { position: absolute; left: 20px; bottom: 16px; width: 290px; height: 167px; }
+.snails-sign b { position: absolute; right: 48px; top: 18px; font-size: 118px; }
+.snails-sign span { position: absolute; right: 28px; bottom: 18px; width: 130px; font-weight: 800; font-size: 34px; text-align: center; }
+
+/* The betting booth */
+.snails-booth { position: absolute; left: 1300px; top: 152px; width: 600px; height: 854px; border-radius: 0 0 18px 18px; background: #5b3a24; box-shadow: inset 0 0 0 8px #42281a; }
+.snails-awning { position: absolute; left: -14px; right: -14px; top: 0; height: 44px; border-radius: 10px 10px 26px 26px; background: repeating-linear-gradient(90deg, #f2553d 0 52px, #fff6e0 52px 104px); box-shadow: 0 6px 0 rgba(0, 0, 0, .3); }
+.snails-heads { position: absolute; left: 18px; right: 16px; top: 56px; height: 156px; display: flex; }
+.snails-pays { flex: none; width: 218px; padding-top: 34px; font-weight: 800; font-size: 32px; line-height: 1.1; }
+.snails-pays small { display: block; margin-top: 6px; font-weight: 600; font-size: 24px; letter-spacing: -.03em; white-space: nowrap; }
+.snails-pays.last { width: 78px; padding-top: 100px; }
+.snails-pays .snail-coin { width: 46px; height: 46px; margin: 0 auto; }
+.snails-head { position: relative; width: 54px; }
+.snails-head .snail-face { width: 50px; height: 50px; margin: 2px 0 4px 2px; }
+.snails-head u, .snails-cell u { display: block; width: 46px; margin: 0 auto 3px; border-radius: 6px; background-color: var(--c); color: var(--ink); font-weight: 800; font-size: 26px; line-height: 33px; height: 29px; text-align: center; text-decoration: none; }
+.snails-head u { opacity: .55; }
+.snails-head .next { opacity: 1; box-shadow: 0 0 0 4px #fff; z-index: 1; position: relative; }
+.snails-head .sold { background: #38241a; color: #9c8572; opacity: 1; text-decoration: line-through; }
+.snails-head em { position: absolute; left: 1px; right: 1px; top: 26px; z-index: 3; border-radius: 8px; background: var(--ink); color: var(--sun); font: 800 24px/30px Grandstander, sans-serif; padding-top: 3px; text-align: center; animation: pop-in .4s cubic-bezier(.3, 1.8, .5, 1) both; }
+.snails-head em:empty { display: none; }
+.snails-rows { position: absolute; left: 10px; right: 10px; top: 210px; }
+.snails-row { position: relative; display: flex; align-items: center; padding: 0 2px 0 8px; border-radius: 12px; background: rgba(0, 0, 0, .3); transition: background-color .2s; }
+.snails-row.ready { background: #1d7f63; }
+.snails-row.rich { background: #8a5d00; }
+.snails-row.away .avatar, .snails-row.away .snails-who { opacity: .45; }
+.snails-row > .avatar { flex: none; width: 52px; }
+.snails-who { flex: none; width: 166px; padding: 5px 0 0 7px; line-height: 1.1; white-space: nowrap; }
+.snails-who b { display: block; font-weight: 800; font-size: 24px; }
+.snails-who span { display: block; min-height: 26px; font-size: 24px; }
+.snails-cell { flex: none; width: 54px; }
+.snails-cell u { height: 23px; margin-bottom: 1px; border-radius: 4px; font-size: 23px; line-height: 27px; }
+.snails-few .snails-cell u { height: 32px; margin-bottom: 2px; border-radius: 6px; font-size: 27px; line-height: 36px; }
+.snails-cell u.fresh { animation: snails-stick .4s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes snails-stick { from { transform: translateX(-160px) rotate(-60deg) scale(2); } }
+.snails-cell u.bad { background-color: #38241a !important; color: #ffb4a8; }
+.snails-cell u.good { box-shadow: 0 0 0 3px #fff; }
+.snails-purse { position: relative; flex: 1; text-align: center; line-height: 1; }
+.snails-purse b { font-size: 36px; }
+.snails-purse small { display: flex; justify-content: center; height: 18px; }
+.snails-purse small svg { flex: none; width: 24px; height: 17px; margin: 0 1px; }
+.snails-purse em { display: block; margin: 0 3px; padding: 5px 0 0; border-radius: 7px; background: var(--ink); color: var(--sun); font-style: normal; font-size: 26px; line-height: 27px; animation: pop-in .4s cubic-bezier(.3, 1.8, .5, 1) 1s both; }
+.snails-purse em:empty { display: none; }
+.snails-purse em:not(:empty) + small { display: none; }
+.snails-few .snails-row > .avatar { width: 92px; margin: 38px 118px 0 8px; }
+.snails-few .snails-who { position: absolute; left: 14px; top: 6px; display: flex; width: 480px; }
+.snails-few .snails-who b { margin-right: 16px; font-size: 30px; }
+.snails-few .snails-who span { font-size: 28px; opacity: .85; }
+.snails-few .snails-cell { align-self: flex-end; padding-bottom: 5px; }
+.snails-few .snails-purse em { padding: 9px 0 2px; font-size: 34px; }
+.snails-few .snails-purse small { margin-top: 6px; }
+.snails-few .snails-purse b { font-size: 44px; }
+
+/* The race bets */
+[data-scene=snails-finish] .snails-why { width: 1300px; font-size: 34px; }
+[data-scene=snails-finish] .snails-title { font-size: 64px; }
+.snails-result { position: absolute; left: 60px; top: 176px; width: 440px; text-align: center; }
+.snails-result > div { position: relative; padding: 18px 20px 14px; border-radius: 22px; background: var(--paper); color: var(--ink); }
+.snails-result p { font-size: 40px; }
+.snails-result b { display: block; margin-top: 12px; font-weight: 800; font-size: 40px; line-height: 1; }
+.snails-best .snail { width: 330px; height: 190px; margin: 34px auto 0; }
+.snails-best { border: 10px solid var(--sun); }
+.snails-worst { margin-top: 22px; }
+.snails-worst .snail { width: 190px; height: 110px; margin: 16px auto 0; filter: saturate(.6); }
+.snails-cards { position: absolute; left: 540px; top: 176px; width: 1330px; height: 700px; display: grid; grid-gap: 16px; grid-auto-rows: minmax(0, 200px); align-content: center; }
+.snails-cards.many { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 163px); align-content: start; }
+.snails-card { display: flex; align-items: center; padding: 0 22px; border-radius: 18px; background: rgba(0, 0, 0, .28); transition: background-color .2s; }
+.snails-card.now { background: #1d1a2f; box-shadow: 0 0 0 6px var(--sun); }
+.snails-card > .avatar { flex: none; width: 110px; }
+.snails-card-name { width: 260px; margin-left: 20px; font-weight: 800; font-size: 38px; }
+.snails-letters { flex: 1; display: flex; font-size: 30px; }
+.snails-letter { position: relative; width: 190px; height: 134px; margin-right: 18px; }
+.snails-letter > svg { display: block; width: 100%; height: 100%; }
+.snails-letter.open { border: 5px solid #8c6a3a; border-radius: 10px; background: var(--paper); color: var(--ink); }
+.snails-letter.good { border-color: var(--mint); background: #d5f7e8; }
+.snails-letter.bad { opacity: .8; }
+.snails-letter .snail-face { position: absolute; left: 10px; top: 8px; width: 78px; height: 78px; }
+.snails-letter span { position: absolute; left: 0; right: 0; bottom: 3px; font-weight: 800; font-size: 27px; line-height: 1; text-align: center; }
+.snails-letter b { position: absolute; right: 12px; top: 28px; font-size: 42px; }
+.snails-letter.fresh { animation: snails-open .45s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes snails-open { from { transform: scaleY(0) rotate(-8deg); } }
+.snails-card-coins { display: flex; align-items: center; }
+.snails-card-coins b { font-size: 60px; }
+.snails-card-coins .snail-coin { width: 50px; height: 50px; margin-left: 10px; }
+.many .snails-card { padding: 0 14px; }
+.many .snails-card > .avatar { width: 74px; }
+.many .snails-card-name { position: absolute; margin: 0; width: 250px; font-size: 28px; }
+.many .snails-card { position: relative; }
+.many .snails-card-name { left: 100px; top: 12px; }
+.many .snails-letters { align-self: flex-end; margin: 0 0 12px 12px; font-size: 26px; }
+.many .snails-letter { width: 142px; height: 98px; margin-right: 8px; }
+.many .snails-letter .snail-face { width: 54px; height: 54px; left: 7px; top: 4px; }
+.many .snails-letter b { right: 7px; top: 16px; font-size: 31px; }
+.many .snails-letter span { font-size: 24px; }
+.many .snails-card-coins { position: absolute; right: 14px; top: 8px; }
+.many .snails-card-coins b { font-size: 36px; }
+.many .snails-card-coins .snail-coin { width: 32px; height: 32px; }
+[data-scene=snails-intro] .step { font-size: 34px; }

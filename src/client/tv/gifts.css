@@ -18,15 +18,15 @@
 .gifts-hand { font-size: 25px; line-height: 1.2; }
 .danger .gifts-hand { display: inline-block; padding: 4px 12px 0; border-radius: 8px; background: var(--tomato); font-weight: 800; animation: throb .7s ease-in-out infinite; }
 .gifts-slots { display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-gap: 6px; }
-.compact { display: flex; align-items: center; }
+[data-game=gifts] .compact { display: flex; align-items: center; }
 .compact .gifts-who { flex-direction: column; width: 166px; margin-right: 8px; text-align: center; }
 .compact .gifts-who .avatar { width: 92px; }
-.compact .nick { font-size: 26px; }
+[data-game=gifts] .compact .nick { font-size: 26px; }
 .compact .gifts-slot { width: 86px; height: 86px; font-size: 72px; }
 .roomy .gifts-who { height: 78px; padding-left: 6px; }
 .roomy .gifts-who .avatar { width: 72px; margin-right: 16px; }
 .roomy .gifts-who > div:last-child { display: flex; flex: 1; align-items: center; justify-content: space-between; }
-.roomy { width: 466px; }
+[data-game=gifts] .roomy { width: 466px; }
 .roomy .gifts-slot { height: 104px; font-size: 88px; }
 .gifts-slot { position: relative; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(255, 246, 224, .1); }
 .gifts-slot .gift { opacity: .2; filter: grayscale(1); }
@@ -57,14 +57,14 @@
 .gifts-path { width: 330px; display: flex; justify-content: center; }
 .gifts-path .gift { font-size: 220px; }
 .gift-lid { transform-origin: 8px 40px; }
-.wrapped.packing { animation: gifts-wobble 1.6s ease-in-out infinite; }
+[data-game=gifts] .wrapped.packing { animation: gifts-wobble 1.6s ease-in-out infinite; }
 .packing .gift-lid { animation: gifts-lid 1.6s ease-in-out infinite; }
 .ajar .gift-lid { animation: gifts-peek 1.8s ease-in-out infinite; }
 .nothing .gift-lid { transform: translate(-6px, 4px) rotate(-62deg); }
 .nothing .gift-box { opacity: .55; }
-.wrapped.arrive { animation: gifts-fly .9s cubic-bezier(.4, 0, .3, 1) both; }
+[data-game=gifts] .wrapped.arrive { animation: gifts-fly .9s cubic-bezier(.4, 0, .3, 1) both; }
 .arrive .gift-lid { animation: gifts-lid 2.2s ease-in-out 1s infinite; }
-.wrapped.shaking { animation: gifts-shake .22s linear infinite; }
+[data-game=gifts] .wrapped.shaking { animation: gifts-shake .22s linear infinite; }
 @keyframes gifts-wobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-8px); } }
 @keyframes gifts-lid { 0%, 60%, 100% { transform: none; } 75% { transform: translateY(-5px) rotate(-5deg); } 88% { transform: rotate(2deg); } }
 @keyframes gifts-peek { 0%, 100% { transform: rotate(-14deg); } 50% { transform: translateY(-2px) rotate(-26deg); } }
@@ -78,15 +78,15 @@
 .gifts-burst .out { bottom: 20px; font-size: 300px; animation: gifts-out .7s cubic-bezier(.3, 1.6, .5, 1) .25s both; }
 .gifts-burst .burst { font-size: 260px; animation: gifts-gone .5s ease-in .3s both; }
 .burst .gift-lid { animation: gifts-blown .5s ease-out both; }
-.told .out { animation: none; }
-.told .burst { display: none; }
+[data-game=gifts] .told .out { animation: none; }
+[data-game=gifts] .told .burst { display: none; }
 .gifts-stamp { position: absolute; left: 270px; top: -14px; padding: 14px 24px 6px; border: 8px solid; border-radius: 16px; background: var(--paper); color: #12694f; font-size: 60px; white-space: nowrap; transform: rotate(10deg); animation: slam .28s cubic-bezier(.6, 0, 1, 1) both; }
 .gifts-stamp.lie { color: var(--tomato); }
 @keyframes gifts-rays { to { transform: rotate(360deg); } }
 @keyframes gifts-out { from { transform: translateY(80px) scale(0) rotate(-40deg); } }
 @keyframes gifts-gone { to { transform: translateY(60px) scale(1.2, .1); opacity: 0; } }
 @keyframes gifts-blown { to { transform: translate(-70px, -90px) rotate(-160deg); } }
-.flying { font-size: 200px; }
+[data-game=gifts] .flying { font-size: 200px; }
 .gifts-set { display: flex; margin-bottom: 18px; }
 .gifts-set span { width: 180px; height: 180px; margin: 0 8px; display: flex; align-items: center; justify-content: center; border-radius: 20px; background: var(--paper); font-size: 155px; animation: slam .3s cubic-bezier(.6, 0, 1, 1) calc(var(--i) * .3s) both; }
 [data-phase=keep] .gifts-person .avatar { width: 230px; }

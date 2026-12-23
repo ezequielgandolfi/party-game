@@ -1,0 +1,124 @@
+.stage[data-game=train] .hills { display: none; }
+[data-scene=train-final] .pedestal .display::before { content: '$'; }
+[data-scene=train-train] > .timer { top: 24px; right: 60px; width: 124px; height: 124px; font-size: 54px; z-index: 5; }
+[data-scene=train-train]:not(.timed) > .timer { visibility: hidden; }
+
+.rob-scene [hidden] { display: none; }
+[data-scene=train-intro] .game-title { margin-top: 90px; font-size: 98px; white-space: nowrap; }
+
+/* What the train passes */
+.rob-land { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(#2a1c44 0, #4a2756 180px, #b8475a 360px, #f0894a 520px, #ffc063 640px); }
+.rob-sun { position: absolute; left: 1180px; top: 300px; width: 230px; height: 230px; border-radius: 50%; background: #ffe08a; box-shadow: 0 0 0 26px rgba(255, 224, 138, .25), 0 0 0 60px rgba(255, 224, 138, .14); }
+.rob-layer { position: absolute; left: 0; width: 3840px; animation: rob-pass 90s linear infinite; will-change: transform; }
+.rob-far { top: 300px; }
+.rob-mid { top: 322px; animation-duration: 22s; }
+.rob-near { top: 652px; animation-duration: 5s; }
+@keyframes rob-pass { to { transform: translateX(-1920px); } }
+.rob-ground { position: absolute; left: 0; right: 0; top: 626px; bottom: 0; background: linear-gradient(#7a4630, #4a2a26 90px, #2c1a24); }
+.rob-dark { position: absolute; left: 0; right: 0; top: 0; height: 640px; background: repeating-linear-gradient(90deg, #17111f 0 300px, #1f1829 300px 320px); opacity: 0; transition: opacity .5s; }
+.in-tunnel .rob-dark { opacity: 1; }
+.rob-sky { position: absolute; left: 0; top: 0; width: 1920px; height: 172px; background: rgba(23, 15, 38, .72); }
+
+/* What happens now */
+.rob-title { position: absolute; left: 60px; top: 30px; width: 1430px; font-size: 62px; line-height: 70px; white-space: nowrap; transform-origin: 0 50%; }
+.rob-title.long { font-size: 50px; }
+.rob-title.longer { font-size: 38px; }
+.rob-title.fresh { animation: rob-in .3s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes rob-in { from { transform: scale(.85); opacity: 0; } }
+.rob-note { position: absolute; left: 60px; top: 104px; width: 1430px; font-size: 32px; line-height: 1.1; }
+.with-card .rob-title, .with-card .rob-note { left: 204px; width: 1290px; }
+.rob-now { position: absolute; left: 60px; top: 22px; }
+.rob-now div { width: 122px; height: 128px; padding: 12px; border-radius: 16px; box-shadow: 5px 7px 0 rgba(0, 0, 0, .3); transform: rotate(-3deg); animation: pop-in .3s cubic-bezier(.3, 1.6, .5, 1); }
+.rob-round { position: absolute; right: 208px; top: 62px; width: 210px; font-weight: 800; font-size: 32px; text-align: right; }
+
+/* The train */
+.rob-train { position: absolute; left: 0; top: 0; width: 1920px; height: 680px; }
+.rob-jolt { animation: quake .5s linear; }
+.rob-car { position: absolute; top: 330px; animation: rob-rock 1.3s ease-in-out infinite; }
+.rob-car:nth-child(2n) { animation-delay: -.6s; }
+@keyframes rob-rock { 50% { transform: translateY(-2px); } }
+.rob-car svg { display: block; }
+.rob-number { position: absolute; left: 50%; bottom: 25px; width: 44px; margin-left: -28px; height: 34px; border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 28px; line-height: 38px; text-align: center; }
+.rob-wheel { position: absolute; animation: rob-spin 1s linear infinite; }
+@keyframes rob-spin { to { transform: rotate(360deg); } }
+.rob-steam { position: absolute; top: 330px; width: 54px; height: 54px; border-radius: 50%; background: rgba(255, 246, 224, .75); animation: rob-puff 3s linear infinite; }
+@keyframes rob-puff { from { transform: scale(.4); opacity: .9; } to { transform: translate(-330px, -170px) scale(2.3); opacity: 0; } }
+
+/* Who is on it */
+.rob-bandit, .rob-sheriff, .rob-loot { position: absolute; left: 0; top: 0; }
+.rob-bandit { z-index: 3; }
+.rob-active { z-index: 5; }
+.rob-body { position: relative; transform-origin: 50% 100%; }
+.rob-active .rob-body::before { content: ''; position: absolute; left: 50%; top: -66px; margin-left: -17px; border: 17px solid transparent; border-top: 24px solid var(--sun); animation: rob-point .5s ease-in-out infinite alternate; }
+@keyframes rob-point { to { transform: translateY(-10px); } }
+.rob-hat { position: absolute; left: 0; top: 0; width: 100%; }
+.rob-hat svg, .rob-splat svg, .rob-glove svg, .rob-sheriff svg, .rob-loot svg, .rob-pie svg, .rob-gone svg, .rob-weed svg, .rob-wheel svg, .rob-slot svg, .rob-now svg, .rob-extra svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.rob-hat svg { height: auto; }
+.rob-splat { display: none; position: absolute; left: 52%; top: 50%; width: 44%; height: 40%; }
+.rob-messy .rob-splat { display: block; }
+.rob-hit .rob-splat { display: block; animation: rob-splat 1.6s ease-out; }
+@keyframes rob-splat { from { transform: translate(-50%, -25%) scale(.3); } 14% { transform: translate(-50%, -25%) scale(2.6); } 24%, 70% { transform: translate(-50%, -25%) scale(2.2); } to { transform: none; } }
+.rob-hit { animation: rob-shake .4s linear; }
+@keyframes rob-shake { 25%, 75% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.rob-glove { visibility: hidden; position: absolute; left: 20%; top: 34%; width: 60%; height: 56%; transform-origin: 0 50%; }
+.rob-do-punch .rob-glove { animation: rob-boing .7s ease-out; }
+@keyframes rob-boing { 0% { visibility: visible; transform: scale(.4); } 30% { transform: translateX(70px) scale(1.5); } 55% { transform: translateX(20px) scale(1); } 75% { transform: translateX(46px) scale(1.15); } 100% { visibility: visible; transform: scale(.3); } }
+.rob-do-punch, .rob-do-pie { animation: rob-throw .5s ease-out; }
+@keyframes rob-throw { 25% { transform: rotate(-16deg); } 55% { transform: rotate(16deg); } }
+.rob-do-grab { animation: rob-duck .6s ease-out; }
+@keyframes rob-duck { 40% { transform: scale(1.2, .7); } 70% { transform: scale(.92, 1.12); } }
+.rob-do-bump { animation: rob-bump .6s ease-out; }
+@keyframes rob-bump { 30% { transform: translateX(20px) scale(.75, 1.1); } 60% { transform: translateX(-12px) rotate(-10deg); } }
+.rob-do-wipe { animation: rob-shake .3s linear 3; }
+.rob-flying { animation: rob-fly .9s ease-out; }
+@keyframes rob-fly { from { transform: rotate(0); } to { transform: rotate(-720deg); } }
+.rob-flying { transform-origin: 50% 50%; }
+.rob-sheriff { z-index: 2; }
+.rob-eye { animation: look 5s ease-in-out infinite; }
+.rob-loot { z-index: 2; width: 62px; text-align: center; }
+.rob-loot.high { z-index: 6; }
+.rob-loot i { display: block; width: 44px; height: 40px; margin: 0 auto; }
+.rob-loot b { display: block; margin-top: -4px; border-radius: 7px; background: var(--ink); color: var(--sun); font-weight: 800; font-size: 24px; line-height: 27px; height: 25px; letter-spacing: -.5px; }
+.rob-box { z-index: 4; }
+.rob-box:not(.high) { width: 96px; }
+.rob-box:not(.high) i { width: 88px; height: 78px; }
+.rob-pie { width: 66px; height: 66px; animation: rob-spin .45s linear infinite; }
+.rob-gone { width: 60px; height: 60px; }
+.rob-weed { position: absolute; z-index: 6; width: 64px; height: 64px; animation: rob-roll 1.7s linear both; }
+@keyframes rob-roll { from { transform: rotate(0); opacity: 0; } 12%, 88% { opacity: 1; } to { transform: translateX(var(--far)) rotate(700deg); opacity: 0; } }
+
+/* The plans, in the order of play */
+.rob-board { position: absolute; left: 40px; top: 690px; width: 1840px; height: 176px; display: grid; grid-template-columns: repeat(var(--n), 1fr); grid-gap: 14px; }
+.rob-panel { position: relative; min-width: 0; padding: 8px 10px; border: 4px solid transparent; border-radius: 16px; background: rgba(20, 12, 26, .82); }
+.rob-panel.now { border-color: var(--sun); background: #5b3216; }
+.rob-panel.hit { background: #8f2a1c; }
+.rob-panel.won { border-color: var(--sun); background: #1d6b52; }
+.rob-panel.away { opacity: .55; }
+.rob-face { position: absolute; left: 12px; top: 20px; width: 58px; }
+.rob-who { position: relative; height: 72px; margin-left: 70px; }
+.rob-name { font-weight: 800; font-size: 27px; line-height: 34px; white-space: nowrap; }
+.rob-money { font-size: 32px; color: var(--sun); }
+.rob-extra { position: absolute; right: 2px; top: 34px; display: flex; align-items: center; font-weight: 800; font-size: 28px; line-height: 36px; }
+.rob-extra i { width: 32px; height: 32px; margin-right: 5px; }
+.rob-slots { display: grid; grid-template-columns: repeat(5, 1fr); grid-gap: 5px; height: 76px; }
+.rob-slot { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 4px; border: 3px dashed rgba(255, 246, 224, .4); border-radius: 9px; font-weight: 800; font-size: 32px; }
+.rob-slot.tunnel { border: 3px solid #8b7a6b; background: #120d1e; }
+.rob-slot.rob-card { border: 3px solid transparent; animation: pop-in .25s ease-out; }
+.rob-slot.rob-card.tunnel { border-color: #8b7a6b; }
+.rob-slot.current { border: 4px solid #fff !important; transform: scale(1.12); box-shadow: 0 0 0 4px var(--ink); z-index: 2; }
+.rob-slot.past { opacity: .35; }
+.rob-ready { position: absolute; right: 10px; top: 42px; padding: 6px 10px 2px; border-radius: 9px; font-size: 24px; line-height: 28px; opacity: .85; }
+.rob-ready.yes { background: var(--mint); color: var(--ink); font-weight: 800; opacity: 1; }
+[data-count='3'] .rob-face, [data-count='4'] .rob-face { width: 104px; top: 46px; }
+[data-count='3'] .rob-who, [data-count='3'] .rob-slots, [data-count='4'] .rob-who, [data-count='4'] .rob-slots { margin-left: 120px; }
+[data-count='4'] .rob-slot { padding: 1px; }
+[data-count='5'] .rob-money, [data-count='6'] .rob-money { font-size: 29px; line-height: 36px; }
+[data-count='3'] .rob-name { font-size: 32px; }
+[data-count='3'] .rob-money { font-size: 36px; }
+
+.rob-event { position: absolute; left: 1346px; top: 882px; width: 534px; padding: 12px 20px 8px; border-left: 10px solid var(--sun); border-radius: 12px; background: rgba(20, 12, 26, .88); }
+.rob-event span { display: block; font-size: 24px; line-height: 26px; opacity: .85; }
+.rob-event b { display: block; font-weight: 800; font-size: 33px; line-height: 38px; color: var(--sun); }
+.rob-event p { font-size: 26px; line-height: 1.08; }
+.rob-event.happening { animation: rob-point .4s ease-in-out infinite alternate; }
+[data-game=train] .room-tag { bottom: 12px; font-size: 24px; }

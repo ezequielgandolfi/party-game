@@ -409,4 +409,109 @@ export const RULES: Record<GameId, Rules> = {
     ],
     know: ['Both teams play the same number of cards, even if one is smaller.', 'You can object once per round, while the other team is talking.', 'A driver who does not move the lever gets nothing, and the trolley chooses.'],
   },
+  snails: {
+    goal: 'Bet on slow snails, and have the most coins after 2 races.',
+    play: [
+      'Each snail crawls once per leg, 1 to 3 spaces, in a random order. It carries everybody on its back, and the highest of a stack is ahead.',
+      'Before each crawl, everybody chooses one thing at the same time: a ticket, a race bet, something for the garden, or waiting.',
+      'A ticket is for the snail that leads at the end of the leg. The first ones pay 5, then 3, then 2.',
+      'A race bet is secret, for the first or the last snail of the whole race. You have 3 envelopes per race.',
+      'Once per leg, put lettuce or salt on an empty space. Lettuce moves whoever lands there 1 ahead, and salt 1 back.',
+    ],
+    win: [
+      'Ticket: its price if the snail leads after the leg, 1 coin if it is second, and minus 1 for the others.',
+      'Race bet: 8 coins if you made it in leg 1, then 6, 4, 3 and 2. A wrong one costs 1.',
+      'Each landing on your lettuce or salt: 2 coins. Waiting: 1 coin.',
+    ],
+    know: [
+      'Players who take the same ticket at the same time all get the same price.',
+      'Lettuce and salt appear at once, so be quick. They cannot be next to each other, and they go away after the leg.',
+      'You start with 3 coins, and never have less than 0. If you do not choose in time, you get nothing.',
+    ],
+  },
+  train: {
+    goal: 'Leave the train with the most money.',
+    play: [
+      'Everybody gets 7 cards, and secretly puts 5 of them in order.',
+      'Then the TV shows the open cards of everybody. Moves in a tunnel stay secret, and you may swap one of your own.',
+      'The first move of every player happens, then the second, and so on. Each round, somebody else goes first.',
+      'Walk goes one carriage, or up to 3 on the roof. Climb goes up or down. Grab takes the best loot in your place.',
+      'Punch hits the richest bandit in your place, who drops the best loot and flies to the next carriage.',
+      'Pie hits the nearest bandit: inside only in the next carriage, on the roof at any distance.',
+      'Whoever is inside with the sheriff gets a pie and has to go up to the roof. The sheriff card moves him.',
+    ],
+    win: [
+      'Purses are worth $200 to $500, jewels $600, and the strongbox $1000.',
+      'The bandit who hits the most others with pies gets $1000.',
+      'After the last round, everybody at carriage 1 gets $500.',
+      'There are 5 rounds, or 6 with 3 players.',
+    ],
+    know: [
+      'A pie in your face adds a messy card to your cards. It does nothing, but if you play it, it is gone.',
+      'Every round ends with an event. The TV shows it before you plan.',
+    ],
+  },
+  waiters: {
+    goal: 'Program a robot waiter, and bring soup to the tables before it is all on the floor.',
+    play: [
+      'Each round, choose 4 of your 8 cards in secret, in order. Your phone shows where they lead.',
+      'Then everybody plays the first card, then the second, and so on. Whoever is higher in the list moves first.',
+      'After each card, belts carry the robots one space, and round doors turn them. Whoever stops on a wet floor slides one more space.',
+      'Robots push each other. Whoever is pushed, or bumps into something, spills a portion.',
+      'Stop next to the table in your colour to serve it. Then drive over a red mat at the kitchen for more soup.',
+    ],
+    win: [
+      'A full bowl has 3 portions. Each portion that arrives is 1 point.',
+      'The game ends after the round in which somebody gets 15 points (10 with 5 or 6 players), or after 18 rounds (16 with 5 or 6).',
+    ],
+    know: [
+      'Whoever falls into the cellar loses the soup, and comes back in the kitchen next round with a full bowl.',
+      'Turbo drives 4 spaces. The horn pushes away the robots next to you. The dance turns them around.',
+      'With 2 or 3 players, Moppy also drives around. She pushes everybody, and cleans the floor.',
+      'If your time is up, your robot plays the cards that you chose so far.',
+    ],
+  },
+  board: {
+    goal: 'Go around the board of Norbert, and buy more trophies than anybody else.',
+    play: [
+      'Everybody starts with 10 coins and rolls a die with 10 sides at the same time. Before that, you may use one item and choose your way.',
+      'The pieces move one after another. Whoever reaches the trophy with 15 coins buys it, and then it moves away.',
+      'Spaces give or take 3 coins, sell items, spin the wheel, start a duel, warp you, or surprise you.',
+      'A trap takes 4 coins. Then you set your own, and whoever stops there pays you 5.',
+      'After every round, everybody plays a challenge for coins. There are 7 kinds, from a race to teams.',
+    ],
+    win: [
+      'The most trophies win. After a tie, the most coins.',
+      'At the end there are 2 extra trophies: for the best at the challenges, and one more that is a surprise.',
+      'There are 11 rounds with up to 4 players, 10 with up to 6, and 9 with more. In the last 2, everything counts double, and you can buy 2 trophies at once.',
+    ],
+    know: [
+      'You can carry 3 items. The umbrella works by itself.',
+      'In a duel, whoever does better in the next challenge takes 5 coins from the other.',
+      'Whoever is last sometimes gets a gift from Norbert.',
+      'Younger players get more time in the challenges, and need one win less in the race.',
+    ],
+  },
+  rent: {
+    goal: 'You are a giant monster, and the city owes you rent. Collect the most, and do not get knocked out.',
+    play: [
+      'On your turn, roll 6 dice up to 3 times, and keep the ones you like.',
+      'Hearts heal you, coins buy cards, and claws attack.',
+      'One monster lives in the city. It gets rent, and its claws hit everybody outside. Hearts do not heal it there.',
+      'Claws from outside hit the monster in the city. It can stay, or leave and let the attacker move in.',
+      'At the end of your turn, buy power cards, or pay 2 coins for three new ones.',
+    ],
+    win: [
+      'Three equal numbers: that many points, and 1 more for each extra one.',
+      'Moving into the city: 1 point. Starting your turn there: 2 points.',
+      'Without health: you lose 3 points, and the attacker gets 2.',
+      'The first with 20 points wins. With 2 players, 30.',
+    ],
+    know: [
+      'A knocked-out monster wakes up on its next turn, with 6 health and only 4 dice.',
+      'If the city is free, attack to move in.',
+      'With 5 or 6 players, everybody starts with 3 points, and a second monster lives in the suburbs for 1 point per turn.',
+      'When it is not your turn, throw tomatoes or flowers from your phone.',
+    ],
+  },
 };

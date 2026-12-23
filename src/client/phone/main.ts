@@ -32,6 +32,11 @@ import { quipScreens } from './quip.ts';
 import { storyScreens } from './story.ts';
 import { percentScreens } from './percent.ts';
 import { trolleyScreens } from './trolley.ts';
+import { snailsScreens } from './snails.ts';
+import { trainScreens } from './train.ts';
+import { waitersScreens } from './waiters.ts';
+import { boardScreens } from './board.ts';
+import { rentScreens } from './rent.ts';
 import { knowsScreens } from './knows.ts';
 import { lobby, waiting } from './lobby.ts';
 import { lookPicker } from './looks.ts';
@@ -161,6 +166,11 @@ const SCREENS: Record<string, Screen> = {
   ...costumeScreens,
   ...fiveScreens,
   ...knowsScreens,
+  ...rentScreens,
+  ...boardScreens,
+  ...waitersScreens,
+  ...trainScreens,
+  ...snailsScreens,
   ...trolleyScreens,
   ...percentScreens,
   ...storyScreens,

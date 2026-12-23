@@ -6,8 +6,9 @@ Bluff** (3-8), **Secret Agents** (3-10), **Monster Trivia** (2-10), **Hot or Not
 (2-6), **Defuse It** (3-6), **How Well Do You Know Us?** (3-10), **Five Seconds** (2-10), **Costume Party** (3-8),
 **Closest Wins** (3-10), **Skulls** (3-6), **Terrible Hire** (3-10), **Get Your Story Straight** (3-8), **Friends in
 High Places** (3-6), **Regifting** (3-6), **Full Lift** (2-10), **A Lovely Funeral** (3-5), **Next, Please** (2-5),
-**After You** (2-4), **Quip Battle** (3-10), **What Happened Next** (3-10), **Percent Panic** (2-10) and **Wrong Track**
-(3-10).
+**After You** (2-4), **Quip Battle** (3-10), **What Happened Next** (3-10), **Percent Panic** (2-10), **Wrong Track**
+(3-10), **Snail Derby** (3-8), **The Worst Train Robbery** (3-6), **Robot Waiters** (2-6), **Norbert's Board Game**
+(2-8) and **Monster Rent** (2-6).
 
 We usually play with 3 people, sometimes 6, and rarely 10, so each idea says how it feels at those sizes.
 Themes stay free of sexual content. What players type is up to them.
@@ -23,12 +24,7 @@ Themes stay free of sexual content. What players type is up to them.
 | Nothing to Declare | 3-6 | Weak | Great | No | OK | Medium |
 | The Heist | 4-10 | No | Great | Good | No, players aim guns | Medium |
 | Gremlin on the Night Shift | 3-10 | Good | Great | Great | Yes | High |
-| The Worst Train Robbery | 3-6 | Good | Great | No | Yes, slapstick | High |
-| Snail Derby | 3-8 | Good | Great | No | Yes | Medium |
-| Norbert's Board Game | 2-8 | Good | Great | No | Yes | High |
 | Where Is Grandma? | 3-6 | Good | Good | No | Yes | Medium |
-| Robot Waiters | 2-6 | Good | Great | No | Yes | High |
-| Monster Rent | 2-6 | Good | Great | No | Yes | Medium |
 | Nobody Saw Anything | 3-8 | Good | Great | No | No, murder theme | Medium |
 | One Bad Night | 3-10 | OK | Great | Good | No, fast lying | Medium |
 | It Can Smell You | 3-7 | Great | Great | No | No, horror | Medium |
@@ -38,12 +34,11 @@ Themes stay free of sexual content. What players type is up to them.
 
 ## Groups to build
 
-The 21 games in 5 groups that share parts. Each group is playable before the next one starts. Groups that are good with
+The 16 games in 4 groups that share parts. Each group is playable before the next one starts. Groups that are good with
 3 players come first, and nothing needs a part from a later group.
 
 | Group | Games | Shared parts to build | Reuses | New sounds |
 |---|---|---|---|---|
-| 3. Moving boards | Snail Derby, The Worst Train Robbery, Robot Waiters, Norbert's Board Game, Monster Rent | A board with pieces that move step by step, moves planned in secret, dice | Dice from Liar's Dice, challenges from Five Seconds, minigames from Monster Trivia | Slime, train, punch, robot, dice roll, stomp |
 | 4. Maps and hiding | Gremlin on the Night Shift, It Can Smell You, Where Is Grandma?, Nobody Saw Anything, Nobody Gets Off This Island | A map with places to pick in secret, clues about who was where, an accusation vote | Pieces from group 3, cards from group 1 | Creaking floor, sniffing, broken pipe, storm, scream |
 | 5. Money and deals | Nothing to Declare, The Board of Directors, Fake Masterpiece, The Heist | Private offers between two phones, wallets, auctions, a reveal of all choices at once | Cards from group 1 | Cash register, auction hammer, suitcase, shot |
 | 6. Drawing | Doodle Telephone, One Line Each, Shirt Factory | One canvas shared by all phones, playback of a chain, tournament | Easel from Doodle Bluff, accusation vote from group 4, votes from group 2 | Pencil, crumpled paper, sewing machine |
@@ -94,37 +89,10 @@ witness reports that may be wrong. Then all vote, and the suspect spends a round
 
 A board on the TV, and secret choices on the phones. None of them needs a list of questions.
 
-### The Worst Train Robbery
-*In the style of Colt Express.* Everyone secretly plans moves, such as climb, grab or punch. The TV then plays them in
-order on a moving train, and the plans collide. The richest robber wins.
-- **Needs:** the train, animated robbers, and tunnels that hide part of the plan.
-
-### Snail Derby
-*In the style of Camel Up.* Snails race and ride on each other's backs. Players bet on the phone, where early bets pay
-more, and secretly drop lettuce or salt on the track.
-- **Needs:** the track, stacked snails, and odds that make late bets less attractive.
-
-### Norbert's Board Game
-*In the style of Mario Party.* Roll, move, and land on traps, shops and duels. Everybody plays the challenges at once,
-so nobody waits long.
-- **Needs:** 3 boards, items and traps.
-- **Reuses:** the challenges from Five Seconds and the minigames from Monster Trivia.
-
 ### Where Is Grandma?
 *In the style of Scotland Yard.* One player moves secretly around town while the others hunt them. The TV shows how
 Grandma travelled, and where she was every few turns. Grandma changes each round.
 - **Needs:** a town map with several kinds of transport, balanced by number of hunters.
-
-### Robot Waiters
-*In the style of Robo Rally.* Everyone programs a robot to deliver soup, then all robots move at once, bump into each
-other and spill it.
-- **Needs:** several restaurants with conveyor belts and wet floors.
-
-### Monster Rent
-*In the style of King of Tokyo.* Giant monsters roll dice to hit each other, heal and collect rent for the city. The
-one in the city earns the most and gets hit by everybody. A knocked-out monster comes back later with fewer points.
-- **Needs:** monster art and 40 power cards.
-- **Reuses:** the dice from Liar's Dice.
 
 ## More for the new games
 
@@ -219,9 +187,9 @@ and `photo` in a `Game` for photos from the phones (see Silly Tasks).
    `src/shared/protocol.ts`. Its `tags` are the filters where the lead player finds it.
 2. Add it to `games` in `src/server/index.ts`. With `draft: true` in its definition, the lobby hides it until it's finished.
 3. Add its TV screens in `src/client/tv/<id>.ts` and phone screens in `src/client/phone/<id>.ts`, using `<id>:<scene>` as
-   the key, with their styles in a CSS file next to each. Its colour goes in `src/client/lib/shared.css`, and its poster for
-   the lobby in `src/client/tv/posters.ts`. Its rules, which the lobby shows on request, go in `src/client/tv/rules.ts`.
-   When you change points, times or rounds in a game, change them there too.
+   the key, with their styles in a CSS file next to each. Styles reach every game, so start their names with
+   the id. Its colour goes in `src/client/lib/shared.css`, and its poster for the lobby in `src/client/tv/posters.ts`. Its
+   rules, which the lobby shows on request, go in `src/client/tv/rules.ts`. When you change points, times or rounds in a game, change them there too.
 4. For [dev mode](../README.md#develop), let virtual players act in `autoplay` and add shortcuts to the results in
    `devActions` and `dev`.
 5. Pick its questions in `prepare`, as described in [Replaying](#replaying), and list all of them in `lines`. The server

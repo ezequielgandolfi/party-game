@@ -41,6 +41,11 @@
   --story: #2f6f6a;
   --percent: #5a3d9a;
   --trolley: #37424f;
+  --snails: #3f7d3a;
+  --train: #a35a2a;
+  --waiters: #1f7a8c;
+  --board: #8a4fae;
+  --rent: #c2452d;
 }
 /* The colour of each game, used by both screens */
 [data-game=bluff], [data-id=bluff] { --game: var(--bluff); }
@@ -74,6 +79,11 @@
 [data-game=story], [data-id=story] { --game: var(--story); }
 [data-game=percent], [data-id=percent] { --game: var(--percent); }
 [data-game=trolley], [data-id=trolley] { --game: var(--trolley); }
+[data-game=snails], [data-id=snails] { --game: var(--snails); }
+[data-game=train], [data-id=train] { --game: var(--train); }
+[data-game=waiters], [data-id=waiters] { --game: var(--waiters); }
+[data-game=board], [data-id=board] { --game: var(--board); }
+[data-game=rent], [data-id=rent] { --game: var(--rent); }
 * { box-sizing: border-box; margin: 0; }
 body { font-family: Grandstander, sans-serif; font-weight: 600; color: var(--ink); }
 .display { font-family: Chango, sans-serif; font-weight: 400; line-height: 1.02; }

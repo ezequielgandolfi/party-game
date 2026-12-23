@@ -1,0 +1,50 @@
+.wt-idle .time-bar { visibility: hidden; }
+.wt-play, .wt-side, .wt-done { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.wt-map { position: relative; flex: 1 1 0; min-height: 130px; }
+.wt-map > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.wt-map svg svg { overflow: hidden; }
+.wt-side { flex: 0 0 auto; }
+.wt-target { transform-origin: 50px 50px; animation: wt-target 1s ease-in-out infinite; }
+@keyframes wt-target { 50% { transform: scale(1.18); } }
+.wt-ghost { animation: wt-ghost 1.1s ease-in-out infinite; }
+@keyframes wt-ghost { 50% { opacity: .55; } }
+.wt-note { flex: none; min-height: calc(25px * var(--fit)); margin: calc(5px * var(--fit)) 0; padding: calc(4px * var(--fit)) 8px 1px; border-radius: 8px; font-weight: 800; font-size: calc(16px * var(--fit)); line-height: 1.15; text-align: center; }
+.wt-note.good { background: var(--mint); color: var(--ink); }
+.wt-note.bad { background: var(--tomato); color: var(--ink); }
+.wt-side .plan { flex: none; }
+.wt-side .plan-slots { margin-bottom: calc(6px * var(--fit)); padding: 5px; }
+.wt-side .plan-slot { min-height: calc(50px * var(--fit)); padding: 2px; font-size: calc(13px * var(--fit)); }
+.wt-side .plan-hand { flex: none; grid-template-columns: repeat(4, 1fr); grid-gap: calc(7px * var(--fit)) 6px; padding-bottom: 4px; }
+.wt-side .plan-card { min-height: 46px; padding: 2px; font-size: calc(13px * var(--fit)); }
+.wt-side .plan-card i, .wt-side .plan-slot i { width: calc(27px * var(--fit)); height: calc(27px * var(--fit)); }
+.wt-side .plan-send { min-height: 44px; margin-top: calc(6px * var(--fit)); padding: 4px 10px 0; }
+.wt-done { flex: none; justify-content: center; }
+.wt-news { margin: calc(12px * var(--fit)) 0; font-weight: 800; font-size: calc(22px * var(--fit)); line-height: 1.15; text-align: center; }
+.wt-row4 { flex: none; display: flex; }
+.wt-mine { flex: 1; min-width: 0; margin: 0 4px; padding: 6px 2px 3px; border-radius: 9px; color: var(--ink); font-weight: 800; font-size: calc(14px * var(--fit)); line-height: 1.1; text-align: center; }
+.wt-mine i { display: block; width: calc(36px * var(--fit)); height: calc(36px * var(--fit)); margin: 0 auto 3px; }
+.wt-mine svg, .wt-status svg { display: block; width: 100%; height: 100%; }
+.wt-mine.past { opacity: .4; }
+.wt-mine.now { box-shadow: 0 0 0 4px var(--sun); }
+.wt-status { flex: none; display: flex; align-items: center; margin-top: calc(12px * var(--fit)); font-size: calc(16px * var(--fit)); white-space: nowrap; }
+.wt-status i { flex: none; width: calc(36px * var(--fit)); height: calc(36px * var(--fit)); margin-right: 8px; }
+.wt-status b { margin-left: auto; font-weight: 800; color: var(--sun); }
+@media (max-height: 519px) and (orientation: portrait) {
+  [data-scene=waiters-floor] .time-bar { margin-bottom: 6px; }
+  .wt-side .plan-slot { min-height: 40px; }
+  .wt-side .plan-slot span { display: none; }
+  .wt-side .plan-card { min-height: 42px; font-size: 12px; }
+  .wt-side .plan-card span { margin-top: 1px; }
+  .wt-side .plan-send { min-height: 38px; margin-top: 4px; font-size: 18px; }
+  .wt-note { margin: 3px 0; }
+}
+@media (min-width: 360px) and (min-height: 520px) {
+  .wt-side .plan-slot { min-height: calc(60px * var(--fit)); font-size: calc(14px * var(--fit)); }
+  .wt-side .plan-card { min-height: calc(58px * var(--fit)); font-size: calc(14px * var(--fit)); }
+  .wt-side .plan-card i, .wt-side .plan-slot i { width: calc(34px * var(--fit)); height: calc(34px * var(--fit)); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .wt-play { flex-direction: row; }
+  .wt-map { flex: 1; margin-right: 12px; }
+  .wt-side { flex: 0 0 330px; justify-content: center; }
+}

@@ -85,7 +85,7 @@
   [data-rows='3'][data-members='3'] .fun-of { width: 50px; }
   [data-rows='3'][data-members='3'] .fun-tile { font-size: 11px; text-align: center; }
   [data-rows='3'][data-members='3'] .fun-tile b { display: block; margin: 0; }
-  [data-rows='3'][data-members='4'] .avatar { display: none; }
+  [data-game=funeral] [data-rows='3'][data-members='4'] .avatar { display: none; }
   [data-rows='5'] .fun-of small { font-size: 10px; }
   [data-rows='5'] .fun-tile { flex-direction: column; padding: 2px 0 1px; text-align: center; }
   [data-rows='5'] .fun-tile .portrait { flex: 1 1 0; height: auto; }

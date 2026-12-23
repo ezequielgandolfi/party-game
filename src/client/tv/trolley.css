@@ -85,7 +85,7 @@
 .hit .tr-sign { opacity: .75; }
 .hit .victim .tr-sign { opacity: 1; }
 .hit .victim .tr-name { box-shadow: 0 0 0 7px var(--sun); }
-.cleared { display: none; }
+[data-game=trolley] .cleared { display: none; }
 
 /* The result, where the unlucky track was */
 .tr-result { position: absolute; left: 500px; width: 1290px; height: 366px; display: flex; padding: 18px 10px; border: 6px solid var(--ink); border-radius: 16px; background: var(--paper); color: var(--ink); z-index: 5; animation: pop-in .45s cubic-bezier(.3, 1.5, .5, 1); }

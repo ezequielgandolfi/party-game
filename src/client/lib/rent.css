@@ -1,0 +1,22 @@
+.rm-monster { display: block; width: 1em; }
+.rm-monster svg, .rm-icon svg, .rm-die svg, .rm-card-art svg { display: block; width: 100%; overflow: visible; }
+.rm-icon, .rm-die { display: inline-block; flex: none; width: 1em; height: 1em; }
+.rm-m { display: none; }
+[data-feel=idle] .rm-idle, [data-feel=happy] .rm-happy, [data-feel=attack] .rm-attack, [data-feel=hurt] .rm-hurt, [data-feel=out] .rm-out { display: inline; }
+
+.rm-monster svg { transform-origin: 50% 100%; animation: breathe 2.8s ease-in-out infinite; }
+.rm-look { animation: look 6s ease-in-out infinite; }
+.rm-arm { transform-box: fill-box; }
+.rm-left { transform-origin: 90% 10%; animation: rm-arm 2.8s ease-in-out infinite; }
+.rm-right { transform-origin: 10% 10%; animation: rm-arm 2.8s ease-in-out -1.4s infinite; }
+.rm-puff { animation: rm-puff 2.2s ease-in-out infinite; }
+.rm-drip { animation: rm-drip 1.7s ease-in infinite; }
+.rm-glow { animation: rm-glow 1.1s ease-in-out infinite alternate; }
+[data-feel=happy] svg { animation: hop .62s cubic-bezier(.3, 0, .4, 1) infinite; }
+[data-feel=hurt] svg { animation: panic .16s linear infinite; }
+[data-feel=attack] .rm-left, [data-feel=attack] .rm-right { animation-duration: .3s; }
+[data-feel=out] svg, [data-feel=out] .rm-left, [data-feel=out] .rm-right { animation: none; }
+@keyframes rm-arm { 50% { transform: rotate(7deg); } }
+@keyframes rm-puff { 50% { transform: translateY(-7px); } }
+@keyframes rm-drip { from { opacity: 1; } to { transform: translateY(60px); opacity: 0; } }
+@keyframes rm-glow { to { opacity: .55; } }

@@ -35,6 +35,11 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | **What Happened Next** | 3-10 | Everybody writes one part of a story without seeing the rest. Then you hear the result |
 | **Percent Panic** | 2-10 | One guesses a percentage, and the others bet on higher or lower |
 | **Wrong Track** | 3-10 | Fill two tracks with people and convince the driver to take the other one |
+| **Snail Derby** | 3-8 | Snails race on top of each other. Bet early, and drop lettuce or salt on the track |
+| **The Worst Train Robbery** | 3-6 | Plan your robbery in secret. Then all plans happen at once, on the same train |
+| **Robot Waiters** | 2-6 | Program a robot to deliver soup. Then all robots move, and most of the soup is spilled |
+| **Norbert's Board Game** | 2-8 | Roll the dice, land on something terrible, and win tiny challenges on your phone |
+| **Monster Rent** | 2-6 | Giant monsters roll dice to hit each other, heal, and charge rent for the city |
 
 Ideas for more games: [docs/game-ideas.md](docs/game-ideas.md).
 

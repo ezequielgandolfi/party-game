@@ -1,7 +1,7 @@
 export type GameId =
   | 'bluff' | 'ship' | 'brain' | 'doodle' | 'agents' | 'monster'
   | 'dial' | 'rooms' | 'count' | 'dice' | 'clues' | 'tasks' | 'defuse' | 'sheep'
-  | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends' | 'gifts' | 'funeral' | 'queue' | 'dungeon' | 'lift' | 'quip' | 'story' | 'percent' | 'trolley';
+  | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends' | 'gifts' | 'funeral' | 'queue' | 'dungeon' | 'lift' | 'quip' | 'story' | 'percent' | 'trolley' | 'snails' | 'train' | 'waiters' | 'board' | 'rent';
 
 /** What the lead player can filter the games by, in the order of the buttons. */
 export const TAGS = {

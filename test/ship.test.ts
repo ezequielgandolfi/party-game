@@ -88,13 +88,18 @@ test('meteors freeze orders and only hurt when a shield is missing', () => {
 test('virtual players shout what a real player has to do, and carry out the rest', () => {
   const { players, game, tv } = begin(3);
   players.slice(1).forEach((p) => (p.virtual = true));
+  let carriedOut = false;
   for (let i = 0; i < 2000 && game.tvView().scene.startsWith('fly-0'); i++) {
+    const before = tv().progress;
     players.slice(1).forEach((p) => game.autoplay(p));
+    carriedOut ||= tv().progress > before;
     const own = game.playerView(players[0]).data;
     for (const shout of game.shouts!()) assert.ok(own.controls.some((c: any) => shout.includes(` the ${c.name}`)));
-    if (game.shouts!().length === 2) break;
+    if (game.shouts!().length < 2) continue;
+    if (carriedOut) break;
+    obey(game, players, players[1]);
   }
-  assert.ok(tv().progress > 0);
+  assert.ok(carriedOut);
 });
 
 test('dev mode reaches every ending', () => {

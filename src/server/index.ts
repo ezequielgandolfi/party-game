@@ -37,6 +37,11 @@ import { story } from '../games/story/server.ts';
 import { percent } from '../games/percent/server.ts';
 import { trolley } from '../games/trolley/server.ts';
 import type { GameDefinition } from './game.ts';
+import { snails } from '../games/snails/server.ts';
+import { train } from '../games/train/server.ts';
+import { waiters } from '../games/waiters/server.ts';
+import { board } from '../games/board/server.ts';
+import { rent } from '../games/rent/server.ts';
 import type { FromClient } from '../shared/protocol.ts';
 import { cleanSettings } from '../shared/voice.ts';
 import { extraLines, mainLines, Narrator, spoken } from './narrator.ts';
@@ -69,7 +74,7 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
 };
 
-const games = [bluff, knows, five, doodle, brain, dial, costume, alibi, clues, closest, hire, agents, monster, haunted, dice, skulls, friends, tasks, sheep, count, defuse, ship, gifts, funeral, queue, dungeon, lift, quip, story, percent, trolley].filter((game: GameDefinition) => !game.draft);
+const games = [bluff, knows, five, doodle, brain, dial, costume, alibi, clues, closest, hire, agents, monster, haunted, dice, skulls, friends, tasks, sheep, count, defuse, ship, gifts, funeral, queue, dungeon, lift, quip, story, percent, trolley, snails, train, waiters, board, rent].filter((game: GameDefinition) => !game.draft);
 const rooms = new Map<string, Room>();
 const studio = new VoiceStudio({
   data: VOICE_DATA,
