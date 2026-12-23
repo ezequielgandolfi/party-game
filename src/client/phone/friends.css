@@ -1,0 +1,35 @@
+.friend { display: block; width: 1em; height: 1.2em; }
+.friend svg { display: block; width: 100%; height: 100%; }
+.friends-idle .time-bar { visibility: hidden; }
+.friends-hand { flex: none; display: flex; align-items: center; margin-bottom: calc(4px * var(--fit)); font-weight: 800; font-size: 14px; }
+.friends-hand[hidden] { display: none; }
+.friends-hand span { display: flex; align-items: center; margin-right: 10px; }
+.friends-hand .friend { margin-right: 5px; font-size: calc(36px * var(--fit)); }
+.friends-purse { margin-left: auto; padding: 5px 10px 2px; border-radius: 12px; background: var(--sun); color: var(--ink); white-space: nowrap; }
+.friends-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.friends-body h2 { flex: none; margin: calc(4px * var(--fit)) 0 calc(6px * var(--fit)); font-size: calc(20px * var(--fit)); line-height: 1.1; }
+.friends-list { flex: 0 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-gap: calc(8px * var(--fit)); }
+.friends-move { min-width: 0; margin: 0; padding: calc(9px * var(--fit)) 8px calc(6px * var(--fit)); border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; text-align: left; }
+.friends-move:disabled { opacity: .35; }
+.friends-move b { display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: calc(18px * var(--fit)); line-height: 1.1; }
+.friends-move small { display: block; font-size: calc(14px * var(--fit)); line-height: 1.12; }
+.friends-move em { flex: none; margin-left: 5px; padding: 3px 6px 1px; border-radius: 7px; font-style: normal; font-size: 12px; color: #fff; background: #1f8f6d; }
+.friends-move em.lie { background: var(--tomato); }
+.friends-move.back { background: rgba(0, 0, 0, .3); color: var(--paper); }
+.friends-news { flex: none; margin: calc(8px * var(--fit)) 0 calc(12px * var(--fit)); font-weight: 800; font-size: calc(23px * var(--fit)); line-height: 1.18; }
+.friends-news::first-letter { text-transform: uppercase; }
+.friends-react { min-height: 0; display: flex; flex-direction: column; }
+.friends-react .friends-move { flex: none; margin-bottom: calc(9px * var(--fit)); padding: calc(13px * var(--fit)) 12px calc(9px * var(--fit)); }
+.friends-react .doubt { background: var(--tomato); color: #fff; }
+.friends-react .fine { background: var(--sun); }
+.friends-pick { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-gap: 8px; }
+.friends-pick button { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: 4px; border: 5px solid rgba(0, 0, 0, 0); border-radius: 14px; background: rgba(0, 0, 0, .25); color: inherit; font: inherit; }
+.friends-pick button.picked { border-color: var(--sun); }
+.friends-pick .friend { flex: none; font-size: calc(78px * var(--fit)); }
+.friends-pick b { margin-top: 4px; font-weight: 800; font-size: 16px; line-height: 1.1; }
+.friends-body .big { flex: none; margin-top: 8px; padding: 11px 10px 7px; font-size: 19px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .friends-list { grid-template-columns: repeat(4, 1fr); }
+  .friends-pick { grid-template-columns: repeat(4, 1fr); }
+  .friends-react { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 10px; }
+}

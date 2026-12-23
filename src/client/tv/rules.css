@@ -1,0 +1,17 @@
+.rulebook { position: absolute; left: 0; top: 0; z-index: 5; width: 1920px; height: 1080px; background: rgba(0, 0, 0, .62); visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
+.rulebook.open { visibility: visible; opacity: 1; }
+.rules-sheet { position: absolute; left: 170px; top: 40px; width: 1580px; height: 846px; padding: 34px 64px 0; border: 8px solid var(--paper); border-radius: 32px; background: var(--game); box-shadow: 0 16px 0 rgba(0, 0, 0, .3); transform: translateY(60px) scale(.94); transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+.rulebook.open .rules-sheet { transform: none; }
+.rules-sheet h2 { font-size: 64px; line-height: 1.1; white-space: nowrap; }
+.rules-view { position: relative; height: 640px; margin-top: 10px; overflow: hidden; }
+.rules-text { padding-bottom: 20px; transition: transform .3s ease-out; }
+.more .rules-view::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(rgba(0, 0, 0, 0), var(--game)); }
+.rules-goal { font-size: 42px; font-weight: 800; line-height: 1.25; color: var(--sun); }
+.rules-text h3 { margin: 26px 0 8px; font-size: 36px; }
+.rules-text ul { margin: 0; padding: 0; list-style: none; }
+.rules-text li { position: relative; margin-bottom: 12px; padding-left: 40px; font-size: 36px; line-height: 1.28; }
+.rules-text li::before { content: ''; position: absolute; left: 6px; top: 15px; width: 14px; height: 14px; border-radius: 50%; background: var(--sun); }
+.rules-bar { position: absolute; right: 26px; top: 120px; width: 12px; height: 620px; border-radius: 6px; background: rgba(0, 0, 0, .3); visibility: hidden; }
+.long .rules-bar { visibility: inherit; }
+.rules-thumb { position: absolute; left: 0; width: 12px; border-radius: 6px; background: var(--paper); transition: top .3s ease-out; }
+.rules-help { position: absolute; left: 64px; right: 64px; bottom: 14px; font-size: 28px; }

@@ -1,0 +1,33 @@
+.alibi-crime { position: absolute; left: 96px; top: 112px; width: 1500px; font-weight: 800; font-size: 44px; line-height: 1.12; color: var(--sun); }
+.alibi-place { position: absolute; left: 96px; top: 222px; font-size: 38px; }
+.alibi-place b { font-weight: 800; }
+.alibi-mug { position: absolute; top: 310px; width: 340px; animation: pop-in .4s cubic-bezier(.3, 1.5, .5, 1) both; }
+.alibi-mug.left { left: 80px; }
+.alibi-mug.right { right: 80px; }
+.alibi-lines { position: relative; height: 320px; border: 10px solid var(--paper); border-radius: 8px 8px 0 0; background: #b9c4cf repeating-linear-gradient(0deg, rgba(29, 26, 47, .28) 0 4px, rgba(0, 0, 0, 0) 4px 50px); overflow: hidden; }
+.alibi-lines .avatar { width: 230px; margin: 50px auto 0; }
+.alibi-plate { padding: 12px 10px 8px; border-radius: 0 0 8px 8px; background: var(--ink); text-align: center; }
+.alibi-plate b { display: block; font-weight: 800; font-size: 40px; line-height: 1.1; }
+.alibi-plate span { font-size: 25px; }
+.alibi-state { height: 40px; margin-top: 12px; text-align: center; font-weight: 800; font-size: 30px; }
+.alibi-mug.jailed .alibi-lines::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: repeating-linear-gradient(90deg, #2b2f3a 0 16px, rgba(0, 0, 0, 0) 16px 62px); animation: alibi-bars .35s cubic-bezier(.6, 0, 1, 1); }
+@keyframes alibi-bars { from { transform: translateY(-100%); } }
+.alibi-board { position: absolute; left: 450px; top: 310px; width: 1020px; height: 460px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.alibi-big { font-size: 84px; line-height: 1.1; color: var(--sun); }
+.alibi-text { margin-top: 22px; font-size: 38px; line-height: 1.2; }
+.alibi-by { font-size: 32px; }
+.alibi-question { margin-top: 6px; font-weight: 800; font-size: 60px; line-height: 1.1; }
+.alibi-answers { display: flex; width: 100%; margin-top: 26px; }
+.alibi-answer { flex: 1; min-width: 0; margin: 0 12px; padding: 16px 20px 12px; border-radius: 14px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 42px; line-height: 1.12; overflow-wrap: break-word; word-wrap: break-word; animation: pop-in .35s cubic-bezier(.3, 1.6, .5, 1) both; }
+.alibi-answer small { display: block; margin-bottom: 4px; font-size: 24px; opacity: .65; }
+.alibi-result { margin-top: 22px; padding: 14px 32px 6px; border-radius: 12px; font-size: 56px; transform: rotate(-3deg); animation: slam .28s cubic-bezier(.6, 0, 1, 1); }
+.alibi-result.good { background: #1f8f6d; }
+.alibi-result.bad { background: var(--tomato); }
+.alibi-verdict { padding: 30px 50px 12px; border: 14px solid; border-radius: 20px; background: var(--paper); font-size: 140px; line-height: 1; transform: rotate(-6deg); }
+.alibi-verdict.good { color: #1f8f6d; }
+.alibi-verdict.bad { color: var(--tomato); }
+.alibi-tally { position: absolute; left: 450px; top: 790px; width: 1020px; display: flex; justify-content: center; }
+.alibi-tally i { width: 62px; height: 62px; margin: 0 9px; border-radius: 50%; background: rgba(0, 0, 0, .3); font-style: normal; font-weight: 800; font-size: 36px; line-height: 64px; text-align: center; }
+.alibi-tally .good { background: #1f8f6d; }
+.alibi-tally .bad { background: var(--tomato); }
+[data-scene=alibi-round]:not(.timed) > .timer { visibility: hidden; }

@@ -1,0 +1,2 @@
+.knows-toggle { flex: none; margin-top: calc(10px * var(--fit)); padding: calc(12px * var(--fit)) 10px calc(8px * var(--fit)); border: 3px dashed currentColor; border-radius: 12px; background: none; color: var(--paper); font: inherit; font-weight: 800; font-size: calc(18px * var(--fit)); }
+.knows-toggle[aria-pressed=true] { border: 3px solid var(--sun); background: var(--sun); color: var(--ink); }

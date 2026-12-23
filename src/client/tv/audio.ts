@@ -68,6 +68,11 @@ export async function music(name: Music) {
   mine.source.start();
 }
 
+/** Makes the current music faster or slower, until the next one starts. */
+export const tempo = (rate: number) => {
+  if (playing.source) playing.source.playbackRate.value = rate;
+};
+
 let speech = 0;
 let voice: AudioBufferSourceNode | undefined;
 let queue = Promise.resolve();

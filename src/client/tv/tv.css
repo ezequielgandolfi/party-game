@@ -71,13 +71,6 @@ body.dev #app { position: relative; flex: 1; height: auto; min-height: 0; }
 .join-how { margin-top: 8px; font-size: 28px; }
 .join-url { font-weight: 800; font-size: 36px; word-break: break-all; }
 .crowd { position: absolute; left: 96px; top: 410px; width: 1160px; display: grid; grid-template-columns: repeat(5, 1fr); grid-gap: 14px; justify-items: center; }
-.crowd[data-size=small] { grid-template-columns: repeat(3, 1fr); }
-.crowd[data-size=small] .member { width: 270px; }
-.crowd[data-size=medium] { grid-template-columns: repeat(6, 1fr); padding-top: 70px; }
-.crowd[data-size=medium] .member { width: 184px; }
-.crowd[data-size=big] .member { width: 140px; }
-.crowd[data-size=big] .nick { font-size: 23px; white-space: nowrap; }
-.crowd[data-size=big] .real { font-size: 21px; }
 .arrive { animation: drop-in .7s cubic-bezier(.3, 1.5, .5, 1) both; }
 @keyframes drop-in { from { transform: translateY(-900px) rotate(-30deg); } }
 .lobby-hint { position: absolute; right: 96px; top: 690px; width: 470px; text-align: center; font-size: 32px; line-height: 1.2; }
@@ -157,6 +150,9 @@ body.dev #app { position: relative; flex: 1; height: auto; min-height: 0; }
 .squashed > .avatar { transform: scale(1.7, .16); }
 .squashed .piano svg { animation: settle .4s; }
 @keyframes settle { 25% { transform: translateY(-34px) rotate(-6deg); } 60% { transform: rotate(3deg); } }
+
+.podium-line { margin-top: 14px; font-size: 38px; text-align: center; }
+.place-note { margin-top: 6px; font-size: 25px; line-height: 1.1; }
 
 .confetti { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .scene > .confetti { overflow: hidden; }

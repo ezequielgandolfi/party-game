@@ -19,6 +19,14 @@ import { rooms as haunted } from '../games/rooms/server.ts';
 import { sheep } from '../games/sheep/server.ts';
 import { ship } from '../games/ship/server.ts';
 import { tasks } from '../games/tasks/server.ts';
+import { knows } from '../games/knows/server.ts';
+import { five } from '../games/five/server.ts';
+import { costume } from '../games/costume/server.ts';
+import { closest } from '../games/closest/server.ts';
+import { skulls } from '../games/skulls/server.ts';
+import { hire } from '../games/hire/server.ts';
+import { alibi } from '../games/alibi/server.ts';
+import { friends } from '../games/friends/server.ts';
 import type { FromClient } from '../shared/protocol.ts';
 import { cleanSettings } from '../shared/voice.ts';
 import { extraLines, mainLines, Narrator, spoken } from './narrator.ts';
@@ -51,7 +59,7 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
 };
 
-const games = [bluff, doodle, brain, dial, clues, agents, monster, haunted, dice, tasks, sheep, count, defuse, ship];
+const games = [bluff, knows, five, doodle, brain, dial, costume, alibi, clues, closest, hire, agents, monster, haunted, dice, skulls, friends, tasks, sheep, count, defuse, ship];
 const rooms = new Map<string, Room>();
 const studio = new VoiceStudio({
   data: VOICE_DATA,
@@ -236,7 +244,7 @@ wss.on('connection', (ws, req) => {
         return;
       }
       const text = (v: unknown) => (typeof v === 'string' ? v : undefined);
-      if (room.join(ws, text(msg.name), text(msg.token))) ws.off('message', hello);
+      if (room.join(ws, text(msg.name), text(msg.token), msg.look)) ws.off('message', hello);
     }
   };
   ws.on('message', hello);

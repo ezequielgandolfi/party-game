@@ -1,0 +1,32 @@
+.five-shout { display: flex; align-items: center; justify-content: center; height: 260px; margin-top: 30px; font-size: 118px; line-height: 1.05; text-align: center; text-shadow: 0 9px 0 rgba(0, 0, 0, .28); }
+.five-shout.fresh { animation: pop-in .3s cubic-bezier(.3, 1.7, .5, 1) both; }
+[data-stage=result] .five-shout { opacity: .35; }
+.five-bar { height: 34px; margin: 10px 60px 0; border-radius: 17px; background: rgba(0, 0, 0, .3); overflow: hidden; }
+.five-bar i { display: block; height: 100%; background: var(--paper); transform-origin: 0 50%; }
+.five-seats { position: absolute; left: 60px; right: 60px; top: 490px; display: grid; grid-template-columns: repeat(var(--n), 1fr); justify-items: center; }
+.five-seat { position: relative; width: 300px; text-align: center; transition: opacity .3s; }
+.five-seat .avatar { width: 190px; height: 200px; margin: 0 auto 6px; }
+.five-seat .nick { font-size: 30px; line-height: 1.05; }
+.five-seat .real { font-size: 24px; }
+.five-seat.out { opacity: .6; }
+.five-seat.out .avatar { filter: grayscale(1); }
+.five-seat.away { opacity: .25; }
+.five-seat.hurt { animation: jolt .4s; }
+.five-hearts { display: flex; justify-content: center; align-items: center; height: 44px; margin-top: 6px; color: #ff5b47; font-size: 24px; }
+.five-hearts i { width: 42px; margin: 0 4px; }
+.five-hearts svg { display: block; filter: drop-shadow(0 0 2px #fff6e0); }
+.five-hearts i.gone { color: rgba(0, 0, 0, .35); }
+.five-hearts i.gone svg { filter: none; }
+.five-hearts span { color: var(--paper); font-weight: 800; }
+.five-mark { position: absolute; z-index: 1; right: 26px; top: -14px; padding: 10px 16px; border-radius: 12px; font-size: 34px; transform: rotate(8deg); }
+.five-mark:empty { display: none; }
+.five-mark.win { background: var(--mint); color: var(--ink); animation: pop-in .2s both; }
+.five-mark.fail { background: var(--ink); animation: pop-in .2s both; }
+.five-seats[data-count=many] { top: 470px; }
+[data-count=many] .five-seat { width: 250px; margin-bottom: 8px; }
+[data-count=many] .five-seat .avatar { width: 104px; height: 110px; margin-bottom: 0; }
+[data-count=many] .five-seat .nick { font-size: 24px; white-space: nowrap; }
+[data-count=many] .five-seat .real { display: none; }
+[data-count=many] .five-hearts { height: 34px; margin-top: 0; }
+[data-count=many] .five-hearts i { width: 30px; }
+[data-count=many] .five-mark { font-size: 26px; right: 34px; }

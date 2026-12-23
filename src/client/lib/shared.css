@@ -24,6 +24,14 @@
   --tasks: #a3376f;
   --defuse: #33404d;
   --sheep: #3d7a3a;
+  --knows: #1f7a8c;
+  --five: #d1431f;
+  --costume: #6b2f80;
+  --closest: #1f6b4a;
+  --skulls: #4a2030;
+  --hire: #2d5f8a;
+  --alibi: #33405c;
+  --friends: #3c2f63;
 }
 /* The colour of each game, used by both screens */
 [data-game=bluff], [data-id=bluff] { --game: var(--bluff); }
@@ -40,6 +48,14 @@
 [data-game=tasks], [data-id=tasks] { --game: var(--tasks); }
 [data-game=defuse], [data-id=defuse] { --game: var(--defuse); }
 [data-game=sheep], [data-id=sheep] { --game: var(--sheep); }
+[data-game=knows], [data-id=knows] { --game: var(--knows); }
+[data-game=five], [data-id=five] { --game: var(--five); }
+[data-game=costume], [data-id=costume] { --game: var(--costume); }
+[data-game=closest], [data-id=closest] { --game: var(--closest); }
+[data-game=skulls], [data-id=skulls] { --game: var(--skulls); }
+[data-game=hire], [data-id=hire] { --game: var(--hire); }
+[data-game=alibi], [data-id=alibi] { --game: var(--alibi); }
+[data-game=friends], [data-id=friends] { --game: var(--friends); }
 * { box-sizing: border-box; margin: 0; }
 body { font-family: Grandstander, sans-serif; font-weight: 600; color: var(--ink); }
 .display { font-family: Chango, sans-serif; font-weight: 400; line-height: 1.02; }

@@ -1,10 +1,13 @@
 import { randomBytes } from 'node:crypto';
 import type { WebSocket } from 'ws';
 import { NICKNAMES } from '../narration/lines.ts';
-import type { DevAction, FromClient, PublicPlayer, SceneView, Sfx, ToPhone, ToTv, UpdateView } from '../shared/protocol.ts';
+import {
+  LOOK_COUNT, type DevAction, type FromClient, type PublicPlayer, type SceneView, type Sfx, type ToPhone, type ToTv, type UpdateView,
+} from '../shared/protocol.ts';
 import type { Game, GameContext, GameDefinition, Player, Prepared } from './game.ts';
 import { linesOf, nameOf, nickname, type Narrator, type Part } from './narrator.ts';
 import { pick } from './random.ts';
+import { markUsed, pickUnused } from './used.ts';
 
 export const MAX_PLAYERS = 10;
 /** The longest wait for recordings. After it, lines that aren't ready show as subtitles. */
@@ -36,6 +39,8 @@ export class Room {
   private newcomers: Player[] = [];
   private greeting = false;
   private gameCount = 0;
+  private browsed = 0;
+  private rules = false;
   private autoplay?: NodeJS.Timeout;
 
   constructor(private options: RoomOptions) {
@@ -87,7 +92,7 @@ export class Room {
     if (this.players.length === 0) this.interrupt('hello');
   }
 
-  join(ws: WebSocket, name: string | undefined, token: string | undefined): boolean {
+  join(ws: WebSocket, name: string | undefined, token: string | undefined, look?: unknown): boolean {
     const cleanName = (name ?? '').trim().replace(/\s+/g, ' ').slice(0, 12);
     const returning =
       this.players.find((p) => token && p.token === token) ??
@@ -114,21 +119,23 @@ export class Room {
       this.remove(gone);
     }
 
-    const player = this.addPlayer(cleanName);
+    const player = this.addPlayer(cleanName, look);
     this.attach(ws, player);
     this.welcome(player);
     return true;
   }
 
-  private addPlayer(name: string, virtual = false) {
-    const freeNicks = NICKNAMES.map((_, i) => i).filter((i) => !this.players.some((p) => p.nick === i));
-    const looks = Array.from({ length: MAX_PLAYERS }, (_, i) => i);
+  private addPlayer(name: string, look?: unknown, virtual = false) {
+    const freeNicks = NICKNAMES.filter((_, i) => !this.players.some((p) => p.nick === i)).map((id) => ({ id }));
+    const [nick] = pickUnused('nicknames', freeNicks, 1);
+    markUsed('nicknames', [nick]);
+    const freeLooks = Array.from({ length: LOOK_COUNT }, (_, i) => i).filter(this.lookIsFree);
     const player: Player = {
       id: randomBytes(4).toString('hex'),
       token: randomBytes(16).toString('hex'),
       name,
-      nick: pick(freeNicks),
-      look: looks.find((i) => !this.players.some((p) => p.look === i)) ?? 0,
+      nick: NICKNAMES.indexOf(nick.id),
+      look: freeLooks.find((i) => i === look) ?? pick(freeLooks),
       junior: false,
       connected: true,
       virtual,
@@ -136,6 +143,8 @@ export class Room {
     this.players.push(player);
     return player;
   }
+
+  private lookIsFree = (look: number) => !this.players.some((p) => p.look === look);
 
   private welcome(player: Player) {
     if (this.playing) return;
@@ -180,7 +189,7 @@ export class Room {
       return;
     }
     if (action === 'add') {
-      this.welcome(this.addPlayer(VIRTUAL_NAMES.find((n) => !this.players.some((p) => p.name === n))!, true));
+      this.welcome(this.addPlayer(VIRTUAL_NAMES.find((n) => !this.players.some((p) => p.name === n))!, undefined, true));
     } else for (const p of this.players.filter((x) => x.virtual)) this.remove(p);
     this.push();
   }
@@ -234,6 +243,31 @@ export class Room {
       case 'room:skip':
         if (vip && this.game?.run.canSkip()) this.skip();
         return;
+      case 'room:browse': {
+        if (!vip || this.playing || (value !== 1 && value !== -1)) return;
+        const { length } = this.options.games;
+        this.browsed = (this.browsed + value + length) % length;
+        this.rules = false;
+        this.sfx('card');
+        this.push();
+        return;
+      }
+      case 'room:rules':
+        if (!vip || this.playing) return;
+        this.rules = Boolean(value);
+        this.sfx(this.rules ? 'whoosh' : 'card');
+        this.push();
+        return;
+      case 'room:scroll':
+        if (vip && this.rules && (value === 1 || value === -1)) this.toTvs({ t: 'stream', data: value });
+        return;
+      case 'room:look':
+        if (this.playing || !Number.isInteger(value) || (value as number) < 0 || (value as number) >= LOOK_COUNT) return;
+        if (!this.lookIsFree(value as number)) return;
+        player.look = value as number;
+        this.sfx('pop');
+        this.push();
+        return;
       case 'room:junior':
         if (this.playing) return;
         player.junior = Boolean(value);
@@ -257,6 +291,8 @@ export class Room {
     const def = this.options.games.find((g) => g.id === id);
     if (!def || !this.canStart(by, def)) return;
     this.starting = def.name;
+    this.rules = false;
+    this.browsed = this.options.games.indexOf(def);
     this.push();
     await this.options.narrator.whenReady(this.opening(def), START_WAIT_MS);
     this.starting = undefined;
@@ -336,6 +372,11 @@ export class Room {
     return this.players.find((p) => p.connected && !p.virtual);
   }
 
+  /** Hidden while nobody has the remote, because they cover the QR code. */
+  private get showRules() {
+    return this.rules && Boolean(this.vip());
+  }
+
   private publicPlayer = (p: Player): PublicPlayer => ({
     id: p.id,
     name: p.name,
@@ -366,6 +407,8 @@ export class Room {
       game: this.game?.def.id ?? 'lobby',
       players: (this.game?.players ?? this.players).map(this.publicPlayer),
       games: this.gameInfo(),
+      pick: this.options.games[this.browsed].id,
+      rules: this.showRules,
       starting: this.starting,
       view: this.game ? this.scoped(this.game.run.tvView()) : { scene: 'lobby', data: {} },
     };
@@ -381,6 +424,8 @@ export class Room {
       me: this.publicPlayer(player),
       players: this.players.map(this.publicPlayer),
       games: this.gameInfo(),
+      pick: this.options.games[this.browsed].id,
+      rules: this.showRules,
       starting: this.starting,
       canSkip: this.vip() === player && Boolean(this.game?.run.canSkip()),
       view: playing ? this.scoped(this.game!.run.playerView(player)) : { scene: this.game ? 'waiting' : 'lobby', data: {} },

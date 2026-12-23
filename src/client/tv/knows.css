@@ -1,0 +1,23 @@
+[data-scene=knows-intro] .game-title { margin-top: 60px; font-size: 116px; }
+.knows-star { position: absolute; left: 90px; top: 210px; width: 330px; text-align: center; }
+.knows-star .avatar { width: 290px; height: 300px; margin: 0 auto 14px; }
+.knows-star .nick { font-size: 38px; line-height: 1.05; }
+.knows-star .real { font-size: 28px; }
+.knows-gain { min-height: 60px; margin-top: 10px; font-family: Chango; font-size: 46px; color: var(--sun); }
+.knows-main { position: absolute; left: 470px; top: 170px; width: 1370px; }
+.knows-text { display: flex; align-items: center; min-height: 200px; padding-right: 130px; font-weight: 800; font-size: 78px; line-height: 1.08; }
+.knows-text[data-size=long] { font-size: 64px; }
+.knows-options { margin-top: 34px; grid-gap: 64px 40px; }
+.knows-options .option { position: relative; min-height: 130px; text-transform: none; font-size: 42px; }
+.knows-options .picks { top: auto; bottom: -56px; right: 10px; }
+.knows-options .picks .member { width: 92px; margin-left: -8px; }
+.knows-options .picks .member:first-child:nth-last-child(n+8), .knows-options .picks .member:first-child:nth-last-child(n+8) ~ .member { margin-left: -26px; }
+.knows-options .picks .avatar { width: 78px; height: 82px; margin: 0 auto; }
+.knows-options .picks .nick, .knows-options .picks .real { display: none; }
+.knows-sure, .knows-points { position: absolute; left: 50%; padding: 4px 9px 1px; border-radius: 6px; background: var(--tomato); color: #fff; font-weight: 800; font-size: 20px; line-height: 1.1; transform: translateX(-50%) rotate(-6deg); white-space: nowrap; }
+.knows-sure { top: -20px; }
+.knows-points { bottom: -14px; background: var(--ink); color: var(--sun); transform: translateX(-50%); }
+.knows-points.minus { color: #ff9c8a; }
+.knows-count { margin-top: 80px; font-size: 36px; text-align: center; }
+.knows-options .option.wrong { opacity: 1; background: #a9bcb4; color: #4d6266; }
+[data-scene=knows-guess]:not(.timed) > .timer { visibility: hidden; }

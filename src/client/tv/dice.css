@@ -31,6 +31,4 @@
 .dice-last.now { opacity: 1; }
 .dice-last.loses { opacity: 1; font-size: 34px; color: var(--sun); }
 
-.dice-best { margin-top: 14px; font-size: 38px; text-align: center; }
-.dice-seer { margin-top: 6px; font-size: 25px; }
 [data-game=dice] .scene:not(.timed) > .timer { visibility: hidden; }

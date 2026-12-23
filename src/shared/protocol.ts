@@ -1,6 +1,10 @@
 export type GameId =
   | 'bluff' | 'ship' | 'brain' | 'doodle' | 'agents' | 'monster'
-  | 'dial' | 'rooms' | 'count' | 'dice' | 'clues' | 'tasks' | 'defuse' | 'sheep';
+  | 'dial' | 'rooms' | 'count' | 'dice' | 'clues' | 'tasks' | 'defuse' | 'sheep'
+  | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends';
+
+/** How many avatars there are. Their drawings are in `src/client/lib/avatar.ts`. */
+export const LOOK_COUNT = 24;
 
 export interface PublicPlayer {
   id: string;
@@ -63,6 +67,10 @@ export interface TvState {
   game: GameId | 'lobby';
   players: PublicPlayer[];
   games: GameInfo[];
+  /** The game that the lead player's remote points at. */
+  pick: GameId;
+  /** Whether the rules of that game are open. Scrolling them comes through `stream`, as 1 or -1. */
+  rules: boolean;
   /** Name of a game that waits a moment for its first recordings. */
   starting?: string;
   view: SceneView;
@@ -76,6 +84,8 @@ export interface PhoneState {
   me: PublicPlayer;
   players: PublicPlayer[];
   games: GameInfo[];
+  pick: GameId;
+  rules: boolean;
   starting?: string;
   canSkip: boolean;
   view: SceneView;
@@ -115,5 +125,5 @@ export type FromClient =
   | { t: 'tv'; room?: string; dev?: boolean }
   | { t: 'dev'; a: string; v?: unknown }
   | { t: 'update' }
-  | { t: 'join'; room: string; name?: string; token?: string }
+  | { t: 'join'; room: string; name?: string; token?: string; look?: number }
   | { t: 'act'; a: string; v?: unknown };

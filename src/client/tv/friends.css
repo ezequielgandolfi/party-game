@@ -1,0 +1,25 @@
+.friend { display: block; width: 1em; height: 1.2em; }
+.friend svg { display: block; width: 100%; height: 100%; }
+.friends-table { position: absolute; left: 430px; top: 245px; width: 1060px; height: 410px; border: 18px solid #2c1a10; border-radius: 50%; background: #24553f; box-shadow: 0 18px 0 rgba(0, 0, 0, .28); }
+.friends-center { position: absolute; left: 560px; top: 270px; width: 800px; height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.friends-claim { display: flex; align-items: center; text-align: left; animation: pop-in .35s cubic-bezier(.3, 1.5, .5, 1) both; }
+.friends-claim .friend { flex: none; margin-right: 28px; font-size: 175px; }
+.friends-say { font-weight: 800; font-size: 48px; line-height: 1.1; }
+.friends-note { margin-top: 10px; font-size: 34px; line-height: 1.15; }
+.friends-seat { position: absolute; width: 330px; margin-left: -165px; text-align: center; transform: translateY(-50%); transition: opacity .4s; }
+.friends-face { position: relative; height: 112px; }
+.friends-face .avatar { width: 106px; margin: 0 auto; }
+.friends-ok { position: absolute; left: 210px; top: 4px; padding: 7px 14px 3px; border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 26px; visibility: hidden; }
+.accepts .friends-ok { visibility: visible; }
+.friends-seat .nick { font-size: 30px; }
+.friends-seat.turn .nick { display: inline-block; padding: 7px 18px 2px; border-radius: 10px; background: var(--sun); color: var(--ink); }
+.friends-seat.target .nick { display: inline-block; padding: 7px 18px 2px; border-radius: 10px; background: var(--tomato); }
+.friends-seat.out { opacity: .5; }
+.friends-seat.away { opacity: .4; }
+.friends-own { display: flex; align-items: center; justify-content: center; margin-top: 5px; }
+.friends-cards { display: flex; font-size: 74px; }
+.friends-cards .friend { margin: 0 4px; }
+.friends-cards .lost { opacity: .75; filter: grayscale(.85); transform: rotate(7deg); }
+.friends-coins { box-sizing: border-box; min-width: 58px; height: 58px; margin-left: 12px; border: 5px solid #d99a1c; border-radius: 50%; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 32px; line-height: 52px; }
+.friends-seat.out .friends-coins { display: none; }
+[data-scene=friends-table]:not(.timed) > .timer { visibility: hidden; }

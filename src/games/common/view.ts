@@ -37,3 +37,24 @@ export interface VotePhone {
   options: (OptionView & { mine: boolean })[];
   voted?: number;
 }
+
+export interface PlaceView {
+  id: string;
+  place: number;
+  /** A short extra, such as "3 right". */
+  note?: string;
+}
+
+/** The end of a game that is about surviving instead of points. */
+export interface PodiumTv {
+  /** The winner first. */
+  places: PlaceView[];
+  headline?: string;
+  falling?: string;
+  squashed?: string;
+}
+
+export interface PodiumPhone {
+  place: number;
+  note?: string;
+}

@@ -1,0 +1,26 @@
+.closest-title { position: absolute; left: 96px; top: 126px; font-weight: 800; font-size: 40px; color: var(--sun); }
+.closest-question { position: absolute; left: 96px; top: 182px; width: 1480px; font-weight: 800; font-size: 66px; line-height: 1.12; }
+.closest-question[data-long] { font-size: 54px; }
+.closest-board { position: absolute; left: 90px; top: 410px; width: 1740px; display: flex; justify-content: center; }
+.closest-card { position: relative; box-sizing: border-box; width: calc((1740px - var(--n) * 12px) / var(--n)); max-width: 300px; height: 190px; margin: 0 6px; padding-top: 66px; border-radius: 14px; background: var(--paper); color: var(--ink); text-align: center; box-shadow: 5px 7px 0 rgba(0, 0, 0, .25); animation: pop-in .4s cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * .08s) both; }
+.closest-card b { display: block; height: 78px; font-size: var(--size); line-height: 84px; white-space: nowrap; }
+.closest-card small { display: block; font-weight: 800; font-size: 25px; white-space: nowrap; }
+.closest-by { position: absolute; left: 0; right: 0; top: -36px; display: flex; justify-content: center; }
+.closest-by .avatar { width: 92px; height: 97px; margin: 0 -14px; }
+.closest-chips { position: absolute; left: 0; right: 0; top: 204px; display: flex; flex-wrap: wrap; justify-content: center; }
+.closest-chip { width: 58px; height: 58px; margin: 0 -5px 4px; border: 5px dashed var(--paper); border-radius: 50%; background: var(--tomato); box-sizing: border-box; }
+.closest-chip .avatar { width: 46px; height: 48px; margin: -1px 0 0 1px; }
+.closest-card.lost { opacity: .5; }
+.closest-card.won { background: var(--sun); box-shadow: 0 0 0 8px var(--paper), 5px 14px 0 rgba(0, 0, 0, .25); }
+.closest-answer { position: absolute; right: 90px; top: 60px; font-size: 100px; color: var(--sun); white-space: nowrap; animation: pop-in .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.closest-answer:empty { display: none; }
+[data-stage=answer] .closest-title { left: auto; right: 90px; top: 28px; font-size: 32px; }
+[data-stage=drumroll] .status-row { visibility: hidden; }
+[data-stage=bet] .status-row { bottom: 190px; }
+.closest-people .closest-winner { display: flex; align-items: center; margin: 0 14px 6px; }
+[data-stage=answer] .closest-people { position: absolute; left: 420px; right: 60px; top: 770px; display: flex; flex-wrap: wrap; justify-content: center; }
+.closest-winner .avatar { width: 92px; height: 97px; margin-right: 8px; }
+.closest-winner span { display: block; font-weight: 800; font-size: 28px; line-height: 1.1; white-space: nowrap; }
+.closest-winner b { font-size: 38px; color: var(--sun); }
+.closest-none { font-weight: 800; font-size: 40px; }
+[data-scene=closest-round]:not(.timed) > .timer { visibility: hidden; }

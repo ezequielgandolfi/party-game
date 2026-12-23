@@ -1,5 +1,5 @@
 import './phone.css';
-import type { PhoneState, ToPhone } from '../../shared/protocol.ts';
+import { LOOK_COUNT, type PhoneState, type ToPhone } from '../../shared/protocol.ts';
 import { avatar } from '../lib/avatar.ts';
 import { h, replace, replay, sceneName } from '../lib/dom.ts';
 import { Socket } from '../lib/socket.ts';
@@ -16,7 +16,16 @@ import { cluesScreens } from './clues.ts';
 import { tasksScreens } from './tasks.ts';
 import { defuseScreens } from './defuse.ts';
 import { sheepScreens } from './sheep.ts';
+import { friendsScreens } from './friends.ts';
+import { alibiScreens } from './alibi.ts';
+import { hireScreens } from './hire.ts';
+import { skullsScreens } from './skulls.ts';
+import { closestScreens } from './closest.ts';
+import { costumeScreens } from './costume.ts';
+import { fiveScreens } from './five.ts';
+import { knowsScreens } from './knows.ts';
 import { lobby, waiting } from './lobby.ts';
+import { lookPicker } from './looks.ts';
 import { monsterScreens } from './monster.ts';
 import { shipScreens } from './ship.ts';
 
@@ -27,7 +36,7 @@ export interface PhoneContext {
 }
 export type Screen = (root: HTMLElement, state: PhoneState, ctx: PhoneContext) => ((state: PhoneState) => void) | void;
 
-const store = {
+export const store = {
   get: (key: string) => localStorage.getItem(`party:${key}`) ?? '',
   set: (key: string, value: string) => localStorage.setItem(`party:${key}`, value),
 };
@@ -37,6 +46,7 @@ document.body.append(toast);
 
 let room = /^\/([a-z]{4})$/i.exec(location.pathname)?.[1].toUpperCase() ?? '';
 let name = store.get('name');
+let look = store.get('look') ? Number(store.get('look')) : Math.floor(Math.random() * LOOK_COUNT);
 let joined = false;
 let current = '';
 let update: ((s: PhoneState) => void) | void;
@@ -52,7 +62,7 @@ function showToast(message: string, sticky = false) {
 }
 
 const socket = new Socket<ToPhone>(
-  () => (room && (name || store.get(tokenKey())) ? { t: 'join', room, name, token: store.get(tokenKey()) || undefined } : undefined),
+  () => (room && (name || store.get(tokenKey())) ? { t: 'join', room, name, token: store.get(tokenKey()) || undefined, look } : undefined),
   (msg) => {
     if (msg.t === 'state') {
       matchVersion(msg.version);
@@ -95,10 +105,17 @@ function joinForm() {
   document.body.dataset.game = 'lobby';
   const code = h('input', { value: room, maxlength: 4, autocapitalize: 'characters', autocomplete: 'off', id: 'code', required: true }) as HTMLInputElement;
   const who = h('input', { value: name, maxlength: 12, autocomplete: 'off', id: 'name', required: true }) as HTMLInputElement;
+  const looks = lookPicker((chosen) => {
+    look = chosen;
+    store.set('look', String(look));
+    looks.update(look);
+  });
+  looks.update(look);
   const form = h('form.join', {},
     h('h1.display', {}, "Gandolfi's Game Night"),
-    h('label', { for: 'code' }, 'Room code'), code,
+    h('p.join-label', {}, 'Pick your avatar'), looks.el,
     h('label', { for: 'name' }, 'Your name'), who,
+    h('label', { for: 'code' }, 'Room code'), code,
     h('button.big', { type: 'submit' }, 'Join'));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -127,6 +144,14 @@ const SCREENS: Record<string, Screen> = {
   ...tasksScreens,
   ...defuseScreens,
   ...sheepScreens,
+  ...friendsScreens,
+  ...alibiScreens,
+  ...hireScreens,
+  ...skullsScreens,
+  ...closestScreens,
+  ...costumeScreens,
+  ...fiveScreens,
+  ...knowsScreens,
 };
 
 function header(state: PhoneState) {

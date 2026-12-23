@@ -4,6 +4,14 @@ import { defuseLines } from './games/defuse.ts';
 import { dialLines } from './games/dial.ts';
 import { diceLines } from './games/dice.ts';
 import { roomsLines } from './games/rooms.ts';
+import { knowsLines } from './games/knows.ts';
+import { fiveLines } from './games/five.ts';
+import { costumeLines } from './games/costume.ts';
+import { closestLines } from './games/closest.ts';
+import { skullsLines } from './games/skulls.ts';
+import { hireLines } from './games/hire.ts';
+import { alibiLines } from './games/alibi.ts';
+import { friendsLines } from './games/friends.ts';
 import { sheepLines } from './games/sheep.ts';
 import { tasksLines } from './games/tasks.ts';
 
@@ -17,6 +25,11 @@ export const NICKNAMES = [
   'Count Spatula', 'Wizard of Beans', 'Chief Banana', 'Detective Crumbs', 'Queen of Toast', 'Inspector Potato',
   'Commander Jelly', 'Mister Lasagna', 'Ambassador Cheese', 'Coach Meatball', 'Judge Marshmallow', 'Emperor Yogurt',
   'The Masked Radish', 'Colonel Popcorn', 'Mayor of Soup', 'Viscount Dumpling', 'Pirate Pudding', 'Ninja Coleslaw',
+  'Princess Porridge', 'Uncle Mustard', 'General Custard', 'Madame Macaroni', 'Sheriff Sausage', 'Bishop of Butter',
+  'Doctor Doughnut', 'Knight of Nachos', 'Granny Ravioli', 'Captain Crouton', 'The Lonely Olive', 'Agent Asparagus',
+  'Lady Lentil', 'Professor Pretzel', 'King of Crackers', 'Sir Onion', 'Baroness Bagel', 'Mister Mayonnaise',
+  'The Angry Avocado', 'Colonel Cupcake', 'Nurse Nugget', 'Duke of Dough', 'Detective Donkey', 'Wizard Waffle',
+  'Sergeant Spaghetti', 'Countess Cucumber', 'The Silent Sprout', 'Judge Jellybean', 'Chef Without Pants', 'Lord Leftovers',
 ] as const;
 
 export const LINES = {
@@ -1425,6 +1438,14 @@ export const LINES = {
   ...tasksLines,
   ...defuseLines,
   ...sheepLines,
+  ...friendsLines,
+  ...alibiLines,
+  ...hireLines,
+  ...skullsLines,
+  ...closestLines,
+  ...costumeLines,
+  ...fiveLines,
+  ...knowsLines,
 } as const satisfies Record<string, readonly string[]>;
 
 export type LineKey = keyof typeof LINES;
@@ -1434,4 +1455,12 @@ export const BUNDLED: LineKey[] = [
   'hello', 'welcome', 'backToLobby', 'bluffIntro', 'shipIntro', 'brainIntro', 'doodleIntro',
   'agentsIntro', 'agentsCoopIntro', 'monsterIntro', 'dialIntro', 'roomsIntro', 'countIntro', 'diceIntro',
   'cluesIntro', 'tasksIntro', 'defuseIntro', 'sheepIntro',
+  'friendsIntro',
+  'alibiIntro',
+  'hireIntro',
+  'skullsIntro',
+  'closestIntro',
+  'costumeIntro',
+  'fiveIntro',
+  'knowsIntro',
 ];

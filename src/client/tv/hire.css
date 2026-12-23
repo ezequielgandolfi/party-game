@@ -1,0 +1,28 @@
+.hire-job { position: absolute; left: 96px; top: 118px; width: 1300px; font-size: 84px; line-height: 1.05; color: var(--sun); white-space: nowrap; }
+.hire-job[data-size=small] { font-size: 58px; line-height: 88px; }
+.hire-job[data-size=tiny] { font-size: 42px; line-height: 88px; }
+.hire-title { position: absolute; left: 96px; top: 222px; font-weight: 800; font-size: 42px; }
+.hire-boss { position: absolute; right: 270px; top: 40px; display: flex; align-items: center; }
+.hire-boss .avatar { width: 110px; height: 116px; margin-right: 12px; }
+.hire-boss span { display: block; font-size: 24px; }
+.hire-boss b { font-weight: 800; font-size: 34px; }
+.hire-cards { position: absolute; left: 80px; top: 310px; width: 1760px; display: flex; justify-content: center; }
+.hire-card { position: relative; box-sizing: border-box; flex: 1; max-width: 560px; height: 520px; margin: 0 12px; padding: 20px 24px; border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: 7px 9px 0 rgba(0, 0, 0, .25); transition: opacity .3s, transform .3s; animation: pop-in .4s cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * .12s) both; }
+.hire-head { display: flex; align-items: center; padding-bottom: 12px; border-bottom: 5px solid var(--ink); }
+.hire-head .avatar { flex: none; width: 104px; height: 110px; margin-right: 14px; }
+.hire-head b { display: block; font-weight: 800; font-size: 38px; line-height: 1.05; }
+.hire-head span { font-size: 24px; }
+.hire-card ul { margin: 16px 0 0; padding: 0; list-style: none; }
+.hire-card li { margin-bottom: 14px; padding-left: 40px; font-weight: 800; font-size: 32px; line-height: 1.12; background: radial-gradient(circle at 12px 16px, #1f8f6d 11px, rgba(0, 0, 0, 0) 12px) no-repeat; }
+.hire-card .hire-secret { padding: 60px 0 0; background: none; opacity: .5; text-align: center; }
+.hire-flaw { position: absolute; left: 18px; right: 18px; bottom: 18px; padding: 12px 16px 8px; border-radius: 10px; background: var(--tomato); color: #fff; font-weight: 800; font-size: 34px; line-height: 1.1; transform: rotate(-1.5deg); }
+.hire-flaw:empty { display: none; }
+.hire-flaw:not(:empty) { animation: slam .28s cubic-bezier(.6, 0, 1, 1); }
+.hire-flaw small { display: block; font-size: 22px; opacity: .85; }
+.hire-card.waiting { opacity: .55; }
+.hire-card.talking { box-shadow: 0 0 0 10px var(--sun), 7px 18px 0 rgba(0, 0, 0, .25); }
+.hire-card.rejected { opacity: .5; }
+.hire-stamp { position: absolute; left: 50%; top: 40%; padding: 18px 28px 8px; border: 9px solid; border-radius: 14px; background: var(--paper); color: #1f8f6d; font-size: 76px; white-space: nowrap; transform: translateX(-50%) rotate(-10deg); }
+.hire-stamp.crowd { font-size: 34px; color: var(--tomato); }
+.hire-stamp:empty { display: none; }
+[data-scene=hire-round]:not(.timed) > .timer { visibility: hidden; }

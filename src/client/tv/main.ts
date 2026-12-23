@@ -18,6 +18,14 @@ import { cluesScenes } from './clues.ts';
 import { tasksScenes } from './tasks.ts';
 import { defuseScenes } from './defuse.ts';
 import { sheepScenes } from './sheep.ts';
+import { friendsScenes } from './friends.ts';
+import { alibiScenes } from './alibi.ts';
+import { hireScenes } from './hire.ts';
+import { skullsScenes } from './skulls.ts';
+import { closestScenes } from './closest.ts';
+import { costumeScenes } from './costume.ts';
+import { fiveScenes } from './five.ts';
+import { knowsScenes } from './knows.ts';
 import { lobby } from './lobby.ts';
 import { monsterScenes } from './monster.ts';
 import { logo, stream, type Scene } from './scenes.ts';
@@ -39,6 +47,14 @@ const SCENES: Record<string, Scene> = {
   ...tasksScenes,
   ...defuseScenes,
   ...sheepScenes,
+  ...friendsScenes,
+  ...alibiScenes,
+  ...hireScenes,
+  ...skullsScenes,
+  ...closestScenes,
+  ...costumeScenes,
+  ...fiveScenes,
+  ...knowsScenes,
   'ship:intro': shipIntro,
   'ship:fly': shipFly,
   'ship:clear': shipClear,

@@ -1,0 +1,27 @@
+.disc { display: inline-block; width: 1em; height: 1em; }
+.disc svg { display: block; width: 100%; height: 100%; }
+.skulls-table { position: absolute; left: 430px; top: 245px; width: 1060px; height: 410px; border: 18px solid #2c1a10; border-radius: 50%; background: #7a2f3b; box-shadow: 0 18px 0 rgba(0, 0, 0, .28); }
+.skulls-center { position: absolute; left: 580px; top: 270px; width: 760px; height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.skulls-say { font-weight: 800; font-size: 46px; line-height: 1.1; }
+.skulls-note { font-size: 34px; margin-top: 8px; }
+.skulls-big { margin-top: 12px; font-size: 118px; line-height: 1.1; color: var(--sun); animation: pop-in .35s cubic-bezier(.3, 1.6, .5, 1) both; }
+.skulls-big.bad { padding: 12px 40px 4px; border-radius: 16px; background: var(--paper); color: var(--tomato); transform: rotate(-4deg); font-size: 100px; }
+.skulls-big.good { font-size: 84px; color: #9df0d2; }
+.skulls-seat { position: absolute; width: 330px; margin-left: -165px; text-align: center; transform: translateY(-50%); transition: opacity .4s; }
+.skulls-face { height: 118px; }
+.skulls-face .avatar { width: 112px; margin: 0 auto; }
+.skulls-seat .nick { font-size: 30px; }
+.skulls-seat.turn .nick { display: inline-block; padding: 7px 18px 2px; border-radius: 10px; background: var(--sun); color: var(--ink); }
+.skulls-seat.out .avatar { filter: grayscale(1) brightness(1.4); }
+.skulls-seat.out, .skulls-seat.passed { opacity: .55; }
+.skulls-seat.away { opacity: .4; }
+.skulls-mat { display: flex; justify-content: center; align-items: center; min-height: 72px; margin-top: 4px; font-size: 72px; }
+.skulls-mat .disc { margin: 0 -7px; }
+.skulls-mat .disc.up { animation: skulls-turn .4s both; }
+@keyframes skulls-turn { from { transform: scaleX(0) translateY(-20px); } }
+.skulls-hand { width: 20px; height: 20px; margin: 0 4px; border: 4px solid rgba(255, 246, 224, .5); border-radius: 50%; box-sizing: border-box; }
+.skulls-mat .disc + .skulls-hand { margin-left: 18px; }
+.skulls-last { display: flex; align-items: center; justify-content: center; min-height: 38px; font-weight: 800; font-size: 29px; }
+.skulls-last.now { color: var(--sun); }
+.skulls-last em { width: 26px; height: 26px; margin-left: 10px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 5px rgba(255, 246, 224, .5); }
+[data-game=skulls] .scene:not(.timed) > .timer { visibility: hidden; }

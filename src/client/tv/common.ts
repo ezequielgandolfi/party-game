@@ -1,6 +1,6 @@
-import type { OptionView, RevealView, ScoresTv } from '../../games/common/view.ts';
+import type { OptionView, PodiumTv, RevealView, ScoresTv } from '../../games/common/view.ts';
 import type { TvState } from '../../shared/protocol.ts';
-import { avatar } from '../lib/avatar.ts';
+import { avatar, setMood } from '../lib/avatar.ts';
 import { h } from '../lib/dom.ts';
 import { PIANO } from './art.ts';
 import { byId, confetti, type Scene } from './scenes.ts';
@@ -83,6 +83,24 @@ function winnerTitle(names: string[]) {
   return names.length === 2 ? `${names[0]} and ${names[1]} win!` : `A tie between ${names.length}!`;
 }
 
+/** Drops the piano on whoever is last, once the server says so. */
+const pianoFall = (root: HTMLElement, members: { id: string; el: HTMLElement }[]) => (state: TvState) => {
+  const { falling, squashed } = state.view.data as ScoresTv | PodiumTv;
+  for (const { id, el } of members) {
+    const face = el.firstChild as HTMLElement;
+    if (id === falling && !el.querySelector('.piano')) {
+      setMood(face, 'panic');
+      const pedestal = el.lastElementChild as HTMLElement;
+      el.append(h('div.piano', { html: PIANO, style: `bottom:${pedestal.offsetHeight - 6}px` }));
+    }
+    if (id === squashed && !el.classList.contains('squashed')) {
+      el.classList.add('squashed');
+      setMood(face, 'sad');
+      root.classList.add('quake');
+    }
+  }
+};
+
 export const finalScene: Scene = (root, first) => {
   const { scores } = first.view.data as ScoresTv;
   const best = scores[0].score;
@@ -100,20 +118,34 @@ export const finalScene: Scene = (root, first) => {
   const winners = scores.filter((s) => s.score === best).map((s) => byId(first, s.id).nick);
   root.append(h('h2.scene-title.display', {}, winnerTitle(winners)), row);
   confetti(root);
-  return (state) => {
-    const { falling, squashed } = state.view.data as ScoresTv;
-    for (const { id, el } of members) {
-      const face = el.firstChild as HTMLElement;
-      if (id === falling && !el.querySelector('.piano')) {
-        face.dataset.mood = 'panic';
-        const pedestal = el.lastElementChild as HTMLElement;
-        el.append(h('div.piano', { html: PIANO, style: `bottom:${pedestal.offsetHeight - 6}px` }));
-      }
-      if (id === squashed && !el.classList.contains('squashed')) {
-        el.classList.add('squashed');
-        face.dataset.mood = 'sad';
-        root.classList.add('quake');
-      }
-    }
-  };
+  return pianoFall(root, members);
 };
+
+const ORDINALS = ['', '1st', '2nd', '3rd'];
+
+/** Like `finalScene`, for games without points. */
+export const podiumScene: Scene = (root, first) => {
+  const { places, headline } = first.view.data as PodiumTv;
+  const n = places.length;
+  const row = h('div.finale', { style: `--n:${Math.max(4, n)}` });
+  const members = places.map(({ id, place, note }) => {
+    const p = byId(first, id);
+    const won = place === 1;
+    const el = h('div.finalist', { class: `finalist ${won ? 'winner' : ''}` }, avatar(p, won ? 'happy' : 'idle'),
+      h('div.pedestal', { style: `height:${190 + (130 * (n - place)) / (n - 1)}px` },
+        h('div.nick', {}, p.nick), h('div.real', {}, p.name), h('div.display', {}, ORDINALS[place] ?? `${place}th`),
+        note && h('div.place-note', {}, note)));
+    row.append(el);
+    return { id, el };
+  });
+  const winners = places.filter((p) => p.place === 1).map((p) => byId(first, p.id).nick);
+  root.append(h('h2.scene-title.display', {}, winnerTitle(winners)), h('div.podium-line', {}, headline), row);
+  confetti(root);
+  return pianoFall(root, members);
+};
+
+/** Places people around an oval table. The first seat is on the left, and the rest follow clockwise. */
+export function seatAt(i: number, count: number) {
+  const angle = Math.PI + (2 * Math.PI * i) / count;
+  return `left:${960 + 750 * Math.cos(angle)}px;top:${450 + 290 * Math.sin(angle)}px`;
+}

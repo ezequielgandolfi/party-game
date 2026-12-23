@@ -1,9 +1,9 @@
 import './dice.css';
-import { FACES, isHigher, matches, nextBid, type Bid, type DiceFinalPhone, type DicePhone } from '../../games/dice/view.ts';
+import { FACES, isHigher, matches, nextBid, type Bid, type DicePhone } from '../../games/dice/view.ts';
 import type { PhoneState } from '../../shared/protocol.ts';
 import { die } from '../lib/dice.ts';
 import { h, replace } from '../lib/dom.ts';
-import { introScreen, timeBar, toLobby } from './common.ts';
+import { introScreen, podiumScreen, timeBar } from './common.ts';
 import { fitScreen } from './fit.ts';
 import type { PhoneContext, Screen } from './main.ts';
 
@@ -90,16 +90,8 @@ const table: Screen = (root, _first, ctx) => {
   };
 };
 
-const ORDINALS = ['', '1st', '2nd', '3rd'];
-const final: Screen = (root, first, ctx) => {
-  const { place, predictions } = first.view.data as DiceFinalPhone;
-  root.append(h('div.score', {}, h('p', {}, 'You finished'), h('div.display', {}, ORDINALS[place] ?? `${place}th`),
-    h('p', {}, place === 1 ? 'The best liar in the room' : predictions === 1 ? '1 right prediction' : `${predictions} right predictions`)));
-  if (first.me.vip) root.append(toLobby(ctx));
-};
-
 export const diceScreens: Record<string, Screen> = {
   'dice:intro': introScreen,
   'dice:table': table,
-  'dice:final': final,
+  'dice:final': podiumScreen('The best liar in the room'),
 };

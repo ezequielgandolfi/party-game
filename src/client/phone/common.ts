@@ -1,4 +1,4 @@
-import type { ScorePhone, VotePhone } from '../../games/common/view.ts';
+import type { PodiumPhone, ScorePhone, VotePhone } from '../../games/common/view.ts';
 import { Clock } from '../lib/clock.ts';
 import { h, replace } from '../lib/dom.ts';
 import { fitScreen } from './fit.ts';
@@ -83,5 +83,13 @@ export const toLobby = (ctx: PhoneContext) => h('button.big', { onclick: () => c
 
 export const finalScreen = (nothing: string): Screen => (root, first, ctx) => {
   scoresScreen(nothing)(root, first, ctx);
+  if (first.me.vip) root.append(toLobby(ctx));
+};
+
+/** For games without points. The winner sees `praise`. */
+export const podiumScreen = (praise: string): Screen => (root, first, ctx) => {
+  const { place, note } = first.view.data as PodiumPhone;
+  root.append(h('div.score', {}, h('p', {}, 'You finished'), h('div.display', {}, ORDINALS[place] ?? `${place}th`),
+    h('p', {}, place === 1 ? praise : note)));
   if (first.me.vip) root.append(toLobby(ctx));
 };

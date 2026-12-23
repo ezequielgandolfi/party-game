@@ -1,0 +1,9 @@
+.hire-job { flex: none; margin: 0 0 calc(8px * var(--fit, 1)); font-weight: 800; font-size: calc(24px * var(--fit, 1)); line-height: 1.1; color: var(--sun); }
+.hire-job small { display: block; font-size: 14px; color: var(--paper); }
+.full .hire-send { flex: none; margin-top: 8px; padding: 12px 10px 8px; font-size: 20px; }
+.hire-talk { flex: 1; min-height: 0; }
+.hire-talk h2 { margin: 0 0 calc(8px * var(--fit)); font-size: calc(22px * var(--fit)); }
+.full .hire-skill { margin: 0 0 calc(8px * var(--fit)); padding: calc(12px * var(--fit)) 12px calc(8px * var(--fit)); font-size: calc(20px * var(--fit)); line-height: 1.15; }
+.hire-flaw { padding: calc(10px * var(--fit)) 12px calc(7px * var(--fit)); border-radius: 12px; background: var(--tomato); color: #fff; font-weight: 800; font-size: calc(22px * var(--fit)); line-height: 1.15; }
+.hire-flaw:empty { display: none; }
+.hire-flaw small { display: block; font-size: 14px; }

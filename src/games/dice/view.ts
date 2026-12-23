@@ -55,18 +55,6 @@ export interface DicePhone {
   loses?: number;
 }
 
-export interface DiceFinalTv {
-  /** The winner first. */
-  places: { id: string; place: number; predictions: number }[];
-  falling?: string;
-  squashed?: string;
-}
-
-export interface DiceFinalPhone {
-  place: number;
-  predictions: number;
-}
-
 export const FACES = [2, 3, 4, 5, 6];
 /** Ones are wild. */
 export const matches = (die: number, face: number) => die === face || die === 1;

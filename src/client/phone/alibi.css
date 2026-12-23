@@ -1,0 +1,13 @@
+.alibi-plot { flex: 1; min-height: 0; font-size: calc(20px * var(--fit)); line-height: 1.22; }
+.alibi-plot h2 { margin: 0 0 calc(8px * var(--fit)); font-size: calc(28px * var(--fit)); color: var(--sun); }
+.alibi-plot p { margin: 0 0 calc(12px * var(--fit)); }
+.alibi-plot b { font-weight: 800; color: var(--sun); }
+.alibi-tip { padding: calc(12px * var(--fit)) 14px calc(9px * var(--fit)); border-radius: 12px; background: rgba(0, 0, 0, .25); }
+.alibi-head { flex: none; margin: 0 0 6px; font-size: 19px; }
+.full .alibi-send { flex: none; margin-top: 8px; padding: 12px 10px 8px; font-size: 20px; }
+.alibi-compare { flex: 1; min-height: 0; }
+.alibi-compare p { margin: 0 0 calc(10px * var(--fit)); font-weight: 800; font-size: calc(22px * var(--fit)); line-height: 1.15; }
+.full .alibi-compare .answer { margin: 0 0 calc(9px * var(--fit)); padding: calc(13px * var(--fit)) 12px calc(9px * var(--fit)); font-size: calc(22px * var(--fit)); line-height: 1.12; overflow-wrap: break-word; }
+.alibi-buttons { flex: none; display: flex; }
+.alibi-buttons .choice { flex: 1; min-width: 0; margin: 0; padding: 16px 6px 11px; font-size: 18px; }
+.alibi-buttons .choice + .choice { margin-left: 10px; }

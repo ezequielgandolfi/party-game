@@ -1,10 +1,13 @@
 import type { Game, GameContext, GameDefinition, Player } from '../../server/game.ts';
 import { Step } from '../../server/game.ts';
 import { nameOf } from '../../server/narrator.ts';
+import { Podium } from '../../server/podium.ts';
 import { TimedGame } from '../../server/timed.ts';
+import { NICKNAMES } from '../../narration/lines.ts';
 import type { DevAction, SceneView } from '../../shared/protocol.ts';
+import type { PodiumPhone, PodiumTv } from '../common/view.ts';
 import {
-  FACES, isHigher, matches, nextBid, type Bid, type DiceFinalPhone, type DiceFinalTv, type DicePhase, type DicePhone, type DiceTv,
+  FACES, isHigher, matches, nextBid, type Bid, type DicePhase, type DicePhone, type DiceTv,
 } from './view.ts';
 
 const TURN_MS = 45_000;
@@ -30,8 +33,7 @@ class DiceGame extends TimedGame implements Game {
   private hits = new Map<Player, number>();
   private counted = 0;
   private verdict?: { wasTrue: boolean; loser: Player; dice: number };
-  private falling?: string;
-  private squashed?: string;
+  private podium?: Podium;
   private grace = new Step();
 
   constructor(ctx: GameContext) {
@@ -206,23 +208,11 @@ class DiceGame extends TimedGame implements Game {
   private showFinal() {
     this.stop();
     this.phase = 'final';
-    this.ctx.music('none');
-    this.ctx.sfx('fanfare');
-    const [winner] = this.seated;
-    const spoken = this.ctx.say('diceWinner', nameOf(winner));
-    this.ctx.push();
-    const last = this.out[0];
-    this.step.after(spoken + 800, () => {
-      this.falling = last.id;
-      this.ctx.say('diceLoser');
-      this.ctx.sfx('fall');
-      this.step.after(1700, () => {
-        this.squashed = last.id;
-        this.ctx.sfx('piano');
-        this.ctx.push();
-      });
-      this.ctx.push();
-    });
+    const places = this.places.map((player, i) => ({ player, place: i + 1, note: this.hitsOf(player) ? `${this.hitsOf(player)} right` : undefined }));
+    const best = Math.max(...places.map((p) => this.hitsOf(p.player)));
+    const seers = places.filter((p) => this.hitsOf(p.player) === best).map((p) => NICKNAMES[p.player.nick]);
+    this.podium = new Podium(places, best ? `Best predictions: ${seers.length === 1 ? `${seers[0]}, ` : ''}${best} right` : undefined);
+    this.podium.start(this.ctx, this.step, 'diceWinner', 'diceLoser');
   }
 
   action(player: Player, action: string, value: unknown) {
@@ -317,12 +307,9 @@ class DiceGame extends TimedGame implements Game {
     return [...this.seated, ...[...this.out].reverse()];
   }
 
-  tvView(): SceneView<DiceTv | DiceFinalTv | object> {
+  tvView(): SceneView<DiceTv | PodiumTv | object> {
     if (this.phase === 'intro') return { scene: 'intro', data: {} };
-    if (this.phase === 'final') {
-      const places = this.places.map((p, i) => ({ id: p.id, place: i + 1, predictions: this.hitsOf(p) }));
-      return { scene: 'final', data: { places, falling: this.falling, squashed: this.squashed } satisfies DiceFinalTv };
-    }
+    if (this.phase === 'final') return { scene: 'final', data: this.podium!.tv() };
     const open = this.phase === 'reveal' || this.phase === 'verdict';
     return {
       scene: this.scene(),
@@ -352,10 +339,10 @@ class DiceGame extends TimedGame implements Game {
     };
   }
 
-  playerView(player: Player): SceneView<DicePhone | DiceFinalPhone | object> {
+  playerView(player: Player): SceneView<DicePhone | PodiumPhone | object> {
     if (this.phase === 'intro') return { scene: 'intro', data: {} };
     const predictions = this.hitsOf(player);
-    if (this.phase === 'final') return { scene: 'final', data: { place: this.places.indexOf(player) + 1, predictions } satisfies DiceFinalPhone };
+    if (this.phase === 'final') return { scene: 'final', data: this.podium!.phone(player) };
     return {
       scene: this.scene(),
       timer: this.timer(),

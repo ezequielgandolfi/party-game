@@ -5,15 +5,23 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | Game | Players | Idea |
 |---|---|---|
 | **Bluff Facts** | 3-10 | Invent a fake answer to a strange fact, then find the true one |
+| **How Well Do You Know Us?** | 3-10 | Answer a question about yourself in secret, while the others guess what you said |
+| **Five Seconds** | 2-10 | Tiny challenges on your phone that get faster and faster |
 | **Ship Happens** | 2-4 | Co-op: shout orders to each other to keep a spaceship in one piece |
 | **Same Brain** | 3-10 | Write what the others will write. In flip rounds, write what nobody else will |
 | **Doodle Bluff** | 3-8 | Draw something odd, invent titles for the other drawings, then find the real ones |
 | **Secret Agents** | 3-10 | Find your team's words from one-word clues. With 3 players, it's co-op |
 | **Monster Trivia** | 2-10 | Answer trivia, survive minigames when you're wrong, then run from the monster. Easier questions for juniors |
 | **Hot or Not Quite** | 3-10 | Place a secret spot between two opposites with one clue, and find the others' spots on your dial |
+| **Costume Party** | 3-8 | Pick a costume that the fortune teller has not seen. The fortune teller may lie about it |
+| **Get Your Story Straight** | 3-8 | Two suspects invent an alibi, then answer the detectives' questions separately |
 | **Clue Machine** | 3-8 | Explain a secret with silly word tiles while the others type guesses |
+| **Closest Wins** | 3-10 | Guess a number, then bet on the guess that seems closest |
+| **Terrible Hire** | 3-10 | Argue out loud for a job with your awful qualifications. The boss picks one |
 | **One More Room** | 3-10 | Leave the haunted house with your treasure, or risk one more room |
 | **Liar's Dice** | 2-8 | Raise the bid on everybody's hidden dice, or call the last player a liar |
+| **Skulls** | 3-6 | Hide flowers or a skull, then bid on how many you can turn over |
+| **Friends in High Places** | 3-6 | Use the power of friends that you may not have, until somebody doubts it |
 | **Silly Tasks** | 3-10 | Photograph something ridiculous with your phone, then give medals to the best photos |
 | **Sneaky Sheep** | 3-8 | Finish secret tasks as one sheep in a real flock, and tag the fake ones |
 | **Quiet Countdown** | 2-6 | Co-op: play all your numbers in order, without talking |
@@ -33,7 +41,9 @@ npm start
 
 1. Open `http://<server address>:4700` on the TV and click **Wake Norbert** (or press OK), which allows sound.
 2. Scan the QR code with each phone. The phones must be on the same network as the server.
-3. The first player to join picks the game on their phone.
+3. Everybody types a name and picks one of 24 avatars. Both can change in the lobby.
+4. The first player to join has the remote control: they slide through the games on the TV with their phone, and press
+   **Play**. **Show the rules on the TV** explains the selected game, and the arrows then scroll the text.
 
 **With a Chromecast:** a Chromecast with Google TV can open the page in a TV browser app. Older ones have no browser,
 so open the page in Chrome on a computer and use "Cast tab".
@@ -115,7 +125,7 @@ gh workflow run release.yml -f bump=minor
 
 - Add virtual players, who play by themselves, badly.
 - Open a phone in another tab. You're the lead player, so start a game from there.
-- Choose who wins a round or the game in Bluff Facts, Same Brain and Doodle Bluff.
+- Choose who wins the game in most games, and who wins a round in Bluff Facts, Same Brain and Doodle Bluff.
 - In Ship Happens, clear a sector, send meteors, win or lose. In Secret Agents, win, lose or hit the trap.
 - In Monster Trivia, start any minigame or the final chase.
 - In the other games, skip to the interesting moments, such as a monster, a called bluff, a lost life or an explosion.
