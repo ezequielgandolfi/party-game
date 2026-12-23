@@ -1,24 +1,6 @@
-export interface OptionView {
-  id: number;
-  text: string;
-}
+import type { OptionView, RevealView, ScorePhone, ScoresTv, VotePhone } from '../common/view.ts';
 
-export interface RevealView extends OptionView {
-  stage: 'picked' | 'answer';
-  truth: boolean;
-  pickers: string[];
-  authors: string[];
-  robot: boolean;
-  points: number;
-}
-
-export interface ScoreView {
-  id: string;
-  score: number;
-  gained: number;
-}
-
-export interface BluffTv {
+export interface BluffTv extends ScoresTv {
   round: number;
   rounds: number;
   multiplier: number;
@@ -26,17 +8,8 @@ export interface BluffTv {
   done: string[];
   options: OptionView[];
   reveal?: RevealView;
-  scores: ScoreView[];
-  falling?: string;
-  squashed?: string;
 }
 
-export interface BluffPhone {
+export interface BluffPhone extends ScorePhone, VotePhone {
   text: string;
-  score: number;
-  submitted?: string;
-  options: (OptionView & { mine: boolean })[];
-  voted?: number;
-  rank: number;
-  gained: number;
 }

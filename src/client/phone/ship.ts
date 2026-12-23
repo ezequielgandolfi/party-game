@@ -2,7 +2,7 @@ import type { Control } from '../../games/ship/controls.ts';
 import type { ShipPhone } from '../../games/ship/view.ts';
 import type { PhoneState } from '../../shared/protocol.ts';
 import { h, replay } from '../lib/dom.ts';
-import { timeBar } from './bluff.ts';
+import { introScreen, message, timeBar } from './common.ts';
 import { fitScreen } from './fit.ts';
 import type { PhoneContext, Screen } from './main.ts';
 
@@ -73,8 +73,6 @@ const fly: Screen = (root, first, ctx) => {
   };
 };
 
-const message = (text: string): Screen => (root) => void root.append(h('p.lead', {}, text));
-
 const ending = (text: string, retry: boolean): Screen => (root, first, ctx) => {
   root.append(h('p.lead', {}, text));
   if (retry) root.append(h('button.big', { onclick: () => ctx.act('retry') }, `Retry sector ${data(first).sector}`));
@@ -82,7 +80,7 @@ const ending = (text: string, retry: boolean): Screen => (root, first, ctx) => {
 };
 
 export const shipScreens: Record<string, Screen> = {
-  'ship:intro': message('Look at the TV. Norbert is explaining.'),
+  'ship:intro': introScreen,
   'ship:fly': fly,
   'ship:clear': message('Nice flying! New controls are coming.'),
   'ship:won': ending('You landed! High fives all around.', false),

@@ -108,6 +108,16 @@ const effects: Record<Sfx, () => Track> = {
   boom: () => new Track(1.9).add({ len: 1.8, wave: 'noise', dull: 0.93, decay: 4, vol: 3.4 }).add({ len: 1.1, from: 95, to: 24, decay: 3, vol: 1 }),
   warp: () => new Track(1.1).add({ len: 1, from: 70, to: 1300, wave: 'saw', dull: 0.7, decay: 1, attack: 0.1, vol: 0.6 }).add({ len: 1, wave: 'noise', dull: 0.8, attack: 0.5, decay: 1.5, vol: 0.6 }),
   levelup: () => melody(new Track(1.3), [67, 72, 76, 79, 84, 88], 0.1, { len: 0.5, wave: 'square', dull: 0.55, decay: 4, vol: 0.38 }),
+  roar: () => new Track(1.7).add({ len: 1.6, from: 120, to: 48, wave: 'saw', dull: 0.72, attack: 0.12, decay: 1.6, vibrato: 0.12, vol: 1.6 })
+    .add({ len: 1.5, from: 83, to: 40, wave: 'square', dull: 0.8, attack: 0.15, decay: 1.5, vibrato: 0.09, vol: 1.4 })
+    .add({ len: 1.5, wave: 'noise', dull: 0.86, attack: 0.2, decay: 2.4, vol: 1.3 }),
+  chomp: () => {
+    const t = new Track(1.6);
+    for (const at of [0, 0.32, 0.64]) t.add({ at, len: 0.12, wave: 'noise', dull: 0.35, decay: 6, vol: 0.9 }).add({ at, len: 0.16, from: 240, to: 80, wave: 'square', dull: 0.6, decay: 5, vol: 0.8 });
+    return t.add({ at: 1.05, len: 0.45, from: 130, to: 70, wave: 'saw', dull: 0.75, decay: 1.5, vibrato: 0.2, vol: 1 });
+  },
+  ghost: () => new Track(1.7).add({ len: 0.85, from: 330, to: 690, attack: 0.2, decay: 0.6, vibrato: 0.03, vol: 0.5 })
+    .add({ at: 0.75, len: 0.9, from: 690, to: 250, attack: 0.05, decay: 1.6, vibrato: 0.03, vol: 0.5 }),
 };
 
 interface Tune {
@@ -156,6 +166,12 @@ const tunes: Record<Exclude<Music, 'none'>, Tune> = {
     chords: [[62, 65, 69], [62, 65, 69], [58, 62, 65], [60, 64, 67], [62, 65, 69], [67, 70, 74], [58, 62, 65], [57, 61, 64]],
     lead: [74, _, 74, 77, _, 74, 81, _, 79, _, 77, _, 74, _, _, _, 74, _, 74, 77, _, 74, 82, _, 81, _, 79, _, 76, _, _, _,
       74, _, 74, 77, _, 74, 81, _, 82, _, 81, 79, 77, _, 79, _, 77, _, 74, _, 70, _, 74, _, 73, _, 76, _, 81, _, _, _],
+  },
+  spooky: {
+    bpm: 84, hats: false, bass: [0, -1, 2, -1, 1, -1, 2, -1],
+    chords: [[62, 65, 69], [62, 65, 69], [58, 62, 65], [57, 61, 64], [62, 65, 69], [55, 58, 62], [51, 55, 58], [57, 61, 64]],
+    lead: [74, _, _, 73, 74, _, _, _, 77, _, _, 76, 77, _, _, _, 74, _, 70, _, 65, _, _, _, 69, _, 73, _, _, _, _, _,
+      74, _, _, 73, 74, _, 81, _, 79, _, _, 77, 74, _, _, _, 75, _, 70, _, 67, _, _, _, 69, _, 67, _, 64, _, 61, _],
   },
 };
 

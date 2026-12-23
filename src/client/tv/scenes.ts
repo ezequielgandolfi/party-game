@@ -65,3 +65,8 @@ export function confetti(root: HTMLElement, count = 60) {
   }
   root.append(box);
 }
+
+export function voteCount() {
+  const el = h('div.vote-count');
+  return { el, set: (done: number, all: number) => void (el.textContent = `${done} of ${all} have chosen`) };
+}

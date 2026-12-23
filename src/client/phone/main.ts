@@ -3,8 +3,12 @@ import { avatar } from '../lib/avatar.ts';
 import { h, replace, replay, sceneName } from '../lib/dom.ts';
 import { Socket } from '../lib/socket.ts';
 import { matchVersion } from '../lib/version.ts';
+import { agentsScreens } from './agents.ts';
 import { bluffScreens } from './bluff.ts';
+import { brainScreens } from './brain.ts';
+import { doodleScreens } from './doodle.ts';
 import { lobby, waiting } from './lobby.ts';
+import { monsterScreens } from './monster.ts';
 import { shipScreens } from './ship.ts';
 import './phone.css';
 
@@ -91,7 +95,16 @@ function joinForm() {
   replace(app, form);
 }
 
-const SCREENS: Record<string, Screen> = { 'lobby:lobby': lobby, 'waiting:waiting': waiting, ...bluffScreens, ...shipScreens };
+const SCREENS: Record<string, Screen> = {
+  'lobby:lobby': lobby,
+  'waiting:waiting': waiting,
+  ...bluffScreens,
+  ...shipScreens,
+  ...brainScreens,
+  ...doodleScreens,
+  ...agentsScreens,
+  ...monsterScreens,
+};
 
 function header(state: PhoneState) {
   const { me } = state;

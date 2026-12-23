@@ -47,6 +47,9 @@ Nothing may be cut off or need zooming, whatever the screen.
 - Avoid repeats, even after a restart: 200+ items per game, picked with `pickUnused` and `markUsed`.
 - No loading between rounds: pick content in `prepare` and list all of it in `lines`, so it's recorded early. A line
   without a recording shows as a subtitle and never blocks the game.
+- Norbert finishes his sentences: `ctx.say` queues after the current line and returns the ms until all is said, so wait
+  that long before the next step. `TimedGame` does it when everybody answers early. Skip small reactions while
+  `ctx.talking()`. Only a choice to move on (start, skip, exit, dev buttons) cuts him off.
 - Browsers only play sound started by a tap. If the sound comes later, play silence at the tap, never an old clip.
 - Test alone with `/?dev` or `npm run bots`. Every game implements `autoplay`, `devActions` and `dev`.
 - Avoid ports 3000, 4000, 4100, 4300, 5173 and 8095, which other projects use. The default is 4700.

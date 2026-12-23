@@ -53,3 +53,24 @@ export const PLANET = `<svg viewBox="0 0 300 300" aria-hidden="true">
 </svg>`;
 
 export const ROCK = `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 14l46-6 32 28 4 44-34 32-46-2L8 76l2-38z" fill="#8a7a94"/><circle cx="46" cy="46" r="12" fill="#62546c"/><circle cx="78" cy="74" r="9" fill="#62546c"/><circle cx="44" cy="84" r="6" fill="#62546c"/></svg>`;
+
+export const TRAP = `<svg viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="46" cy="60" r="32" fill="#fff6e0"/><path d="M62 24l14 14-8 8-14-14z" fill="#fff6e0"/>
+  <path d="M70 30q10-18 22-10" fill="none" stroke="#fff6e0" stroke-width="6" stroke-linecap="round"/><circle cx="92" cy="18" r="7" fill="#ffc63a"/>
+  <circle cx="36" cy="54" r="7" fill="#1d1a2f"/><circle cx="58" cy="54" r="7" fill="#1d1a2f"/><path d="M34 76q12-14 24 0" fill="none" stroke="#1d1a2f" stroke-width="6" stroke-linecap="round"/>
+</svg>`;
+
+const TOWERS: [x: number, y: number, w: number][] = [[60, 250, 130], [250, 130, 160], [470, 40, 180], [710, 160, 150], [910, 270, 130]];
+export const CASTLE = `<svg viewBox="0 0 1100 700" aria-hidden="true">
+  <rect x="100" y="400" width="900" height="300" fill="#1d1a2f"/>
+  ${TOWERS.map(([x, y, w]) => `<rect x="${x}" y="${y + 110}" width="${w}" height="${590 - y}" fill="#1d1a2f"/>
+    <path d="M${x - 20} ${y + 112}L${x + w / 2} ${y - 30}l${w / 2 + 20} 142z" fill="#7a3b8f"/>
+    <rect class="lit" x="${x + w / 2 - 20}" y="${y + 170}" width="40" height="62" rx="20" fill="#ffc63a"/>`).join('')}
+  <path d="M470 700V560q90-110 180 0v140z" fill="#f2553d"/><path d="M490 700V570l20 26 20-34 30 36 30-36 20 34 20-26v130z" fill="#fff6e0"/>
+</svg>`;
+
+export const DOOR = `<svg viewBox="0 0 240 340" aria-hidden="true">
+  <path d="M10 340V120Q120-60 230 120v220z" fill="#1d1a2f"/>
+  <g class="panel"><path d="M26 340V126Q120-32 214 126v214z" fill="#a0622d"/>
+  <path d="M74 66v274M120 46v294M166 66v274" stroke="#6e3f17" stroke-width="7"/><path d="M26 170h188M26 276h188" stroke="#6c8097" stroke-width="16"/><circle cx="188" cy="226" r="13" fill="#ffc63a"/></g>
+</svg>`;

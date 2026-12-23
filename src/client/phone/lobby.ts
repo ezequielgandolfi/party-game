@@ -11,7 +11,7 @@ export const lobby: Screen = (root, first, ctx) => {
   const junior = h('input', { type: 'checkbox', onchange: () => ctx.act('room:junior', junior.checked) }) as HTMLInputElement;
   const games = h('div.games');
   const people = h('div.people');
-  root.append(hero, h('label.junior', {}, junior, h('span', {}, h('b', {}, 'Junior mode'), h('small', {}, 'Easier controls and more time in Ship Happens'))), games, people);
+  root.append(hero, h('label.junior', {}, junior, h('span', {}, h('b', {}, 'Junior mode'), h('small', {}, 'Easier questions, words and controls, and more time'))), games, people);
 
   let shown = '';
   return (state) => {

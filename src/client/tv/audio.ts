@@ -37,6 +37,7 @@ export const unlock = () => ctx.resume();
 const EFFECTS: Sfx[] = [
   'join', 'leave', 'tick', 'tock', 'timeup', 'submit', 'whoosh', 'pop', 'drumroll', 'stamp', 'truth',
   'fanfare', 'fall', 'piano', 'start', 'good', 'damage', 'alarm', 'boom', 'warp', 'levelup',
+  'roar', 'chomp', 'ghost',
 ];
 export const preload = () => EFFECTS.forEach((name) => load(`/audio/sfx/${name}.mp3`));
 
@@ -69,6 +70,8 @@ export async function music(name: Music) {
 
 let speech = 0;
 let voice: AudioBufferSourceNode | undefined;
+let queue = Promise.resolve();
+let waiting = 0;
 
 /** Splits long narration into subtitle-sized pieces at sentence ends. */
 function subtitles(text: string) {
@@ -81,11 +84,25 @@ function subtitles(text: string) {
   return pieces;
 }
 
-/** Speaks the clips in order. A newer call interrupts this one. */
-export async function say(clips: Clip[], onClip: (text: string | undefined) => void) {
-  const id = ++speech;
-  voice?.stop();
-  voice = undefined;
+/** Speaks the clips in order, after the ones from earlier calls, or instead of them with `cut`. */
+export function say(clips: Clip[], cut: boolean | undefined, onClip: (text: string | undefined) => void) {
+  if (cut) {
+    speech++;
+    voice?.stop();
+    voice = undefined;
+    queue = Promise.resolve();
+    waiting = 0;
+  }
+  const id = speech;
+  waiting++;
+  clips.forEach((c) => c.url && load(c.url));
+  queue = queue.then(() => speak(clips, id, onClip)).then(() => {
+    if (id === speech) waiting--;
+  });
+}
+
+async function speak(clips: Clip[], id: number, onClip: (text: string | undefined) => void) {
+  if (id !== speech) return;
   musicGain.gain.setTargetAtTime(DUCKED_VOLUME, ctx.currentTime, 0.08);
   const loaded = clips.map((c) => (c.url ? load(c.url) : undefined));
   let shown = '';
@@ -106,6 +123,7 @@ export async function say(clips: Clip[], onClip: (text: string | undefined) => v
       if (id !== speech) return;
     }
   }
+  if (waiting > 1) return;
   musicGain.gain.setTargetAtTime(MUSIC_VOLUME, ctx.currentTime, 0.3);
   onClip(undefined);
 }

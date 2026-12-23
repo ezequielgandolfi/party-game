@@ -2,11 +2,15 @@ import type { FromClient, ToTv, TvState } from '../../shared/protocol.ts';
 import { h, sceneName } from '../lib/dom.ts';
 import { Socket } from '../lib/socket.ts';
 import { matchVersion } from '../lib/version.ts';
+import { agentsScenes } from './agents.ts';
 import { HILLS, NORBERT } from './art.ts';
 import * as audio from './audio.ts';
-import { bluffFinal, bluffIntro, bluffLie, bluffReveal, bluffScores, bluffVote } from './bluff.ts';
+import { bluffScenes } from './bluff.ts';
+import { brainScenes } from './brain.ts';
 import { devBar, devMode } from './dev.ts';
+import { doodleScenes } from './doodle.ts';
 import { lobby } from './lobby.ts';
+import { monsterScenes } from './monster.ts';
 import { logo, type Scene } from './scenes.ts';
 import { shipClear, shipFly, shipIntro, shipLost, shipWon } from './ship.ts';
 import { updatePanel } from './update.ts';
@@ -14,12 +18,11 @@ import './tv.css';
 
 const SCENES: Record<string, Scene> = {
   'lobby:lobby': lobby,
-  'bluff:intro': bluffIntro,
-  'bluff:lie': bluffLie,
-  'bluff:vote': bluffVote,
-  'bluff:reveal': bluffReveal,
-  'bluff:scores': bluffScores,
-  'bluff:final': bluffFinal,
+  ...bluffScenes,
+  ...brainScenes,
+  ...doodleScenes,
+  ...agentsScenes,
+  ...monsterScenes,
   'ship:intro': shipIntro,
   'ship:fly': shipFly,
   'ship:clear': shipClear,
@@ -95,7 +98,7 @@ const socket = new Socket<ToTv>(
       notice.classList.add('show');
       setTimeout(() => notice.classList.remove('show'), 5000);
     } else {
-      audio.say(msg.clips, (text) => {
+      audio.say(msg.clips, msg.cut, (text) => {
         host.classList.toggle('talking', Boolean(text));
         if (text) bubble.textContent = text;
       });

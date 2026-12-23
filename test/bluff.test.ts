@@ -4,19 +4,20 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { beforeEach, mock, test } from 'node:test';
 import { FACTS } from '../src/games/bluff/facts.ts';
+import { normalize } from '../src/server/text.ts';
 import { crew, fakeContext } from './helpers.ts';
 
 process.env.DATA_DIR = mkdtempSync(join(tmpdir(), 'party-'));
-const { bluff, normalize } = await import('../src/games/bluff/server.ts');
+const { bluff } = await import('../src/games/bluff/server.ts');
 
 beforeEach(() => {
   mock.timers.reset();
   mock.timers.enable({ apis: ['setTimeout', 'Date'] });
 });
 
-function begin(count = 3) {
+function begin(count = 3, speech = 0) {
   const players = crew(count);
-  const { ctx, rejected } = fakeContext(players);
+  const { ctx, rejected } = fakeContext(players, speech);
   const game = bluff.create(ctx, bluff.prepare!().content);
   game.start();
   game.skip();
@@ -85,4 +86,13 @@ test('virtual players finish a round, and dev mode decides who wins', () => {
   assert.equal(game.tvView().scene, 'final');
   assert.equal(game.tvView().data.scores[0].id, 'p7');
   assert.ok(game.tvView().data.scores[0].score > game.tvView().data.scores[1].score);
+});
+
+test('fast players wait until Norbert has read the question', () => {
+  const { players, game } = begin(3, 5000);
+  mock.timers.tick(5000);
+  players.forEach((p, i) => game.action(p, 'lie', `lie ${i}`));
+  assert.match(game.tvView().scene, /^lie/);
+  mock.timers.tick(5500);
+  assert.match(game.tvView().scene, /^vote/);
 });

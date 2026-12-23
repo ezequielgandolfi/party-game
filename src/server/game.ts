@@ -17,8 +17,10 @@ export interface Player {
 export interface GameContext {
   players: Player[];
   push(): void;
-  /** Plays narration on the TV, replacing whatever is being said, and returns how long it takes in ms. */
+  /** Plays narration on the TV after whatever is being said, and returns the ms until all of it ends. */
   say(...parts: Part[]): number;
+  /** The ms until Norbert is quiet. */
+  talking(): number;
   sfx(name: Sfx): void;
   music(name: Music): void;
   reject(player: Player, message: string): void;

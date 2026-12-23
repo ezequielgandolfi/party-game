@@ -8,7 +8,10 @@ function overflows(el: Element) {
   return last.offsetTop + last.offsetHeight + parseFloat(getComputedStyle(el).paddingBottom) > el.clientHeight + 1;
 }
 
-/** Shrinks text and gaps (through --fit in phone.css) until none of the given parts is cut off. */
+/**
+ * Shrinks text and gaps (through --fit in phone.css) until none of the given parts is cut off. Returns a function that
+ * does it again, for when the content changes.
+ */
 export function fitScreen(root: HTMLElement, parts: string) {
   const fit = () => {
     if (!root.isConnected) {
@@ -23,4 +26,5 @@ export function fitScreen(root: HTMLElement, parts: string) {
   addEventListener('resize', fit);
   document.fonts?.ready.then(fit);
   fit();
+  return fit;
 }

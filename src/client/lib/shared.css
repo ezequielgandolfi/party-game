@@ -12,6 +12,10 @@
   --lobby: #3b3fb6;
   --bluff: #c93a4e;
   --ship: #15163a;
+  --brain: #8a3fa8;
+  --doodle: #14786e;
+  --agents: #2b4a5e;
+  --monster: #3a1f4d;
 }
 * { box-sizing: border-box; margin: 0; }
 body { font-family: Grandstander, sans-serif; font-weight: 600; color: var(--ink); }
@@ -27,6 +31,16 @@ body { font-family: Grandstander, sans-serif; font-weight: 600; color: var(--ink
 [data-mood=sad] .critter { animation: sulk 3.4s ease-in-out var(--delay, 0s) infinite; }
 [data-mood=panic] .critter { animation: panic .16s linear infinite; }
 [data-mood=panic] .pupil { animation: dart .5s steps(1) infinite; }
+
+/* The dead of Monster Trivia, and the monster itself */
+.ghost .avatar { opacity: .75; filter: grayscale(1) brightness(1.5); animation: haunt 3s ease-in-out infinite; }
+.ghost .avatar .critter { animation: none; }
+@keyframes haunt { 0%, 100% { transform: translateY(-4%) rotate(-3deg); } 50% { transform: translateY(6%) rotate(3deg); } }
+.monster svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mo-lids { display: none; }
+[data-eyes=shut] .mo-lids { display: inline; }
+[data-eyes=stirring] .mo-pupils { transform: translateY(46px); }
+.mo-pupils { transition: transform .2s; }
 
 @keyframes breathe { 50% { transform: scale(1.04, .96); } }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }

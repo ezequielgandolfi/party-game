@@ -140,7 +140,7 @@ class ShipGame implements Game {
     this.ctx.buzz(player, 300);
     if (this.damage(1)) return;
     if (this.hull === 3) this.ctx.say('shipDanger');
-    else if (this.hits % 3 === 1) this.ctx.say('shipDamage');
+    else if (this.hits % 3 === 1 && !this.ctx.talking()) this.ctx.say('shipDamage');
     this.giveOrder(player);
     this.ctx.push();
   }
@@ -208,6 +208,12 @@ class ShipGame implements Game {
   }
 
   private startMeteor() {
+    // The warning has to come with the meteors, not after them.
+    const talking = this.ctx.talking();
+    if (talking) {
+      this.meteorStep.after(talking, () => this.startMeteor());
+      return;
+    }
     this.taps = new Map();
     for (const order of this.orders.values()) this.freezeClock(order);
     this.ctx.sfx('alarm');
@@ -245,8 +251,14 @@ class ShipGame implements Game {
     if (!this.taps || this.shielded(player)) return;
     this.taps.set(player, (this.taps.get(player) ?? 0) + 1);
     if (this.shielded(player)) this.ctx.sfx('submit');
-    if (this.crew.every((p) => this.shielded(p))) this.meteorStep.fire();
-    else this.ctx.push();
+    if (this.crew.every((p) => this.shielded(p))) this.meteorsPassed();
+    this.ctx.push();
+  }
+
+  private meteorsPassed() {
+    const talking = this.ctx.talking();
+    if (talking) this.meteorStep.after(talking, () => this.endMeteor());
+    else this.meteorStep.fire();
   }
 
   action(player: Player, action: string, value: unknown) {
@@ -310,7 +322,7 @@ class ShipGame implements Game {
     this.dropOrder(player);
     const lost = this.panels.get(player)!;
     for (const [owner, order] of [...this.orders]) if (lost.includes(order.control)) this.giveOrder(owner);
-    if (this.taps && this.crew.length && this.crew.every((p) => this.shielded(p))) this.meteorStep.fire();
+    if (this.taps && this.crew.length && this.crew.every((p) => this.shielded(p))) this.meteorsPassed();
   }
 
   canSkip() {

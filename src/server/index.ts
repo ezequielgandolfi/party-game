@@ -5,7 +5,11 @@ import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 import { WebSocketServer, type WebSocket } from 'ws';
+import { agents } from '../games/agents/server.ts';
 import { bluff } from '../games/bluff/server.ts';
+import { brain } from '../games/brain/server.ts';
+import { doodle } from '../games/doodle/server.ts';
+import { monster } from '../games/monster/server.ts';
 import { ship } from '../games/ship/server.ts';
 import type { FromClient } from '../shared/protocol.ts';
 import { cleanSettings } from '../shared/voice.ts';
@@ -39,7 +43,7 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
 };
 
-const games = [bluff, ship];
+const games = [bluff, doodle, brain, agents, monster, ship];
 const rooms = new Map<string, Room>();
 const studio = new VoiceStudio({
   data: VOICE_DATA,

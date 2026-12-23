@@ -6,6 +6,10 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 |---|---|---|
 | **Bluff Facts** | 3-10 | Invent a fake answer to a strange fact, then find the true one |
 | **Ship Happens** | 2-4 | Co-op: shout orders to each other to keep a spaceship in one piece |
+| **Same Brain** | 3-10 | Write what the others will write. In flip rounds, write what nobody else will |
+| **Doodle Bluff** | 3-8 | Draw something odd, invent titles for the other drawings, then find the real ones |
+| **Secret Agents** | 3-10 | Find your team's words from one-word clues. With 3 players, it's co-op |
+| **Monster Trivia** | 2-10 | Answer trivia, survive minigames when you're wrong, then run from the monster. Easier questions for juniors |
 
 Ideas for more games: [docs/game-ideas.md](docs/game-ideas.md).
 
@@ -52,7 +56,7 @@ From a terminal, use `sudo party-game update`. If the new version doesn't start,
 | Path | Holds |
 |---|---|
 | `/etc/party-game/party-game.env` | Settings. `sudo party-game restart` applies them |
-| `/var/lib/party-game` | Used Bluff Facts questions (delete `used-facts.json` to start over), and Norbert's recordings in `voice` |
+| `/var/lib/party-game` | Content already played in each game (delete a `used-*.json` file to start that game over), and Norbert's recordings in `voice` |
 | `/opt/party-game` | The last releases, Node.js and the voice tools |
 
 | Setting | Default | Use |
@@ -91,9 +95,9 @@ gh workflow run release.yml -f bump=minor
 | Command | Use |
 |---|---|
 | `npm run dev` | Rebuilds and restarts on every change |
-| `npm test` | Tests the rules of both games |
+| `npm test` | Tests the rules of every game |
 | `http://localhost:4700/?dev` | Host page in dev mode, see below |
-| `npm run bots -- CODE 3` | Adds 3 simulated players to room CODE. With `GAME=bluff` or `GAME=ship` in front, they start that game |
+| `npm run bots -- CODE 3` | Adds 3 simulated players to room CODE. With `GAME=bluff` or `GAME=ship` in front, they start that game. They don't play the other games, so use dev mode there |
 | `npm run sfx` | Regenerates the sound effects and music in `scripts/generate-sfx.ts` |
 | `npm run voice` | Records changes in the few lines that come with the game, see below |
 
@@ -101,12 +105,15 @@ gh workflow run release.yml -f bump=minor
 
 - Add virtual players, who play by themselves, badly.
 - Open a phone in another tab. You're the lead player, so start a game from there.
-- Choose who wins a round or the game in Bluff Facts. In Ship Happens, clear a sector, send meteors, win or lose.
+- Choose who wins a round or the game in Bluff Facts, Same Brain and Doodle Bluff.
+- In Ship Happens, clear a sector, send meteors, win or lose. In Secret Agents, win, lose or hit the trap.
+- In Monster Trivia, start any minigame or the final chase.
 
-In Ship Happens the bar also shows what the virtual players need from your controls, since they can't shout.
+The bar also shows what virtual players can't say: what they need in Ship Happens, and what their clues mean in
+Secret Agents.
 
 **Voice:** run `npm install` in `tools/voice` once, or Norbert only has subtitles for most lines.
 
-**Change what he says:** edit `src/narration/lines.ts`, or `src/games/bluff/facts.ts` for questions. The server records
+**Change what he says:** edit `src/narration/lines.ts`, or the questions in `src/games/<game>/`. The server records
 the changes when it starts. Only the nicknames, and the first three of the lobby lines and of each game's introduction,
 come with the project, so run `npm run voice` after changing one of those.

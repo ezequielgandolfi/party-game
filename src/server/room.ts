@@ -28,6 +28,7 @@ export class Room {
   private players: Player[] = [];
   private tvs = new Set<WebSocket>();
   private devTvs = new WeakSet<WebSocket>();
+  private quietAt = 0;
   private phones = new Map<string, WebSocket>();
   private game?: { def: GameDefinition; run: Game; players: Player[]; lines: string[] };
   private starting?: string;
@@ -83,7 +84,7 @@ export class Room {
     this.send(ws, this.tvState(dev));
     if (this.game) return;
     this.send(ws, { t: 'music', name: 'lobby' });
-    if (this.players.length === 0) this.say('hello');
+    if (this.players.length === 0) this.interrupt('hello');
   }
 
   join(ws: WebSocket, name: string | undefined, token: string | undefined): boolean {
@@ -172,7 +173,10 @@ export class Room {
     if (this.game) {
       if (action === 'skip') this.skip();
       else if (action === 'end') this.exitGame();
-      else this.game.run.dev(action, this.game.players.find((p) => p.id === value));
+      else {
+        this.interrupt();
+        this.game.run.dev(action, this.game.players.find((p) => p.id === value));
+      }
       return;
     }
     if (action === 'add') {
@@ -182,7 +186,7 @@ export class Room {
   }
 
   private skip() {
-    this.say();
+    this.interrupt();
     this.game?.run.skip();
   }
 
@@ -276,6 +280,7 @@ export class Room {
       players,
       push: () => this.push(),
       say: (...parts) => this.say(...parts),
+      talking: () => this.talking(),
       sfx: (name) => this.sfx(name),
       music: (name) => this.toTvs({ t: 'music', name }),
       reject: (p, message) => this.toPhone(p, { t: 'error', code: 'rejected', message }),
@@ -287,6 +292,7 @@ export class Room {
     this.gameCount++;
     this.game = { def, run, players, lines: prepared?.lines ?? [] };
     this.autoplay = setInterval(() => players.forEach((p) => p.virtual && run.autoplay(p)), 1000);
+    this.interrupt();
     run.start();
     this.push();
     this.options.narrator.studio.wake();
@@ -296,7 +302,7 @@ export class Room {
     this.dispose();
     this.game = undefined;
     this.toTvs({ t: 'music', name: 'lobby' });
-    this.say('backToLobby');
+    this.interrupt('backToLobby');
     this.push();
     this.options.narrator.studio.wake();
   }
@@ -376,10 +382,25 @@ export class Room {
     }
   }
 
+  private talking() {
+    return Math.max(0, this.quietAt - Date.now());
+  }
+
   private say(...parts: Part[]): number {
     const clips = this.options.narrator.clips(parts);
-    this.toTvs({ t: 'say', clips });
-    return clips.reduce((sum, c) => sum + c.ms, 0);
+    if (clips.length) this.speak({ t: 'say', clips });
+    return this.talking();
+  }
+
+  /** Cuts off whatever is being said. Only for when someone chose to move on. */
+  private interrupt(...parts: Part[]) {
+    this.quietAt = 0;
+    this.speak({ t: 'say', clips: this.options.narrator.clips(parts), cut: true });
+  }
+
+  private speak(msg: Extract<ToTv, { t: 'say' }>) {
+    this.quietAt = Date.now() + this.talking() + msg.clips.reduce((sum, c) => sum + c.ms, 0);
+    this.toTvs(msg);
   }
 
   private sfx(name: Sfx) {

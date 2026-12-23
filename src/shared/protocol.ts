@@ -1,4 +1,4 @@
-export type GameId = 'bluff' | 'ship';
+export type GameId = 'bluff' | 'ship' | 'brain' | 'doodle' | 'agents' | 'monster';
 
 export interface PublicPlayer {
   id: string;
@@ -88,13 +88,14 @@ export interface Clip {
 export type Sfx =
   | 'join' | 'leave' | 'tick' | 'tock' | 'timeup' | 'submit' | 'whoosh' | 'pop' | 'drumroll' | 'stamp'
   | 'truth' | 'fanfare' | 'fall' | 'piano' | 'start' | 'good' | 'damage' | 'alarm' | 'boom' | 'warp'
-  | 'levelup';
+  | 'levelup' | 'roar' | 'chomp' | 'ghost';
 
-export type Music = 'lobby' | 'think' | 'ship' | 'none';
+export type Music = 'lobby' | 'think' | 'ship' | 'spooky' | 'none';
 
 export type ToTv =
   | TvState
-  | { t: 'say'; clips: Clip[] }
+  /** Waits for the previous lines to end, unless `cut` is set. */
+  | { t: 'say'; clips: Clip[]; cut?: boolean }
   | { t: 'sfx'; name: Sfx }
   | { t: 'music'; name: Music }
   | { t: 'notice'; message: string };

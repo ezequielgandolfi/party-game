@@ -1,0 +1,83 @@
+import { Step, type GameContext, type Player } from './game.ts';
+import { nameOf } from './narrator.ts';
+
+const HURRY_MS = 15_000;
+/** A breath between a line and the next step. */
+const BREATH_MS = 400;
+
+/** The base of games where players answer at the same time, against a clock that stops once all are done. */
+export abstract class TimedGame {
+  protected step = new Step();
+  private hurry = new Step();
+  private closing = new Step();
+  private next?: () => void;
+
+  constructor(protected ctx: GameContext) {}
+
+  protected abstract isDone(player: Player): boolean;
+
+  /** Waits for everybody, or until the time is up, and then calls `next`. */
+  protected collect(ms: number, next: () => void, hurry = true) {
+    this.stop();
+    this.next = next;
+    this.step.after(ms, () => {
+      this.ctx.sfx('timeup');
+      this.finish();
+    });
+    if (hurry) this.hurry.after(ms - HURRY_MS, () => this.nag());
+    this.ctx.push();
+  }
+
+  private nag() {
+    const late = this.ctx.players.filter((p) => !this.isDone(p));
+    if (!late.length || this.ctx.talking()) return;
+    if (late.length === 1 && late[0].connected) this.ctx.say('waitingFor', nameOf(late[0]));
+    else this.ctx.say('hurry');
+    for (const p of late) this.ctx.buzz(p, 200);
+  }
+
+  private finish() {
+    const next = this.next;
+    this.stop();
+    next?.();
+  }
+
+  protected submitted() {
+    this.ctx.sfx('submit');
+    this.ctx.push();
+    this.advance();
+  }
+
+  /** Moves on once everybody is done and Norbert has finished his sentence. */
+  protected advance() {
+    if (!this.next) return;
+    const active = this.ctx.players.filter((p) => p.connected);
+    if (!active.length || !active.every((p) => this.isDone(p))) return;
+    const talking = this.ctx.talking();
+    if (talking) this.closing.after(talking + BREATH_MS, () => this.advance());
+    else this.finish();
+  }
+
+  protected stop() {
+    this.next = undefined;
+    this.step.cancel();
+    this.hurry.cancel();
+    this.closing.cancel();
+  }
+
+  protected timer() {
+    return this.next && this.step.view();
+  }
+
+  presence(_player: Player) {
+    this.advance();
+  }
+
+  skip() {
+    this.step.fire();
+  }
+
+  dispose() {
+    this.stop();
+  }
+}
