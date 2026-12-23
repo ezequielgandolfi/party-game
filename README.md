@@ -26,6 +26,15 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | **Sneaky Sheep** | 3-8 | Finish secret tasks as one sheep in a real flock, and tag the fake ones |
 | **Quiet Countdown** | 2-6 | Co-op: play all your numbers in order, without talking |
 | **Defuse It** | 3-6 | Co-op: one player sees the bomb, and the others have the manual |
+| **Regifting** | 3-6 | Pass on a horrible present and say what it is, true or not. Four of a kind lose |
+| **A Lovely Funeral** | 3-5 | Make your own family miserable, cheer up the others, and end it at the right moment |
+| **Next, Please** | 2-5 | Rearrange a queue of nobles so that the best heads are yours |
+| **After You** | 2-4 | Fill a dungeon with monsters, throw away the equipment, and dare somebody else to go in |
+| **Full Lift** | 2-10 | Send passengers to the lifts, all at once. Whoever overloads one takes the blame |
+| **Quip Battle** | 3-10 | Two of you answer the same silly question, and everybody votes for the funnier answer |
+| **What Happened Next** | 3-10 | Everybody writes one part of a story without seeing the rest. Then you hear the result |
+| **Percent Panic** | 2-10 | One guesses a percentage, and the others bet on higher or lower |
+| **Wrong Track** | 3-10 | Fill two tracks with people and convince the driver to take the other one |
 
 Ideas for more games: [docs/game-ideas.md](docs/game-ideas.md).
 
@@ -43,7 +52,8 @@ npm start
 2. Scan the QR code with each phone. The phones must be on the same network as the server.
 3. Everybody types a name and picks one of 24 avatars. Both can change in the lobby.
 4. The first player to join has the remote control: they slide through the games on the TV with their phone, and press
-   **Play**. **Show the rules on the TV** explains the selected game, and the arrows then scroll the text.
+   **Play**. **Find a game** lists all of them, with a search box and filters by type and number of
+   players. **Show the rules on the TV** explains the selected game, and the arrows then scroll the text.
 
 **With a Chromecast:** a Chromecast with Google TV can open the page in a TV browser app. Older ones have no browser,
 so open the page in Chrome on a computer and use "Cast tab".
@@ -118,7 +128,8 @@ gh workflow run release.yml -f bump=minor
 | `npm test` | Tests the rules of every game |
 | `http://localhost:4700/?dev` | Host page in dev mode, see below |
 | `npm run bots -- CODE 3` | Adds 3 simulated players to room CODE. With `GAME=bluff` or `GAME=ship` in front, they start that game. They don't play the other games, so use dev mode there |
-| `npm run sfx` | Regenerates the sound effects and music in `scripts/generate-sfx.ts` |
+| `npm run sfx` | Regenerates the sound effects and music in `scripts/generate-sfx.ts`. With names after `--`, only those |
+| `npm run shots -- skulls` | Draws every screen of a game on the TV and on three phones, and lists what is cut off. Needs Chrome |
 | `npm run voice` | Records changes in the few lines that come with the game, see below |
 
 **Test alone:** add `?dev` to the host page's address, also on an installed copy. A bar at the top then lets you:

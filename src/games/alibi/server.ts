@@ -333,6 +333,7 @@ export const alibi: GameDefinition<Content> = {
   tagline: 'One crime, two suspects, two stories.',
   min: 3,
   max: 8,
+  tags: ['talk', 'lies'],
   intro: 'alibiIntro',
   lines: [...CRIMES, ...QUESTIONS].map((c) => c.text),
   prepare() {

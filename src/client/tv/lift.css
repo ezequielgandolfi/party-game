@@ -1,0 +1,99 @@
+.lift-title { position: absolute; left: 60px; top: 34px; width: 1230px; font-size: 58px; white-space: nowrap; }
+.lift-title.long { font-size: 46px; line-height: 60px; }
+.lift-title.fresh { animation: lift-in .3s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 0 50%; }
+@keyframes lift-in { from { transform: scale(.85); opacity: 0; } }
+.lift-why { position: absolute; left: 60px; top: 102px; width: 1230px; font-size: 34px; }
+.lift-day { position: absolute; left: 1330px; top: 62px; width: 350px; line-height: 1.3; }
+.lift-day span { display: block; font-weight: 800; font-size: 36px; }
+.lift-day b { font-weight: 600; font-size: 29px; }
+[data-game=lift] .scene:not(.timed) > .timer { visibility: hidden; }
+
+/* The building */
+.lift-house { position: absolute; left: 60px; top: 176px; width: 1210px; height: 712px; display: flex; justify-content: space-evenly; padding: 0 6px; background-color: #a8573f; background-image: linear-gradient(#8f4633 4px, transparent 4px), linear-gradient(90deg, #8f4633 4px, transparent 4px); background-size: 60px 34px; border-bottom: 14px solid #2b2f38; }
+.lift-roof { position: absolute; left: -18px; right: -18px; top: -8px; height: 18px; border-radius: 5px; background: #2b2f38; }
+.lift-shaft { position: relative; height: 698px; padding-top: 22px; transition: transform .2s; }
+.lift-shaft { width: 294px; font-size: 16.5px; }
+[data-lifts='3'] .lift-shaft { width: 382px; font-size: 23.5px; }
+.lift-panel { position: relative; z-index: 2; display: flex; align-items: center; height: 88px; padding: 0 16px; border: 6px solid #2b2f38; border-radius: 14px; background: #14161c; color: var(--sun); }
+.lift-panel > b { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 38px; line-height: 60px; text-align: center; }
+.lift-next { flex: 1; display: flex; align-items: center; justify-content: flex-end; }
+.lift-next span { margin-right: 12px; font-size: 27px; }
+.lift-next b { min-width: 74px; font-size: 56px; text-align: right; }
+[data-lifts='4'] .lift-panel { padding: 0 9px; }
+[data-lifts='4'] .lift-panel > b { width: 46px; height: 46px; font-size: 30px; line-height: 48px; }
+[data-lifts='4'] .lift-next span { margin-right: 8px; font-size: 25px; }
+[data-lifts='4'] .lift-next b { font-size: 48px; }
+.target .lift-panel { border-color: var(--sun); }
+.lift-car { position: absolute; left: 0; right: 0; top: 104px; bottom: 0; background: #23262f; border-left: 6px solid #2b2f38; border-right: 6px solid #2b2f38; }
+.lift-cable { position: absolute; left: 50%; top: 0; width: 8px; height: 60%; margin-left: -4px; background: #8d9bb0; }
+.lift-cabin { position: absolute; left: 6px; right: 6px; bottom: 76px; padding: 14px 0 .5em; border: 8px solid #c3ccd8; border-bottom-width: 14px; border-radius: 14px 14px 4px 4px; background: linear-gradient(#fff3c4, #d8b98a); overflow: hidden; }
+.lift-cabin::before { content: ''; position: absolute; left: 30%; right: 30%; top: 0; height: 10px; border-radius: 0 0 10px 10px; background: #fff; }
+.lift-free { height: 36px; color: var(--ink); font-weight: 800; font-size: 29px; line-height: 38px; text-align: center; }
+.full .lift-free { color: #a82412; }
+.lift-cells { display: grid; grid-template-columns: repeat(3, 5em); grid-gap: .6em .1em; justify-content: center; }
+[data-lifts='3'] .lift-cells { grid-template-columns: repeat(2, 5em); grid-column-gap: 1.2em; }
+[data-lifts='3'] .lift-cabin { bottom: 80px; }
+[data-places='2'] .lift-cell:last-child, [data-places='6'] .lift-cell:last-child { grid-column: 1 / -1; justify-self: center; width: 5em; }
+.lift-cell { position: relative; height: 8em; }
+.lift-cell::before { content: ''; position: absolute; left: .4em; right: .4em; bottom: 0; height: 2.6em; border: .18em dashed rgba(29, 26, 47, .7); border-radius: .5em; background: rgba(255, 255, 255, .55); }
+.lift-cell:last-child::before { border: 0; background: repeating-linear-gradient(-45deg, #1d1a2f 0 .6em, #ffc63a .6em 1.2em); opacity: .8; }
+.lift-cell .pax { z-index: 1; }
+.lift-cell.coming .pax { visibility: hidden; }
+.lift-cell .last .pax-sign { box-shadow: 0 0 0 .32em #fff, 0 0 0 .55em var(--tomato); }
+.lift-cost { position: absolute; left: 6px; right: 6px; bottom: 14px; height: 50px; border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 29px; line-height: 55px; text-align: center; }
+.full .lift-cost { background: var(--tomato); }
+.lift-door { position: absolute; top: 0; bottom: 0; width: 50%; background: #c3ccd8; border: 3px solid #8d9bb0; z-index: 3; transform: scaleX(0); }
+.lift-door:nth-of-type(1) { left: 0; transform-origin: 0 0; }
+.lift-door:nth-of-type(2) { right: 0; transform-origin: 100% 0; }
+.opening .lift-door { animation: lift-open 1s ease-in .3s both; }
+@keyframes lift-open { from { transform: none; } to { transform: scaleX(0); } }
+.lift-shaft.full .lift-cabin { animation: lift-strain 1.1s ease-in-out infinite; }
+@keyframes lift-strain { 0%, 100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(5px) rotate(.4deg); } }
+.lift-shaft.alarm .lift-cabin { animation: lift-shake .12s linear infinite; border-color: var(--tomato); }
+@keyframes lift-shake { 0%, 100% { transform: translate(-5px, 14px) rotate(-1.2deg); } 50% { transform: translate(5px, 18px) rotate(1.2deg); } }
+.lift-shaft.alarm .lift-panel { animation: lift-flash .4s steps(2) infinite; }
+@keyframes lift-flash { from { background: #14161c; } to { background: #d0301a; } }
+.lift-shaft.open .lift-panel { border-color: var(--sun); animation: lift-call .8s ease-in-out infinite; }
+@keyframes lift-call { 50% { transform: translateY(-6px); } }
+.lift-walker { font-size: 20px; }
+
+/* Everybody, with what they sent and their complaints */
+.lift-head { position: absolute; right: 60px; top: 192px; font-size: 26px; }
+.lift-rows { position: absolute; left: 1310px; top: 226px; width: 560px; }
+.lift-row { position: absolute; left: 0; top: 0; width: 100%; display: flex; align-items: center; padding: 0 14px 0 10px; border-radius: 14px; background: rgba(0, 0, 0, .26); transition: transform .6s cubic-bezier(.4, 0, .2, 1), background-color .2s; }
+.lift-row.now { background: var(--sun); color: var(--ink); }
+.lift-row.blamed { background: var(--tomato); color: var(--ink); }
+.lift-row.away .avatar, .lift-row.away .lift-name { opacity: .45; }
+.lift-row > .avatar { flex: none; width: 62px; }
+.lift-name { flex: 1; min-width: 0; margin-left: 10px; font-weight: 800; font-size: 27px; line-height: 1.05; }
+.lift-slot { flex: none; width: 164px; }
+.lift-ticket { position: relative; display: flex; align-items: center; justify-content: flex-end; }
+.lift-ticket .pax-face { flex: none; width: 56px; height: 67px; }
+.lift-ticket .pax-sign { width: 76px; height: 60px; margin-left: 4px; border: 3px solid var(--ink); border-radius: 10px; font-size: 21px; }
+/* The points that a player just got need the place of the passenger, who is in the lift already. */
+.lift-rows:not(.roomy) .blamed .lift-ticket { visibility: hidden; }
+.gone .lift-ticket .pax-face, .gone .pax-sign { opacity: .45; }
+.lift-went { position: absolute; left: 0; bottom: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 25px; line-height: 38px; text-align: center; }
+.lift-wait { font-size: 26px; text-align: center; opacity: .75; }
+.lift-wait.ready { padding: 7px 0 2px; border-radius: 9px; background: var(--mint); color: var(--ink); font-weight: 800; opacity: 1; }
+.lift-total { position: relative; flex: none; width: 92px; text-align: right; }
+.lift-total b { font-size: 44px; }
+.lift-total em { position: absolute; right: 100px; top: 50%; margin-top: -28px; padding: 6px 12px 2px; border-radius: 10px; background: var(--ink); color: var(--sun); font-style: normal; font-size: 40px; z-index: 2; animation: pop-in .4s cubic-bezier(.3, 1.8, .5, 1) .5s both; }
+.lift-total em:empty { display: none; }
+.roomy .lift-row { padding: 0 20px; }
+.roomy .lift-row > .avatar { width: 124px; }
+.roomy .lift-name { position: absolute; left: 158px; top: 26px; font-size: 33px; }
+.roomy .lift-slot { position: absolute; left: 158px; bottom: 16px; width: 214px; }
+.roomy .lift-ticket { justify-content: flex-start; }
+.roomy .lift-ticket .pax-face { width: 90px; height: 108px; }
+.roomy .lift-ticket .pax-sign { width: 104px; height: 84px; margin-left: 10px; font-size: 30px; }
+.roomy .lift-wait { width: 170px; font-size: 30px; text-align: left; }
+.roomy .lift-wait.ready { text-align: center; }
+.roomy .lift-total { width: auto; margin-left: auto; }
+.roomy .lift-total b { font-size: 84px; }
+.roomy .lift-total em { right: -6px; top: -20px; font-size: 48px; }
+.lift-legend { position: absolute; left: 1310px; top: 870px; width: 560px; text-align: center; }
+.lift-legend p { font-size: 28px; }
+.lift-legend div { display: flex; justify-content: center; margin-top: 8px; font-size: 21px; }
+.lift-legend .pax-sign { flex: none; width: 84px; height: 62px; margin: 0 7px; border: 3px solid var(--ink); border-radius: 10px; }
+[data-game=lift] .pedestal { min-height: 228px; }

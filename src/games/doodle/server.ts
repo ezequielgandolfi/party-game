@@ -277,6 +277,7 @@ export const doodle: GameDefinition<Prompt[]> = {
   tagline: 'Draw something odd. Fake its title.',
   min: 3,
   max: MAX_PLAYERS,
+  tags: ['draw', 'lies'],
   intro: 'doodleIntro',
   prepare: () => ({ content: pickUnused('doodle', PROMPTS, MAX_PROMPTS), lines: [] }),
   create(ctx, prompts) {

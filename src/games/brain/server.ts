@@ -308,6 +308,7 @@ export const brain: GameDefinition<Question[]> = {
   tagline: 'Think what everybody else is thinking.',
   min: 3,
   max: 10,
+  tags: ['words', 'people'],
   intro: 'brainIntro',
   lines: QUESTIONS.map((q) => q.text),
   prepare() {

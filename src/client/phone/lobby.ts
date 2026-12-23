@@ -1,6 +1,7 @@
 import type { GameInfo, PhoneState } from '../../shared/protocol.ts';
 import { avatar } from '../lib/avatar.ts';
 import { h, replace } from '../lib/dom.ts';
+import { finder } from './finder.ts';
 import { lookPicker } from './looks.ts';
 import { store, type PhoneContext, type Screen } from './main.ts';
 
@@ -30,11 +31,22 @@ function remote(ctx: PhoneContext) {
   back.addEventListener('click', () => (open ? ctx.act('room:scroll', -1) : browse(-1)()));
   next.addEventListener('click', () => (open ? ctx.act('room:scroll', 1) : browse(1)()));
   const rules = h('button.remote-rules', { onclick: () => ctx.act('room:rules', !open) });
-  const el = h('div.remote', {},
-    h('h2', {}, 'Your remote for the TV'),
-    card,
-    h('div.remote-keys', {}, back, play, next),
-    rules);
+  const keys = h('div.remote-keys', {}, back, play, next);
+  const all = finder((chosen) => {
+    ctx.act('room:pick', chosen);
+    showList(false);
+  });
+  const toggle = h('button.chip', { onclick: () => showList(Boolean(all.el.hidden)) });
+  const title = h('h2');
+  const el = h('div.remote', {}, h('div.remote-top', {}, title, toggle), all.el, card, keys, rules);
+  function showList(on: boolean) {
+    all.el.hidden = !on;
+    for (const part of [card, keys, rules]) part.hidden = on;
+    title.textContent = on ? 'All games' : 'Your TV remote';
+    toggle.textContent = on ? 'Back' : 'Find a game';
+    if (on) el.scrollIntoView();
+  }
+  showList(false);
   let from: number | undefined;
   card.addEventListener('pointerdown', (e) => {
     from = e.clientX;
@@ -53,6 +65,7 @@ function remote(ctx: PhoneContext) {
       const g = state.games[at];
       const why = problem(g, online(state));
       id = g.id;
+      all.update(state);
       card.dataset.id = g.id;
       replace(card, h('small', {}, `${at + 1} of ${state.games.length}`), h('b.display', {}, g.name), h('span', {}, g.tagline),
         h('small', {}, why || `${g.min}-${g.max} players`));

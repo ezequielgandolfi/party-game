@@ -365,6 +365,7 @@ export const defuse: GameDefinition = {
   tagline: 'One bomb, many manuals. Talk fast.',
   min: 3,
   max: 6,
+  tags: ['team', 'talk'],
   intro: 'defuseIntro',
   create: (ctx) => new DefuseGame(ctx),
 };

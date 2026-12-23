@@ -1,0 +1,15 @@
+.plan { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.plan-slots { flex: none; display: grid; grid-template-columns: repeat(var(--slots), 1fr); grid-gap: 6px; margin-bottom: calc(10px * var(--fit, 1)); padding: 7px; border-radius: 12px; background: rgba(0, 0, 0, .25); }
+.plan-slot, .plan-card { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 4px 2px 2px; border-radius: 9px; font-family: inherit; font-weight: 800; font-size: calc(15px * var(--fit, 1)); line-height: 1; text-align: center; }
+.plan-slot { min-height: calc(74px * var(--fit, 1)); border: 3px dashed rgba(255, 246, 224, .4); color: rgba(255, 246, 224, .6); }
+.plan-slot.full-slot { border: 0; background: var(--card); color: var(--ink); }
+.plan-card { min-height: calc(66px * var(--fit, 1)); background: var(--card); color: var(--ink); box-shadow: 0 4px 0 rgba(0, 0, 0, .28); }
+.plan-card i, .plan-slot i { display: block; width: calc(40px * var(--fit, 1)); height: calc(40px * var(--fit, 1)); }
+.plan-card svg, .plan-slot svg { display: block; width: 100%; height: 100%; }
+.plan-card span, .plan-slot span { max-width: 100%; margin-top: 3px; overflow-wrap: anywhere; }
+.plan-hand { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); grid-gap: calc(8px * var(--fit, 1)); align-content: center; overflow: hidden; }
+.plan-hand[hidden] { display: none; }
+.plan-card:disabled { opacity: .55; }
+.plan-card.used { opacity: .2; }
+.plan-send { flex: none; width: 100%; margin-top: calc(10px * var(--fit, 1)); padding: calc(15px * var(--fit, 1)) 10px calc(10px * var(--fit, 1)); border-radius: 12px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 20px; line-height: 1.1; }
+.plan-send:disabled { opacity: .5; }

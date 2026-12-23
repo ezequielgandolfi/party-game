@@ -178,6 +178,7 @@ export const bluff: GameDefinition<Fact[]> = {
   tagline: 'Invent a lie. Spot the truth.',
   min: 3,
   max: 10,
+  tags: ['lies', 'quiz'],
   intro: 'bluffIntro',
   lines: FACTS.map((f) => f.text),
   prepare() {

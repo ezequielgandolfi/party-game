@@ -390,6 +390,7 @@ export const ship: GameDefinition = {
   tagline: 'Shout orders. Save the spaceship.',
   min: 2,
   max: 4,
+  tags: ['team', 'quick'],
   intro: 'shipIntro',
   create: (ctx) => new ShipGame(ctx),
 };

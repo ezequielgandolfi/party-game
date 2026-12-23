@@ -445,6 +445,7 @@ export const monster: GameDefinition<Content> = {
   tagline: 'Wrong answers feed the monster.',
   min: 2,
   max: 10,
+  tags: ['quiz', 'quick'],
   intro: 'monsterIntro',
   lines: Object.values(QUESTIONS).flatMap((all) => all.map((q) => q.id)),
   prepare() {

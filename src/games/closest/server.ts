@@ -252,6 +252,7 @@ export const closest: GameDefinition<NumberQuestion[]> = {
   tagline: 'Guess a number. Then bet on a better guess.',
   min: 3,
   max: 10,
+  tags: ['quiz'],
   intro: 'closestIntro',
   lines: QUESTIONS.flatMap((q) => [q.text, answerLine(q)]),
   prepare() {

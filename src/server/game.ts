@@ -59,6 +59,8 @@ export interface Prepared<T> {
 
 export interface GameDefinition<T = any> extends GameInfo {
   intro: LineKey;
+  /** Not finished yet, so the lobby hides it. `npm run shots` still plays it. */
+  draft?: boolean;
   /** Everything that `prepare` could ever pick, to record it in quiet moments. */
   lines?: string[];
   prepare?(): Prepared<T>;

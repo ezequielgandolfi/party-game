@@ -356,6 +356,7 @@ export const clues: GameDefinition = {
   tagline: 'Explain a secret with very silly tiles.',
   min: 3,
   max: 8,
+  tags: ['words'],
   intro: 'cluesIntro',
   create: (ctx) => new CluesGame(ctx),
 };

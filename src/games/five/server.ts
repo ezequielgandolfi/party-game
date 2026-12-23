@@ -267,6 +267,7 @@ export const five: GameDefinition<undefined> = {
   tagline: 'Tiny challenges. Less and less time.',
   min: 2,
   max: 10,
+  tags: ['quick'],
   intro: 'fiveIntro',
   lines: SHOUTS,
   prepare: () => ({ content: undefined, lines: SHOUTS }),

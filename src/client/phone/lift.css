@@ -1,0 +1,38 @@
+.lift-idle .time-bar { visibility: hidden; }
+.lift-mine { flex: none; margin-bottom: calc(5px * var(--fit)); font-weight: 800; font-size: calc(17px * var(--fit)); line-height: 1.1; color: var(--sun); }
+.lift-body, .lift-choose, .lift-pick { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.lift-side { flex: none; }
+.lift-strip { display: flex; }
+.lift-strip div { flex: 1; min-width: 0; padding: calc(5px * var(--fit)) 4px calc(5px * var(--fit)); border: 3px solid transparent; border-radius: 9px; background: #14161c; text-align: center; line-height: 1.1; }
+.lift-strip div + div { margin-left: 6px; }
+.lift-strip .target { border-color: var(--sun); }
+.lift-strip span { margin-right: 6px; font-size: calc(16px * var(--fit)); }
+.lift-strip b { font-weight: 800; font-size: calc(23px * var(--fit)); color: var(--sun); }
+.lift-strip i { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 auto; }
+.lift-strip u { width: 9px; height: 9px; margin: 0 1px; border: 2px solid var(--paper); border-radius: 50%; }
+.lift-strip .on { background: var(--paper); }
+.lift-hint { height: calc(42px * var(--fit)); margin: calc(6px * var(--fit)) 0 0; font-size: calc(16px * var(--fit)); line-height: 1.2; }
+.lift-hand { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, auto); grid-gap: calc(6px * var(--fit)) 4px; align-content: center; justify-content: space-evenly; font-size: calc(12.4px * var(--fit)); }
+.lift-card { padding: calc(6px * var(--fit)) 3px 3px; border-radius: 10px; background: rgba(0, 0, 0, .22); font-size: 1em; }
+.lift-card.chosen { background: var(--sun); }
+.lift-send { flex: none; width: 100%; min-height: 46px; margin-top: calc(8px * var(--fit)); padding: 5px 10px 0; border-radius: 12px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 21px; }
+.lift-send:disabled { opacity: .5; }
+.lift-options { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 104px); grid-gap: calc(8px * var(--fit)); }
+.lift-option { min-height: 44px; padding: 5px 12px 2px; border-radius: 12px; background: var(--paper); color: var(--ink); line-height: 1.1; }
+.lift-option b { margin-right: 12px; font-weight: 800; font-size: calc(22px * var(--fit)); }
+.lift-option span { font-weight: 800; font-size: calc(20px * var(--fit)); color: #a82412; }
+.lift-option small { margin-top: 3px; font-size: calc(17px * var(--fit)); }
+.lift-news { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: calc(25px * var(--fit)); border-radius: 14px; }
+.lift-news .lead { margin: calc(14px * var(--fit)) 8px 0; font-size: calc(25px * var(--fit)); }
+.lift-news.ouch { background: var(--tomato); color: var(--ink); }
+@media (min-width: 360px) and (min-height: 520px) { .lift-hand { font-size: calc(14.6px * var(--fit)); } }
+@media (min-width: 380px) and (min-height: 640px) { .lift-hand { font-size: calc(15.4px * var(--fit)); grid-row-gap: 12px; } }
+@media (orientation: landscape) and (max-height: 500px) {
+  .lift-choose { position: relative; flex-direction: row; }
+  .lift-side { width: 310px; margin-right: 12px; }
+  .lift-hint { height: auto; }
+  .lift-send { position: absolute; left: 0; bottom: 0; width: 310px; }
+  .lift-hand { font-size: calc(12.4px * var(--fit)); }
+  .lift-options { grid-template-columns: 1fr 1fr; }
+  .lift-news { flex-direction: row; font-size: calc(20px * var(--fit)); }
+}

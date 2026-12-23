@@ -58,3 +58,12 @@ export interface PodiumPhone {
   place: number;
   note?: string;
 }
+
+/** A vote for the best texts, as gold and silver medals or for a single favourite. */
+export interface BallotPhone {
+  options: (OptionView & { mine: boolean })[];
+  /** How many this player gives. */
+  medals: number;
+  /** Option ids, gold first. */
+  given?: number[];
+}

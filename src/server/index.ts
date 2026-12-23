@@ -27,6 +27,16 @@ import { skulls } from '../games/skulls/server.ts';
 import { hire } from '../games/hire/server.ts';
 import { alibi } from '../games/alibi/server.ts';
 import { friends } from '../games/friends/server.ts';
+import { gifts } from '../games/gifts/server.ts';
+import { funeral } from '../games/funeral/server.ts';
+import { queue } from '../games/queue/server.ts';
+import { dungeon } from '../games/dungeon/server.ts';
+import { lift } from '../games/lift/server.ts';
+import { quip } from '../games/quip/server.ts';
+import { story } from '../games/story/server.ts';
+import { percent } from '../games/percent/server.ts';
+import { trolley } from '../games/trolley/server.ts';
+import type { GameDefinition } from './game.ts';
 import type { FromClient } from '../shared/protocol.ts';
 import { cleanSettings } from '../shared/voice.ts';
 import { extraLines, mainLines, Narrator, spoken } from './narrator.ts';
@@ -59,7 +69,7 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
 };
 
-const games = [bluff, knows, five, doodle, brain, dial, costume, alibi, clues, closest, hire, agents, monster, haunted, dice, skulls, friends, tasks, sheep, count, defuse, ship];
+const games = [bluff, knows, five, doodle, brain, dial, costume, alibi, clues, closest, hire, agents, monster, haunted, dice, skulls, friends, tasks, sheep, count, defuse, ship, gifts, funeral, queue, dungeon, lift, quip, story, percent, trolley].filter((game: GameDefinition) => !game.draft);
 const rooms = new Map<string, Room>();
 const studio = new VoiceStudio({
   data: VOICE_DATA,

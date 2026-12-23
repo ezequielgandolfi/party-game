@@ -1,0 +1,57 @@
+.gift { display: inline-block; flex: none; width: 1em; height: 1em; }
+.gift svg { display: block; width: 100%; height: 100%; }
+.gifts-idle .time-bar { visibility: hidden; }
+.gifts-counted { display: inline-flex; align-items: center; padding: 2px 5px; border-radius: 8px; background: var(--paper); color: var(--ink); }
+.gifts-counted.hot { background: var(--tomato); color: #fff; }
+.gifts-counted b { margin-left: 2px; padding-top: 2px; font-weight: 800; }
+.gifts-kept { flex: none; display: flex; align-items: center; height: 32px; margin-bottom: calc(6px * var(--fit)); font-size: 15px; white-space: nowrap; }
+.gifts-kept > b { margin-right: 6px; }
+.gifts-kept .gifts-counted { flex: 0 1 auto; min-width: 0; margin-right: 3px; padding: 2px 3px; font-size: 14px; }
+.gifts-kept .gift { font-size: 20px; }
+.gifts-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.gifts-body h2 { margin: 0 0 calc(7px * var(--fit)); font-size: calc(20px * var(--fit)); line-height: 1.1; }
+.gifts-tiles { flex: 1; min-height: 0; max-height: 440px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); grid-gap: calc(7px * var(--fit)); }
+.gifts-tile { position: relative; min-width: 0; min-height: 0; display: flex; align-items: center; padding: 0 6px; border: 4px solid transparent; border-radius: 12px; background: var(--paper); color: var(--ink); text-align: left; overflow: hidden; }
+.gifts-tile .gift { margin-right: 6px; font-size: calc(48px * var(--fit)); }
+.gifts-tile b { min-width: 0; font-weight: 800; font-size: 16px; line-height: 1.05; }
+.gifts-tile em { position: absolute; right: 0; bottom: 0; padding: 3px 7px 0; border-radius: 9px 0 6px 0; background: var(--ink); color: var(--paper); font-style: normal; font-weight: 800; font-size: 14px; line-height: 1.2; }
+.gifts-tile.truth { border-color: var(--mint); }
+.gifts-tile.truth em { background: var(--mint); color: var(--ink); }
+.gifts-tile:active, .gifts-person:active { background: var(--sun); }
+.gifts-back { flex: none; min-height: 44px; margin-top: calc(8px * var(--fit)); padding: 5px 12px 2px; border-radius: 12px; background: rgba(0, 0, 0, .28); font-weight: 800; font-size: 17px; }
+.gifts-people { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 92px); grid-gap: calc(8px * var(--fit)); }
+.gifts-person { min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 4px 10px; border-radius: 12px; background: var(--paper); color: var(--ink); overflow: hidden; }
+.gifts-person > b { min-width: 0; margin-right: 6px; font-weight: 800; font-size: calc(20px * var(--fit)); text-align: left; overflow-wrap: anywhere; }
+.gifts-has { flex: none; display: flex; align-items: center; font-size: 14px; }
+.gifts-has .gifts-counted { padding: 2px 3px; }
+.gifts-has .gifts-counted.hot { color: #fff; }
+.gifts-has .gift { font-size: 25px; }
+.gifts-claimed { flex: none; display: flex; align-items: center; margin-bottom: calc(10px * var(--fit)); padding: calc(10px * var(--fit)) 12px; border-radius: 16px 16px 16px 4px; background: var(--paper); color: var(--ink); font-size: calc(17px * var(--fit)); line-height: 1.1; }
+.gifts-claimed .gift { margin-right: 12px; font-size: calc(84px * var(--fit)); }
+.gifts-claimed b { display: block; margin-top: 3px; font-weight: 800; font-size: calc(24px * var(--fit)); }
+.gifts-judge { flex: 1; min-height: 0; max-height: 330px; display: grid; grid-auto-rows: minmax(40px, 1fr); grid-gap: calc(9px * var(--fit)); }
+.gifts-judge button { padding: 5px 10px 0; border-radius: 14px; color: var(--ink); font-weight: 800; font-size: calc(24px * var(--fit)); line-height: 1.05; }
+.gifts-judge .yes { background: var(--mint); }
+.gifts-judge .no { background: var(--tomato); color: #fff; }
+.gifts-judge .look { background: var(--sun); font-size: calc(20px * var(--fit)); }
+.gifts-hint { flex: none; margin-top: calc(8px * var(--fit)); font-size: calc(16px * var(--fit)); line-height: 1.15; text-align: center; }
+.gifts-news { flex: none; margin: calc(6px * var(--fit)) 0 calc(12px * var(--fit)); font-weight: 800; font-size: calc(23px * var(--fit)); line-height: 1.15; }
+.gifts-secret { flex: none; display: flex; align-items: center; margin-bottom: calc(10px * var(--fit)); font-size: calc(18px * var(--fit)); line-height: 1.1; }
+.gifts-secret .gift { margin-right: 8px; font-size: calc(40px * var(--fit)); }
+.gifts-risk { flex: none; margin-bottom: calc(10px * var(--fit)); padding: calc(7px * var(--fit)) 10px calc(4px * var(--fit)); border-radius: 12px; background: var(--tomato); color: #fff; font-size: calc(17px * var(--fit)); }
+.gifts-risk > b { display: block; font-weight: 800; }
+.gifts-risk span { display: inline-flex; align-items: center; margin-right: 12px; }
+.gifts-risk .gift { margin-right: 5px; font-size: calc(26px * var(--fit)); }
+.gifts-cards { min-height: 0; font-size: 16px; }
+.gifts-cards > div { display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: calc(7px * var(--fit)); margin-top: calc(5px * var(--fit)); }
+.gifts-cards .gifts-counted { justify-content: center; background: rgba(0, 0, 0, .25); color: inherit; font-size: calc(19px * var(--fit)); }
+.gifts-cards .gifts-counted.hot { background: rgba(0, 0, 0, .25); }
+.gifts-cards .gift { font-size: calc(42px * var(--fit)); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .gifts-tiles { grid-template-columns: repeat(4, 1fr); }
+  .gifts-people { grid-template-columns: 1fr 1fr; }
+  .gifts-judge { grid-template-columns: 1fr 1fr; }
+  .gifts-judge .look { grid-column: span 2; }
+  .gifts-claimed .gift { font-size: calc(56px * var(--fit)); }
+  .gifts-cards > div { grid-template-columns: repeat(8, 1fr); }
+}

@@ -41,7 +41,18 @@ input:not([type=checkbox]), textarea { width: 100%; padding: 16px 16px 12px; bor
 .strip .look { flex: none; width: 62px; margin-right: 6px; }
 .looks-box h2 { margin: 12px 0 8px; }
 
-.remote h2 { margin: 14px 0 8px; }
+.remote-top { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 8px; }
+.remote-top h2 { margin: 4px 10px 0 0; line-height: 1.1; }
+.finder input { padding: 13px 14px 9px; font-size: 20px; }
+.filters { display: flex; margin: 10px -16px; padding: 0 10px 0 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.filters::-webkit-scrollbar { display: none; }
+.filter { flex: none; height: 44px; margin-right: 6px; padding: 3px 14px 0; border: 2px solid var(--paper); border-radius: 22px; background: none; font-weight: 800; font-size: 16px; white-space: nowrap; }
+.filter.on { border-color: var(--sun); background: var(--sun); color: var(--ink); }
+.found-game { position: relative; display: block; width: 100%; min-height: 60px; margin-bottom: 8px; padding: 10px 70px 7px 14px; border: 3px solid transparent; border-radius: 12px; background: var(--game); text-align: left; line-height: 1.2; }
+.found-game[aria-current] { border-color: var(--sun); }
+.found-game b { font-size: 19px; }
+.found-size { position: absolute; right: 10px; top: 10px; padding: 4px 9px 1px; border-radius: 8px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 15px; }
+.found-game.unfit .found-size { background: var(--ink); color: var(--paper); }
 .remote-card { min-height: 142px; padding: 14px 18px 10px; border-radius: 12px; background: var(--game); line-height: 1.25; touch-action: pan-y; }
 .remote-card b { display: block; margin: 4px 0; font-size: 25px; }
 .remote-keys { display: flex; margin-top: 12px; padding-bottom: 6px; }

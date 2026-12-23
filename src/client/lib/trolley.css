@@ -1,0 +1,4 @@
+.figure svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tf-panic, .panic .tf-calm { display: none; }
+.panic .tf-panic { display: inline; }
+.tf-eye { animation: blink 4.6s linear var(--delay, 0s) infinite; }

@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
     "bots": "tsx scripts/bots.ts",
+    "shots": "tsx scripts/shots.ts",
     "sfx": "tsx scripts/generate-sfx.ts",
     "voice": "tsx tools/voice/generate.ts"
   },

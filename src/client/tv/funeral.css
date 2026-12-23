@@ -1,0 +1,125 @@
+.fun-room { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #2e2742; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160'%3E%3Cg fill='none' stroke='%23463c62' stroke-width='4'%3E%3Cpath d='M60 10c26 26 26 50 0 70-26-20-26-44 0-70zM60 80c0 20-20 20-24 34M60 80c0 20 20 20 24 34M0 90c26 26 26 50 0 70M120 90c-26 26-26 50 0 70M0 0c0 20 20 20 24 34M120 0c0 20-20 20-24 34'/%3E%3C/g%3E%3C/svg%3E"); }
+.fun-room::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 176px; border-top: 14px solid #6b4526; background: repeating-linear-gradient(90deg, #3d2719 0, #3d2719 226px, #2c1a10 226px, #2c1a10 240px); }
+.fun-wall { position: absolute; left: 32px; top: 26px; width: 1262px; height: 830px; display: flex; }
+.fun-family { flex: 1; min-width: 0; display: flex; flex-direction: column; margin-right: 12px; padding: 10px; border: 4px solid transparent; border-radius: 14px; background: var(--dark); transition: opacity .4s, border-color .3s; }
+.fun-family.turn, .fun-family.meet { border-color: var(--sun); }
+.fun-family.dim { opacity: .3; }
+.fun-family.away .fun-plate { opacity: .45; }
+.fun-plate { flex: none; display: flex; align-items: center; height: 104px; }
+.fun-plate .avatar { flex: none; width: 70px; margin-right: 8px; }
+.fun-plate > div:last-child { min-width: 0; line-height: 1.12; }
+.fun-owner { font-weight: 800; font-size: 26px; }
+.fun-family-name { font-size: 24px; color: var(--light); }
+.fun-total { font-size: 24px; white-space: nowrap; }
+.fun-total b { font-size: 28px; color: var(--sun); }
+.fun-member { flex: 1; min-height: 0; display: grid; grid-template-columns: 134px 1fr; grid-template-rows: 1fr 32px; align-items: center; padding-top: 6px; border-top: 3px solid rgba(0, 0, 0, .25); }
+.fun-frame { position: relative; border: 7px solid #d9a441; border-radius: 8px; background: #d9a441; box-shadow: 0 0 0 3px #1d1a2f, 4px 7px 0 3px rgba(0, 0, 0, .35); }
+.fun-frame .portrait { border-radius: 3px; overflow: hidden; }
+.fun-member .fun-frame { width: 132px; margin-left: 4px; }
+.fun-member.gone .fun-frame { border-color: #57506b; }
+.fun-frame.hit { animation: fun-hit .7s .7s; }
+@keyframes fun-hit { 20% { transform: rotate(-7deg); } 50% { transform: rotate(5deg); } 75% { transform: rotate(-3deg); } }
+.fun-frame .coffin-icon { position: absolute; left: -14px; bottom: -12px; width: 36px; height: 60px; animation: throb 1.2s ease-in-out infinite; }
+.fun-state { text-align: center; }
+.fun-mood { font-size: 50px; }
+.fun-member.sad .fun-mood { color: #b9c8ff; }
+.fun-member.glad .fun-mood { color: var(--sun); }
+.fun-member.gone .fun-mood { color: var(--paper); }
+.fun-marks { display: flex; justify-content: center; }
+.fun-marks i { width: 42px; height: 32px; margin: 3px auto; border-radius: 7px; font-style: normal; font-weight: 800; font-size: 24px; line-height: 38px; }
+.fun-marks .bad { background: #23203a; color: #b9c8ff; }
+.fun-marks .good { background: var(--sun); color: var(--ink); }
+.fun-marks .empty { border: 3px dashed rgba(255, 246, 224, .3); }
+.fun-name { grid-column: span 2; font-weight: 800; font-size: 24px; line-height: 32px; text-align: center; white-space: nowrap; }
+.fun-member.gone .fun-name { opacity: .7; }
+.fun-wall[data-count='4'] .fun-marks, .fun-wall[data-count='5'] .fun-marks { flex-direction: column; }
+.fun-wall[data-count='5'] .fun-plate .avatar { width: 50px; }
+.fun-wall[data-count='5'] .fun-owner { font-size: 24px; }
+.fun-wall[data-count='5'] .fun-total b { font-size: 25px; }
+.fun-wall[data-count='4'] .fun-member { grid-template-columns: 150px 1fr; }
+.fun-wall[data-count='4'] .fun-mood { font-size: 62px; }
+.fun-wall[data-count='4'] .fun-marks i { width: 60px; }
+.fun-wall[data-count='3'] .fun-member { grid-template-columns: 146px 1fr; grid-template-rows: 56px 1fr; }
+.fun-wall[data-count='3'] .fun-frame { grid-row: 1 / span 2; width: 122px; }
+.fun-wall[data-count='3'] .fun-name { grid-column: 2; grid-row: 1; align-self: end; font-size: 30px; text-align: left; }
+.fun-wall[data-count='3'] .fun-state { display: flex; align-items: center; }
+.fun-wall[data-count='3'] .fun-mood { width: 92px; text-align: left; font-size: 56px; }
+.fun-wall[data-count='3'] .fun-marks i { width: 42px; margin: 0 3px; }
+
+.fun-panel { position: absolute; left: 1312px; top: 26px; width: 576px; height: 1028px; display: flex; flex-direction: column; padding: 22px 26px 18px; border: 10px solid #6b4526; border-radius: 18px; background: var(--paper); color: var(--ink); }
+.fun-head { flex: none; display: flex; align-items: center; height: 130px; padding-right: 128px; }
+.fun-head .avatar { flex: none; width: 104px; margin-right: 16px; }
+.fun-turn { font-weight: 800; font-size: 40px; line-height: 1.05; }
+.fun-task { font-size: 27px; line-height: 1.1; }
+.fun-news { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.fun-news.fresh { animation: pop-in .4s cubic-bezier(.3, 1.4, .5, 1) both; }
+.fun-foot { flex: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding-top: 10px; border-top: 4px solid rgba(29, 26, 47, .2); font-size: 25px; }
+.fun-foot b { font-weight: 800; }
+.fun-foot span { display: flex; align-items: center; }
+.fun-foot .coffin-icon { width: 24px; height: 40px; margin-right: 8px; }
+.fun-by { font-size: 28px; line-height: 1.1; text-align: center; }
+.fun-top { display: flex; align-items: center; justify-content: center; margin: 18px 0 22px; }
+.fun-top .fun-frame { flex: none; width: 236px; margin-right: 26px; }
+.fun-who { font-weight: 800; font-size: 40px; line-height: 1.05; }
+.fun-change { margin-top: 18px; font-size: 54px; white-space: nowrap; }
+.fun-change em { font-family: Grandstander, sans-serif; font-style: normal; font-size: 40px; }
+.fun-change .bad { color: #4a4fc4; }
+.fun-change .good { color: #c25a10; }
+.fun-card { position: relative; display: flex; align-items: center; min-height: 190px; padding: 18px 20px 12px; border-radius: 14px; background: #2f2b4d; color: var(--paper); }
+.fun-card.happy { background: var(--sun); color: var(--ink); }
+.fun-card.twist, .fun-card.forget, .fun-card.will { background: #e5cdf0; color: var(--ink); }
+.fun-card .event-art { flex: none; width: 92px; height: 92px; margin-right: 16px; }
+.fun-title { font-weight: 800; font-size: 34px; line-height: 1.05; }
+.fun-text { margin-top: 8px; font-size: 27px; line-height: 1.15; }
+.fun-value { flex: none; margin-left: auto; padding-left: 12px; font-size: 54px; }
+.fun-note { min-height: 62px; margin-top: 14px; font-size: 25px; line-height: 1.15; text-align: center; }
+.fun-token { width: 110px; height: 110px; padding: 10px; border-radius: 50%; background: var(--paper); box-shadow: 0 6px 0 rgba(0, 0, 0, .35); }
+.fun-lone { width: 190px; margin: 0 auto 24px; }
+.fun-lone svg { display: block; width: 100%; }
+.fun-says { font-weight: 800; font-size: 36px; line-height: 1.15; text-align: center; }
+.fun-hints > div { display: flex; align-items: center; margin: 26px 0; font-weight: 800; font-size: 34px; line-height: 1.12; }
+.fun-hints .event-art { flex: none; width: 112px; height: 112px; margin-right: 24px; }
+.fun-meet { text-align: center; }
+.fun-big { margin: 14px 0 24px; font-size: 54px; }
+.fun-group { display: flex; flex-wrap: wrap; justify-content: center; font-weight: 800; font-size: 27px; }
+.fun-group > div { width: 190px; margin: 0 12px 16px; }
+.fun-group .fun-frame { margin-bottom: 10px; }
+.fun-guardian { display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; }
+.fun-guardian .avatar { width: 90px; margin-right: 14px; }
+[data-scene=funeral-house] > .timer { right: 52px; top: 50px; width: 116px; height: 116px; background: #3b3350; color: var(--paper); font-size: 50px; box-shadow: none; }
+[data-scene=funeral-house] > .timer.hot { background: var(--tomato); }
+[data-scene=funeral-house]:not(.timed) > .timer { visibility: hidden; }
+
+.fun-service { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 30; overflow: hidden; background: #17132a; animation: fun-dark .5s both; }
+.fun-service[hidden] { display: none; }
+@keyframes fun-dark { from { opacity: 0; } }
+.fun-end { position: absolute; left: 130px; right: 110px; top: 110px; height: 740px; display: flex; align-items: center; }
+.fun-end .fun-frame { flex: none; width: 500px; border-width: 18px; transform-origin: 50% -80px; animation: fun-swing 1.6s ease-in-out infinite alternate; }
+@keyframes fun-swing { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.fun-end-text { margin-left: 100px; }
+.fun-end .fun-by { font-size: 36px; text-align: left; color: #c9b3e6; }
+.fun-end-name { margin: 20px 0 30px; font-size: 92px; color: var(--sun); }
+.fun-end-title { font-weight: 800; font-size: 70px; line-height: 1.05; }
+.fun-end-line { margin-top: 26px; font-size: 42px; line-height: 1.2; animation: scene-in .5s 1.6s both; }
+.fun-light { position: absolute; left: 60px; top: -200px; width: 1040px; height: 1100px; background: radial-gradient(closest-side, rgba(255, 214, 130, .34), rgba(255, 214, 130, 0)); }
+.fun-last { position: absolute; left: 432px; top: 70px; width: 290px; border-width: 12px; animation: drop-in .8s both; }
+.fun-bier { position: absolute; left: 258px; top: 510px; width: 640px; animation: scene-in .8s both; }
+.fun-candles { position: absolute; top: 330px; width: 200px; }
+.fun-candles.left { left: 90px; }
+.fun-candles.right { left: 866px; }
+.fun-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: fun-flame .5s ease-in-out infinite alternate; }
+@keyframes fun-flame { to { transform: scale(.86, 1.12) skewX(4deg); } }
+.fun-stone { position: absolute; left: 1130px; top: 60px; width: 700px; min-height: 740px; padding: 60px 56px 36px; border: 10px solid #1d1a2f; border-radius: 340px 340px 14px 14px; background: #aeb3bf; color: var(--ink); text-align: center; animation: fun-rise .9s cubic-bezier(.2, 1, .4, 1) both; }
+@keyframes fun-rise { from { transform: translateY(900px); } }
+.fun-rip { font-size: 36px; }
+.fun-stone-name { width: 460px; margin: 8px auto 34px; font-size: 62px; }
+.fun-line { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px 8px; border-top: 3px solid rgba(29, 26, 47, .25); font-size: 32px; line-height: 1.1; text-align: left; animation: fun-dark .5s calc(2s + var(--i) * 1.6s) both; }
+.fun-line b { margin-left: 18px; font-weight: 800; font-size: 36px; }
+.fun-line.last { font-weight: 800; }
+.fun-sum { display: flex; align-items: center; justify-content: center; margin-top: 18px; font-size: 40px; }
+.fun-sum b { margin-left: 20px; font-size: 86px; }
+.fun-mourner { position: absolute; left: 1330px; top: 910px; display: flex; align-items: center; font-weight: 800; font-size: 36px; }
+.fun-mourner .avatar { width: 124px; margin-right: 18px; }
+[data-scene=funeral-intro] .game-title { font-size: 150px; }
+.in-service > .fun-wall, .in-service > .fun-panel { visibility: hidden; transition: visibility 0s .5s; }
+.fun-wall[data-count='3'] .fun-name { font-size: 26px; letter-spacing: -.5px; white-space: nowrap; }

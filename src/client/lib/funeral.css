@@ -1,0 +1,9 @@
+.portrait svg, .event-art svg, .coffin-icon svg { display: block; width: 100%; height: 100%; }
+.fp-glad, .fp-idle, .fp-sad, .fp-shut, .fp-ribbon { display: none; }
+[data-look=glad] .fp-glad, [data-look=idle] .fp-idle, [data-look=sad] .fp-sad, [data-look=gone] .fp-shut, [data-look=gone] .fp-ribbon { display: inline; }
+[data-look=gone] .fp-open { display: none; }
+[data-look=gone] svg { filter: grayscale(1) sepia(.35) contrast(.9); }
+.fp-pupil { animation: fp-look 7s ease-in-out infinite; }
+.fp-tear { animation: fp-tear 2.6s ease-in infinite; }
+@keyframes fp-look { 0%, 30%, 100% { transform: none; } 36%, 58% { transform: translate(2.4px, .8px); } 64%, 90% { transform: translate(-2.4px, -.8px); } }
+@keyframes fp-tear { 0% { transform: translateY(-4px); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }

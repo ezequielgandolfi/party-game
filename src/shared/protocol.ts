@@ -1,7 +1,22 @@
 export type GameId =
   | 'bluff' | 'ship' | 'brain' | 'doodle' | 'agents' | 'monster'
   | 'dial' | 'rooms' | 'count' | 'dice' | 'clues' | 'tasks' | 'defuse' | 'sheep'
-  | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends';
+  | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends' | 'gifts' | 'funeral' | 'queue' | 'dungeon' | 'lift' | 'quip' | 'story' | 'percent' | 'trolley';
+
+/** What the lead player can filter the games by, in the order of the buttons. */
+export const TAGS = {
+  board: 'Board games',
+  lies: 'Bluffing',
+  words: 'Words',
+  quiz: 'Trivia',
+  people: 'About us',
+  talk: 'Arguing',
+  draw: 'Creative',
+  quick: 'Fast hands',
+  team: 'Teamwork',
+  dark: 'Adults',
+};
+export type Tag = keyof typeof TAGS;
 
 /** How many avatars there are. Their drawings are in `src/client/lib/avatar.ts`. */
 export const LOOK_COUNT = 24;
@@ -28,6 +43,7 @@ export interface GameInfo {
   tagline: string;
   min: number;
   max: number;
+  tags: Tag[];
 }
 
 /** `scene` identifies a screen: clients rebuild it when the value changes and update it in place otherwise. */
@@ -101,9 +117,12 @@ export type Sfx =
   | 'join' | 'leave' | 'tick' | 'tock' | 'timeup' | 'submit' | 'whoosh' | 'pop' | 'drumroll' | 'stamp'
   | 'truth' | 'fanfare' | 'fall' | 'piano' | 'start' | 'good' | 'damage' | 'alarm' | 'boom' | 'warp'
   | 'levelup' | 'roar' | 'chomp' | 'ghost'
-  | 'coin' | 'door' | 'card' | 'rattle' | 'shutter' | 'beep' | 'baa' | 'ding';
+  | 'coin' | 'door' | 'card' | 'rattle' | 'shutter' | 'beep' | 'baa' | 'ding'
+  | 'paper' | 'lift' | 'overload' | 'organ' | 'chop' | 'clang' | 'trombone'
+  | 'applause' | 'boo' | 'tram' | 'crash'
+  | 'slime' | 'whistle' | 'punch' | 'robot' | 'dice' | 'stomp' | 'splash';
 
-export type Music = 'lobby' | 'think' | 'ship' | 'spooky' | 'calm' | 'tense' | 'farm' | 'none';
+export type Music = 'lobby' | 'think' | 'ship' | 'spooky' | 'calm' | 'tense' | 'farm' | 'race' | 'west' | 'none';
 
 export type ToTv =
   | TvState

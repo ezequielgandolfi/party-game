@@ -475,6 +475,7 @@ export const agents: GameDefinition = {
   tagline: 'One clue, many words, one trap.',
   min: 3,
   max: 10,
+  tags: ['words', 'team'],
   intro: 'agentsIntro',
   lines: TEAM_LINES,
   prepare: () => ({ content: undefined, lines: TEAM_LINES }),

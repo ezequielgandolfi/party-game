@@ -1,6 +1,6 @@
 import { STREAK, type Challenge, type FivePhone, type Result, type Way } from '../../games/five/view.ts';
 import type { PhoneState } from '../../shared/protocol.ts';
-import { h, replace, replay } from '../lib/dom.ts';
+import { h, replay } from '../lib/dom.ts';
 import { ART, drawItem } from '../lib/five.ts';
 import { introScreen, podiumScreen } from './common.ts';
 import type { Screen } from './main.ts';
@@ -298,9 +298,8 @@ const ready: Screen = (root, first) => {
     d.lives ? lives(d.lives) : h('p', {}, d.canReturn ? `You are out. Win ${STREAK - (d.streak ?? 0)} in a row to come back!` : 'You are out, but play on')));
 };
 
-const play: Screen = (root, first, ctx) => {
-  const { challenge, ms, result } = data(first);
-  document.body.classList.add('full');
+/** Shows a challenge with its burning fuse, and calls `finished` once with the result. Other games may use it too. */
+export function playChallenge(root: HTMLElement, challenge: Challenge, ms: number, finished: (result: Result) => void) {
   const fill = h('i');
   const arena = h('div.five-arena', { 'data-way': challenge.way });
   root.append(h('div.five-fuse', {}, fill), h('div.five-text', {}, challenge.text), arena);
@@ -310,15 +309,10 @@ const play: Screen = (root, first, ctx) => {
   const end = (outcome: Result) => {
     if (over) return;
     over = true;
-    ctx.act('result', outcome);
+    finished(outcome);
     if (outcome === 'fail') navigator.vibrate?.(120);
     arena.append(h('div.five-verdict.display', { class: `five-verdict display ${outcome}` }, outcome === 'win' ? 'Yes!' : 'No!'));
   };
-  if (result) {
-    over = true;
-    replace(arena, h('p.lead', {}, 'Look at the TV'));
-    return;
-  }
   WAYS[challenge.way]({ arena, challenge, ms, end, each: (fn) => void frames.push(fn) });
   const frame = () => {
     if (over || !root.isConnected) return;
@@ -329,6 +323,13 @@ const play: Screen = (root, first, ctx) => {
     requestAnimationFrame(frame);
   };
   frame();
+}
+
+const play: Screen = (root, first, ctx) => {
+  const { challenge, ms, result } = data(first);
+  document.body.classList.add('full');
+  if (result) root.append(h('div.five-text', {}, challenge.text), h('div.five-arena', {}, h('p.lead', {}, 'Look at the TV')));
+  else playChallenge(root, challenge, ms, (outcome) => ctx.act('result', outcome));
 };
 
 const ended: Screen = (root, first) => {

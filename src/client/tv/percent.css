@@ -1,0 +1,106 @@
+.percent-head { position: absolute; left: 96px; top: 40px; width: 1540px; }
+.percent-kind { display: inline-block; padding: 6px 18px 2px; border-radius: 8px; background: var(--sky); color: var(--ink); font-weight: 800; font-size: 28px; }
+.percent-kind[data-kind=room] { background: var(--sun); }
+.percent-kind span { margin-left: 18px; font-weight: 400; }
+.percent-question { margin-top: 12px; font-weight: 800; font-size: 54px; line-height: 1.1; }
+.percent-question[data-size=long] { font-size: 46px; }
+.percent-sub { margin-top: 4px; font-size: 38px; color: var(--sun); }
+.percent-flasks { position: absolute; left: 530px; top: 300px; width: 860px; }
+.percent-flasks svg { display: block; width: 100%; }
+.percent-fizz { animation: percent-fizz 1.8s ease-in calc(var(--i) * -.37s) infinite; }
+@keyframes percent-fizz { from { transform: translateY(16px); opacity: 0; } 30% { opacity: .9; } to { transform: translateY(-150px); opacity: 0; } }
+
+/* The machine: 0% is at y 676 of its box, and 100% at y 56 */
+.percent-machine { position: absolute; left: 1290px; top: 232px; width: 550px; height: 830px; }
+.percent-art, .percent-art svg { position: absolute; left: 0; top: 0; width: 550px; height: 830px; }
+.percent-tube { position: absolute; left: 190px; top: 56px; width: 150px; height: 620px; overflow: hidden; border-radius: 14px 14px 0 0; background: rgba(18, 10, 40, .62); }
+.percent-tube::after { content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: 0; border: 8px solid rgba(255, 246, 224, .75); border-bottom: 0; border-radius: 14px 14px 0 0; }
+.percent-liquid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--pink, #ff8fb8); color: var(--pink, #ff8fb8); transition: transform .16s linear; will-change: transform; }
+.percent-liquid.empty { opacity: 0; }
+.real .percent-liquid { background: var(--mint); color: var(--mint); transition: none; }
+.percent-wave { position: absolute; left: 0; top: -20px; width: 320px; height: 22px; animation: percent-wave 1.6s linear infinite; }
+.percent-wave svg { display: block; width: 320px; height: 24px; }
+@keyframes percent-wave { to { transform: translateX(-80px); } }
+.percent-bubble { position: absolute; left: calc(14% + var(--i) * 13%); top: 600px; width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 255, 255, .55); animation: percent-bubble 3.1s ease-in calc(var(--i) * -.83s) infinite; }
+.percent-bubble:nth-child(2n) { width: 11px; height: 11px; animation-duration: 2.3s; }
+@keyframes percent-bubble { to { transform: translateY(-600px); } }
+.percent-shine { position: absolute; left: 24px; top: 24px; width: 16px; height: 560px; border-radius: 8px; background: rgba(255, 255, 255, .28); }
+.percent-ticks { position: absolute; left: 60px; top: 56px; width: 122px; height: 620px; text-align: right; font-weight: 800; font-size: 28px; }
+.percent-ticks span { position: absolute; right: 0; height: 28px; margin-top: -14px; padding-right: 30px; line-height: 32px; }
+.percent-ticks span::after { content: ''; position: absolute; right: 0; top: 11px; width: 22px; height: 6px; border-radius: 3px; background: var(--paper); }
+.percent-zones { position: absolute; left: 348px; top: 56px; width: 26px; height: 620px; overflow: hidden; border-radius: 6px; }
+.percent-zones div { position: absolute; left: 0; width: 100%; }
+.percent-zones .up { background: var(--sun); }
+.percent-zones .down { background: var(--sky); }
+.percent-zones .much { background: repeating-linear-gradient(135deg, var(--tomato) 0, var(--tomato) 14px, var(--ink) 14px, var(--ink) 28px); }
+.percent-pointer { position: absolute; left: 178px; top: 56px; width: 206px; height: 0; }
+.percent-pointer i { position: absolute; left: 0; right: 0; top: -5px; height: 10px; border-radius: 5px; background: var(--paper); box-shadow: 0 0 0 4px var(--ink); }
+.percent-pointer i::before { content: ''; position: absolute; right: -34px; top: -17px; border: 22px solid transparent; border-right-color: var(--paper); border-left-width: 0; border-right-width: 40px; }
+.percent-lamp { opacity: .45; }
+.percent-rays { opacity: 0; }
+.alarm-top .percent-lamp.top, .alarm-bottom .percent-lamp.bottom { animation: percent-flash .5s step-end infinite; }
+.alarm-top .top .percent-rays, .alarm-bottom .bottom .percent-rays { opacity: 1; }
+@keyframes percent-flash { 0% { opacity: 1; } 60% { opacity: .55; } }
+.percent-dial { transform-origin: 126px 780px; animation: percent-dial 2.3s ease-in-out infinite alternate; }
+@keyframes percent-dial { from { transform: rotate(-48deg); } 40% { transform: rotate(10deg); } 55% { transform: rotate(-12deg); } to { transform: rotate(46deg); } }
+.percent-led { animation: percent-led 1.5s step-end calc(var(--i) * .5s) infinite; }
+@keyframes percent-led { 0% { opacity: 1; } 33% { opacity: .3; } }
+
+/* The expert thinks */
+.percent-expert { position: absolute; left: 110px; top: 290px; width: 440px; text-align: center; }
+.percent-coat .avatar { width: 380px; margin: 0 auto; }
+.percent-expert b { display: block; margin-top: 8px; font-weight: 800; font-size: 50px; }
+.percent-tag { display: inline-block; padding: 5px 16px 1px; border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 28px; transform: rotate(-3deg); }
+.percent-now { position: absolute; left: 580px; top: 350px; width: 700px; text-align: center; font-size: 42px; }
+.percent-live { margin: 14px 0 26px; font-size: 215px; line-height: 1; color: var(--pink, #ff8fb8); white-space: nowrap; }
+.percent-shout { font-size: 36px; color: var(--sun); }
+
+/* The guess, the truth and the bets */
+.percent-panel { position: absolute; left: 96px; top: 256px; width: 510px; }
+.percent-who { display: flex; align-items: center; height: 150px; }
+.percent-who .avatar { flex: none; width: 140px; margin-right: 20px; }
+.percent-who b { display: block; margin-top: 6px; font-weight: 800; font-size: 40px; }
+.percent-gain { height: 44px; line-height: 44px; font-family: Chango; font-size: 40px; color: var(--sun); }
+.percent-plate { box-sizing: border-box; height: 180px; margin-top: 14px; padding: 14px 24px; border-radius: 14px 20px 12px 18px; background: var(--paper); color: var(--ink); box-shadow: 7px 9px 0 rgba(0, 0, 0, .25); }
+.percent-plate span { font-weight: 800; font-size: 28px; }
+.percent-plate .display { font-size: 112px; line-height: 1; }
+.percent-plate.truth { height: 232px; margin-top: 22px; background: var(--mint); }
+.percent-source { margin-top: 6px; font-size: 25px; line-height: 1.05; }
+.percent-source[data-size=long] { font-size: 24px; }
+.percent-bettors { margin-top: 26px; font-size: 32px; }
+.percent-bettors div { display: flex; flex-wrap: wrap; }
+.percent-bettor { width: 94px; margin: 8px 8px 0 0; opacity: .4; }
+.percent-bettor.done { opacity: 1; }
+.percent-floors { position: absolute; left: 670px; top: 262px; width: 590px; }
+.percent-floor { position: relative; box-sizing: border-box; height: 138px; margin-bottom: 14px; border-bottom: 12px solid var(--sun); border-radius: 10px; background: rgba(0, 0, 0, .24); }
+.percent-floors[data-count='3'] .percent-floor { height: 184px; margin-bottom: 20px; }
+.percent-floors[data-count='2'] .percent-floor { height: 250px; margin-bottom: 36px; }
+.percent-floor[data-bet=lower], .percent-floor[data-bet=much-lower] { border-color: var(--sky); }
+.percent-floor[data-bet=exact] { border-color: var(--paper); }
+.percent-floor[data-bet^=much]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; border-radius: 0 0 10px 10px; background: repeating-linear-gradient(135deg, var(--tomato) 0, var(--tomato) 18px, var(--ink) 18px, var(--ink) 36px); }
+.percent-floor-name { display: flex; justify-content: space-between; padding: 8px 18px 0; font-size: 30px; line-height: 1.1; }
+.percent-floor-name b { font-weight: 800; }
+.percent-crowd { position: absolute; left: 20px; bottom: 0; display: flex; }
+.percent-person { position: relative; flex: none; width: 100px; animation: percent-land .45s cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * .1s) both; }
+.percent-person .avatar { display: block; width: 88px; }
+@keyframes percent-land { from { transform: translateY(-160px) scale(.6); opacity: 0; } }
+.percent-won:not(:empty) { position: absolute; left: 50%; bottom: -8px; padding: 3px 7px 0; border-radius: 7px; background: var(--ink); color: var(--sun); font-weight: 800; font-size: 24px; line-height: 1.1; transform: translateX(-50%); }
+.percent-floor.right { background: rgba(63, 199, 160, .5); }
+.percent-floor.wrong { opacity: .5; }
+
+/* The last round */
+.percent-title { position: absolute; left: 96px; top: 44px; font-size: 72px; line-height: 1.1; color: var(--sun); }
+.percent-rule { position: absolute; left: 96px; top: 134px; font-size: 34px; }
+.percent-cards { position: absolute; left: 96px; top: 212px; width: 1728px; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 200px; grid-gap: 24px; }
+.percent-card { position: relative; display: flex; align-items: center; box-sizing: border-box; padding: 20px 22px; border-radius: 12px 18px 10px 16px; background: var(--paper); color: var(--ink); box-shadow: 6px 8px 0 rgba(0, 0, 0, .25); animation: pop-in .4s cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * .1s) both; }
+.percent-fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: inherit; background: #b9a9e8; transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s ease-out; }
+.percent-card.top .percent-fill { background: var(--mint); }
+.percent-card.top { box-shadow: 0 0 0 9px var(--sun); }
+.percent-text { position: relative; width: 100%; font-weight: 800; font-size: 39px; line-height: 1.12; }
+.percent-card.open { display: block; }
+.percent-card.open .percent-text { width: 322px; font-size: 28px; }
+.percent-number { position: absolute; right: 18px; top: 18px; font-size: 58px; line-height: 1; }
+.percent-from { position: absolute; left: 22px; bottom: 12px; width: 510px; font-size: 24px; line-height: 1; white-space: nowrap; }
+.percent-pickers { position: absolute; right: 10px; bottom: 44px; display: flex; }
+.percent-pickers .avatar { width: 58px; margin-left: -14px; }
+.percent-count { position: absolute; right: 96px; top: 900px; font-size: 38px; }

@@ -25,6 +25,15 @@ import { skullsScenes } from './skulls.ts';
 import { closestScenes } from './closest.ts';
 import { costumeScenes } from './costume.ts';
 import { fiveScenes } from './five.ts';
+import { giftsScenes } from './gifts.ts';
+import { funeralScenes } from './funeral.ts';
+import { queueScenes } from './queue.ts';
+import { dungeonScenes } from './dungeon.ts';
+import { liftScenes } from './lift.ts';
+import { quipScenes } from './quip.ts';
+import { storyScenes } from './story.ts';
+import { percentScenes } from './percent.ts';
+import { trolleyScenes } from './trolley.ts';
 import { knowsScenes } from './knows.ts';
 import { lobby } from './lobby.ts';
 import { monsterScenes } from './monster.ts';
@@ -55,6 +64,15 @@ const SCENES: Record<string, Scene> = {
   ...costumeScenes,
   ...fiveScenes,
   ...knowsScenes,
+  ...trolleyScenes,
+  ...percentScenes,
+  ...storyScenes,
+  ...quipScenes,
+  ...liftScenes,
+  ...dungeonScenes,
+  ...queueScenes,
+  ...funeralScenes,
+  ...giftsScenes,
   'ship:intro': shipIntro,
   'ship:fly': shipFly,
   'ship:clear': shipClear,

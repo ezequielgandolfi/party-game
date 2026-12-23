@@ -4,6 +4,15 @@ import { defuseLines } from './games/defuse.ts';
 import { dialLines } from './games/dial.ts';
 import { diceLines } from './games/dice.ts';
 import { roomsLines } from './games/rooms.ts';
+import { giftsLines } from './games/gifts.ts';
+import { funeralLines } from './games/funeral.ts';
+import { queueLines } from './games/queue.ts';
+import { dungeonLines } from './games/dungeon.ts';
+import { liftLines } from './games/lift.ts';
+import { quipLines } from './games/quip.ts';
+import { storyLines } from './games/story.ts';
+import { percentLines } from './games/percent.ts';
+import { trolleyLines } from './games/trolley.ts';
 import { knowsLines } from './games/knows.ts';
 import { fiveLines } from './games/five.ts';
 import { costumeLines } from './games/costume.ts';
@@ -1446,6 +1455,15 @@ export const LINES = {
   ...costumeLines,
   ...fiveLines,
   ...knowsLines,
+  ...trolleyLines,
+  ...percentLines,
+  ...storyLines,
+  ...quipLines,
+  ...liftLines,
+  ...dungeonLines,
+  ...queueLines,
+  ...funeralLines,
+  ...giftsLines,
 } as const satisfies Record<string, readonly string[]>;
 
 export type LineKey = keyof typeof LINES;
@@ -1463,4 +1481,13 @@ export const BUNDLED: LineKey[] = [
   'costumeIntro',
   'fiveIntro',
   'knowsIntro',
+  'trolleyIntro',
+  'percentIntro',
+  'storyIntro',
+  'quipIntro',
+  'liftIntro',
+  'dungeonIntro',
+  'queueIntro',
+  'funeralIntro',
+  'giftsIntro',
 ];

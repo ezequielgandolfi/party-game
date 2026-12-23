@@ -1,0 +1,33 @@
+.quip-write, .quip-sent { flex: 1; min-height: 0; overflow: hidden; }
+.quip-step { font-size: calc(16px * var(--fit)); }
+.quip-prompt { flex: none; margin: calc(4px * var(--fit)) 0 calc(12px * var(--fit)); font-weight: 800; font-size: calc(25px * var(--fit)); line-height: 1.12; color: var(--sun); }
+.quip-write textarea { padding: calc(14px * var(--fit)) 14px calc(8px * var(--fit)); font-size: calc(24px * var(--fit)); }
+.quip-write .big { margin-top: calc(12px * var(--fit)); padding: calc(15px * var(--fit)) 12px calc(10px * var(--fit)); font-size: calc(23px * var(--fit)); }
+.quip-write .quiet { min-height: 44px; margin-top: calc(14px * var(--fit)); padding: 6px 12px 3px; font-weight: 800; font-size: 17px; }
+.quip-tiles { display: flex; margin-bottom: calc(10px * var(--fit)); }
+.quip-tiles b { flex: 0 1 44px; margin-right: 6px; padding: calc(8px * var(--fit)) 0 calc(3px * var(--fit)); border-radius: 8px; background: var(--paper); color: var(--tomato); font-weight: 800; font-size: calc(26px * var(--fit)); line-height: 1; text-align: center; }
+.quip-note { margin-bottom: calc(10px * var(--fit)); padding: calc(12px * var(--fit)) 14px calc(8px * var(--fit)); border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(22px * var(--fit)); line-height: 1.12; overflow-wrap: anywhere; }
+.quip-note small { margin-bottom: 4px; font-weight: 600; font-size: calc(15px * var(--fit)); }
+.quip-note em { display: block; margin-top: 4px; color: #b3202f; font-style: normal; font-size: calc(15px * var(--fit)); }
+.full [data-scene=quip-vote] .quip-prompt { margin-bottom: calc(8px * var(--fit)); font-size: calc(19px * var(--fit)); line-height: 1.08; }
+.full [data-scene=quip-vote] .choice { text-transform: none; }
+.full [data-scene=quip-vote] .many { grid-gap: calc(8px * var(--fit)); }
+.full [data-scene=quip-vote] .many .choice { padding: 4px 6px 1px; font-size: calc(18px * var(--fit)); line-height: 1.02; }
+.full [data-scene=quip-vote] .ballot-send { margin-top: calc(8px * var(--fit)); padding: calc(12px * var(--fit)) 10px calc(8px * var(--fit)); font-size: 20px; }
+[data-scene=quip-result] .score .display { font-size: 56px; }
+.quip-art svg { display: block; height: 220px; margin: 0 auto; }
+@media (max-height: 480px) {
+  .full [data-scene=quip-vote] .many { grid-gap: 5px; }
+  .full [data-scene=quip-vote] .many .choice { min-height: 36px; padding: 3px 4px 0; font-size: calc(16px * var(--fit)); line-height: 1; }
+}
+@media (max-height: 340px) {
+  .quip-tiles, .full [data-scene=quip-vote] .quip-prompt { display: none; }
+  .quip-art svg { height: 130px; }
+  .full [data-scene=quip-vote] .choice { font-size: calc(17px * var(--fit)); }
+  .quip-write .write { display: flex; justify-content: space-between; flex-wrap: wrap; }
+  .quip-step { display: none; }
+  .quip-write .quip-prompt { font-size: calc(21px * var(--fit)); }
+  .quip-write textarea { height: 56px; font-size: 19px; }
+  .quip-write .big, .quip-write .quiet { width: 49%; min-height: 44px; margin-top: 8px; }
+  .quip-write .quiet { font-size: 15px; line-height: 1.05; }
+}

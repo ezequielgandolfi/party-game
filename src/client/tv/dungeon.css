@@ -1,0 +1,150 @@
+.dg-monster, .dg-hero, .dg-item { display: block; width: 1em; }
+.dg-monster svg, .dg-hero svg, .dg-item svg, .dg-icon svg, .dg-card svg { display: block; width: 100%; overflow: visible; }
+.dg-icon { display: inline-block; width: 1em; }
+.dg-top { position: absolute; left: 330px; top: 40px; width: 1260px; text-align: center; }
+.dg-title { font-weight: 800; font-size: 60px; line-height: 1.05; }
+.dg-note { margin-top: 6px; font-size: 32px; line-height: 1.15; }
+[data-scene=dungeon-table]:not(.timed) > .timer, [data-scene=dungeon-cave]:not(.timed) > .timer { visibility: hidden; }
+
+/* Before somebody goes in */
+.dg-hero-box { position: absolute; left: 90px; top: 180px; width: 330px; text-align: center; font-size: 280px; }
+.dg-hero-box .dg-hero { margin: 0 auto; transform-origin: 50% 100%; animation: breathe 2.6s ease-in-out infinite; }
+.dg-hero-name { margin-top: 12px; font-weight: 800; font-size: 34px; line-height: 1.05; }
+.dg-health { display: flex; align-items: center; justify-content: center; font-size: 32px; }
+.dg-health .dg-icon { width: 60px; }
+.dg-health b { margin: 6px 12px 0; font-size: 62px; }
+.dg-tiles { position: absolute; left: 448px; top: 180px; width: 768px; display: flex; flex-wrap: wrap; }
+.dg-tile { position: relative; width: 240px; height: 226px; margin: 0 16px 16px 0; padding: 12px 10px 0; border-radius: 14px 20px 12px 18px; background: #2a3420; text-align: center; animation: pop-in .4s cubic-bezier(.3, 1.5, .5, 1) calc(.3s + var(--i) * .15s) both; transition: opacity .5s, background .5s; }
+.dg-tile .dg-item { margin: 0 auto 8px; font-size: 104px; transition: transform .5s; }
+.dg-tile b { display: block; font-weight: 800; font-size: 26px; line-height: 1.05; }
+.dg-tile span { display: block; margin-top: 3px; font-size: 24px; line-height: 1.05; color: var(--sun); }
+.dg-tile.gone { background: rgba(0, 0, 0, .18); }
+.dg-tile.gone .dg-item { opacity: .25; filter: grayscale(1); transform: rotate(-14deg) scale(.85); }
+.dg-tile.gone b { opacity: .6; text-decoration: line-through; }
+.dg-tile.gone span { visibility: hidden; }
+.dg-entrance { position: absolute; left: 1240px; top: 205px; width: 610px; height: 551px; transform-origin: 50% 100%; }
+.dg-entrance svg, .dg-doorway svg, .dg-cave svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dg-entrance.gulp { animation: dg-gulp .5s; }
+@keyframes dg-gulp { 30% { transform: scale(1.05, .94); } 60% { transform: scale(.97, 1.05); } }
+.dg-card { width: 100px; }
+.dg-card.big { width: 130px; }
+.dg-pile { position: absolute; left: 1410px; top: 610px; width: 270px; height: 120px; }
+.dg-pile .dg-card { position: absolute; left: 95px; top: 0; width: 80px; transform: translateX(calc((var(--i) - (var(--n) - 1) / 2) * 20px)) rotate(calc((var(--i) - (var(--n) - 1) / 2) * 5deg)); }
+.dg-inside { position: absolute; left: 1410px; top: 400px; width: 270px; text-align: center; font-weight: 800; font-size: 28px; line-height: 1.05; }
+.dg-inside b { display: block; font-size: 128px; color: var(--sun); }
+.dg-inside span { display: block; }
+.dg-deck { position: absolute; left: 1420px; top: 800px; display: flex; align-items: center; font-weight: 800; font-size: 30px; line-height: 1.05; }
+.dg-deck .dg-card { margin-right: 26px; box-shadow: 8px 8px 0 -2px #d9cda8, 14px 14px 0 -4px #b8ab84; border-radius: 10px; }
+.dg-deck b { display: block; font-size: 64px; }
+.dg-thrown { font-size: 170px; }
+.dg-seats { position: absolute; left: 262px; top: 694px; width: 970px; display: flex; justify-content: center; }
+.dg-seat { display: flex; align-items: center; height: 176px; margin: 0 8px; padding: 10px 20px; border: 5px solid transparent; border-radius: 22px; background: rgba(0, 0, 0, .22); }
+.dg-seat .avatar { flex: none; width: 116px; margin-right: 16px; }
+.dg-seat .nick { font-size: 30px; }
+.dg-seats[data-count="4"] .dg-seat { flex: 1; flex-direction: column; justify-content: center; height: 206px; min-width: 0; margin: 0 5px; padding: 6px; text-align: center; }
+.dg-seats[data-count="4"] .avatar { width: 80px; margin: 0; }
+.dg-seats[data-count="4"] .dg-purse { justify-content: center; }
+.dg-seats[data-count="3"] .dg-seat { margin: 0 5px; padding: 10px 14px; }
+.dg-seats[data-count="3"] .avatar { width: 92px; margin-right: 12px; }
+.dg-seat.turn { border-color: var(--sun); background: #2a3420; }
+.dg-seat.passed .avatar, .dg-seat.passed .nick { opacity: .55; }
+.dg-seat.out, .dg-seat.away { opacity: .45; }
+.dg-status { font-size: 25px; }
+.dg-seat.turn .dg-status { color: var(--sun); font-weight: 800; }
+.dg-purse { display: flex; align-items: center; margin: 3px 0; font-size: 36px; }
+.dg-purse .dg-icon { margin-right: 4px; }
+.dg-purse .chest { width: 1.15em; }
+.dg-purse .gone { opacity: .28; filter: grayscale(1) brightness(1.4); }
+
+/* In the dungeon */
+.dg-cave { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.dg-danger { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; background: radial-gradient(ellipse at center, rgba(242, 85, 61, 0) 45%, rgba(242, 60, 40, .75) 110%); }
+.dg-low .dg-danger { opacity: 1; animation: dg-alarm .9s ease-in-out infinite; }
+@keyframes dg-alarm { 50% { opacity: .35; } }
+[data-scene=dungeon-cave] .round-tag { position: relative; }
+.dg-strip { position: absolute; left: 96px; top: 178px; width: 1400px; display: flex; }
+.dg-tool { width: 196px; min-height: 150px; margin-right: 14px; padding: 8px 6px 4px; border-radius: 14px; background: rgba(0, 0, 0, .4); text-align: center; font-size: 24px; line-height: 1.05; }
+.dg-tool .dg-item { margin: 0 auto 6px; font-size: 80px; }
+.dg-tool.gone { opacity: .35; filter: grayscale(1); }
+.dg-tool.acts { background: var(--sun); color: var(--ink); animation: dg-acts .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes dg-acts { from { transform: translateY(30px) scale(.8); } }
+.dg-empty { padding: 30px; font-weight: 800; font-size: 36px; color: var(--sun); }
+.dg-heart { position: absolute; left: 90px; top: 400px; width: 210px; transform-origin: 50% 60%; animation: dg-beat 1.6s ease-in-out infinite; }
+.dg-heart svg { display: block; width: 100%; }
+.dg-heart b { position: absolute; left: 0; right: 0; top: 50px; text-align: center; font-size: 92px; line-height: 1; }
+.dg-low .dg-heart { animation-duration: .5s; }
+@keyframes dg-beat { 0%, 40%, 100% { transform: none; } 15% { transform: scale(1.12); } 28% { transform: scale(.98); } }
+.dg-fighter { position: absolute; left: 330px; top: 412px; font-size: 350px; transform-origin: 50% 100%; }
+.dg-fighter .dg-hero { transform-origin: 50% 100%; animation: breathe 2s ease-in-out infinite; }
+.dg-fighter.strike { animation: dg-strike .6s; }
+.dg-fighter.hit { animation: dg-hit .6s; }
+.dg-fighter.down { transform: translateY(20px) rotate(-82deg); filter: grayscale(.8); transition: transform .6s cubic-bezier(.5, 0, .9, .6); }
+.dg-fighter.party .dg-hero { animation: hop .62s infinite; }
+@keyframes dg-strike { 30% { transform: translateX(-40px) rotate(-8deg); } 55% { transform: translateX(150px) rotate(12deg); } }
+@keyframes dg-hit { 25% { transform: translateX(-120px) rotate(-22deg); filter: brightness(2.2); } 60% { transform: translateX(-30px) rotate(8deg); } }
+.dg-owner { position: absolute; left: 690px; top: 690px; width: 170px; text-align: center; }
+.dg-owner .avatar { width: 120px; margin: 0 auto; }
+.dg-doorway { position: absolute; left: 1500px; top: 330px; width: 370px; height: 487px; }
+.dg-left { position: absolute; left: 1500px; top: 826px; width: 370px; text-align: center; font-weight: 800; font-size: 34px; }
+.dg-lurk { animation: blink 3.1s linear infinite; transform-origin: 190px 230px; }
+.dg-foe { position: absolute; left: 950px; top: 370px; font-size: 450px; }
+.dg-foe .dg-monster { transform-origin: 50% 100%; animation: breathe 1.8s ease-in-out infinite; }
+.dg-strength { position: absolute; right: -30px; top: 0; width: 120px; height: 120px; border: 8px solid var(--paper); border-radius: 50%; background: var(--tomato); color: var(--paper); font-size: 66px; line-height: 112px; text-align: center; }
+.dg-foe.comes { animation: dg-comes .8s cubic-bezier(.2, 1.2, .4, 1) both; }
+.dg-foe.comes .dg-strength { animation: pop-in .4s cubic-bezier(.3, 1.6, .5, 1) .7s both; }
+@keyframes dg-comes { from { transform: translateX(620px) scale(.3); opacity: 0; } 40% { opacity: 1; } }
+.dg-foe.hurt { animation: dg-lunge .7s; }
+@keyframes dg-lunge { 35% { transform: translateX(-330px) scale(1.25) rotate(-9deg); } }
+.dg-foe.beaten .dg-strength, .dg-empty-cave .dg-lurk { display: none; }
+.dg-foe.beaten .dg-monster { filter: grayscale(.75); transform: translate(20px, -30px) rotate(78deg) scale(.75); animation: dg-fall .8s cubic-bezier(.4, 0, .8, .6) both; }
+@keyframes dg-fall { 0%, 25% { transform: none; filter: none; } 45% { transform: translateY(-60px) rotate(10deg); } }
+.dg-foe.swapped { opacity: .25; transform: rotate(200deg) scale(.3); animation: dg-swap 1.2s ease-in both; }
+@keyframes dg-swap { from { opacity: 1; transform: none; } }
+.dg-weapon { position: absolute; left: 860px; top: 400px; font-size: 230px; animation: dg-throw .6s cubic-bezier(.4, 0, .6, 1) both; }
+@keyframes dg-throw { from { transform: translate(-440px, 80px) rotate(-400deg) scale(.4); } 80% { transform: translate(60px, -10px) rotate(30deg) scale(1.2); } }
+.dg-float-text { position: absolute; left: 330px; top: 360px; width: 350px; text-align: center; font-size: 150px; color: var(--tomato); -webkit-text-stroke: 5px var(--paper); }
+.dg-float-text.good { color: var(--mint); }
+.dg-float-text.rise { animation: dg-rise .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes dg-rise { from { transform: translateY(160px) scale(.3); opacity: 0; } }
+.dg-met { position: absolute; left: 1290px; top: 890px; width: 590px; display: flex; flex-wrap: wrap; justify-content: center; font-size: 45px; opacity: .55; filter: grayscale(.8); }
+.dg-lineup { position: absolute; left: 890px; top: 380px; width: 600px; display: flex; flex-wrap: wrap; }
+.dg-lineup > div { width: 150px; margin-bottom: 16px; font-size: 130px; text-align: center; }
+.dg-lineup .dg-monster { margin: 0 auto; }
+.dg-lineup b { display: block; margin-top: 6px; font-weight: 800; font-size: 24px; line-height: 1.05; }
+
+/* Afterwards */
+.dg-over .dg-strip, .dg-over .dg-heart, .dg-over .dg-doorway, .dg-over .dg-met, .dg-over .dg-owner { display: none; }
+.dg-over .dg-fighter { left: 170px; top: 420px; }
+.dg-over .dg-fighter.down { left: 300px; transform: translateY(-60px) rotate(-82deg); }
+.dg-prize { position: absolute; left: 450px; top: 690px; width: 190px; animation: drop-in .7s cubic-bezier(.3, 1.5, .5, 1) .3s both; }
+.dg-prize svg { display: block; width: 100%; overflow: visible; }
+.dg-ledger { position: absolute; left: 330px; top: 170px; width: 1260px; display: flex; justify-content: center; }
+.dg-ledger > div { display: flex; align-items: center; margin: 0 10px; padding: 8px 18px; border: 4px solid transparent; border-radius: 16px; background: rgba(0, 0, 0, .4); }
+.dg-ledger > .now { border-color: var(--sun); }
+.dg-ledger .avatar { width: 74px; margin-right: 14px; }
+.dg-cards { position: absolute; left: 650px; top: 330px; width: 1200px; height: 540px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; }
+.dg-face { position: relative; width: 224px; margin: 8px; padding: 12px 8px 10px; border-radius: 14px; background: #6a73a6; color: var(--paper); text-align: center; font-size: 150px; animation: pop-in .35s cubic-bezier(.3, 1.5, .5, 1) calc(.5s + var(--i) * .18s) both; }
+.dg-face .dg-monster { margin: 0 auto; }
+.dg-face b { display: block; margin-top: 6px; font-weight: 800; font-size: 26px; line-height: 1.05; }
+.dg-face .dg-strength { right: auto; left: 8px; top: 8px; width: 52px; height: 52px; border-width: 0; font-size: 30px; line-height: 54px; }
+.dg-by { margin-top: 6px; padding: 5px 4px 1px; border-radius: 8px; background: var(--game); color: var(--paper); font-weight: 800; font-size: 24px; line-height: 1.1; }
+[data-many] .dg-face { width: 156px; margin: 6px; padding: 8px 4px; font-size: 118px; }
+[data-many] .dg-face b { font-size: 24px; }
+[data-many] .dg-face .dg-strength { left: 4px; top: 4px; width: 42px; height: 42px; font-size: 25px; line-height: 44px; }
+
+/* Small movements of the drawings */
+.dg-look { animation: look 6s ease-in-out infinite; }
+.dg-wave, .dg-wing, .dg-hop { transform-box: fill-box; }
+.dg-wave { transform-origin: 0 100%; animation: dg-wave 1.2s ease-in-out infinite; }
+.dg-wing { transform-origin: 0 100%; animation: dg-wave .9s ease-in-out infinite; }
+.dg-hop { animation: dg-hop 1.7s ease-in-out infinite; }
+.dg-drip { animation: dg-drip 1.4s ease-in infinite; }
+.dg-float { animation: haunt 3s ease-in-out infinite; }
+.dg-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: dg-flame .5s ease-in-out infinite alternate; }
+.dg-eyes { transform-origin: 310px 128px; animation: blink 5s linear infinite; }
+.dg-glow { animation: dg-glow 1.4s ease-in-out infinite alternate; }
+@keyframes dg-wave { 50% { transform: rotate(-9deg); } }
+@keyframes dg-hop { 0%, 60%, 100% { transform: none; } 75% { transform: translateY(-14px); } }
+@keyframes dg-drip { from { opacity: 1; } to { transform: translateY(46px); opacity: 0; } }
+@keyframes dg-flame { from { transform: scale(1, .92); } to { transform: scale(.92, 1.1); } }
+@keyframes dg-glow { to { opacity: .6; } }

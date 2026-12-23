@@ -246,10 +246,12 @@ export class Room {
       case 'room:browse': {
         if (!vip || this.playing || (value !== 1 && value !== -1)) return;
         const { length } = this.options.games;
-        this.browsed = (this.browsed + value + length) % length;
-        this.rules = false;
-        this.sfx('card');
-        this.push();
+        this.show((this.browsed + value + length) % length);
+        return;
+      }
+      case 'room:pick': {
+        const at = this.options.games.findIndex((g) => g.id === value);
+        if (vip && !this.playing && at >= 0) this.show(at);
         return;
       }
       case 'room:rules':
@@ -285,6 +287,13 @@ export class Room {
       default:
         if (this.game?.players.includes(player)) this.game.run.action(player, action, value);
     }
+  }
+
+  private show(at: number) {
+    this.browsed = at;
+    this.rules = false;
+    this.sfx('card');
+    this.push();
   }
 
   private async startGame(by: Player, id: string) {
@@ -388,7 +397,7 @@ export class Room {
   });
 
   private gameInfo() {
-    return this.options.games.map(({ id, name, tagline, min, max }) => ({ id, name, tagline, min, max }));
+    return this.options.games.map(({ id, name, tagline, min, max, tags }) => ({ id, name, tagline, min, max, tags }));
   }
 
   private scoped(view: SceneView): SceneView {

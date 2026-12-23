@@ -32,6 +32,15 @@
   --hire: #2d5f8a;
   --alibi: #33405c;
   --friends: #3c2f63;
+  --gifts: #9c2f5a;
+  --funeral: #3b3350;
+  --queue: #7a2e2e;
+  --dungeon: #3d4a2f;
+  --lift: #4b5563;
+  --quip: #b0412e;
+  --story: #2f6f6a;
+  --percent: #5a3d9a;
+  --trolley: #37424f;
 }
 /* The colour of each game, used by both screens */
 [data-game=bluff], [data-id=bluff] { --game: var(--bluff); }
@@ -56,6 +65,15 @@
 [data-game=hire], [data-id=hire] { --game: var(--hire); }
 [data-game=alibi], [data-id=alibi] { --game: var(--alibi); }
 [data-game=friends], [data-id=friends] { --game: var(--friends); }
+[data-game=gifts], [data-id=gifts] { --game: var(--gifts); }
+[data-game=funeral], [data-id=funeral] { --game: var(--funeral); }
+[data-game=queue], [data-id=queue] { --game: var(--queue); }
+[data-game=dungeon], [data-id=dungeon] { --game: var(--dungeon); }
+[data-game=lift], [data-id=lift] { --game: var(--lift); }
+[data-game=quip], [data-id=quip] { --game: var(--quip); }
+[data-game=story], [data-id=story] { --game: var(--story); }
+[data-game=percent], [data-id=percent] { --game: var(--percent); }
+[data-game=trolley], [data-id=trolley] { --game: var(--trolley); }
 * { box-sizing: border-box; margin: 0; }
 body { font-family: Grandstander, sans-serif; font-weight: 600; color: var(--ink); }
 .display { font-family: Chango, sans-serif; font-weight: 400; line-height: 1.02; }

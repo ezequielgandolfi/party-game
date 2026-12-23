@@ -134,6 +134,96 @@ const effects: Record<Sfx, () => Track> = {
   beep: () => new Track(0.18).add({ len: 0.15, from: 1050, wave: 'square', dull: 0.45, decay: 1.5, vol: 0.4 }),
   baa: () => new Track(0.95).add({ len: 0.85, from: 440, to: 330, wave: 'saw', dull: 0.72, attack: 0.05, decay: 1, vibrato: 0.09, vol: 1.2 }).add({ len: 0.85, from: 880, to: 640, wave: 'square', dull: 0.8, attack: 0.06, decay: 1.4, vibrato: 0.09, vol: 0.6 }),
   ding: () => new Track(1.1).add({ len: 1, from: hz(91), decay: 5, vol: 0.5 }).add({ len: 0.8, from: hz(103), decay: 7, vol: 0.2 }),
+  paper: () => {
+    const t = new Track(0.8);
+    for (let i = 0; i < 9; i++) t.add({ at: i * 0.07 + (i % 3) * 0.015, len: 0.07 + (i % 4) * 0.03, wave: 'noise', dull: 0.1 + (i % 3) * 0.15, attack: 0.01, decay: 5, vol: 0.35 + (i % 2) * 0.3 });
+    return t;
+  },
+  lift: () => new Track(1.5).add({ len: 0.9, from: hz(88), decay: 4, vol: 0.5 }).add({ at: 0.35, len: 1.1, from: hz(84), decay: 4, vol: 0.5 })
+    .add({ at: 0.7, len: 0.7, wave: 'noise', dull: 0.88, attack: 0.25, decay: 2, vol: 1 }),
+  overload: () => {
+    const t = new Track(1.6);
+    for (let i = 0; i < 4; i++) t.add({ at: i * 0.2, len: 0.14, from: 740, wave: 'square', dull: 0.5, decay: 1, vol: 0.4 });
+    return t.add({ at: 0.8, len: 0.75, from: 190, to: 60, wave: 'saw', dull: 0.65, decay: 2, vibrato: 0.05, vol: 1 }).add({ at: 1.3, len: 0.3, wave: 'noise', dull: 0.75, decay: 5, vol: 1.6 });
+  },
+  organ: () => {
+    const t = new Track(2.8);
+    const chords: [number, number, number[]][] = [[0, 0.7, [48, 60, 63, 67]], [0.7, 0.7, [44, 60, 63, 68]], [1.4, 1.35, [43, 59, 62, 67]]];
+    for (const [at, len, notes] of chords) for (const n of notes) t.add({ at, len, from: hz(n), attack: 0.05, decay: 0.5, vibrato: 0.004, vol: 0.24 }).add({ at, len, from: hz(n + 12), wave: 'tri', attack: 0.05, decay: 0.5, vol: 0.12 });
+    return t;
+  },
+  chop: () => new Track(1.1).add({ len: 0.55, from: 500, to: 1500, wave: 'saw', dull: 0.75, attack: 0.1, decay: 1, vol: 0.4 }).add({ len: 0.55, wave: 'noise', dull: 0.4, attack: 0.3, decay: 1, vol: 0.35 })
+    .add({ at: 0.55, len: 0.3, from: 160, to: 40, decay: 5, vol: 1 }).add({ at: 0.55, len: 0.12, wave: 'noise', dull: 0.4, decay: 6, vol: 1 }).add({ at: 0.85, len: 0.14, from: 210, to: 120, wave: 'tri', decay: 5, vol: 0.5 }),
+  clang: () => {
+    const t = new Track(1.1).add({ len: 0.05, wave: 'noise', dull: 0.1, decay: 6, vol: 0.8 });
+    [523, 1187, 1931, 2760, 3410].forEach((from, i) => t.add({ len: 1 - i * 0.12, from, decay: 5 + i, vol: 0.34 - i * 0.05 }));
+    return t;
+  },
+  trombone: () => {
+    const t = new Track(2.1);
+    [58, 57, 56].forEach((n, i) => t.add({ at: i * 0.36, len: 0.33, from: hz(n), wave: 'saw', dull: 0.72, attack: 0.03, decay: 1, vol: 0.9 }));
+    return t.add({ at: 1.08, len: 0.95, from: hz(55), to: hz(53.5), wave: 'saw', dull: 0.72, attack: 0.03, decay: 1.2, vibrato: 0.03, vol: 0.9 });
+  },
+  applause: () => {
+    const t = new Track(2.6);
+    for (let i = 0; i < 260; i++) {
+      const at = Math.random() * 2.4;
+      const loud = Math.min(1, at / 0.3) * Math.min(1, (2.5 - at) / 1.3);
+      t.add({ at, len: 0.03 + Math.random() * 0.03, wave: 'noise', dull: 0.15 + Math.random() * 0.45, attack: 0.001, decay: 7, vol: 0.55 * loud });
+    }
+    return t.add({ at: 0.5, len: 0.35, from: 900, to: 2100, decay: 1, attack: 0.05, vol: 0.13 });
+  },
+  boo: () => {
+    const t = new Track(2);
+    for (const [i, from] of [118, 131, 147, 163, 196].entries()) {
+      t.add({ at: i * 0.05, len: 1.8 - i * 0.05, from, to: from * 0.8, wave: 'saw', dull: 0.86, attack: 0.25, decay: 1, vibrato: 0.012 + i * 0.003, vol: 0.75 });
+    }
+    return t;
+  },
+  tram: () => {
+    const t = new Track(1.5);
+    for (const at of [0, 0.32]) [1320, 2210, 3480].forEach((from, i) => t.add({ at, len: 1.1 - i * 0.25, from, decay: 5 + i * 2, vol: 0.42 - i * 0.12 }));
+    return t;
+  },
+  crash: () => {
+    const t = new Track(2).add({ len: 0.9, wave: 'noise', dull: 0.35, decay: 5, vol: 1 }).add({ len: 0.6, from: 130, to: 32, decay: 4, vol: 1 });
+    [410, 977, 1630, 2390].forEach((from, i) => t.add({ at: 0.03 + i * 0.05, len: 0.8, from, wave: 'tri', decay: 6, vol: 0.26 }));
+    for (let i = 0; i < 9; i++) t.add({ at: 0.55 + i * 0.11 + (i % 3) * 0.03, len: 0.09, from: 2600 + (i % 4) * 520, wave: 'tri', decay: 8, vol: 0.3 - i * 0.025 });
+    return t;
+  },
+  slime: () => {
+    const t = new Track(0.9);
+    for (let i = 0; i < 6; i++) t.add({ at: i * 0.11, len: 0.16, from: 150 + (i % 3) * 60, to: 330 + (i % 2) * 120, dull: 0.3, attack: 0.03, decay: 3, vibrato: 0.09, vol: 0.45 });
+    return t.add({ len: 0.8, wave: 'noise', dull: 0.93, attack: 0.15, decay: 2, vol: 1.3 });
+  },
+  whistle: () => {
+    const t = new Track(1.9);
+    for (const [at, len] of [[0, 0.35], [0.45, 1.3]]) {
+      for (const from of [622, 740, 932]) t.add({ at, len, from: from * 0.97, to: from, wave: 'tri', attack: 0.05, decay: 0.7, vibrato: 0.006, vol: 0.28 });
+      t.add({ at, len, wave: 'noise', dull: 0.6, attack: 0.05, decay: 1, vol: 0.25 });
+    }
+    return t;
+  },
+  punch: () => new Track(0.5).add({ len: 0.09, wave: 'noise', dull: 0.35, decay: 6, vol: 1 }).add({ len: 0.22, from: 240, to: 55, decay: 5, vol: 1 })
+    .add({ at: 0.13, len: 0.3, from: 380, to: 760, wave: 'tri', decay: 3, vibrato: 0.12, vol: 0.28 }),
+  robot: () => {
+    const t = new Track(0.75);
+    [540, 810, 405, 1080, 675].forEach((from, i) => t.add({ at: i * 0.12, len: 0.1, from, to: from * (i % 2 ? 1.25 : 0.85), wave: 'square', dull: 0.5, decay: 1.5, vol: 0.4 }));
+    return t;
+  },
+  dice: () => {
+    const t = new Track(1.1);
+    [0, 0.09, 0.16, 0.27, 0.35, 0.47, 0.62, 0.82].forEach((at, i) => t.add({ at, len: 0.05, from: 1500 + (i % 3) * 420, to: 700, wave: 'tri', decay: 7, vol: 0.75 - i * 0.05 })
+      .add({ at, len: 0.04, wave: 'noise', dull: 0.45, decay: 7, vol: 0.7 - i * 0.05 }));
+    return t;
+  },
+  stomp: () => new Track(1.2).add({ len: 0.7, from: 88, to: 26, decay: 4, vol: 1.2 }).add({ len: 0.5, wave: 'noise', dull: 0.9, decay: 5, vol: 2.4 })
+    .add({ at: 0.3, len: 0.5, wave: 'noise', dull: 0.5, attack: 0.05, decay: 5, vol: 0.2 }),
+  splash: () => {
+    const t = new Track(1).add({ len: 0.7, wave: 'noise', dull: 0.6, attack: 0.02, decay: 4, vol: 0.9 });
+    for (let i = 0; i < 7; i++) t.add({ at: 0.18 + i * 0.09, len: 0.07, from: 500 + (i % 4) * 190, to: 1000 + (i % 3) * 260, decay: 4, vol: 0.32 - i * 0.025 });
+    return t;
+  },
 };
 
 interface Tune {
@@ -205,14 +295,30 @@ const tunes: Record<Exclude<Music, 'none'>, Tune> = {
     lead: [74, _, 74, 71, 74, _, 79, _, 76, _, 76, 72, 76, _, _, _, 74, _, 74, 71, 74, _, 71, _, 69, _, 71, 72, 69, _, _, _,
       74, _, 74, 71, 74, _, 79, _, 76, _, 79, 76, 72, _, _, _, 74, 72, 71, _, 69, _, 66, _, 67, _, 71, _, 67, _, _, _],
   },
+  race: {
+    bpm: 152, hats: true, bass: [0, 2, 1, 2, 0, 2, 1, 2],
+    chords: [[60, 64, 67], [60, 64, 67], [65, 69, 72], [67, 71, 74], [57, 60, 64], [62, 65, 69], [55, 59, 62], [60, 64, 67]],
+    lead: [79, 79, _, 79, _, 76, 79, _, 84, _, 79, _, 76, _, _, _, 81, 81, _, 81, _, 77, 81, _, 83, _, 79, _, 74, _, _, _,
+      76, 76, _, 76, _, 72, 76, _, 77, _, 81, _, 77, _, 74, _, 79, _, 77, 76, 74, _, 71, _, 72, _, 76, _, 72, _, _, _],
+  },
+  west: {
+    bpm: 112, hats: true, bass: [0, -1, 2, 2, 0, -1, 2, 2],
+    chords: [[57, 60, 64], [57, 60, 64], [55, 59, 62], [57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 56, 59], [57, 60, 64]],
+    lead: [69, 76, 69, 76, 74, _, 72, _, 76, _, _, _, _, _, 69, 72, 74, _, 71, _, 67, _, 71, _, 69, _, _, _, _, _, _, _,
+      72, 77, 72, 77, 76, _, 72, _, 74, _, 79, _, 74, _, 71, _, 68, _, 71, _, 76, _, 74, _, 69, _, _, _, _, _, _, _],
+  },
 };
+
+// Noise is random, so making everything again changes files that sound the same.
+const wanted = process.argv.slice(2);
+const isWanted = ([name]: [string, unknown]) => !wanted.length || wanted.includes(name);
 
 mkdirSync('public/audio/sfx', { recursive: true });
 mkdirSync('public/audio/music', { recursive: true });
-for (const [name, make] of Object.entries(effects)) {
+for (const [name, make] of Object.entries(effects).filter(isWanted)) {
   writeFileSync(`public/audio/sfx/${name}.mp3`, mp3(make().levelled(), RATE, 80));
 }
-for (const [name, tune] of Object.entries(tunes)) {
+for (const [name, tune] of Object.entries(tunes).filter(isWanted)) {
   writeFileSync(`public/audio/music/${name}.wav`, wav(song(tune).levelled(), RATE));
 }
-console.log(`${Object.keys(effects).length} effects, ${Object.keys(tunes).length} music loops`);
+console.log(wanted.length ? wanted.join(' ') : `${Object.keys(effects).length} effects, ${Object.keys(tunes).length} music loops`);

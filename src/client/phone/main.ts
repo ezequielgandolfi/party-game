@@ -23,6 +23,15 @@ import { skullsScreens } from './skulls.ts';
 import { closestScreens } from './closest.ts';
 import { costumeScreens } from './costume.ts';
 import { fiveScreens } from './five.ts';
+import { giftsScreens } from './gifts.ts';
+import { funeralScreens } from './funeral.ts';
+import { queueScreens } from './queue.ts';
+import { dungeonScreens } from './dungeon.ts';
+import { liftScreens } from './lift.ts';
+import { quipScreens } from './quip.ts';
+import { storyScreens } from './story.ts';
+import { percentScreens } from './percent.ts';
+import { trolleyScreens } from './trolley.ts';
 import { knowsScreens } from './knows.ts';
 import { lobby, waiting } from './lobby.ts';
 import { lookPicker } from './looks.ts';
@@ -152,6 +161,15 @@ const SCREENS: Record<string, Screen> = {
   ...costumeScreens,
   ...fiveScreens,
   ...knowsScreens,
+  ...trolleyScreens,
+  ...percentScreens,
+  ...storyScreens,
+  ...quipScreens,
+  ...liftScreens,
+  ...dungeonScreens,
+  ...queueScreens,
+  ...funeralScreens,
+  ...giftsScreens,
 };
 
 function header(state: PhoneState) {

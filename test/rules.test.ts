@@ -28,7 +28,7 @@ class Screen extends EventEmitter {
 
 function lobby() {
   const narrator = { clips: () => [], whenReady: () => new Promise(() => {}), studio: { wake() {} } } as unknown as Narrator;
-  const games = ['dice', 'ship'].map((id) => ({ id, name: id, tagline: '', min: 2, max: 8 })) as unknown as GameDefinition[];
+  const games = ['dice', 'ship'].map((id) => ({ id, name: id, tagline: '', min: 2, max: 8, tags: [] })) as unknown as GameDefinition[];
   const room = new Room({ code: 'ABCD', joinUrl: '', qr: '', games, narrator, version: '1', update: () => undefined });
   const [tv, lead, other] = [new Screen(), new Screen(), new Screen()];
   room.addTv(tv as unknown as WebSocket, false);
@@ -71,4 +71,13 @@ test('the rules never cover the lobby when nobody can close them', () => {
   assert.equal(tv.state.rules, true);
   other.close();
   assert.equal(tv.state.rules, false);
+});
+
+test('only the lead player jumps to a game, and only to one that exists', () => {
+  const { tv, lead, other } = lobby();
+  other.act('room:pick', 'ship');
+  lead.act('room:pick', 'chess');
+  assert.equal(tv.state.pick, 'dice');
+  lead.act('room:pick', 'ship');
+  assert.equal(tv.state.pick, 'ship');
 });

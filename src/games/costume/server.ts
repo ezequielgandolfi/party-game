@@ -271,6 +271,7 @@ export const costume: GameDefinition<undefined> = {
   tagline: 'Fool the fortune teller. Arrive in disguise.',
   min: 3,
   max: 8,
+  tags: ['lies', 'board'],
   intro: 'costumeIntro',
   create: (ctx) => new CostumeGame(ctx),
 };

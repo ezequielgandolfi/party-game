@@ -437,6 +437,7 @@ export const friends: GameDefinition = {
   tagline: 'You know a banker. Or so you say.',
   min: 3,
   max: 6,
+  tags: ['board', 'lies'],
   intro: 'friendsIntro',
   create: (ctx) => new FriendsGame(ctx),
 };

@@ -1,0 +1,13 @@
+.pax { position: relative; flex: none; width: 5em; height: 8em; }
+.pax-face svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pax .pax-face { position: absolute; left: 0; top: 0; width: 5em; height: 6.02em; }
+.pax-sign { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--paper); color: var(--ink); text-align: center; }
+.pax .pax-sign { position: absolute; left: .2em; right: .2em; bottom: 0; height: 2.75em; border: .14em solid var(--ink); border-radius: .5em; }
+.pax-sign b { display: block; font-size: 1.75em; line-height: 1; }
+.pax-sign .long { font-size: 1.42em; line-height: 1.23; }
+.pax-sign i { display: flex; justify-content: center; height: .55em; margin-top: .02em; }
+.pax-sign u { width: .52em; height: .52em; margin: 0 .05em; border-radius: 50% 50% 50% 0; background: #c22e18; }
+.pax-sign[data-weight='2'] { background: #a9dcff; }
+.pax-sign[data-weight='3'] { background: var(--sun); }
+.pax-sign[data-weight='5'] { background: #ff9a86; }
+.pax-sign[data-weight='7'] { background: #cbb4ff; }
