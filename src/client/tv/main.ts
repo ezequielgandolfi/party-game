@@ -1,0 +1,103 @@
+import type { FromClient, ToTv, TvState } from '../../shared/protocol.ts';
+import { h, sceneName } from '../lib/dom.ts';
+import { Socket } from '../lib/socket.ts';
+import { HILLS, NORBERT } from './art.ts';
+import * as audio from './audio.ts';
+import { bluffFinal, bluffIntro, bluffLie, bluffReveal, bluffScores, bluffVote } from './bluff.ts';
+import { lobby } from './lobby.ts';
+import type { Scene } from './scenes.ts';
+import { shipClear, shipFly, shipIntro, shipLost, shipWon } from './ship.ts';
+import './tv.css';
+
+const SCENES: Record<string, Scene> = {
+  'lobby:lobby': lobby,
+  'bluff:intro': bluffIntro,
+  'bluff:lie': bluffLie,
+  'bluff:vote': bluffVote,
+  'bluff:reveal': bluffReveal,
+  'bluff:scores': bluffScores,
+  'bluff:final': bluffFinal,
+  'ship:intro': shipIntro,
+  'ship:fly': shipFly,
+  'ship:clear': shipClear,
+  'ship:won': shipWon,
+  'ship:lost': shipLost,
+};
+const ROOM_KEY = 'party-room';
+
+const stage = h('div.stage');
+const scenes = h('div.scenes');
+const bubble = h('div.bubble');
+const host = h('div.host', {}, h('div.norbert', { html: NORBERT }), bubble);
+const offline = h('div.offline', {}, 'Looking for the server...');
+const roomTag = h('div.room-tag');
+stage.append(h('div.hills', { html: HILLS }), scenes, host, roomTag, offline);
+document.getElementById('app')!.append(stage);
+
+/** Everything is laid out for 1920x1080 and scaled, so it looks the same on any TV. */
+function fit() {
+  const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(${(innerWidth - 1920 * scale) / 2}px, ${(innerHeight - 1080 * scale) / 2}px) scale(${scale})`;
+}
+addEventListener('resize', fit);
+fit();
+
+let current = '';
+let update: ((s: TvState) => void) | void;
+
+function render(state: TvState) {
+  stage.dataset.game = state.game;
+  document.body.dataset.game = state.game;
+  roomTag.textContent = state.game === 'lobby' ? '' : `Room ${state.room}`;
+  if (state.view.scene !== current) {
+    current = state.view.scene;
+    for (const old of [...scenes.children] as HTMLElement[]) {
+      old.classList.add('leaving');
+      setTimeout(() => old.remove(), 350);
+    }
+    const name = `${state.game}:${sceneName(current)}`;
+    const root = h('section.scene', { 'data-scene': name.replace(':', '-') });
+    scenes.append(root);
+    update = SCENES[name](root, state);
+  }
+  update?.(state);
+}
+
+const socket = new Socket<ToTv>(
+  (): FromClient => ({ t: 'tv', room: sessionStorage.getItem(ROOM_KEY) ?? undefined }),
+  (msg) => {
+    if (msg.t === 'state') {
+      sessionStorage.setItem(ROOM_KEY, msg.room);
+      render(msg);
+    } else if (msg.t === 'sfx') audio.sfx(msg.name);
+    else if (msg.t === 'music') audio.music(msg.name);
+    else {
+      audio.say(msg.clips, (text) => {
+        host.classList.toggle('talking', Boolean(text));
+        if (text) bubble.textContent = text;
+      });
+    }
+  },
+  (online) => offline.classList.toggle('show', !online),
+);
+
+function begin() {
+  audio.preload();
+  socket.connect();
+}
+
+// Browsers stay silent until someone presses something, so ask for one press unless sound is already allowed.
+if (audio.unlocked()) begin();
+else {
+  const start = h('button.unlock', {}, h('span.display', {}, 'Press OK to wake Norbert'));
+  const wake = () => {
+    removeEventListener('keydown', wake);
+    start.remove();
+    audio.unlock().then(begin, begin);
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+  start.addEventListener('click', wake);
+  addEventListener('keydown', wake);
+  stage.append(start);
+  start.focus();
+}

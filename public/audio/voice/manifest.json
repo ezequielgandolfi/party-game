@@ -1,0 +1,887 @@
+{
+ "hello-0": {
+  "file": "hello-0.mp3",
+  "hash": "1d9e8c48e6",
+  "ms": 7306
+ },
+ "hello-1": {
+  "file": "hello-1.mp3",
+  "hash": "f92fa808cc",
+  "ms": 6779
+ },
+ "welcome-0": {
+  "file": "welcome-0.mp3",
+  "hash": "31c03bcf09",
+  "ms": 1855
+ },
+ "welcome-1": {
+  "file": "welcome-1.mp3",
+  "hash": "57ce8a97e0",
+  "ms": 3194
+ },
+ "welcome-2": {
+  "file": "welcome-2.mp3",
+  "hash": "15be1687de",
+  "ms": 2495
+ },
+ "welcome-3": {
+  "file": "welcome-3.mp3",
+  "hash": "5d784478b4",
+  "ms": 2535
+ },
+ "welcome-4": {
+  "file": "welcome-4.mp3",
+  "hash": "db86873d26",
+  "ms": 3887
+ },
+ "welcome-5": {
+  "file": "welcome-5.mp3",
+  "hash": "dc93249ea2",
+  "ms": 2677
+ },
+ "backToLobby-0": {
+  "file": "backToLobby-0.mp3",
+  "hash": "1ce04b7745",
+  "ms": 4778
+ },
+ "backToLobby-1": {
+  "file": "backToLobby-1.mp3",
+  "hash": "3051301039",
+  "ms": 3514
+ },
+ "backToLobby-2": {
+  "file": "backToLobby-2.mp3",
+  "hash": "4c28876e12",
+  "ms": 3937
+ },
+ "bluffIntro-0": {
+  "file": "bluffIntro-0.mp3",
+  "hash": "2187d6ba61",
+  "ms": 17505
+ },
+ "bluffDouble-0": {
+  "file": "bluffDouble-0.mp3",
+  "hash": "c15043f3e7",
+  "ms": 4458
+ },
+ "bluffDouble-1": {
+  "file": "bluffDouble-1.mp3",
+  "hash": "83f5c50da1",
+  "ms": 4527
+ },
+ "bluffFinal-0": {
+  "file": "bluffFinal-0.mp3",
+  "hash": "2d4f31f14b",
+  "ms": 5506
+ },
+ "bluffFinal-1": {
+  "file": "bluffFinal-1.mp3",
+  "hash": "27c38d0313",
+  "ms": 4337
+ },
+ "bluffVote-1": {
+  "file": "bluffVote-1.mp3",
+  "hash": "88053dd742",
+  "ms": 5116
+ },
+ "bluffVote-2": {
+  "file": "bluffVote-2.mp3",
+  "hash": "1e3b6258d3",
+  "ms": 4694
+ },
+ "bluffVote-3": {
+  "file": "bluffVote-3.mp3",
+  "hash": "47949fefea",
+  "ms": 3052
+ },
+ "bluffHurry-0": {
+  "file": "bluffHurry-0.mp3",
+  "hash": "2c9f908509",
+  "ms": 3378
+ },
+ "bluffHurry-1": {
+  "file": "bluffHurry-1.mp3",
+  "hash": "a891030939",
+  "ms": 3036
+ },
+ "bluffHurry-2": {
+  "file": "bluffHurry-2.mp3",
+  "hash": "830cd4eb5c",
+  "ms": 3709
+ },
+ "bluffLie-0": {
+  "file": "bluffLie-0.mp3",
+  "hash": "9c668de00b",
+  "ms": 1481
+ },
+ "bluffLie-1": {
+  "file": "bluffLie-1.mp3",
+  "hash": "f011500fca",
+  "ms": 2055
+ },
+ "bluffLie-2": {
+  "file": "bluffLie-2.mp3",
+  "hash": "4f4d48904a",
+  "ms": 2578
+ },
+ "bluffLie-3": {
+  "file": "bluffLie-3.mp3",
+  "hash": "88c272518c",
+  "ms": 3187
+ },
+ "bluffLie-4": {
+  "file": "bluffLie-4.mp3",
+  "hash": "2998697bea",
+  "ms": 3366
+ },
+ "bluffLie-5": {
+  "file": "bluffLie-5.mp3",
+  "hash": "a96eae7dad",
+  "ms": 2285
+ },
+ "bluffRobotLie-0": {
+  "file": "bluffRobotLie-0.mp3",
+  "hash": "91e8166ee8",
+  "ms": 3476
+ },
+ "bluffRobotLie-1": {
+  "file": "bluffRobotLie-1.mp3",
+  "hash": "860e204cc7",
+  "ms": 4168
+ },
+ "bluffRobotLie-2": {
+  "file": "bluffRobotLie-2.mp3",
+  "hash": "2625d2f94c",
+  "ms": 2972
+ },
+ "bluffTruth-0": {
+  "file": "bluffTruth-0.mp3",
+  "hash": "48473e1aae",
+  "ms": 1485
+ },
+ "bluffTruth-1": {
+  "file": "bluffTruth-1.mp3",
+  "hash": "3c58be6318",
+  "ms": 2763
+ },
+ "bluffTruth-2": {
+  "file": "bluffTruth-2.mp3",
+  "hash": "ea40e1f53a",
+  "ms": 2056
+ },
+ "bluffAllRight-0": {
+  "file": "bluffAllRight-0.mp3",
+  "hash": "9de081f556",
+  "ms": 2317
+ },
+ "bluffAllRight-1": {
+  "file": "bluffAllRight-1.mp3",
+  "hash": "1f34ccb1e9",
+  "ms": 3146
+ },
+ "bluffNoneRight-0": {
+  "file": "bluffNoneRight-0.mp3",
+  "hash": "3e22034cdd",
+  "ms": 3164
+ },
+ "bluffNoneRight-1": {
+  "file": "bluffNoneRight-1.mp3",
+  "hash": "ef7787b0f1",
+  "ms": 3630
+ },
+ "bluffNoneRight-2": {
+  "file": "bluffNoneRight-2.mp3",
+  "hash": "8a3ef04cfd",
+  "ms": 3648
+ },
+ "bluffScores-0": {
+  "file": "bluffScores-0.mp3",
+  "hash": "25ff4ed1ef",
+  "ms": 3798
+ },
+ "bluffScores-1": {
+  "file": "bluffScores-1.mp3",
+  "hash": "52ffaf00f7",
+  "ms": 2443
+ },
+ "bluffScores-2": {
+  "file": "bluffScores-2.mp3",
+  "hash": "66026970df",
+  "ms": 4016
+ },
+ "bluffScores-3": {
+  "file": "bluffScores-3.mp3",
+  "hash": "61fda57335",
+  "ms": 4787
+ },
+ "bluffWinner-0": {
+  "file": "bluffWinner-0.mp3",
+  "hash": "fc4805570e",
+  "ms": 4724
+ },
+ "bluffWinner-1": {
+  "file": "bluffWinner-1.mp3",
+  "hash": "aa28917ace",
+  "ms": 5199
+ },
+ "bluffLoser-0": {
+  "file": "bluffLoser-0.mp3",
+  "hash": "9068f3077c",
+  "ms": 3407
+ },
+ "bluffLoser-1": {
+  "file": "bluffLoser-1.mp3",
+  "hash": "ecaef5d340",
+  "ms": 3595
+ },
+ "shipIntro-0": {
+  "file": "shipIntro-0.mp3",
+  "hash": "7bff0f11a8",
+  "ms": 19692
+ },
+ "shipSector-0": {
+  "file": "shipSector-0.mp3",
+  "hash": "e2ac5562a8",
+  "ms": 3972
+ },
+ "shipSector-1": {
+  "file": "shipSector-1.mp3",
+  "hash": "f19cffc10c",
+  "ms": 2829
+ },
+ "shipSector-2": {
+  "file": "shipSector-2.mp3",
+  "hash": "78df273c99",
+  "ms": 3429
+ },
+ "shipSector-3": {
+  "file": "shipSector-3.mp3",
+  "hash": "0853d2bf28",
+  "ms": 6275
+ },
+ "shipLast-0": {
+  "file": "shipLast-0.mp3",
+  "hash": "56355b1d29",
+  "ms": 6708
+ },
+ "shipFlip-0": {
+  "file": "shipFlip-0.mp3",
+  "hash": "1c0828740c",
+  "ms": 4315
+ },
+ "shipWobble-0": {
+  "file": "shipWobble-0.mp3",
+  "hash": "8b52a92837",
+  "ms": 4158
+ },
+ "shipMeteor-0": {
+  "file": "shipMeteor-0.mp3",
+  "hash": "9b1ae6fe47",
+  "ms": 3762
+ },
+ "shipMeteor-1": {
+  "file": "shipMeteor-1.mp3",
+  "hash": "54a6314cfc",
+  "ms": 3446
+ },
+ "shipMeteor-2": {
+  "file": "shipMeteor-2.mp3",
+  "hash": "f5f653eab2",
+  "ms": 4730
+ },
+ "shipMeteorOk-0": {
+  "file": "shipMeteorOk-0.mp3",
+  "hash": "afccab7a76",
+  "ms": 3003
+ },
+ "shipMeteorOk-1": {
+  "file": "shipMeteorOk-1.mp3",
+  "hash": "ca5835c8bf",
+  "ms": 2561
+ },
+ "shipMeteorHit-0": {
+  "file": "shipMeteorHit-0.mp3",
+  "hash": "b7d9b72c12",
+  "ms": 2224
+ },
+ "shipMeteorHit-1": {
+  "file": "shipMeteorHit-1.mp3",
+  "hash": "af1889fcf5",
+  "ms": 2900
+ },
+ "shipDamage-0": {
+  "file": "shipDamage-0.mp3",
+  "hash": "b4855a7cab",
+  "ms": 3427
+ },
+ "shipDamage-1": {
+  "file": "shipDamage-1.mp3",
+  "hash": "d27c91ceae",
+  "ms": 2745
+ },
+ "shipDamage-2": {
+  "file": "shipDamage-2.mp3",
+  "hash": "4fddc79cb9",
+  "ms": 2144
+ },
+ "shipDamage-3": {
+  "file": "shipDamage-3.mp3",
+  "hash": "19710f79e8",
+  "ms": 3574
+ },
+ "shipDamage-4": {
+  "file": "shipDamage-4.mp3",
+  "hash": "f5fb5c9e26",
+  "ms": 3525
+ },
+ "shipDanger-0": {
+  "file": "shipDanger-0.mp3",
+  "hash": "0083fbe3fa",
+  "ms": 3529
+ },
+ "shipDanger-1": {
+  "file": "shipDanger-1.mp3",
+  "hash": "fbb50b55f2",
+  "ms": 2352
+ },
+ "shipWin-0": {
+  "file": "shipWin-0.mp3",
+  "hash": "7d29078b6d",
+  "ms": 4961
+ },
+ "shipWin-1": {
+  "file": "shipWin-1.mp3",
+  "hash": "ee7d517892",
+  "ms": 5382
+ },
+ "shipLose-0": {
+  "file": "shipLose-0.mp3",
+  "hash": "cb721207a8",
+  "ms": 3845
+ },
+ "shipLose-1": {
+  "file": "shipLose-1.mp3",
+  "hash": "e588a1fe2f",
+  "ms": 3789
+ },
+ "nick-0": {
+  "file": "nick-0.mp3",
+  "hash": "56e3ae2e81",
+  "ms": 1358
+ },
+ "nick-1": {
+  "file": "nick-1.mp3",
+  "hash": "96c0fa3ad3",
+  "ms": 1548
+ },
+ "nick-2": {
+  "file": "nick-2.mp3",
+  "hash": "6b712376dc",
+  "ms": 1094
+ },
+ "nick-3": {
+  "file": "nick-3.mp3",
+  "hash": "809ad14ba4",
+  "ms": 1591
+ },
+ "nick-4": {
+  "file": "nick-4.mp3",
+  "hash": "fbdddca523",
+  "ms": 1521
+ },
+ "nick-5": {
+  "file": "nick-5.mp3",
+  "hash": "c3dd216606",
+  "ms": 1512
+ },
+ "nick-6": {
+  "file": "nick-6.mp3",
+  "hash": "2974c83567",
+  "ms": 1409
+ },
+ "nick-7": {
+  "file": "nick-7.mp3",
+  "hash": "b480e4d0d5",
+  "ms": 1370
+ },
+ "nick-8": {
+  "file": "nick-8.mp3",
+  "hash": "8d0d491328",
+  "ms": 1392
+ },
+ "nick-9": {
+  "file": "nick-9.mp3",
+  "hash": "b2b7b4e338",
+  "ms": 1604
+ },
+ "nick-10": {
+  "file": "nick-10.mp3",
+  "hash": "a355026ed7",
+  "ms": 1832
+ },
+ "nick-11": {
+  "file": "nick-11.mp3",
+  "hash": "cd252bc3b7",
+  "ms": 1614
+ },
+ "nick-12": {
+  "file": "nick-12.mp3",
+  "hash": "be33a7ecbc",
+  "ms": 1451
+ },
+ "nick-13": {
+  "file": "nick-13.mp3",
+  "hash": "c6751f9568",
+  "ms": 1674
+ },
+ "nick-14": {
+  "file": "nick-14.mp3",
+  "hash": "f521a6c7cd",
+  "ms": 1376
+ },
+ "nick-15": {
+  "file": "nick-15.mp3",
+  "hash": "7b057c6bd5",
+  "ms": 1513
+ },
+ "nick-16": {
+  "file": "nick-16.mp3",
+  "hash": "32a9fcb646",
+  "ms": 1539
+ },
+ "nick-17": {
+  "file": "nick-17.mp3",
+  "hash": "fffbec7dd2",
+  "ms": 1858
+ },
+ "nick-18": {
+  "file": "nick-18.mp3",
+  "hash": "f2cc43ca5d",
+  "ms": 1497
+ },
+ "nick-19": {
+  "file": "nick-19.mp3",
+  "hash": "96a792052b",
+  "ms": 1511
+ },
+ "nick-20": {
+  "file": "nick-20.mp3",
+  "hash": "d7a5d8e5fa",
+  "ms": 1687
+ },
+ "nick-21": {
+  "file": "nick-21.mp3",
+  "hash": "0a14dc9664",
+  "ms": 1345
+ },
+ "nick-22": {
+  "file": "nick-22.mp3",
+  "hash": "cebc3d832c",
+  "ms": 1808
+ },
+ "nick-23": {
+  "file": "nick-23.mp3",
+  "hash": "753a0d3f93",
+  "ms": 1542
+ },
+ "nick-24": {
+  "file": "nick-24.mp3",
+  "hash": "09a35a9761",
+  "ms": 1601
+ },
+ "nick-25": {
+  "file": "nick-25.mp3",
+  "hash": "b77a545299",
+  "ms": 1406
+ },
+ "nick-26": {
+  "file": "nick-26.mp3",
+  "hash": "7596cc25c0",
+  "ms": 1281
+ },
+ "nick-27": {
+  "file": "nick-27.mp3",
+  "hash": "63cc6ffa39",
+  "ms": 1729
+ },
+ "nick-28": {
+  "file": "nick-28.mp3",
+  "hash": "033ca81dc3",
+  "ms": 1286
+ },
+ "nick-29": {
+  "file": "nick-29.mp3",
+  "hash": "249dfe4138",
+  "ms": 1727
+ },
+ "fact-flamingos": {
+  "file": "fact-flamingos.mp3",
+  "hash": "db5f970bb5",
+  "ms": 3282
+ },
+ "fact-wombat": {
+  "file": "fact-wombat.mp3",
+  "hash": "f9af11690e",
+  "ms": 4527
+ },
+ "fact-scotland": {
+  "file": "fact-scotland.mp3",
+  "hash": "2897b2106f",
+  "ms": 3843
+ },
+ "fact-pugs": {
+  "file": "fact-pugs.mp3",
+  "hash": "ef987f170b",
+  "ms": 2894
+ },
+ "fact-guineapig": {
+  "file": "fact-guineapig.mp3",
+  "hash": "d5428e254d",
+  "ms": 4608
+ },
+ "fact-bubblewrap": {
+  "file": "fact-bubblewrap.mp3",
+  "hash": "70a6ae9a05",
+  "ms": 3947
+ },
+ "fact-emus": {
+  "file": "fact-emus.mp3",
+  "hash": "7c784958c4",
+  "ms": 5374
+ },
+ "fact-shrimp": {
+  "file": "fact-shrimp.mp3",
+  "hash": "8cbba2d277",
+  "ms": 2722
+ },
+ "fact-otters": {
+  "file": "fact-otters.mp3",
+  "hash": "7bfc2f06b3",
+  "ms": 5457
+ },
+ "fact-octopus": {
+  "file": "fact-octopus.mp3",
+  "hash": "4b4c36fef7",
+  "ms": 2619
+ },
+ "fact-ketchup": {
+  "file": "fact-ketchup.mp3",
+  "hash": "f1f52b8eb0",
+  "ms": 4575
+ },
+ "fact-cows": {
+  "file": "fact-cows.mp3",
+  "hash": "ef513df06e",
+  "ms": 4545
+ },
+ "fact-butterfly": {
+  "file": "fact-butterfly.mp3",
+  "hash": "17cdbbcb4e",
+  "ms": 3088
+ },
+ "fact-venus": {
+  "file": "fact-venus.mp3",
+  "hash": "be71989f1d",
+  "ms": 3864
+ },
+ "fact-pringles": {
+  "file": "fact-pringles.mp3",
+  "hash": "a12b878f1a",
+  "ms": 5648
+ },
+ "fact-eiffel": {
+  "file": "fact-eiffel.mp3",
+  "hash": "15f5465f42",
+  "ms": 3677
+ },
+ "fact-snow": {
+  "file": "fact-snow.mp3",
+  "hash": "65f95c7418",
+  "ms": 5110
+ },
+ "fact-sandwich": {
+  "file": "fact-sandwich.mp3",
+  "hash": "9fcb0b0811",
+  "ms": 5559
+ },
+ "fact-nintendo": {
+  "file": "fact-nintendo.mp3",
+  "hash": "e4a890078b",
+  "ms": 4349
+ },
+ "fact-barcode": {
+  "file": "fact-barcode.mp3",
+  "hash": "19ce537b8a",
+  "ms": 5010
+ },
+ "fact-olympics": {
+  "file": "fact-olympics.mp3",
+  "hash": "bae766ac1d",
+  "ms": 3964
+ },
+ "fact-google": {
+  "file": "fact-google.mp3",
+  "hash": "3dfcabf2d1",
+  "ms": 4660
+ },
+ "fact-penguin": {
+  "file": "fact-penguin.mp3",
+  "hash": "78459ebb2f",
+  "ms": 3985
+ },
+ "fact-stubbs": {
+  "file": "fact-stubbs.mp3",
+  "hash": "11e96d2d38",
+  "ms": 6984
+ },
+ "fact-hiccups": {
+  "file": "fact-hiccups.mp3",
+  "hash": "bb10186841",
+  "ms": 5644
+ },
+ "fact-berries": {
+  "file": "fact-berries.mp3",
+  "hash": "4eb5611a09",
+  "ms": 4267
+ },
+ "fact-saturn": {
+  "file": "fact-saturn.mp3",
+  "hash": "f07019b1c0",
+  "ms": 5014
+ },
+ "fact-moonsmell": {
+  "file": "fact-moonsmell.mp3",
+  "hash": "01da57b404",
+  "ms": 4014
+ },
+ "fact-customs": {
+  "file": "fact-customs.mp3",
+  "hash": "0a12131921",
+  "ms": 6206
+ },
+ "fact-sloth": {
+  "file": "fact-sloth.mp3",
+  "hash": "05d667a5cc",
+  "ms": 4242
+ },
+ "fact-tiger": {
+  "file": "fact-tiger.mp3",
+  "hash": "efb5b7a9f5",
+  "ms": 4748
+ },
+ "fact-polarbear": {
+  "file": "fact-polarbear.mp3",
+  "hash": "2e17aa167f",
+  "ms": 4024
+ },
+ "fact-goat": {
+  "file": "fact-goat.mp3",
+  "hash": "c0cbf22f3a",
+  "ms": 3497
+ },
+ "fact-pigeons": {
+  "file": "fact-pigeons.mp3",
+  "hash": "aedf822013",
+  "ms": 6096
+ },
+ "fact-dull": {
+  "file": "fact-dull.mp3",
+  "hash": "fafa2b1152",
+  "ms": 5775
+ },
+ "fact-singapore": {
+  "file": "fact-singapore.mp3",
+  "hash": "4d5937c46b",
+  "ms": 4397
+ },
+ "fact-rabbits": {
+  "file": "fact-rabbits.mp3",
+  "hash": "77a64c7fa0",
+  "ms": 5603
+ },
+ "fact-gloucester": {
+  "file": "fact-gloucester.mp3",
+  "hash": "d63708b2ae",
+  "ms": 5547
+ },
+ "fact-finland": {
+  "file": "fact-finland.mp3",
+  "hash": "6d4e8c41bc",
+  "ms": 4353
+ },
+ "fact-bunol": {
+  "file": "fact-bunol.mp3",
+  "hash": "5c7435c941",
+  "ms": 6543
+ },
+ "fact-lopburi": {
+  "file": "fact-lopburi.mp3",
+  "hash": "f9642d7ca4",
+  "ms": 5462
+ },
+ "fact-liberty": {
+  "file": "fact-liberty.mp3",
+  "hash": "1676adb392",
+  "ms": 3652
+ },
+ "fact-puffin": {
+  "file": "fact-puffin.mp3",
+  "hash": "eef0080544",
+  "ms": 2782
+ },
+ "fact-owls": {
+  "file": "fact-owls.mp3",
+  "hash": "a1c703ca8d",
+  "ms": 2918
+ },
+ "fact-porcupines": {
+  "file": "fact-porcupines.mp3",
+  "hash": "f9a94f2506",
+  "ms": 3527
+ },
+ "fact-cookiemonster": {
+  "file": "fact-cookiemonster.mp3",
+  "hash": "055299a710",
+  "ms": 4068
+ },
+ "fact-candyfloss": {
+  "file": "fact-candyfloss.mp3",
+  "hash": "c249dd0967",
+  "ms": 4899
+ },
+ "fact-popsicle": {
+  "file": "fact-popsicle.mp3",
+  "hash": "60505591cc",
+  "ms": 3994
+ },
+ "fact-carrots": {
+  "file": "fact-carrots.mp3",
+  "hash": "393de49415",
+  "ms": 4566
+ },
+ "fact-dolphins": {
+  "file": "fact-dolphins.mp3",
+  "hash": "a00e3316c8",
+  "ms": 3876
+ },
+ "fact-gentoo": {
+  "file": "fact-gentoo.mp3",
+  "hash": "f452a3393a",
+  "ms": 4788
+ },
+ "fact-crows": {
+  "file": "fact-crows.mp3",
+  "hash": "351f720da7",
+  "ms": 3412
+ },
+ "fact-neptune": {
+  "file": "fact-neptune.mp3",
+  "hash": "4d8d4fe203",
+  "ms": 4597
+ },
+ "fact-mars": {
+  "file": "fact-mars.mp3",
+  "hash": "013dc92fcc",
+  "ms": 2685
+ },
+ "fact-station": {
+  "file": "fact-station.mp3",
+  "hash": "1178613053",
+  "ms": 6086
+ },
+ "fact-koala": {
+  "file": "fact-koala.mp3",
+  "hash": "7ee5b067af",
+  "ms": 5204
+ },
+ "fact-lizard": {
+  "file": "fact-lizard.mp3",
+  "hash": "72e53552f1",
+  "ms": 4800
+ },
+ "fact-turtle": {
+  "file": "fact-turtle.mp3",
+  "hash": "147030c3f7",
+  "ms": 3154
+ },
+ "fact-bigben": {
+  "file": "fact-bigben.mp3",
+  "hash": "c9245d5efa",
+  "ms": 3574
+ },
+ "fact-lincoln": {
+  "file": "fact-lincoln.mp3",
+  "hash": "63b508b329",
+  "ms": 5467
+ },
+ "fact-kangaroo": {
+  "file": "fact-kangaroo.mp3",
+  "hash": "14407581b3",
+  "ms": 3768
+ },
+ "fact-hippo": {
+  "file": "fact-hippo.mp3",
+  "hash": "146e6b38f7",
+  "ms": 3902
+ },
+ "fact-pluto": {
+  "file": "fact-pluto.mp3",
+  "hash": "e7e203b62b",
+  "ms": 3454
+ },
+ "fact-napoleon": {
+  "file": "fact-napoleon.mp3",
+  "hash": "5fda142643",
+  "ms": 5767
+ },
+ "fact-pig": {
+  "file": "fact-pig.mp3",
+  "hash": "9768769bac",
+  "ms": 4235
+ },
+ "fact-icehotel": {
+  "file": "fact-icehotel.mp3",
+  "hash": "eff78d1442",
+  "ms": 4525
+ },
+ "fact-lighter": {
+  "file": "fact-lighter.mp3",
+  "hash": "950c542cc0",
+  "ms": 3839
+ },
+ "fact-apartment": {
+  "file": "fact-apartment.mp3",
+  "hash": "5d41360a63",
+  "ms": 5767
+ },
+ "fact-bees": {
+  "file": "fact-bees.mp3",
+  "hash": "048b042c74",
+  "ms": 4350
+ },
+ "fact-goldfish": {
+  "file": "fact-goldfish.mp3",
+  "hash": "6a250a0b8f",
+  "ms": 3788
+ },
+ "fact-rats": {
+  "file": "fact-rats.mp3",
+  "hash": "a14df9b5c5",
+  "ms": 4453
+ },
+ "fact-ostrich": {
+  "file": "fact-ostrich.mp3",
+  "hash": "4dcf2daddd",
+  "ms": 3319
+ },
+ "fact-snails": {
+  "file": "fact-snails.mp3",
+  "hash": "0d575de100",
+  "ms": 3700
+ },
+ "bluffVote-0": {
+  "file": "bluffVote-0.mp3",
+  "hash": "4b0d7aa40e",
+  "ms": 3742
+ }
+}

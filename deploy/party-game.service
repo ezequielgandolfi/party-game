@@ -1,0 +1,16 @@
+[Unit]
+Description=Norbert's Game Night
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=party
+WorkingDirectory=/opt/party-game
+Environment=PORT=3000
+Environment=DATA_DIR=/var/lib/party-game
+StateDirectory=party-game
+ExecStart=/usr/bin/node dist/server.js
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

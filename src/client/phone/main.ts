@@ -1,0 +1,134 @@
+import type { PhoneState, ToPhone } from '../../shared/protocol.ts';
+import { avatar } from '../lib/avatar.ts';
+import { h, replace, replay, sceneName } from '../lib/dom.ts';
+import { Socket } from '../lib/socket.ts';
+import { bluffScreens } from './bluff.ts';
+import { lobby, waiting } from './lobby.ts';
+import { shipScreens } from './ship.ts';
+import './phone.css';
+
+export interface PhoneContext {
+  act(a: string, v?: unknown): void;
+}
+export type Screen = (root: HTMLElement, state: PhoneState, ctx: PhoneContext) => ((state: PhoneState) => void) | void;
+
+const store = {
+  get: (key: string) => localStorage.getItem(`party:${key}`) ?? '',
+  set: (key: string, value: string) => localStorage.setItem(`party:${key}`, value),
+};
+const app = document.getElementById('app')!;
+const toast = h('div.toast');
+document.body.append(toast);
+
+let room = /^\/([a-z]{4})$/i.exec(location.pathname)?.[1].toUpperCase() ?? '';
+let name = store.get('name');
+let joined = false;
+let current = '';
+let update: ((s: PhoneState) => void) | void;
+let toastTimer = 0;
+
+const tokenKey = () => `token:${room}`;
+
+function showToast(message: string, sticky = false) {
+  toast.textContent = message;
+  replay(toast, 'show');
+  clearTimeout(toastTimer);
+  if (!sticky) toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+const socket = new Socket<ToPhone>(
+  () => (room && (name || store.get(tokenKey())) ? { t: 'join', room, name, token: store.get(tokenKey()) || undefined } : undefined),
+  (msg) => {
+    if (msg.t === 'state') render(msg);
+    else if (msg.t === 'joined') {
+      joined = true;
+      room = msg.room;
+      store.set(tokenKey(), msg.token);
+      history.replaceState(null, '', `/${room}`);
+    } else if (msg.t === 'buzz') navigator.vibrate?.(msg.ms);
+    else {
+      showToast(msg.message);
+      if (msg.code !== 'rejected') joinForm();
+    }
+  },
+  (online, code) => {
+    if (online) {
+      if (joined) toast.classList.remove('show');
+      return;
+    }
+    if (code === 4000 || code === 4001) {
+      socket.stop();
+      joined = false;
+      joinForm();
+      showToast(code === 4000 ? 'You are playing in another tab.' : 'You were removed from the room.');
+    } else if (joined) showToast('Reconnecting...', true);
+  },
+);
+
+const ctx: PhoneContext = { act: (a, v) => socket.send({ t: 'act', a, v }) };
+
+function joinForm() {
+  current = 'join';
+  document.body.dataset.game = 'lobby';
+  const code = h('input', { value: room, maxlength: 4, autocapitalize: 'characters', autocomplete: 'off', id: 'code', required: true }) as HTMLInputElement;
+  const who = h('input', { value: name, maxlength: 12, autocomplete: 'off', id: 'name', required: true }) as HTMLInputElement;
+  const form = h('form.join', {},
+    h('h1.display', {}, "Norbert's Game Night"),
+    h('label', { for: 'code' }, 'Room code'), code,
+    h('label', { for: 'name' }, 'Your name'), who,
+    h('button.big', { type: 'submit' }, 'Join'));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    room = code.value.trim().toUpperCase();
+    name = who.value.trim();
+    store.set('name', name);
+    socket.connect();
+  });
+  replace(app, form);
+}
+
+const SCREENS: Record<string, Screen> = { 'lobby:lobby': lobby, 'waiting:waiting': waiting, ...bluffScreens, ...shipScreens };
+
+function header(state: PhoneState) {
+  const { me } = state;
+  return h('header', {}, avatar(me), h('div', {}, h('b', {}, me.nick), h('small', {}, me.name)), h('div.menu-spot'));
+}
+
+function vipMenu(state: PhoneState, spot: Element) {
+  const wanted = !state.me.vip || state.game === 'lobby' ? '' : state.canSkip ? 'skip' : 'end';
+  if ((spot as HTMLElement).dataset.kind === wanted) return;
+  (spot as HTMLElement).dataset.kind = wanted;
+  if (!wanted) replace(spot);
+  else if (wanted === 'skip') replace(spot, h('button.chip', { onclick: () => ctx.act('room:skip') }, 'Skip'));
+  else {
+    let armed = false;
+    const button = h('button.chip', {
+      onclick: () => {
+        if (armed) ctx.act('room:end');
+        armed = true;
+        button.textContent = 'Sure?';
+        setTimeout(() => { armed = false; button.textContent = 'End game'; }, 2500);
+      },
+    }, 'End game');
+    replace(spot, button);
+  }
+}
+
+function render(state: PhoneState) {
+  document.body.dataset.game = state.game;
+  const key = `${state.game}:${state.view.scene}`;
+  if (key !== current) {
+    current = key;
+    toast.classList.remove('show');
+    const main = h('main');
+    replace(app, header(state), main);
+    main.dataset.scene = `${state.game}-${sceneName(state.view.scene)}`;
+    update = SCREENS[`${state.game}:${sceneName(state.view.scene)}`](main, state, ctx);
+    scrollTo(0, 0);
+  }
+  vipMenu(state, app.querySelector('.menu-spot')!);
+  update?.(state);
+}
+
+joinForm();
+if (room && store.get(tokenKey())) socket.connect();

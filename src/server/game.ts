@@ -1,0 +1,70 @@
+import type { GameInfo, Music, SceneView, Sfx } from '../shared/protocol.ts';
+import type { Part } from './narrator.ts';
+
+export interface Player {
+  id: string;
+  token: string;
+  name: string;
+  nick: number;
+  look: number;
+  junior: boolean;
+  connected: boolean;
+}
+
+export interface GameContext {
+  players: Player[];
+  push(): void;
+  /** Plays narration on the TV, replacing whatever is being said, and returns how long it takes in ms. */
+  say(...parts: Part[]): number;
+  sfx(name: Sfx): void;
+  music(name: Music): void;
+  reject(player: Player, message: string): void;
+  buzz(player: Player, ms: number): void;
+  exit(): void;
+}
+
+export interface Game {
+  start(): void;
+  action(player: Player, action: string, value: unknown): void;
+  presence(player: Player): void;
+  tvView(): SceneView;
+  playerView(player: Player): SceneView;
+  canSkip(): boolean;
+  skip(): void;
+  dispose(): void;
+}
+
+export interface GameDefinition extends GameInfo {
+  create(ctx: GameContext): Game;
+}
+
+/** One pending step at a time: starting a new one replaces the previous. */
+export class Step {
+  private handle?: NodeJS.Timeout;
+  private fn?: () => void;
+  private endsAt = 0;
+  private total = 0;
+
+  after(ms: number, fn: () => void) {
+    this.cancel();
+    this.fn = fn;
+    this.total = ms;
+    this.endsAt = Date.now() + ms;
+    this.handle = setTimeout(() => this.fire(), ms);
+  }
+
+  fire() {
+    const fn = this.fn;
+    this.cancel();
+    fn?.();
+  }
+
+  cancel() {
+    clearTimeout(this.handle);
+    this.fn = undefined;
+  }
+
+  view() {
+    return { endsIn: Math.max(0, this.endsAt - Date.now()), total: this.total };
+  }
+}

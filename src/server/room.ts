@@ -1,0 +1,288 @@
+import { randomBytes } from 'node:crypto';
+import type { WebSocket } from 'ws';
+import { NICKNAMES } from '../narration/lines.ts';
+import type { FromClient, PublicPlayer, SceneView, Sfx, ToPhone, ToTv } from '../shared/protocol.ts';
+import type { Game, GameDefinition, Player } from './game.ts';
+import type { Narrator, Part } from './narrator.ts';
+import { pick } from './random.ts';
+
+export const MAX_PLAYERS = 10;
+
+interface RoomOptions {
+  code: string;
+  joinUrl: string;
+  qr: string;
+  games: GameDefinition[];
+  narrator: Narrator;
+}
+
+export class Room {
+  readonly code: string;
+  lastActive = Date.now();
+  private players: Player[] = [];
+  private tvs = new Set<WebSocket>();
+  private phones = new Map<string, WebSocket>();
+  private game?: { def: GameDefinition; run: Game; players: Player[] };
+  private gameCount = 0;
+
+  constructor(private options: RoomOptions) {
+    this.code = options.code;
+  }
+
+  get empty() {
+    return this.tvs.size === 0 && this.phones.size === 0;
+  }
+
+  addTv(ws: WebSocket) {
+    this.tvs.add(ws);
+    ws.on('close', () => {
+      this.tvs.delete(ws);
+      this.lastActive = Date.now();
+    });
+    this.send(ws, this.tvState());
+    if (this.game) return;
+    this.send(ws, { t: 'music', name: 'lobby' });
+    if (this.players.length === 0) this.say('hello');
+  }
+
+  join(ws: WebSocket, name: string | undefined, token: string | undefined): boolean {
+    const cleanName = (name ?? '').trim().replace(/\s+/g, ' ').slice(0, 12);
+    const returning =
+      this.players.find((p) => token && p.token === token) ??
+      this.players.find((p) => !p.connected && cleanName && p.name.toLowerCase() === cleanName.toLowerCase());
+
+    if (returning) {
+      this.attach(ws, returning);
+      return true;
+    }
+    if (!cleanName) {
+      this.fail(ws, 'bad-name', 'Type a name first.');
+      return false;
+    }
+    if (this.players.some((p) => p.name.toLowerCase() === cleanName.toLowerCase())) {
+      this.fail(ws, 'bad-name', 'Someone already has that name.');
+      return false;
+    }
+    if (this.players.length >= MAX_PLAYERS) {
+      const gone = !this.game && this.players.find((p) => !p.connected);
+      if (!gone) {
+        this.fail(ws, 'full', 'This room is full.');
+        return false;
+      }
+      this.remove(gone);
+    }
+
+    const freeNicks = NICKNAMES.map((_, i) => i).filter((i) => !this.players.some((p) => p.nick === i));
+    const looks = Array.from({ length: MAX_PLAYERS }, (_, i) => i);
+    const player: Player = {
+      id: randomBytes(4).toString('hex'),
+      token: randomBytes(16).toString('hex'),
+      name: cleanName,
+      nick: pick(freeNicks),
+      look: looks.find((i) => !this.players.some((p) => p.look === i)) ?? 0,
+      junior: false,
+      connected: true,
+    };
+    this.players.push(player);
+    this.attach(ws, player);
+    if (!this.game) {
+      this.sfx('join');
+      this.say('welcome', { nick: player.nick });
+    }
+    return true;
+  }
+
+  private attach(ws: WebSocket, player: Player) {
+    const old = this.phones.get(player.id);
+    this.phones.set(player.id, ws);
+    if (old && old !== ws) old.close(4000, 'replaced');
+    player.connected = true;
+    this.send(ws, { t: 'joined', token: player.token, room: this.code });
+    ws.on('close', () => {
+      if (this.phones.get(player.id) !== ws) return;
+      this.phones.delete(player.id);
+      player.connected = false;
+      this.lastActive = Date.now();
+      this.presence(player);
+    });
+    ws.on('message', (raw) => {
+      if (this.phones.get(player.id) !== ws) return;
+      let msg: FromClient;
+      try {
+        msg = JSON.parse(String(raw));
+      } catch {
+        return;
+      }
+      if (msg?.t === 'act' && typeof msg.a === 'string') this.act(player, msg.a, msg.v);
+    });
+    this.presence(player);
+  }
+
+  private presence(player: Player) {
+    if (this.game?.players.includes(player)) this.game.run.presence(player);
+    this.push();
+  }
+
+  private act(player: Player, action: string, value: unknown) {
+    this.lastActive = Date.now();
+    const vip = this.vip() === player;
+    switch (action) {
+      case 'room:start':
+        if (vip && !this.game) this.startGame(player, String(value));
+        return;
+      case 'room:end':
+        if (vip && this.game) this.exitGame();
+        return;
+      case 'room:skip':
+        if (vip && this.game?.run.canSkip()) {
+          this.say();
+          this.game.run.skip();
+        }
+        return;
+      case 'room:junior':
+        if (this.game) return;
+        player.junior = Boolean(value);
+        this.push();
+        return;
+      case 'room:kick': {
+        const target = this.players.find((p) => p.id === value);
+        if (vip && !this.game && target && target !== player) {
+          this.remove(target);
+          this.sfx('leave');
+          this.push();
+        }
+        return;
+      }
+      default:
+        if (this.game?.players.includes(player)) this.game.run.action(player, action, value);
+    }
+  }
+
+  private startGame(by: Player, id: string) {
+    const def = this.options.games.find((g) => g.id === id);
+    const players = this.players.filter((p) => p.connected);
+    if (!def) return;
+    if (players.length < def.min || players.length > def.max) {
+      this.toPhone(by, { t: 'error', code: 'rejected', message: `${def.name} needs ${def.min} to ${def.max} players.` });
+      return;
+    }
+    const run = def.create({
+      players,
+      push: () => this.push(),
+      say: (...parts) => this.say(...parts),
+      sfx: (name) => this.sfx(name),
+      music: (name) => this.toTvs({ t: 'music', name }),
+      reject: (p, message) => this.toPhone(p, { t: 'error', code: 'rejected', message }),
+      buzz: (p, ms) => this.toPhone(p, { t: 'buzz', ms }),
+      exit: () => this.exitGame(),
+    });
+    this.gameCount++;
+    this.game = { def, run, players };
+    run.start();
+    this.push();
+  }
+
+  private exitGame() {
+    this.game?.run.dispose();
+    this.game = undefined;
+    this.toTvs({ t: 'music', name: 'lobby' });
+    this.say('backToLobby');
+    this.push();
+  }
+
+  private remove(player: Player) {
+    this.players = this.players.filter((p) => p !== player);
+    const ws = this.phones.get(player.id);
+    this.phones.delete(player.id);
+    ws?.close(4001, 'removed');
+  }
+
+  dispose() {
+    this.game?.run.dispose();
+  }
+
+  private vip() {
+    return this.players.find((p) => p.connected);
+  }
+
+  private publicPlayer = (p: Player): PublicPlayer => ({
+    id: p.id,
+    name: p.name,
+    nick: NICKNAMES[p.nick],
+    look: p.look,
+    junior: p.junior,
+    connected: p.connected,
+    vip: this.vip() === p,
+  });
+
+  private gameInfo() {
+    return this.options.games.map(({ id, name, tagline, min, max }) => ({ id, name, tagline, min, max }));
+  }
+
+  private scoped(view: SceneView): SceneView {
+    return { ...view, scene: `${this.gameCount}:${view.scene}` };
+  }
+
+  private tvState(): ToTv {
+    return {
+      t: 'state',
+      room: this.code,
+      joinUrl: this.options.joinUrl,
+      qr: this.options.qr,
+      game: this.game?.def.id ?? 'lobby',
+      players: (this.game?.players ?? this.players).map(this.publicPlayer),
+      games: this.gameInfo(),
+      view: this.game ? this.scoped(this.game.run.tvView()) : { scene: 'lobby', data: {} },
+    };
+  }
+
+  private phoneState(player: Player): ToPhone {
+    const playing = this.game?.players.includes(player);
+    return {
+      t: 'state',
+      room: this.code,
+      game: !this.game ? 'lobby' : playing ? this.game.def.id : 'waiting',
+      me: this.publicPlayer(player),
+      players: this.players.map(this.publicPlayer),
+      games: this.gameInfo(),
+      canSkip: this.vip() === player && Boolean(this.game?.run.canSkip()),
+      view: playing ? this.scoped(this.game!.run.playerView(player)) : { scene: this.game ? 'waiting' : 'lobby', data: {} },
+    };
+  }
+
+  private push() {
+    const tv = this.tvState();
+    for (const ws of this.tvs) this.send(ws, tv);
+    for (const player of this.players) {
+      const ws = this.phones.get(player.id);
+      if (ws) this.send(ws, this.phoneState(player));
+    }
+  }
+
+  private say(...parts: Part[]): number {
+    const clips = this.options.narrator.clips(parts);
+    this.toTvs({ t: 'say', clips });
+    return clips.reduce((sum, c) => sum + c.ms, 0);
+  }
+
+  private sfx(name: Sfx) {
+    this.toTvs({ t: 'sfx', name });
+  }
+
+  private toTvs(msg: ToTv) {
+    for (const ws of this.tvs) this.send(ws, msg);
+  }
+
+  private toPhone(player: Player, msg: ToPhone) {
+    const ws = this.phones.get(player.id);
+    if (ws) this.send(ws, msg);
+  }
+
+  private fail(ws: WebSocket, code: 'full' | 'bad-name', message: string) {
+    this.send(ws, { t: 'error', code, message });
+  }
+
+  private send(ws: WebSocket, msg: ToTv | ToPhone) {
+    if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(msg));
+  }
+}
