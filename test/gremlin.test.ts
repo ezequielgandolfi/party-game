@@ -76,6 +76,8 @@ test('while people work, the TV does not know where they went', () => {
 });
 
 test('whoever is locked up repairs nothing, and cannot be locked up again right away', () => {
+  const { random } = Math;
+  mock.method(Math, 'random', () => 0.2 + random() * 0.8); // Good repairs do not fail by bad luck.
   const n = night(3);
   shift(n, false);
   n.all('ready');
