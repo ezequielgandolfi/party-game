@@ -3,6 +3,7 @@ import type { ShipPhone } from '../../games/ship/view.ts';
 import type { PhoneState } from '../../shared/protocol.ts';
 import { h, replay } from '../lib/dom.ts';
 import { timeBar } from './bluff.ts';
+import { fitScreen } from './fit.ts';
 import type { PhoneContext, Screen } from './main.ts';
 
 const data = (s: PhoneState) => s.view.data as ShipPhone;
@@ -41,10 +42,15 @@ const fly: Screen = (root, first, ctx) => {
   const order = h('div.order', {}, h('small', {}, 'Shout this out!'), text);
   const clock = timeBar(order);
   const panels = d.controls.map((c) => controlPanel(c, ctx));
+  // An odd narrow control would sit alone in half a row, so it gets the whole row.
+  const narrow = panels.filter((p) => !p.el.classList.contains('wide'));
+  if (narrow.length % 2) narrow[narrow.length - 1].el.classList.add('wide');
   const board = h('div.board', { class: `board twist-${d.twist}` }, ...panels.map((p) => p.el));
   const count = h('span');
   const shield = h('button.shield-tap', { onpointerdown: () => ctx.act('tap') }, h('b.display', {}, 'Meteors!'), 'Tap tap tap!', count);
   root.append(order, board, shield);
+  document.body.classList.add('full');
+  fitScreen(root, '.control, .push, .seg');
   let orderId = 0;
   let resultId = 0;
   return (state) => {

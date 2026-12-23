@@ -36,14 +36,20 @@ const notice = h('div.offline');
 const roomTag = h('div.room-tag');
 const updates = updatePanel(() => socket.send({ t: 'update' }));
 stage.append(h('div.hills', { html: HILLS }), scenes, host, roomTag, updates.root, notice, offline);
-document.getElementById('app')!.append(stage);
+const app = document.getElementById('app')!;
+app.append(stage);
 
-/** Everything is laid out for 1920x1080 and scaled, so it looks the same on any TV. */
+/**
+ * Everything is laid out for 1920x1080 and scaled, so it looks the same on any TV. Measures #app because TV browsers
+ * can report an innerWidth as wide as the unscaled stage.
+ */
 function fit() {
-  const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
-  stage.style.transform = `translate(${(innerWidth - 1920 * scale) / 2}px, ${(innerHeight - 1080 * scale) / 2}px) scale(${scale})`;
+  const { clientWidth: width, clientHeight: height } = app;
+  const scale = Math.min(width / 1920, height / 1080);
+  stage.style.transform = `translate(${(width - 1920 * scale) / 2}px, ${(height - 1080 * scale) / 2}px) scale(${scale})`;
 }
 addEventListener('resize', fit);
+if (window.ResizeObserver) new ResizeObserver(fit).observe(app);
 fit();
 
 let current = '';

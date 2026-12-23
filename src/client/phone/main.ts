@@ -72,6 +72,7 @@ const ctx: PhoneContext = { act: (a, v) => socket.send({ t: 'act', a, v }) };
 
 function joinForm() {
   current = 'join';
+  document.body.classList.remove('full');
   document.body.dataset.game = 'lobby';
   const code = h('input', { value: room, maxlength: 4, autocapitalize: 'characters', autocomplete: 'off', id: 'code', required: true }) as HTMLInputElement;
   const who = h('input', { value: name, maxlength: 12, autocomplete: 'off', id: 'name', required: true }) as HTMLInputElement;
@@ -123,6 +124,7 @@ function render(state: PhoneState) {
   if (key !== current) {
     current = key;
     toast.classList.remove('show');
+    document.body.classList.remove('full');
     const main = h('main');
     replace(app, header(state), main);
     main.dataset.scene = `${state.game}-${sceneName(state.view.scene)}`;

@@ -1,6 +1,7 @@
 @import '../lib/shared.css';
 
 html, body { height: 100%; overflow: hidden; background: var(--ink); }
+#app { position: fixed; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
 .stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--lobby); color: var(--paper); font-size: 36px; transition: background-color .5s; }
 .stage[data-game=bluff] { background: var(--bluff); }
 .stage[data-game=ship] { background: var(--ship); }

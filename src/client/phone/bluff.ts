@@ -2,6 +2,7 @@ import type { BluffPhone } from '../../games/bluff/view.ts';
 import type { PhoneState } from '../../shared/protocol.ts';
 import { Clock } from '../lib/clock.ts';
 import { h, replace } from '../lib/dom.ts';
+import { fitScreen } from './fit.ts';
 import type { Screen } from './main.ts';
 
 const data = (s: PhoneState) => s.view.data as BluffPhone;
@@ -47,7 +48,9 @@ const vote: Screen = (root, first, ctx) => {
   const clock = timeBar(root);
   const buttons = data(first).options.map((o) =>
     ({ id: o.id, el: h('button.choice', { disabled: o.mine, onclick: () => ctx.act('vote', o.id) }, o.text, o.mine && h('small', {}, 'your lie')) as HTMLButtonElement }));
-  root.append(question(data(first).text), h('h2', {}, 'Which one is true?'), h('div.choices', {}, ...buttons.map((b) => b.el)));
+  root.append(question(data(first).text), h('h2', {}, 'Which one is true?'), h('div.choices', { class: `choices${buttons.length > 6 ? ' many' : ''}` }, ...buttons.map((b) => b.el)));
+  document.body.classList.add('full');
+  fitScreen(root, '.choices, .choice');
   return (state) => {
     clock.set(state.view.timer);
     const { voted } = data(state);
