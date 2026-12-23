@@ -38,6 +38,7 @@ input:not([type=checkbox]), textarea { width: 100%; padding: 16px 16px 12px; bor
 .game:disabled { opacity: .5; }
 .person { display: flex; align-items: center; margin-bottom: 8px; }
 .person .avatar { width: 40px; margin-right: 10px; }
+.voice-link { display: block; margin-top: 26px; padding: 8px; color: inherit; text-align: center; font-size: 16px; }
 .person .chip { margin-left: auto; }
 
 .time-bar { height: 10px; margin-bottom: 14px; border-radius: 5px; background: rgba(0, 0, 0, .28); overflow: hidden; }

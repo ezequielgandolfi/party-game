@@ -80,6 +80,37 @@ ensure_node() {
   rm -rf "$tmp"
 }
 
+voice_dir() { echo "$OPT/voice-$(sha256sum "$1/voice/package-lock.json" | cut -c1-12)"; }
+
+# The speech engine that records Norbert's lines. Shared between releases, and only downloaded when it changes.
+# The game works without it, with subtitles, so a problem here never stops an update.
+ensure_voice() {
+  local source="$1" dir arch
+  dir="$(voice_dir "$source")"
+  [ -d "$dir" ] && return 0
+  case "$(uname -m)" in x86_64) arch=x64 ;; *) arch=arm64 ;; esac
+  status installing "Installing the voice tools"
+  [ "$(df -Pk "$OPT" | awk 'NR==2 {print $4}')" -gt 1500000 ] || {
+    log "Skipped: Norbert's voice needs 1.5 GB of free disk space. Free some and run: sudo party-game update"
+    return 0
+  }
+  rm -rf "$dir.partial"
+  mkdir -p "$dir.partial"
+  cp "$source/voice/package.json" "$source/voice/package-lock.json" "$dir.partial/"
+  # Without install scripts: one of them would download large graphics card drivers.
+  if (cd "$dir.partial" && PATH="$2/bin:$PATH" timeout 480 npm ci --omit=dev --ignore-scripts --no-audit --no-fund \
+    --loglevel=error --cache "$dir.partial/.npm"); then
+    rm -rf "$dir.partial/.npm"
+    find "$dir.partial/node_modules/onnxruntime-node/bin" -mindepth 3 -maxdepth 3 -type d \
+      ! -path "*/linux/$arch" -exec rm -rf {} +
+    chmod -R u=rwX,go=rX "$dir.partial"
+    mv "$dir.partial" "$dir"
+  else
+    rm -rf "$dir.partial"
+    log "The voice tools couldn't be installed, so Norbert only has subtitles for now. Try: sudo party-game update"
+  fi
+}
+
 healthy() {
   local deadline=$((SECONDS + HEALTH_TIMEOUT)) HOST=0.0.0.0 PORT=4700
   # shellcheck disable=SC1090
@@ -96,6 +127,7 @@ activate() {
   local dir="$1" unit
   ln -sfn "$dir" "$OPT/current"
   ln -sfn "$OPT/node-$(cat "$dir/deploy/node-version")" "$OPT/node"
+  if [ -f "$dir/voice/package-lock.json" ]; then ln -sfn "$(voice_dir "$dir")" "$OPT/voice"; else rm -f "$OPT/voice"; fi
   for unit in party-game.service party-game-update.path party-game-update.service; do
     install -m 644 "$dir/deploy/$unit" "$SYSTEMD/$unit"
   done
@@ -120,6 +152,9 @@ prune() {
   for dir in "$OPT"/node-*; do
     grep -qxF "${dir##*/node-}" "$OPT"/releases/*/deploy/node-version || rm -rf "$dir"
   done
+  local wanted=""
+  for dir in "$OPT"/releases/*/; do [ ! -f "$dir/voice/package-lock.json" ] || wanted+="$(voice_dir "$dir") "; done
+  for dir in "$OPT"/voice-*; do [[ " $wanted" == *" $dir "* ]] || rm -rf "$dir"; done
 }
 
 # Installs an extracted release beside the running one, then swaps them, going back if it won't start.
@@ -130,6 +165,7 @@ deploy() {
   status installing "Installing version $TARGET_VERSION"
   ensure_system "$source"
   ensure_node "$(cat "$source/deploy/node-version")"
+  ensure_voice "$source" "$OPT/node-$(cat "$source/deploy/node-version")"
   dir="$OPT/releases/$TARGET_VERSION-$(date -u +%Y%m%d%H%M%S)"
   cp -r "$source" "$dir"
   chown -R root:root "$dir"

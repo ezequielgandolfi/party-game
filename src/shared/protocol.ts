@@ -61,6 +61,8 @@ export interface TvState {
   game: GameId | 'lobby';
   players: PublicPlayer[];
   games: GameInfo[];
+  /** Name of a game that waits a moment for its first recordings. */
+  starting?: string;
   view: SceneView;
 }
 
@@ -72,6 +74,7 @@ export interface PhoneState {
   me: PublicPlayer;
   players: PublicPlayer[];
   games: GameInfo[];
+  starting?: string;
   canSkip: boolean;
   view: SceneView;
 }
@@ -79,7 +82,7 @@ export interface PhoneState {
 export interface Clip {
   text: string;
   ms: number;
-  file?: string;
+  url?: string;
 }
 
 export type Sfx =

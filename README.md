@@ -52,8 +52,8 @@ From a terminal, use `sudo party-game update`. If the new version doesn't start,
 | Path | Holds |
 |---|---|
 | `/etc/party-game/party-game.env` | Settings. `sudo party-game restart` applies them |
-| `/var/lib/party-game` | Used Bluff Facts questions. Delete the file inside to start over |
-| `/opt/party-game` | The last releases and Node.js |
+| `/var/lib/party-game` | Used Bluff Facts questions (delete `used-facts.json` to start over), and Norbert's recordings in `voice` |
+| `/opt/party-game` | The last releases, Node.js and the voice tools |
 
 | Setting | Default | Use |
 |---|---|---|
@@ -62,6 +62,21 @@ From a terminal, use `sudo party-game update`. If the new version doesn't start,
 | `PUBLIC_URL` | taken from the TV's address | Address in the QR code, for example behind a reverse proxy |
 
 There's no login: anyone who can reach the port can play and update, so keep it on your home network.
+
+## Norbert's voice
+
+Open `http://<server address>:4700/voice`, or tap **Change Norbert's voice** on the lead player's phone. There you can
+pick a voice, change its speed, pitch and robot effect, and listen before using it.
+
+The server records the lines by itself with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), a free
+text-to-speech model that runs on the computer, without sending anything to the internet:
+
+- **First start:** it downloads the model (about 90 MB) and starts recording in the background. You can play meanwhile.
+  What the open rooms need comes first: player names, then the questions of the next game. Everything else follows.
+- **Later:** recordings are kept, so only new lines are recorded. A line that isn't ready in time shows as a subtitle.
+- **New voice:** Norbert keeps the old one until all his main lines are recorded and no game is running.
+- **Resources:** about 0.5 GB of disk for the tools, 0.1 GB for the model and 0.15 GB for recordings. While recording
+  it uses 0.5 to 1 GB of memory and up to two processor cores, at the lowest priority.
 
 ## Release
 
@@ -80,7 +95,7 @@ gh workflow run release.yml -f bump=minor
 | `http://localhost:4700/?dev` | Host page in dev mode, see below |
 | `npm run bots -- CODE 3` | Adds 3 simulated players to room CODE. With `GAME=bluff` or `GAME=ship` in front, they start that game |
 | `npm run sfx` | Regenerates the sound effects and music in `scripts/generate-sfx.ts` |
-| `npm run voice` | Records new or changed lines. Run `npm install` in `tools/voice` once first |
+| `npm run voice` | Records changes in the few lines that come with the game, see below |
 
 **Test alone:** add `?dev` to the host page's address, also on an installed copy. A bar at the top then lets you:
 
@@ -90,10 +105,8 @@ gh workflow run release.yml -f bump=minor
 
 In Ship Happens the bar also shows what the virtual players need from your controls, since they can't shout.
 
-The recordings are part of the project, so the server never needs the voice tools.
+**Voice:** run `npm install` in `tools/voice` once, or Norbert only has subtitles for most lines.
 
-**Change Norbert's voice:** `VOICE=bm_george SPEED=0.9 npm run voice` records everything again (about 10 minutes).
-Other voices to try: `bm_daniel`, `bm_fable`, `am_michael`, `am_onyx`, `am_santa`.
-
-**Change what he says:** edit `src/narration/lines.ts`, then `npm run voice`. New questions go in
-`src/games/bluff/facts.ts`.
+**Change what he says:** edit `src/narration/lines.ts`, or `src/games/bluff/facts.ts` for questions. The server records
+the changes when it starts. Only the lobby lines, the nicknames and the introduction of each game come with the
+project, so run `npm run voice` after changing one of those.

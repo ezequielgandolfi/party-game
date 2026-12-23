@@ -119,17 +119,18 @@ Every game should be fun to play again and again with as few repeated questions 
 
 - **Content:** enough for about 60 games without a repeat. Bluff Facts uses 5 facts per game, so about 300. The
   amounts under "Needs" above are the minimum for a first version. 200 is a good start for most games.
-- **Memory:** pick content with `drawUnused` from `src/server/used.ts`. It remembers what was played, even after a
-  restart, and repeats nothing until everything has been used.
+- **Memory:** pick content with `pickUnused` and `markUsed` from `src/server/used.ts`. They remember
+  what was played, even after a restart, and repeat nothing until everything has been used.
 - **Or make it random:** Ship Happens combines words into new controls, so it needs no list of questions.
 
 ## Adding a game
 
 1. Create `src/games/<id>/server.ts` that exports a `GameDefinition`, and add its id to `GameId` in
    `src/shared/protocol.ts`.
-2. Register it in `createRoom` in `src/server/index.ts`.
+2. Add it to `games` in `src/server/index.ts`.
 3. Add its TV screens in `src/client/tv/` and phone screens in `src/client/phone/`, using `<id>:<scene>` as the key.
 4. For [dev mode](../README.md#develop), let virtual players act in `autoplay` and add shortcuts to the results in
    `devActions` and `dev`.
-5. Draw its questions with `drawUnused`, as described in [Replaying](#replaying).
-6. Add Norbert's lines to `src/narration/lines.ts` and run `npm run voice`.
+5. Pick its questions in `prepare`, as described in [Replaying](#replaying), and list all of them in `lines`. The server
+   records them before they're needed.
+6. Add Norbert's lines to `src/narration/lines.ts` and its introduction to `BUNDLED`, then run `npm run voice`.

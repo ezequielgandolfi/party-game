@@ -1,41 +1,62 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { BUNDLED, LINES, NICKNAMES, type LineKey } from '../narration/lines.ts';
 import type { Clip } from '../shared/protocol.ts';
-import { LINES, NICKNAMES, type LineKey } from '../narration/lines.ts';
+import type { Player } from './game.ts';
 import { pick } from './random.ts';
+import type { VoiceStudio } from './voice/studio.ts';
 
-export type Part = LineKey | { nick: number } | { fact: string; text: string };
-
-type Manifest = Record<string, { file: string; ms: number }>;
+export type Part = LineKey | { text: string };
 
 const estimate = (text: string) => 500 + text.length * 65;
 
+/** What Norbert reads out loud for a text on the screen. */
+export const spoken = (text: string) => text.replace('____', '... blank ...');
+
+export const nickname = (player: Player) => ({ text: `${NICKNAMES[player.nick]}.` });
+
+/** Names in capital letters would be spelled out, letter by letter. */
+export const nameOf = ({ name }: Player) => {
+  const plain = name.replace(/ \(bot\)$/, '');
+  return { text: `${/^[A-Z]{3,}$/.test(plain) ? plain[0] + plain.slice(1).toLowerCase() : plain}.` };
+};
+
+export const bundledLines = () => [...BUNDLED.flatMap((key) => LINES[key]), ...NICKNAMES.map((n) => `${n}.`)];
+
+/** Every general line. One of each kind goes first, so Norbert soon has something to say at every moment. */
+export const generalLines = () => {
+  const kinds = Object.values(LINES);
+  return [...new Set([...bundledLines(), ...kinds.map((variants) => variants[0]), ...kinds.flat()])];
+};
+
 export class Narrator {
-  private manifest: Manifest = {};
   private lastVariant = new Map<string, number>();
 
-  constructor(manifestPath: string) {
-    if (existsSync(manifestPath)) this.manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-  }
+  constructor(readonly studio: VoiceStudio) {}
 
   clips(parts: Part[]): Clip[] {
-    return parts.map((part) => {
-      if (typeof part === 'string') return this.line(part);
-      if ('nick' in part) return this.clip(`nick-${part.nick}`, `${NICKNAMES[part.nick]}.`);
-      return this.clip(`fact-${part.fact}`, part.text);
-    });
+    return parts.map((part) => this.clip(typeof part === 'string' ? this.variant(part) : part.text));
   }
 
-  private line(key: LineKey): Clip {
+  /** Waits until these can be spoken, but never longer than `ms`. */
+  whenReady(parts: Part[], ms: number) {
+    return this.studio.whenReady(this.texts(parts), ms);
+  }
+
+  texts(parts: Part[]) {
+    return parts.flatMap((part) => (typeof part === 'string' ? LINES[part] : [spoken(part.text)]));
+  }
+
+  private variant(key: LineKey): string {
     const variants: readonly string[] = LINES[key];
+    const recorded = variants.map((_, i) => i).filter((i) => this.studio.clip(variants[i]));
+    const usable = recorded.length ? recorded : variants.map((_, i) => i);
     const last = this.lastVariant.get(key);
-    const choices = variants.map((_, i) => i).filter((i) => variants.length === 1 || i !== last);
-    const index = pick(choices);
+    const index = pick(usable.length > 1 ? usable.filter((i) => i !== last) : usable);
     this.lastVariant.set(key, index);
-    return this.clip(`${key}-${index}`, variants[index]);
+    return variants[index];
   }
 
-  private clip(id: string, text: string): Clip {
-    const audio = this.manifest[id];
-    return audio ? { text, ms: audio.ms, file: audio.file } : { text, ms: estimate(text) };
+  private clip(text: string): Clip {
+    const audio = this.studio.clip(spoken(text));
+    return audio ? { text, ms: audio.ms, url: audio.url } : { text, ms: estimate(text) };
   }
 }

@@ -2,11 +2,14 @@ import { randomBytes } from 'node:crypto';
 import type { WebSocket } from 'ws';
 import { NICKNAMES } from '../narration/lines.ts';
 import type { DevAction, FromClient, PublicPlayer, SceneView, Sfx, ToPhone, ToTv, UpdateView } from '../shared/protocol.ts';
-import type { Game, GameDefinition, Player } from './game.ts';
-import type { Narrator, Part } from './narrator.ts';
+import type { Game, GameContext, GameDefinition, Player, Prepared } from './game.ts';
+import { nameOf, nickname, type Narrator, type Part } from './narrator.ts';
 import { pick } from './random.ts';
 
 export const MAX_PLAYERS = 10;
+/** The longest wait for recordings. After it, lines that aren't ready show as subtitles. */
+const START_WAIT_MS = 15_000;
+const NAME_WAIT_MS = 8000;
 const VIRTUAL_NAMES = ['Ana', 'Ben', 'Cleo', 'Dan', 'Eva', 'Finn', 'Gus', 'Hana', 'Ivo', 'Jo'].map((n) => `${n} (bot)`);
 
 interface RoomOptions {
@@ -26,12 +29,36 @@ export class Room {
   private tvs = new Set<WebSocket>();
   private devTvs = new WeakSet<WebSocket>();
   private phones = new Map<string, WebSocket>();
-  private game?: { def: GameDefinition; run: Game; players: Player[] };
+  private game?: { def: GameDefinition; run: Game; players: Player[]; lines: string[] };
+  private starting?: string;
+  private prepared = new Map<GameDefinition, Prepared<unknown>>();
+  private newcomers: Player[] = [];
+  private greeting = false;
   private gameCount = 0;
   private autoplay?: NodeJS.Timeout;
 
   constructor(private options: RoomOptions) {
     this.code = options.code;
+    for (const def of options.games) this.prepare(def);
+  }
+
+  private prepare(def: GameDefinition) {
+    if (def.prepare) this.prepared.set(def, def.prepare());
+  }
+
+  /** What Norbert will soon say here, the most urgent first. */
+  parts(): Part[] {
+    const { games } = this.options;
+    const text = (line: string) => ({ text: line });
+    return [
+      ...games.filter((g) => g.name === this.starting).flatMap((g) => this.opening(g)),
+      ...this.players.map(nameOf),
+      ...(this.game ? this.game.lines.map(text) : games.flatMap((g) => [g.intro, ...(this.prepared.get(g)?.lines ?? []).map(text)])),
+    ];
+  }
+
+  private opening(def: GameDefinition): Part[] {
+    return [def.intro, ...(this.prepared.get(def)?.lines ?? []).slice(0, 1).map((text) => ({ text }))];
   }
 
   get empty() {
@@ -39,7 +66,7 @@ export class Room {
   }
 
   get playing() {
-    return this.game !== undefined;
+    return this.game !== undefined || this.starting !== undefined;
   }
 
   refresh() {
@@ -110,12 +137,26 @@ export class Room {
   }
 
   private welcome(player: Player) {
-    if (this.game) return;
+    if (this.playing) return;
     this.sfx('join');
-    this.say('welcome', { nick: player.nick });
+    this.newcomers.push(player);
+    if (!this.greeting) void this.greet();
+  }
+
+  /** Welcomes one player at a time, once Norbert can say their name. */
+  private async greet() {
+    this.greeting = true;
+    for (let player = this.newcomers.shift(); player; player = this.newcomers.shift()) {
+      await this.options.narrator.whenReady([nameOf(player)], NAME_WAIT_MS);
+      if (this.playing || !this.players.includes(player)) continue;
+      const spoken = this.say(nameOf(player), 'welcome', nickname(player));
+      await new Promise((resolve) => setTimeout(resolve, spoken));
+    }
+    this.greeting = false;
   }
 
   private devActions(): DevAction[] {
+    if (this.starting) return [];
     if (this.game) {
       const skip = this.game.run.canSkip() ? [{ id: 'skip', label: 'Skip' }] : [];
       return [...skip, ...this.game.run.devActions(), { id: 'end', label: 'Back to the lobby' }];
@@ -181,7 +222,7 @@ export class Room {
     const vip = this.vip() === player;
     switch (action) {
       case 'room:start':
-        if (vip && !this.game) this.startGame(player, String(value));
+        if (vip && !this.playing) void this.startGame(player, String(value));
         return;
       case 'room:end':
         if (vip && this.game) this.exitGame();
@@ -190,13 +231,13 @@ export class Room {
         if (vip && this.game?.run.canSkip()) this.skip();
         return;
       case 'room:junior':
-        if (this.game) return;
+        if (this.playing) return;
         player.junior = Boolean(value);
         this.push();
         return;
       case 'room:kick': {
         const target = this.players.find((p) => p.id === value);
-        if (vip && !this.game && target && target !== player) {
+        if (vip && !this.playing && target && target !== player) {
           this.remove(target);
           this.sfx('leave');
           this.push();
@@ -208,15 +249,30 @@ export class Room {
     }
   }
 
-  private startGame(by: Player, id: string) {
+  private async startGame(by: Player, id: string) {
     const def = this.options.games.find((g) => g.id === id);
+    if (!def || !this.canStart(by, def)) return;
+    this.starting = def.name;
+    this.push();
+    await this.options.narrator.whenReady(this.opening(def), START_WAIT_MS);
+    this.starting = undefined;
+    if (this.canStart(by, def)) this.run(def);
+    else this.push();
+  }
+
+  private canStart(by: Player, def: GameDefinition) {
     const players = this.players.filter((p) => p.connected);
-    if (!def) return;
     if (players.length < def.min || players.length > def.max) {
       this.toPhone(by, { t: 'error', code: 'rejected', message: `${def.name} needs ${def.min} to ${def.max} players.` });
-      return;
+      return false;
     }
-    const run = def.create({
+    return true;
+  }
+
+  private run(def: GameDefinition) {
+    const players = this.players.filter((p) => p.connected);
+    const prepared = this.prepared.get(def);
+    const ctx: GameContext = {
       players,
       push: () => this.push(),
       say: (...parts) => this.say(...parts),
@@ -225,12 +281,15 @@ export class Room {
       reject: (p, message) => this.toPhone(p, { t: 'error', code: 'rejected', message }),
       buzz: (p, ms) => this.toPhone(p, { t: 'buzz', ms }),
       exit: () => this.exitGame(),
-    });
+    };
+    const run = def.create(ctx, prepared?.content);
+    this.prepare(def);
     this.gameCount++;
-    this.game = { def, run, players };
+    this.game = { def, run, players, lines: prepared?.lines ?? [] };
     this.autoplay = setInterval(() => players.forEach((p) => p.virtual && run.autoplay(p)), 1000);
     run.start();
     this.push();
+    this.options.narrator.studio.wake();
   }
 
   private exitGame() {
@@ -239,6 +298,7 @@ export class Room {
     this.toTvs({ t: 'music', name: 'lobby' });
     this.say('backToLobby');
     this.push();
+    this.options.narrator.studio.wake();
   }
 
   private remove(player: Player) {
@@ -287,6 +347,7 @@ export class Room {
       game: this.game?.def.id ?? 'lobby',
       players: (this.game?.players ?? this.players).map(this.publicPlayer),
       games: this.gameInfo(),
+      starting: this.starting,
       view: this.game ? this.scoped(this.game.run.tvView()) : { scene: 'lobby', data: {} },
     };
   }
@@ -301,6 +362,7 @@ export class Room {
       me: this.publicPlayer(player),
       players: this.players.map(this.publicPlayer),
       games: this.gameInfo(),
+      starting: this.starting,
       canSkip: this.vip() === player && Boolean(this.game?.run.canSkip()),
       view: playing ? this.scoped(this.game!.run.playerView(player)) : { scene: this.game ? 'waiting' : 'lobby', data: {} },
     };

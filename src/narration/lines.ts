@@ -1,6 +1,6 @@
 /**
- * Everything Norbert can say. After editing, run `npm run voice` to record the changes.
- * Lines without a recording still show as subtitles.
+ * Everything Norbert can say. The server records new and changed lines by itself.
+ * After editing one of the `BUNDLED` lines, also run `npm run voice`.
  */
 export const NICKNAMES = [
   'Captain Noodle', 'Professor Pickle', 'Sir Wobbles', 'Baron Von Sock', 'Admiral Waffles', 'Doctor Turnip',
@@ -53,6 +53,11 @@ export const LINES = {
     'Hurry up. I am aging. Well, rusting.',
     'Any answer will do. Lower your standards. I did.',
   ],
+  bluffWaiting: [
+    'Everybody is done. Except',
+    'We are all waiting for',
+    'Take your time. No, really. We are only waiting for',
+  ],
   bluffLie: [
     'That was a lie.',
     'False. Completely false.',
@@ -60,6 +65,11 @@ export const LINES = {
     'You believed that? I am writing this down.',
     'That is not true. It is not even close to true.',
     'A lie. And a rather good one.',
+  ],
+  bluffLiar: [
+    'A lie. You can thank',
+    'That was false. It was written by',
+    'You were fooled by',
   ],
   bluffRobotLie: [
     'I made that one up. I am as surprised as you are.',
@@ -140,3 +150,6 @@ export const LINES = {
 } as const satisfies Record<string, readonly string[]>;
 
 export type LineKey = keyof typeof LINES;
+
+/** These come recorded with the game, so a new installation can speak from the first minute. */
+export const BUNDLED: LineKey[] = ['hello', 'welcome', 'backToLobby', 'bluffIntro', 'shipIntro'];

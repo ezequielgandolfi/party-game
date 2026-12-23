@@ -1,22 +1,29 @@
-import { createServer, type IncomingMessage } from 'node:http';
-import { createReadStream, statSync } from 'node:fs';
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { createReadStream, existsSync, statSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
-import { dirname, extname, join, normalize, sep } from 'node:path';
+import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { bluff } from '../games/bluff/server.ts';
 import { ship } from '../games/ship/server.ts';
 import type { FromClient } from '../shared/protocol.ts';
-import { Narrator } from './narrator.ts';
+import { cleanSettings } from '../shared/voice.ts';
+import { generalLines, Narrator, spoken } from './narrator.ts';
 import { pick } from './random.ts';
 import { Room } from './room.ts';
 import { Updater } from './updater.ts';
+import { RecorderProcess } from './voice/process.ts';
+import { VoiceStudio } from './voice/studio.ts';
 
 declare const __VERSION__: string;
 
 const PORT = Number(process.env.PORT ?? 4700);
-const WEB_ROOT = join(dirname(fileURLToPath(import.meta.url)), 'web');
+const APP_ROOT = dirname(fileURLToPath(import.meta.url));
+const WEB_ROOT = join(APP_ROOT, 'web');
+const VOICE_DATA = resolve(process.env.DATA_DIR ?? 'data', 'voice');
+/** Where kokoro-js is installed. */
+const VOICE_TOOLS = resolve(process.env.VOICE_TOOLS ?? 'tools/voice');
 const IDLE_ROOM_MS = 60 * 60 * 1000;
 // No vowels or look-alikes, so codes never spell a word and are easy to type.
 const CODE_LETTERS = 'BCDFGHJKLMNPQRSTVWXZ';
@@ -32,8 +39,20 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
 };
 
-const narrator = new Narrator(join(WEB_ROOT, 'audio/voice/manifest.json'));
+const games = [bluff, ship];
 const rooms = new Map<string, Room>();
+const studio = new VoiceStudio({
+  data: VOICE_DATA,
+  bundled: join(WEB_ROOT, 'audio/voice'),
+  recorder: existsSync(join(VOICE_TOOLS, 'node_modules/kokoro-js'))
+    ? new RecorderProcess(join(APP_ROOT, 'voice-worker.js'), [VOICE_TOOLS, VOICE_DATA])
+    : undefined,
+  general: generalLines(),
+  background: games.flatMap((game) => game.lines ?? []).map(spoken),
+});
+const narrator = new Narrator(studio);
+studio.pinned = () => [...rooms.values()].filter((r) => !r.empty).flatMap((r) => narrator.texts(r.parts()));
+studio.playing = () => [...rooms.values()].some((r) => r.playing && !r.empty);
 const updater = new Updater({
   version: __VERSION__,
   requestFile: process.env.UPDATE_REQUEST,
@@ -55,6 +74,26 @@ function publicBase(req: IncomingMessage) {
   return `${proto}://${isLocal ? `${lanAddress() ?? 'localhost'}:${PORT}` : host}`;
 }
 
+async function voiceApi(req: IncomingMessage, res: ServerResponse, action: string) {
+  const answer = (status: number, body: unknown) =>
+    res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(body));
+  if (req.method === 'GET' && !action) return answer(200, studio.view());
+  // Other websites can't send JSON here without permission, so they can't change the voice.
+  if (req.method !== 'POST' || req.headers['content-type'] !== 'application/json') return answer(405, {});
+  let body = '';
+  for await (const chunk of req) if ((body += chunk).length > 1000) return answer(413, {});
+  let settings;
+  try {
+    settings = cleanSettings(JSON.parse(body));
+  } catch {
+    // Answered below.
+  }
+  if (!settings) return answer(400, {});
+  if (action === '/preview') return answer(200, { url: await studio.preview(settings) });
+  studio.change(settings);
+  return answer(200, studio.view());
+}
+
 const server = createServer((req, res) => {
   let path: string;
   try {
@@ -67,11 +106,19 @@ const server = createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'text/plain' }).end(__VERSION__);
     return;
   }
+  const api = /^\/api\/voice(\/preview)?$/.exec(path);
+  if (api) {
+    voiceApi(req, res, api[1] ?? '').catch(() => res.destroy());
+    return;
+  }
   if (path === '/') path = '/tv.html';
+  else if (path === '/voice') path = '/voice.html';
   else if (path === '/join' || /^\/[a-z]{4}$/i.test(path)) path = '/phone.html';
 
-  const file = normalize(join(WEB_ROOT, path));
-  const size = file.startsWith(WEB_ROOT + sep) ? statSync(file, { throwIfNoEntry: false }) : undefined;
+  const recorded = path.startsWith('/voice/');
+  const root = recorded ? join(VOICE_DATA, 'clips') : WEB_ROOT;
+  const file = normalize(join(root, recorded ? path.slice('/voice'.length) : path));
+  const size = file.startsWith(root + sep) ? statSync(file, { throwIfNoEntry: false }) : undefined;
   if (!size?.isFile()) {
     res.writeHead(404).end('Not found');
     return;
@@ -79,7 +126,7 @@ const server = createServer((req, res) => {
   res.writeHead(200, {
     'content-type': MIME[extname(file)] ?? 'application/octet-stream',
     'content-length': size.size,
-    'cache-control': path.startsWith('/audio/') || path.startsWith('/fonts/') ? 'public, max-age=3600' : 'no-cache',
+    'cache-control': recorded || path.startsWith('/audio/') || path.startsWith('/fonts/') ? 'public, max-age=3600' : 'no-cache',
   });
   if (req.method === 'HEAD') res.end();
   else createReadStream(file).pipe(res);
@@ -100,7 +147,7 @@ async function createRoom(req: IncomingMessage, wanted: string) {
   }
   const joinUrl = `${publicBase(req)}/${code}`;
   const qr = await QRCode.toString(joinUrl, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' });
-  const room = new Room({ code, joinUrl, qr, games: [bluff, ship], narrator, version: __VERSION__, update: () => updater.view() });
+  const room = new Room({ code, joinUrl, qr, games, narrator, version: __VERSION__, update: () => updater.view() });
   rooms.set(code, room);
   return room;
 }
@@ -125,6 +172,7 @@ wss.on('connection', (ws, req) => {
       const wanted = String(msg.room ?? '');
       const room = rooms.get(wanted) ?? (await createRoom(req, wanted));
       room.addTv(ws, msg.dev === true);
+      studio.wake();
       ws.on('message', (data) => {
         let action: FromClient;
         try {
@@ -170,4 +218,5 @@ setInterval(() => {
 server.listen(PORT, process.env.HOST || undefined, () => {
   console.log(`TV:     http://${lanAddress() ?? 'localhost'}:${PORT}`);
   console.log(`Phones: scan the QR code on the TV`);
+  studio.wake();
 });

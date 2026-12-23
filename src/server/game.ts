@@ -1,4 +1,5 @@
 import type { DevAction, GameInfo, Music, SceneView, Sfx } from '../shared/protocol.ts';
+import type { LineKey } from '../narration/lines.ts';
 import type { Part } from './narrator.ts';
 
 export interface Player {
@@ -41,8 +42,19 @@ export interface Game {
   shouts?(): string[];
 }
 
-export interface GameDefinition extends GameInfo {
-  create(ctx: GameContext): Game;
+/** Content picked before the game starts, so there's time to record it. */
+export interface Prepared<T> {
+  content: T;
+  /** What Norbert will read, in order. */
+  lines: string[];
+}
+
+export interface GameDefinition<T = any> extends GameInfo {
+  intro: LineKey;
+  /** Everything that `prepare` could ever pick, to record it in quiet moments. */
+  lines?: string[];
+  prepare?(): Prepared<T>;
+  create(ctx: GameContext, content: T): Game;
 }
 
 /** One pending step at a time: starting a new one replaces the previous. */

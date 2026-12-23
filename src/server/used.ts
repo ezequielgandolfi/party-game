@@ -3,28 +3,35 @@ import { join } from 'node:path';
 import { shuffle } from './random.ts';
 
 const FOLDER = process.env.DATA_DIR ?? 'data';
+const fileOf = (name: string) => join(FOLDER, `used-${name}.json`);
 
-/**
- * Draws random items, remembering the used ones across restarts so that nothing repeats until all have been played.
- * After that, it only draws from the half that was played longest ago.
- */
-export function drawUnused<T extends { id: string }>(name: string, items: readonly T[], count: number): T[] {
-  const file = join(FOLDER, `used-${name}.json`);
-  const byId = new Map(items.map((item) => [item.id, item]));
-  let used: string[] = [];
+function readUsed(name: string): string[] {
   try {
-    used = (JSON.parse(readFileSync(file, 'utf8')) as string[]).filter((id) => byId.has(id));
+    return JSON.parse(readFileSync(fileOf(name), 'utf8'));
   } catch {
     // First run, or the file was deleted.
+    return [];
   }
+}
+
+/**
+ * Picks random items that haven't been played, even before a restart. Once all have been played, it picks from the
+ * half that was played longest ago. Call `markUsed` when they're really played.
+ */
+export function pickUnused<T extends { id: string }>(name: string, items: readonly T[], count: number): T[] {
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const used = readUsed(name).filter((id) => byId.has(id));
   const unused = items.map((item) => item.id).filter((id) => !used.includes(id));
   const oldest = used.slice(0, Math.max(count, Math.ceil(used.length / 2)));
-  const drawn = [...shuffle(unused), ...shuffle(oldest)].slice(0, count);
+  return [...shuffle(unused), ...shuffle(oldest)].slice(0, count).map((id) => byId.get(id)!);
+}
+
+export function markUsed(name: string, items: readonly { id: string }[]) {
+  const ids = items.map((item) => item.id);
   try {
     mkdirSync(FOLDER, { recursive: true });
-    writeFileSync(file, JSON.stringify([...used.filter((id) => !drawn.includes(id)), ...drawn]));
+    writeFileSync(fileOf(name), JSON.stringify([...readUsed(name).filter((id) => !ids.includes(id)), ...ids]));
   } catch (err) {
     console.warn(`Could not save the used ${name}:`, err);
   }
-  return drawn.map((id) => byId.get(id)!);
 }

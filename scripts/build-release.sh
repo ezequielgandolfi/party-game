@@ -11,6 +11,8 @@ rm -rf release/party-game
 mkdir -p release/party-game
 cp -R dist release/party-game/app
 cp -R deploy release/party-game/deploy
+mkdir release/party-game/voice
+cp tools/voice/package.json tools/voice/package-lock.json release/party-game/voice/
 echo '{ "type": "module" }' > release/party-game/package.json
 echo "$version" > release/party-game/VERSION
 

@@ -30,7 +30,7 @@ const restart = {
 };
 
 const web = await context({
-  entryPoints: { tv: 'src/client/tv/main.ts', phone: 'src/client/phone/main.ts' },
+  entryPoints: { tv: 'src/client/tv/main.ts', phone: 'src/client/phone/main.ts', voice: 'src/client/voice/main.ts' },
   bundle: true,
   minify: !watch,
   define,
@@ -40,13 +40,13 @@ const web = await context({
   plugins: [{ name: 'public', setup: (b) => b.onEnd(copyPublic) }],
 });
 const server = await context({
-  entryPoints: { server: 'src/server/index.ts' },
+  entryPoints: { server: 'src/server/index.ts', 'voice-worker': 'src/server/voice/worker.ts' },
   bundle: true,
   platform: 'node',
   format: 'esm',
   define,
   // Bundles the dependencies too, so releases don't need npm. They're CommonJS and call require().
-  banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" },
+  banner: { js: "import { createRequire as makeRequire } from 'node:module'; const require = makeRequire(import.meta.url);" },
   outdir: 'dist',
   plugins: [restart],
 });

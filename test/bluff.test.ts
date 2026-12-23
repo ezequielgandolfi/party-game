@@ -17,7 +17,7 @@ beforeEach(() => {
 function begin(count = 3) {
   const players = crew(count);
   const { ctx, rejected } = fakeContext(players);
-  const game = bluff.create(ctx);
+  const game = bluff.create(ctx, bluff.prepare!().content);
   game.start();
   game.skip();
   const fact = () => FACTS.find((f) => f.text === game.tvView().data.text)!;

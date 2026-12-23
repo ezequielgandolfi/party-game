@@ -29,6 +29,6 @@ export const lobby: Scene = (root, first) => {
       shown = key;
     }
     const vip = state.players.find((p) => p.vip);
-    hint.textContent = vip ? `${vip.nick} (${vip.name}) picks the game on their phone` : 'Waiting for the first player';
+    hint.textContent = state.starting ? `Norbert is rehearsing for ${state.starting}` : vip ? `${vip.nick} (${vip.name}) picks the game on their phone` : 'Waiting for the first player';
   };
 };

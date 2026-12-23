@@ -1,7 +1,8 @@
 import type { Game, GameContext, GameDefinition, Player } from '../../server/game.ts';
 import { Step } from '../../server/game.ts';
 import { pick, shuffle } from '../../server/random.ts';
-import { drawUnused } from '../../server/used.ts';
+import { nameOf } from '../../server/narrator.ts';
+import { markUsed, pickUnused } from '../../server/used.ts';
 import type { DevAction, SceneView } from '../../shared/protocol.ts';
 import { FACTS, type Fact } from './facts.ts';
 import type { BluffPhone, BluffTv, RevealView, ScoreView } from './view.ts';
@@ -77,7 +78,7 @@ class BluffGame implements Game {
     this.reveal = undefined;
     this.ctx.music('think');
     this.ctx.sfx('whoosh');
-    const question = { fact: this.fact.id, text: this.fact.text };
+    const question = { text: this.fact.text };
     const raised = this.multiplier !== MULTIPLIERS[this.round - 1] && this.round > 0;
     const opener = this.round === this.facts.length - 1 ? 'bluffFinal' : 'bluffDouble';
     const spoken = raised ? this.ctx.say(opener, question) : this.ctx.say(question);
@@ -90,8 +91,10 @@ class BluffGame implements Game {
       done();
     });
     this.hurry.after(ms - HURRY_MS, () => {
-      this.ctx.say('bluffHurry');
-      for (const p of this.ctx.players) if (!this.isDone(p)) this.ctx.buzz(p, 200);
+      const late = this.ctx.players.filter((p) => !this.isDone(p));
+      if (late.length === 1 && late[0].connected) this.ctx.say('bluffWaiting', nameOf(late[0]));
+      else this.ctx.say('bluffHurry');
+      for (const p of late) this.ctx.buzz(p, 200);
     });
     this.ctx.push();
   }
@@ -157,7 +160,9 @@ class BluffGame implements Game {
       else if (pickers.length === this.ctx.players.length) spoken = this.ctx.say('bluffAllRight');
     } else {
       this.ctx.sfx('stamp');
-      spoken = this.ctx.say(option.author ? 'bluffLie' : 'bluffRobotLie');
+      if (!option.author) spoken = this.ctx.say('bluffRobotLie');
+      else if (Math.random() < 0.5) spoken = this.ctx.say('bluffLiar', nameOf(option.author));
+      else spoken = this.ctx.say('bluffLie');
     }
     this.step.after(Math.max(option.truth ? 4500 : 3000, spoken + 800), () => this.revealNext(rest));
     this.ctx.push();
@@ -184,7 +189,7 @@ class BluffGame implements Game {
     const ranking = this.ranking();
     const [winner, loser] = [ranking[0], ranking[ranking.length - 1]];
     this.ctx.sfx('fanfare');
-    const spoken = this.ctx.say('bluffWinner', { nick: this.player(winner.id).nick });
+    const spoken = this.ctx.say('bluffWinner', nameOf(this.player(winner.id)));
     this.ctx.push();
     if (loser.score === winner.score) return;
     this.step.after(spoken + 800, () => {
@@ -374,11 +379,20 @@ class BluffGame implements Game {
   }
 }
 
-export const bluff: GameDefinition = {
+export const bluff: GameDefinition<Fact[]> = {
   id: 'bluff',
   name: 'Bluff Facts',
   tagline: 'Invent a lie. Spot the truth.',
   min: 3,
   max: 10,
-  create: (ctx) => new BluffGame(ctx, drawUnused('facts', FACTS, MULTIPLIERS.length)),
+  intro: 'bluffIntro',
+  lines: FACTS.map((f) => f.text),
+  prepare() {
+    const facts = pickUnused('facts', FACTS, MULTIPLIERS.length);
+    return { content: facts, lines: facts.map((f) => f.text) };
+  },
+  create(ctx, facts) {
+    markUsed('facts', facts);
+    return new BluffGame(ctx, facts);
+  },
 };

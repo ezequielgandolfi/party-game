@@ -11,7 +11,7 @@ beforeEach(() => {
 
 function begin(count: number) {
   const players = crew(count);
-  const game = ship.create(fakeContext(players).ctx);
+  const game = ship.create(fakeContext(players).ctx, undefined);
   game.start();
   game.skip();
   return { players, game, tv: () => game.tvView().data };

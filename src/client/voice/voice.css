@@ -1,0 +1,22 @@
+@import '../lib/shared.css';
+
+body { min-height: 100vh; background: var(--lobby); color: var(--paper); font-size: 18px; }
+#app { max-width: 520px; margin: 0 auto; padding: 24px 16px calc(32px + env(safe-area-inset-bottom)); }
+h1 { margin-bottom: 8px; font-size: 38px; color: var(--sun); }
+.intro { line-height: 1.35; }
+.panel { display: block; margin-top: 22px; }
+.panel label { display: flex; justify-content: space-between; margin: 20px 0 8px; }
+.panel output { color: var(--sun); }
+select { width: 100%; padding: 14px 14px 10px; border: 0; border-radius: 10px; background: var(--paper); color: var(--ink); font: 800 22px Grandstander, sans-serif; }
+input[type=range] { display: block; width: 100%; height: 36px; margin: 0; accent-color: var(--sun); }
+.ends { display: flex; justify-content: space-between; font-size: 15px; }
+button { display: block; width: 100%; border: 0; border-radius: 12px; font: 800 22px Grandstander, sans-serif; color: var(--paper); cursor: pointer; }
+.try { margin-top: 28px; padding: 18px 16px 13px; background: rgba(0, 0, 0, .28); }
+.use { margin-top: 14px; padding: 20px 16px 15px; background: var(--sun); color: var(--ink); box-shadow: 0 6px 0 rgba(0, 0, 0, .28); }
+.use:active { transform: translateY(5px); box-shadow: 0 1px 0 rgba(0, 0, 0, .28); }
+.original { margin-top: 20px; padding: 10px; background: none; font-size: 17px; font-weight: 600; text-decoration: underline; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 4px solid var(--sky); outline-offset: 2px; }
+.status { min-height: 88px; margin-top: 22px; padding: 14px 16px 12px; border-radius: 12px; background: rgba(0, 0, 0, .22); line-height: 1.35; }
+.bar { height: 12px; margin-bottom: 10px; border-radius: 6px; background: rgba(0, 0, 0, .3); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--mint); }

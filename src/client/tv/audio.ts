@@ -87,7 +87,7 @@ export async function say(clips: Clip[], onClip: (text: string | undefined) => v
   voice?.stop();
   voice = undefined;
   musicGain.gain.setTargetAtTime(DUCKED_VOLUME, ctx.currentTime, 0.08);
-  const loaded = clips.map((c) => (c.file ? load(`/audio/voice/${c.file}`) : undefined));
+  const loaded = clips.map((c) => (c.url ? load(c.url) : undefined));
   let shown = '';
   for (let i = 0; i < clips.length; i++) {
     const buffer = await loaded[i];

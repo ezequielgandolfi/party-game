@@ -17,9 +17,14 @@ export const lobby: Screen = (root, first, ctx) => {
   return (state) => {
     junior.checked = state.me.junior;
     const online = state.players.filter((p) => p.connected).length;
-    const key = JSON.stringify([state.me.vip, online, state.players]);
+    const key = JSON.stringify([state.me.vip, online, state.players, state.starting]);
     if (key === shown) return;
     shown = key;
+    if (state.starting) {
+      replace(games, h('p.lead', {}, `Norbert is rehearsing for ${state.starting}`));
+      replace(people);
+      return;
+    }
     if (!state.me.vip) {
       replace(games, h('p.lead', {}, `${state.players.find((p) => p.vip)?.name ?? 'Someone'} is picking a game`));
       replace(people);
@@ -35,6 +40,7 @@ export const lobby: Screen = (root, first, ctx) => {
     const others = state.players.filter((p) => p.id !== state.me.id);
     replace(people, others.length > 0 && h('h2', {}, 'Players'),
       ...others.map((p) => h('div.person', {}, avatar(p), h('span', {}, `${p.name}${p.connected ? '' : ' (away)'}`),
-        h('button.chip', { onclick: () => ctx.act('room:kick', p.id) }, 'Remove'))));
+        h('button.chip', { onclick: () => ctx.act('room:kick', p.id) }, 'Remove'))),
+      h('a.voice-link', { href: '/voice', target: '_blank' }, "Change Norbert's voice"));
   };
 };
