@@ -1,9 +1,9 @@
 import type { Game, GameContext, GameDefinition, Player } from '../../server/game.ts';
 import { Step } from '../../server/game.ts';
 import { pick, shuffle } from '../../server/random.ts';
+import { drawUnused } from '../../server/used.ts';
 import type { DevAction, SceneView } from '../../shared/protocol.ts';
-import type { Fact } from './facts.ts';
-import { drawFacts } from './history.ts';
+import { FACTS, type Fact } from './facts.ts';
 import type { BluffPhone, BluffTv, RevealView, ScoreView } from './view.ts';
 
 const MULTIPLIERS = [1, 1, 2, 2, 3];
@@ -380,5 +380,5 @@ export const bluff: GameDefinition = {
   tagline: 'Invent a lie. Spot the truth.',
   min: 3,
   max: 10,
-  create: (ctx) => new BluffGame(ctx, drawFacts(MULTIPLIERS.length)),
+  create: (ctx) => new BluffGame(ctx, drawUnused('facts', FACTS, MULTIPLIERS.length)),
 };

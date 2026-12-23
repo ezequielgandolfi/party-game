@@ -113,6 +113,16 @@ players who are "eaten" come back as ghosts who can still win.
 - Endless mode with a saved record.
 - 5 or 6 players, which needs two more windows and a new balance.
 
+## Replaying
+
+Every game should be fun to play again and again with as few repeated questions as possible.
+
+- **Content:** enough for about 60 games without a repeat. Bluff Facts uses 5 facts per game, so about 300. The
+  amounts under "Needs" above are the minimum for a first version. 200 is a good start for most games.
+- **Memory:** pick content with `drawUnused` from `src/server/used.ts`. It remembers what was played, even after a
+  restart, and repeats nothing until everything has been used.
+- **Or make it random:** Ship Happens combines words into new controls, so it needs no list of questions.
+
 ## Adding a game
 
 1. Create `src/games/<id>/server.ts` that exports a `GameDefinition`, and add its id to `GameId` in
@@ -121,4 +131,5 @@ players who are "eaten" come back as ghosts who can still win.
 3. Add its TV screens in `src/client/tv/` and phone screens in `src/client/phone/`, using `<id>:<scene>` as the key.
 4. For [dev mode](../README.md#develop), let virtual players act in `autoplay` and add shortcuts to the results in
    `devActions` and `dev`.
-5. Add Norbert's lines to `src/narration/lines.ts` and run `npm run voice`.
+5. Draw its questions with `drawUnused`, as described in [Replaying](#replaying).
+6. Add Norbert's lines to `src/narration/lines.ts` and run `npm run voice`.

@@ -92,7 +92,7 @@ In Ship Happens the bar also shows what the virtual players need from your contr
 
 The recordings are part of the project, so the server never needs the voice tools.
 
-**Change Norbert's voice:** `VOICE=bm_george SPEED=0.9 npm run voice` records everything again (about 7 minutes).
+**Change Norbert's voice:** `VOICE=bm_george SPEED=0.9 npm run voice` records everything again (about 10 minutes).
 Other voices to try: `bm_daniel`, `bm_fable`, `am_michael`, `am_onyx`, `am_santa`.
 
 **Change what he says:** edit `src/narration/lines.ts`, then `npm run voice`. New questions go in
