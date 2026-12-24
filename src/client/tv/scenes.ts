@@ -27,6 +27,7 @@ export function timerBadge(root: HTMLElement) {
     const seconds = Math.ceil(left / 1000);
     label.textContent = String(seconds);
     badge.classList.toggle('hot', seconds <= 10);
+    badge.classList.toggle('long', seconds > 99);
     if (left <= 0 || seconds > 10) return;
     const beat = seconds <= 5 ? Math.ceil(left / 500) : seconds * 2;
     if (beat === lastBeat) return;

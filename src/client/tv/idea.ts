@@ -1,13 +1,12 @@
-import type { IdeaFinalTv, IdeaSeat, IdeaTv } from '../../games/idea/view.ts';
+import type { IdeaSeat, IdeaTv } from '../../games/idea/view.ts';
 import { LEVELS, ROUNDS } from '../../games/idea/view.ts';
 import type { TvState } from '../../shared/protocol.ts';
-import { avatar } from '../lib/avatar.ts';
 import { h, replace, replay } from '../lib/dom.ts';
 import { endingText, ideaPanel } from '../lib/idea.ts';
 import '../lib/idea.css';
 import * as audio from './audio.ts';
-import { finalScene, introScene } from './common.ts';
-import { byId, confetti, type Scene } from './scenes.ts';
+import { introScene, recordScene } from './common.ts';
+import { byId, type Scene } from './scenes.ts';
 import './idea.css';
 
 const SPEEDS = ['Calm', 'Quick', 'Fast', 'Very fast', 'Silly', 'Double points'];
@@ -71,24 +70,6 @@ const arena: Scene = (root, first) => {
   };
 };
 
-const final: Scene = (root, first, ...rest) => {
-  const { scores, bests } = first.view.data as IdeaFinalTv;
-  if (scores.length > 1) {
-    const update = finalScene(root, first, ...rest);
-    const names = bests.filter((b) => b.beaten).map((b) => byId(first, b.id).nick);
-    if (names.length) root.querySelector('.scene-title')!.after(h('div.podium-line', {}, `New record: ${names.join(', ')}`));
-    return update;
-  }
-  const [best] = bests;
-  const p = byId(first, best.id);
-  root.append(
-    h('h2.scene-title.display', {}, best.beaten ? 'A new record!' : 'You made it!'),
-    h('div.idea-solo', {}, avatar(p, 'happy'),
-      h('div', {}, h('div.idea-solo-score.display', {}, String(scores[0].score)), h('p', {}, `${p.nick} survived ${best.saved} of ${ROUNDS}`),
-        h('p', {}, best.beaten ? 'Better than ever before' : `The record of ${p.name} is ${best.best}`))));
-  confetti(root);
-};
-
 export const ideaScenes: Record<string, Scene> = {
   'idea:intro': introScene('It Seemed Like a Good Idea', [
     ['Look', 'Something silly is about to go wrong on your phone.'],
@@ -96,5 +77,5 @@ export const ideaScenes: Record<string, Scene> = {
     ['Or do not', 'If you are told not to touch it, do not touch it.'],
   ]),
   'idea:arena': arena,
-  'idea:final': final,
+  'idea:final': recordScene('You made it!'),
 };

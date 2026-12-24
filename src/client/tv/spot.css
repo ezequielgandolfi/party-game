@@ -1,0 +1,30 @@
+.spot-screen { position: absolute; left: 36px; top: 36px; width: 1500px; height: 800px; border-radius: 26px; overflow: hidden; background: #000; box-shadow: 0 0 0 10px var(--ink), 0 22px 0 rgba(0, 0, 0, .25); }
+.spot-room svg { display: block; width: 1500px; height: 800px; }
+.spot-lines { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: repeating-linear-gradient(rgba(0, 0, 0, .1) 0 3px, transparent 3px 7px); }
+.spot-dark { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center, rgba(10, 14, 50, .08) 55%, rgba(10, 14, 50, .5)); }
+.spot-static { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0; background: repeating-linear-gradient(83deg, #ddd 0 5px, #333 5px 9px, #999 9px 16px, #111 16px 21px); }
+.spot-static.on { animation: spot-static .35s steps(5) both; }
+@keyframes spot-static { 0% { opacity: 1; background-position: 0 0; } 60% { opacity: .85; } 100% { opacity: 0; background-position: 90px 40px; } }
+.spot-label { position: absolute; left: 28px; top: 22px; padding: 10px 22px 6px; border-radius: 10px; background: rgba(0, 0, 0, .7); color: #fff; font-size: 38px; }
+.spot-label i { display: inline-block; width: 22px; height: 22px; margin-right: 16px; border-radius: 50%; background: var(--tomato); animation: spot-rec 1.2s steps(2) infinite; }
+@keyframes spot-rec { 50% { opacity: .2; } }
+.spot-notice { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; opacity: 0; }
+.spot-notice span { display: inline-block; padding: 14px 30px 10px; border-radius: 12px; background: var(--tomato); color: #fff; font-weight: 800; font-size: 36px; }
+.spot-notice.spot-right span { background: var(--mint); color: var(--ink); }
+.spot-notice.on { animation: spot-notice 3.6s both; }
+@keyframes spot-notice { 0% { opacity: 0; transform: translateY(40px); } 8%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.spot-side { position: absolute; left: 1576px; right: 28px; top: 216px; }
+.spot-side p { font-weight: 800; font-size: 27px; line-height: 1.1; }
+.spot-lamps { display: flex; justify-content: space-between; margin: 12px 0 26px; }
+.spot-lamps i { width: 66px; height: 66px; border: 6px solid var(--ink); border-radius: 50%; background: rgba(0, 0, 0, .35); }
+.spot-lamps i.on { background: var(--tomato); }
+.spot-lamps.spot-alarm i.on { animation: spot-rec .6s steps(2) infinite; }
+.spot-row { position: relative; height: 72px; margin-top: 8px; padding: 9px 8px 0 64px; border-radius: 12px; background: rgba(0, 0, 0, .25); }
+.spot-row .avatar { position: absolute; left: 8px; top: 8px; width: 46px; }
+.spot-row b { display: block; font-size: 25px; line-height: 1.1; white-space: nowrap; }
+.spot-row span { font-size: 24px; }
+.spot-tour { margin-top: 10px; }
+.spot-missed { width: 1300px; margin: 40px auto 0; }
+.spot-missed div { display: flex; align-items: center; margin-top: 18px; padding: 20px 34px 14px; border-radius: 16px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 40px; }
+.spot-missed b { width: 460px; color: var(--game); }
+.spot-sum { margin-top: 30px; text-align: center; font-weight: 800; font-size: 44px; color: var(--sun); }

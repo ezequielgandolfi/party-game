@@ -16,6 +16,23 @@ export interface ScorePhone {
   gained: number;
 }
 
+export interface RecordView {
+  id: string;
+  best: number;
+  beaten: boolean;
+  /** Completes "Ana ...", such as "survived 3 of 24". */
+  note: string;
+}
+
+/** The end of a game that keeps records, also for 1 player. */
+export interface FinalTv extends ScoresTv {
+  records: RecordView[];
+}
+export interface FinalPhone extends ScorePhone {
+  record: RecordView;
+  alone: boolean;
+}
+
 export interface OptionView {
   id: number;
   text: string;

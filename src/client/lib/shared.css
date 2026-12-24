@@ -63,6 +63,11 @@
   --village: #4f6b2a;
   --crime: #6b1f2b;
   --idea: #5d7f10;
+  --spot: #3a4a6b;
+  --golf: #2f6b3a;
+  --town: #8a6a1f;
+  --brakes: #1c6a86;
+  --cellar: #5a4334;
 }
 /* The colour of each game, used by both screens */
 [data-game=bluff], [data-id=bluff] { --game: var(--bluff); }
@@ -118,6 +123,11 @@
 [data-game=village], [data-id=village] { --game: var(--village); }
 [data-game=crime], [data-id=crime] { --game: var(--crime); }
 [data-game=idea], [data-id=idea] { --game: var(--idea); }
+[data-game=spot], [data-id=spot] { --game: var(--spot); }
+[data-game=golf], [data-id=golf] { --game: var(--golf); }
+[data-game=town], [data-id=town] { --game: var(--town); }
+[data-game=brakes], [data-id=brakes] { --game: var(--brakes); }
+[data-game=cellar], [data-id=cellar] { --game: var(--cellar); }
 * { box-sizing: border-box; margin: 0; }
 body { font-family: Grandstander, sans-serif; font-weight: 600; color: var(--ink); }
 .display { font-family: Chango, sans-serif; font-weight: 400; line-height: 1.02; }

@@ -1,14 +1,15 @@
+import { Ending } from '../../server/ending.ts';
 import type { Game, GameContext, GameDefinition, Player } from '../../server/game.ts';
 import { nameOf } from '../../server/narrator.ts';
-import { saveRecord } from '../../server/records.ts';
 import { Scoreboard } from '../../server/scoreboard.ts';
 import { TimedGame } from '../../server/timed.ts';
 import type { LineKey } from '../../narration/lines.ts';
 import type { DevAction, SceneView } from '../../shared/protocol.ts';
+import type { FinalPhone, FinalTv } from '../common/view.ts';
 import { chooseNext, minigame, SHOUTS, type MinigameId } from './minigames.ts';
 import {
   DOUBLE_FROM, LEVELS, POINTS, ROUNDS, ROUNDS_PER_LEVEL,
-  type Best, type IdeaFinalPhone, type IdeaFinalTv, type IdeaPhone, type IdeaStage, type IdeaTv, type Result, type Turn,
+  type IdeaPhone, type IdeaStage, type IdeaTv, type Result, type Turn,
 } from './view.ts';
 
 const FASTER_BY = 0.88;
@@ -39,11 +40,12 @@ class IdeaGame extends TimedGame implements Game {
   private playingSince = 0;
   private lastSfx = 0;
   private board: Scoreboard;
-  private bests: Best[] = [];
+  private ending: Ending;
 
   constructor(ctx: GameContext) {
     super(ctx);
     this.board = new Scoreboard(ctx.players);
+    this.ending = new Ending(ctx, this.board, 'idea');
   }
 
   private get alone() {
@@ -147,20 +149,8 @@ class IdeaGame extends TimedGame implements Game {
   private showFinal() {
     this.stop();
     this.phase = 'final';
-    this.board.newRound();
-    this.bests = this.ctx.players.map((p) => {
-      const score = this.board.of(p);
-      const record = p.virtual ? { best: score, beaten: false } : saveRecord('idea', p.name, score);
-      return { id: p.id, saved: this.saved.get(p) ?? 0, ...record };
-    });
-    if (!this.alone) {
-      this.board.finale(this.ctx, this.step, 'ideaWinner', 'ideaLoser');
-      return;
-    }
-    this.ctx.music('none');
-    this.ctx.sfx('fanfare');
-    this.ctx.say(this.bests[0].beaten ? 'ideaRecord' : 'ideaAloneEnd');
-    this.ctx.push();
+    this.ending.start(this.step, { winner: 'ideaWinner', loser: 'ideaLoser', record: 'ideaRecord', alone: 'ideaAloneEnd' },
+      (p) => `survived ${this.saved.get(p) ?? 0} of ${ROUNDS}`);
   }
 
   protected isDone(player: Player) {
@@ -215,9 +205,9 @@ class IdeaGame extends TimedGame implements Game {
     return this.phase === 'intro';
   }
 
-  tvView(): SceneView<IdeaTv | IdeaFinalTv | object> {
+  tvView(): SceneView<IdeaTv | FinalTv | object> {
     if (this.phase === 'intro') return { scene: 'intro', data: {} };
-    if (this.phase === 'final') return { scene: 'final', data: { ...this.board.tv(), bests: this.bests } };
+    if (this.phase === 'final') return { scene: 'final', data: this.ending.tv() };
     const { kind, shout, gesture, level } = this.turn;
     return {
       scene: 'arena',
@@ -231,10 +221,10 @@ class IdeaGame extends TimedGame implements Game {
     };
   }
 
-  playerView(player: Player): SceneView<IdeaPhone | IdeaFinalPhone | object> {
+  playerView(player: Player): SceneView<IdeaPhone | FinalPhone | object> {
     if (this.phase === 'intro') return { scene: 'intro', data: {} };
     if (this.phase === 'final') {
-      return { scene: 'final', data: { ...this.board.phone(player), best: this.bests.find((b) => b.id === player.id)!, alone: this.alone } };
+      return { scene: 'final', data: this.ending.phone(player) };
     }
     return {
       scene: `${this.stage === 'ready' ? 'ready' : 'play'}-${this.round}`,

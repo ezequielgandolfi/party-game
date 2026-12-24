@@ -1,4 +1,3 @@
-import type { ScorePhone, ScoresTv } from '../common/view.ts';
 import type { MinigameId } from './minigames.ts';
 
 export type Gesture =
@@ -51,21 +50,6 @@ export interface IdeaPhone extends Turn {
   result?: Result;
   gained?: number;
   ending: number;
-}
-
-export interface Best {
-  id: string;
-  best: number;
-  beaten: boolean;
-  saved: number;
-}
-
-export interface IdeaFinalTv extends ScoresTv {
-  bests: Best[];
-}
-export interface IdeaFinalPhone extends ScorePhone {
-  best: Best;
-  alone: boolean;
 }
 
 export const ROUNDS = 24;

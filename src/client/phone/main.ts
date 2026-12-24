@@ -53,6 +53,11 @@ import { impostorScreens } from './impostor.ts';
 import { badnightScreens } from './badnight.ts';
 import { villageScreens } from './village.ts';
 import { crimeScreens } from './crime.ts';
+import { cellarScreens } from './cellar.ts';
+import { brakesScreens } from './brakes.ts';
+import { townScreens } from './town.ts';
+import { golfScreens } from './golf.ts';
+import { spotScreens } from './spot.ts';
 import { ideaScreens } from './idea.ts';
 import { knowsScreens } from './knows.ts';
 import { lobby, waiting } from './lobby.ts';
@@ -185,6 +190,11 @@ const SCREENS: Record<string, Screen> = {
   ...knowsScreens,
   ...crimeScreens,
   ...ideaScreens,
+  ...spotScreens,
+  ...golfScreens,
+  ...townScreens,
+  ...brakesScreens,
+  ...cellarScreens,
   ...villageScreens,
   ...badnightScreens,
   ...impostorScreens,

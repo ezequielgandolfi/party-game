@@ -35,6 +35,11 @@ import { impostorLines } from './games/impostor.ts';
 import { badnightLines } from './games/badnight.ts';
 import { villageLines } from './games/village.ts';
 import { crimeLines } from './games/crime.ts';
+import { cellarLines } from './games/cellar.ts';
+import { brakesLines } from './games/brakes.ts';
+import { townLines } from './games/town.ts';
+import { golfLines } from './games/golf.ts';
+import { spotLines } from './games/spot.ts';
 import { ideaLines } from './games/idea.ts';
 import { knowsLines } from './games/knows.ts';
 import { fiveLines } from './games/five.ts';
@@ -1714,6 +1719,11 @@ export const LINES = {
   ...fiveLines,
   ...knowsLines,
   ...ideaLines,
+  ...spotLines,
+  ...golfLines,
+  ...townLines,
+  ...brakesLines,
+  ...cellarLines,
   ...crimeLines,
   ...villageLines,
   ...badnightLines,
@@ -1762,6 +1772,11 @@ export const BUNDLED: LineKey[] = [
   'fiveIntro',
   'knowsIntro',
   'ideaIntro',
+  'spotIntro',
+  'golfIntro',
+  'townIntro',
+  'brakesIntro',
+  'cellarIntro',
   'crimeIntro',
   'villageIntro',
   'badnightIntro',

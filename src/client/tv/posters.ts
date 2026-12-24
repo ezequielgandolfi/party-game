@@ -1,5 +1,9 @@
 import type { GameId } from '../../shared/protocol.ts';
 import { avatarSvg } from '../lib/avatar.ts';
+import type { Thing } from '../../games/spot/rooms.ts';
+import { PIECES } from '../lib/brakes.ts';
+import { roomArt } from '../lib/spot.ts';
+import { cellarArt } from '../lib/cellar.ts';
 import { MOON, portrait, SHEEP_ART } from '../lib/badnight.ts';
 import { BADGE, CHALK, icon, portrait as suspect } from '../lib/crime.ts';
 import { CAP, GOODS_ART, suitcaseSvg } from '../lib/customs.ts';
@@ -7,6 +11,7 @@ import { GREMLIN } from '../lib/gremlin.ts';
 import { IDEA } from '../lib/idea-art.ts';
 import { LAMP, MOUSTACHES } from '../lib/impostor.ts';
 import { JURY, pencil } from '../lib/oneline.ts';
+import { pairArt } from '../lib/town.ts';
 import { teeArt } from '../lib/shirts.ts';
 import { HOOD, IDOL, SEAL } from '../lib/village.ts';
 import { SHIP } from './art.ts';
@@ -29,6 +34,14 @@ const sheep = (face: string) => `<path d="M-66 10c-20-30 6-60 34-50 10-30 60-30 
 const CUSTOMS_CASE = suitcaseSvg(0);
 
 /** The picture of each game on its card in the lobby, for a 600x270 box. */
+const HOTEL: Thing[] = [
+  { id: 0, kind: 'sofa', x: 420, y: 690, color: TOMATO, size: 1.2 }, { id: 1, kind: 'painting', x: 420, y: 330, color: '#3f8fe0', size: 1.3 }, { id: 2, kind: 'plant', x: 1330, y: 680, color: SUN, size: 1.3 },
+];
+const SPOT_SCREENS: [x: number, y: number, wall: string, things: Thing[]][] = [
+  [22, 52, '#4d6b8a', [...HOTEL, { id: 3, kind: 'lamp', x: 950, y: 680, color: SUN, size: 1.3 }]],
+  [322, 52, '#4d6b8a', [...HOTEL.map((t) => (t.id === 1 ? { ...t, turned: true } : t)), { id: 3, kind: 'ghost', x: 950, y: 700, color: '', size: 1.6 }]],
+];
+
 const ART: Record<GameId, string> = {
   bluff: `${turned(-7, 180, 130, `<rect x="-150" y="-70" width="300" height="140" rx="16" fill="${PAPER}"/>${words(0, 22, 62, 'TRUE')}`)}
     ${turned(8, 420, 170, `<rect x="-130" y="-66" width="260" height="132" rx="16" fill="${SUN}"/>${words(0, 22, 62, 'LIE')}`)}
@@ -222,6 +235,20 @@ const ART: Record<GameId, string> = {
     ${[[-6, 22, 34, 31, false], [5, 440, 22, 8, true]].map(([deg, x, y, seed, female]) => turned(deg as number, x as number, y as number, `<path d="M0 0h140v172H0z" fill="${PAPER}" stroke="${INK}" stroke-width="4"/><path d="M10 10h120v126H10z" fill="#9aa5a0"/>${inset(suspect({ seed: seed as number, female: female as boolean }), 14, 10, 112, 126)}`)).join('')}
     <path d="M190 26h220v218H190z" fill="#33324a" stroke="${INK}" stroke-width="5"/>${inset(CHALK, 196, 44, 208, 110)}${inset(icon('fish'), 212, 158, 76, 76)}${inset(icon('candle'), 312, 158, 76, 76)}
     <path d="M94 38L300 30 506 34M94 38l206 206 206-210" fill="none" stroke="${TOMATO}" stroke-width="5"/>${[[94, 38], [300, 30], [506, 34], [300, 244]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="${TOMATO}" stroke="${INK}" stroke-width="4"/>`).join('')}${inset(BADGE, 396, 164, 92, 92)}`,
+  town: `<path d="M0 0h600v270H0z" fill="#a8d47a"/>${[['fw', 0, 0, -3], ['hr', 200, 8, 2], ['sh', 398, -4, -2], ['rr', 4, 92, 1], ['ph', 206, 100, -2], ['wp', 404, 92, 3], ['hs', -4, 186, 2], ['rf', 198, 190, -1], ['hr', 400, 188, 1]]
+    .map(([pair, x, y, deg]) => turned(deg as number, (x as number) + 100, (y as number) + 44, `<path d="M-97-41h194v98H-97z" fill="${INK}" opacity=".3"/>${inset(pairArt(pair as string), -96, -48, 192, 96)}`)).join('')}`,
+  brakes: `<path d="M0 0h600v270H0z" fill="#d8ecf2"/><g fill="#c3dfe8">${Array.from({ length: 28 }, (_, i) => (i % 2 ? '' : `<path d="M${(i % 7) * 90} ${Math.floor(i / 7) * 90}h90v90h-90z"/>`)).join('')}</g>
+    <path d="M40 188h190M20 146h150M60 228h170" stroke="${PAPER}" stroke-width="12" stroke-linecap="round"/><path d="M500 40h84v222h-84z" fill="${MINT}" stroke="${INK}" stroke-width="6"/><circle cx="566" cy="160" r="8" fill="${SUN}"/>
+    ${turned(-14, 312, 152, inset(PIECES[0].art, -92, -96, 184, 184))}${inset(PIECES[1].art, 408, 154, 98, 98)}<path d="M448 4v128" stroke="${INK}" stroke-width="20" stroke-linecap="round"/><path d="M448 4v128" stroke="${TOMATO}" stroke-width="8" stroke-linecap="round"/>`,
+  cellar: `<path d="M0 0h600v270H0z" fill="#2a2130"/><g fill="#3d3040">${Array.from({ length: 24 }, (_, i) => `<path d="M${(i % 6) * 104 - (Math.floor(i / 6) % 2) * 50} ${Math.floor(i / 6) * 60}h96v52h-96z"/>`).join('')}</g><path d="M190-10h220l70 290H120z" fill="${SUN}" opacity=".22"/>
+    <path d="M0 226h600v44H0z" fill="#5b4a3c" stroke="${INK}" stroke-width="5"/>${inset(cellarArt(12), 20, 62, 176, 176)}${inset(cellarArt(20), 424, 88, 150, 150)}${inset(avatarSvg(6).replace('<svg ', '<svg data-mood="panic" '), 228, 84, 144, 152)}
+    ${turned(24, 356, 118, inset(cellarArt(33), -40, -40, 92, 92))}${inset(cellarArt(43), 186, 184, 62, 62)}<path d="M300-10v34" stroke="#c9a35c" stroke-width="6"/><circle cx="300" cy="34" r="16" fill="${SUN}" stroke="${INK}" stroke-width="4"/>`,
+  golf: `<path d="M0 0h600v270H0z" fill="#6cb85a"/><g fill="#61ab50">${Array.from({ length: 28 }, (_, i) => (i % 2 ? '' : `<path d="M${(i % 7) * 90} ${Math.floor(i / 7) * 90}h90v90h-90z"/>`)).join('')}</g><path d="M0 0h600v26H0zM0 0h26v270H0z" fill="#7a4526"/><path d="M26 270V26h574" fill="none" stroke="${INK}" stroke-width="8"/>
+    <path d="M196 270q-10-70 64-64 40-50 104-14 76-12 72 78z" fill="#2f86c9" stroke="${INK}" stroke-width="5"/><path d="M236 240q12-12 26 0t26 0M330 226q12-12 26 0t26 0" fill="none" stroke="#a9dcff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M110 202L250 60 420 150" fill="none" stroke="${PAPER}" stroke-width="7" stroke-dasharray="4 20" stroke-linecap="round"/><circle cx="104" cy="206" r="24" fill="${PAPER}" stroke="${INK}" stroke-width="5"/><circle cx="250" cy="66" r="34" fill="${TOMATO}" stroke="${INK}" stroke-width="6"/><circle cx="250" cy="66" r="15" fill="${PAPER}"/>
+    <ellipse cx="478" cy="180" rx="44" ry="24" fill="${INK}" stroke="${PAPER}" stroke-width="5"/><path d="M478 180V42" stroke="${PAPER}" stroke-width="9" stroke-linecap="round"/><path d="M482 40l86 28-86 28z" fill="${TOMATO}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`,
+  spot: `<path d="M0 0h600v270H0z" fill="#14182e"/>${SPOT_SCREENS.map(([x, y, wall, things]) => `<g transform="translate(${x} ${y})"><path d="M-6-6h278v158H-6z" fill="${INK}" stroke="#4d6075" stroke-width="5"/>${inset(roomArt({ wall, floor: '#7a5a3a', pattern: 'stripes' }, things), 0, 0, 266, 142)}</g>`).join('')}
+    <circle cx="42" cy="78" r="9" fill="${TOMATO}"/><circle cx="342" cy="78" r="9" fill="${TOMATO}"/>${inset(avatarSvg(6).replace('<svg ', '<svg data-mood="panic" '), 246, 158, 108, 114)}`,
 };
 
 export const poster = (id: GameId) => `<svg viewBox="0 0 600 270" aria-hidden="true">${ART[id]}</svg>`;

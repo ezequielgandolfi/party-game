@@ -1,0 +1,17 @@
+.brakes-floor { position: absolute; left: 270px; top: 36px; width: 812px; height: 812px; border-radius: 12px; box-shadow: 0 12px 0 rgba(0, 0, 0, .25); }
+.brakes-floor > div:first-child svg { display: block; width: 812px; height: 812px; }
+.brakes-out [data-piece='0'] svg { animation: brakes-leave .5s ease-in both; }
+@keyframes brakes-leave { to { transform: scale(0) rotate(200deg); } }
+.brakes-side { position: absolute; left: 1140px; right: 70px; top: 56px; }
+.brakes-side h2 { width: 540px; margin-top: 12px; font-size: 56px; }
+.brakes-note { min-height: 80px; margin-top: 12px; font-size: 32px; line-height: 1.15; color: var(--sun); }
+.brakes-row { display: flex; align-items: center; height: 106px; margin-top: 10px; padding: 0 24px 0 14px; border: 6px solid transparent; border-radius: 16px; background: rgba(0, 0, 0, .25); }
+.brakes-row.brakes-first { border-color: var(--sun); }
+.brakes-row .avatar { flex: none; width: 74px; margin-right: 18px; }
+.brakes-name { flex: 1; font-weight: 800; font-size: 32px; line-height: 1.05; }
+.brakes-row b { width: 90px; font-size: 52px; text-align: right; color: var(--sun); }
+.brakes-row span { width: 150px; margin-left: 14px; font-size: 28px; }
+.brakes-rows[data-count=many] .brakes-row { height: 72px; margin-top: 7px; border-width: 4px; }
+.brakes-rows[data-count=many] .avatar { width: 50px; }
+.brakes-rows[data-count=many] .brakes-name { font-size: 27px; }
+.brakes-rows[data-count=many] b { font-size: 38px; }

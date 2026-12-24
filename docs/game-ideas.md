@@ -12,7 +12,8 @@ High Places** (3-6), **Regifting** (3-6), **Full Lift** (2-10), **A Lovely Funer
 (3-6), **Nobody Saw Anything** (3-8), **Nobody Gets Off This Island** (3-10), **Nothing to Declare** (3-6), **The Board
 of Directors** (3-6), **Fake Masterpiece** (3-5), **The Heist** (4-10), **Doodle Telephone** (3-10), **One Line Each**
 (4-10), **Shirt Factory** (3-8), **The Impostor** (4-10), **One Bad Night** (3-10), **The Village Committee** (5-10),
-**Crime Scene** (3-10) and **It Seemed Like a Good Idea** (1-10).
+**Crime Scene** (3-10), **It Seemed Like a Good Idea** (1-10), **The Cellar** (1-6), **No Brakes** (1-8), **Terrible
+Town Planning** (1-10), **Something Is Different** (1-6) and **Crazy Golf** (1-6).
 
 We usually play with 3 people, sometimes 6, and rarely 10. Themes stay free of sexual content. What players type is up to
 them. Everything planned as a new game for a group is built. What is left are extras for those games, and games
@@ -267,11 +268,10 @@ plain HTTP. Those mini-games use a finger instead.
 
 ## Next games
 
-They all work with 1 player, and most of them with more. With more players, they compete or play together. Names are
-provisional. Most puzzles are generated, so they don't run out.
+Most of them work with 1 player, and with more, who compete or play together. Names are provisional. Most puzzles are generated, so they don't run out.
 
-`saveRecord` in `src/server/records.ts` keeps the best score of each player name. Still to do: calm play without a clock. Norbert
-reacts to events and not to every move, because these games have many small moves. Avoid anything that needs
+For 1 player, `Ending` in `src/server/ending.ts` keeps the best score of each player name and shows it instead of a podium,
+and `collectCalmly` of `TimedGame` leaves out the clock. Norbert reacts to events and not to every move, because these games have many small moves. Avoid anything that needs
 split-second timing between the phone and the TV, since Wi-Fi and the Chromecast add delay.
 
 ⭐ marks what to build first.
@@ -280,19 +280,14 @@ split-second timing between the phone and the TV, since Wi-Fi and the Chromecast
 |---|---|---|---|
 | Three Peaks | 1-6 | TriPeaks | Low |
 | Norbert's Solitaire | 1-6 | Klondike | Medium |
-| ⭐ The Cellar | 1-6 | Scoundrel | Low |
 | Overthrow | 1-4 | Regicide | Medium |
 | The House Always Wins | 1-8 | Blackjack | Low |
-| ⭐ Terrible Town Planning | 1-10 | Welcome To..., Railroad Ink | Medium |
 | One More Roll | 1-6 | Can't Stop | Low |
 | Museum After Dark | 1-4 | Burgle Bros. | High |
 | The Nonsense Epidemic | 1-4 | Pandemic | Medium to high |
-| ⭐ No Brakes | 1-8 | Ricochet Robots | Medium |
-| ⭐ Something Is Different | 1-6 | I'm on Observation Duty | Medium |
 | Mind the Geese | 1-6 | Minesweeper | Low |
 | Norbert Is Thinking of Something | 1-10 | 20 Questions | Medium |
 | Locked In With Norbert | 1-6 | Escape rooms | High |
-| ⭐ Crazy Golf | 1-6 | Mini golf | Medium to high |
 | The Vending Machine | 1-4 | Luck Be a Landlord | Medium |
 | ⭐ Norbert's Terrible Adventure | 1-10 | Choose your own path | Medium to high |
 | Who Wants to Disappoint Norbert? | 1-10 | Who Wants to Be a Millionaire? | Low |
@@ -300,6 +295,11 @@ split-second timing between the phone and the TV, since Wi-Fi and the Chromecast
 | Who Ate the Cake? | 1 | Logic grid puzzles | Medium to high |
 | The Long Stairs | 1 | Slay the Spire | High |
 | Potion Shop | 1 | Potion Craft, Mastermind | Low to medium |
+| Wobbly Removals | 1-8 | Tricky Towers | Medium to high |
+| Good Dog, Bad Sheep | 1-6 | Sheepdog trials | Medium |
+| One Letter Off | 1-10 | Word ladders | Low |
+| The Wrong Tunnel | 3-10 | Saboteur | Medium |
+| The Last Slice | 2-8 | I cut, you choose | Low |
 
 ### Three Peaks
 Clear three mountains of cards by tapping one that is one higher or lower than the last. With more players, everybody
@@ -311,21 +311,12 @@ The classic. Tap a card on the phone and it moves to the best legal place, witho
 - **Needs:** deals that can be won, undo, and a phone layout that avoids looking back and forth at the TV.
 - **Reuses:** the deck and the race of Three Peaks.
 
-### The Cellar
-A normal deck of cards is a dungeon. In each room, fight, heal, take a weapon or run away. With more players, everybody
-gets the same deck, and the deepest survivor wins. Build it before The Long Stairs, which is similar and much bigger.
-
 ### Overthrow
 Co-op. Use number cards to defeat the jacks, queens and kings. Each suit has its own power.
 
 ### The House Always Wins
 Norbert deals and sometimes cheats. Beat the bank, or catch him at it. Only worthless chips.
 - **Needs:** ways to cheat that can be noticed on the TV, but not easily.
-
-### Terrible Town Planning
-Everybody gets the same roads and houses each turn, and places them in their own town on the phone. The TV compares the
-results.
-- **Needs:** goals that change every game, and a grid that is easy to tap at 320 pixels.
 
 ### One More Roll
 Climb with dice, and stop before you lose the whole turn. Alone, you race against Norbert.
@@ -339,16 +330,6 @@ Co-op. Sneak past guards who follow rules that you can learn, and leave with the
 Co-op. Stop four kinds of silliness from spreading across the map before everybody has caught it.
 - **Needs:** a role for each player, and balance for 1 to 4.
 
-### No Brakes
-Norbert slides until he hits something. Find the shortest route to the exit. With more players, whoever finds a
-shorter one has to prove it.
-- **Needs:** generated boards, and a solver that knows the shortest route.
-- **Reuses:** `src/client/phone/plan.ts`.
-
-### Something Is Different
-Watch the hotel's cameras on the TV, and report on the phone what has changed. Too many missed changes end the night.
-- **Needs:** rooms drawn from parts, so anything in them can change.
-
 ### Mind the Geese
 Clear a field full of angry geese, together or taking turns.
 - **Needs:** fields that never need a guess.
@@ -360,11 +341,6 @@ Ask yes-or-no questions from a list on the phone, and guess what it is. He sighs
 ### Locked In With Norbert
 Search rooms, find codes and combine objects. With more players, everybody searches a different place.
 - **Needs:** puzzles with generated codes, or it's only fun once.
-
-### Crazy Golf
-Pull back on the phone to aim, and watch the ball on the TV. The server calculates the whole shot, so delay is
-no problem.
-- **Needs:** 30+ holes, or generated ones.
 
 ### The Vending Machine
 Add one odd object per turn to a machine that must earn more each week. Objects help or ruin their neighbours.
@@ -398,6 +374,26 @@ after each floor.
 which changes every game.
 - **Needs:** ingredients, cures, and clues from a failed mix.
 
+### Wobbly Removals
+Everybody stacks the same absurd furniture in their own lift, one piece at a time. The highest pile that still stands wins.
+- **Needs:** simple physics on the server, calculated for each piece at once, like the shots of Crazy Golf.
+
+### Good Dog, Bad Sheep
+Each phone is a dog. Together, drive the flock into the pen before the time is up. Alone, you have two dogs.
+- **Needs:** sheep that flee in a believable way. **Reuses:** the flock and the streaming of Sneaky Sheep.
+
+### One Letter Off
+Change one letter at a time to get from one word to another, such as from COLD to WARM. The shortest way wins.
+- **Needs:** an offline list of common words, and a solver, like the one of No Brakes.
+
+### The Wrong Tunnel
+Everybody digs one tunnel to the gold with path cards, but some of you are paid by the competition.
+- **Reuses:** the pieces of Terrible Town Planning, `src/client/phone/hand.ts` and `src/server/accusation.ts`.
+
+### The Last Slice
+One of you cuts an awful cake into pieces, and the others choose first. Everybody secretly likes different toppings.
+- **Needs:** cakes with toppings in odd places, and cutting with a finger.
+
 ### Norbert as an opponent
 He takes a seat in games that you already have, such as **Liar's Dice**. That allows solo play, and adds a rival with 3
 players.
@@ -425,8 +421,9 @@ Shared parts: `src/server/timed.ts` (timed phases), `turns.ts` (one player at a 
 `src/client/phone/easel.ts` for drawing, also one line each on a shared drawing that `livePicture` shows on the TV, `src/client/lib/cards.ts` and `src/client/phone/hand.ts` for cards,
 `src/client/tv/fly.ts` to move something across the TV, `src/client/tv/pieces.ts` for pieces that walk on a board,
 `src/client/lib/tumble.ts` for rolling dice, `src/client/phone/plan.ts` to plan moves in order, `playChallenge` in
-`src/client/phone/five.ts` for tiny challenges, `src/client/phone/idea/stage.ts` for small scenes with moving drawings, `src/server/records.ts` for best scores, `src/server/accusation.ts` with the `accuse.ts` files for TV and phone to
-vote for a suspect, `src/client/phone/secret.ts` for a secret card that only shows while held, `src/client/phone/map.ts` to pick a place on a map, `src/server/deals.ts` for money and private
+`src/client/phone/five.ts` for tiny challenges, `src/client/phone/idea/stage.ts` for small scenes with moving drawings, `src/server/records.ts` for best scores, `src/server/ending.ts` with `recordScene`
+and `recordScreen` for an ending that also works with 1 player, `src/server/accusation.ts` with the `accuse.ts` files for TV and phone to
+vote for a suspect, `src/client/phone/secret.ts` for a secret card that only shows while held, `src/client/phone/map.ts` to pick a place on a map, or to fit any drawing on a phone, `src/server/deals.ts` for money and private
 offers, `src/client/phone/cash.ts` to choose an amount, `ctx.stream` for real-time movement (see Sneaky Sheep), and `upload`
 and `photo` in a `Game` for photos from the phones (see Silly Tasks).
 

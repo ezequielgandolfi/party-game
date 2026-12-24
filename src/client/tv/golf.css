@@ -1,0 +1,11 @@
+.golf-course { position: absolute; left: 36px; top: 36px; width: 1500px; height: 800px; font-size: 32px; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 0 rgba(0, 0, 0, .25); }
+.golf-course > div:first-child svg { display: block; width: 1500px; height: 800px; }
+.golf-side { position: absolute; left: 1572px; right: 28px; top: 216px; }
+.golf-row { position: relative; height: 96px; margin-bottom: 12px; padding: 11px 8px 0 72px; border-radius: 14px; background: rgba(0, 0, 0, .25); }
+.golf-row > i { position: absolute; left: 14px; top: 24px; width: 46px; height: 46px; border: 5px solid var(--ink); border-radius: 50%; }
+.golf-row b { display: block; font-size: 25px; line-height: 1.1; white-space: nowrap; }
+.golf-row span { display: block; margin-top: 4px; font-size: 27px; white-space: nowrap; }
+.golf-row.golf-holed { background: var(--mint); color: var(--ink); }
+.golf-title { position: absolute; left: 290px; top: 850px; display: flex; align-items: center; height: 60px; white-space: nowrap; }
+.golf-title h2 { margin: 0 30px; font-size: 44px; }
+.golf-title span { font-weight: 800; font-size: 32px; color: var(--sun); }

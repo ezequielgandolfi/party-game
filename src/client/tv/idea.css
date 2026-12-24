@@ -25,6 +25,3 @@
 [data-count=many] .idea-name { margin-top: 12px; font-size: 24px; }
 [data-count=many] .idea-note { height: 50px; font-size: 23px; line-height: 1.05; }
 [data-count=many] .idea-mark { right: 30px; top: 6px; padding: 7px 12px 5px; font-size: 25px; }
-.idea-solo { display: flex; align-items: center; justify-content: center; margin-top: 90px; font-size: 44px; }
-.idea-solo .avatar { width: 440px; height: 460px; margin-right: 90px; }
-.idea-solo-score { font-size: 190px; color: var(--sun); }

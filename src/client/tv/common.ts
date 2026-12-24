@@ -1,4 +1,4 @@
-import type { OptionView, PodiumTv, RevealView, ScoresTv } from '../../games/common/view.ts';
+import type { FinalTv, OptionView, PodiumTv, RevealView, ScoresTv } from '../../games/common/view.ts';
 import type { TvState } from '../../shared/protocol.ts';
 import { avatar, setMood } from '../lib/avatar.ts';
 import { h } from '../lib/dom.ts';
@@ -127,6 +127,25 @@ export const finalScene: Scene = (root, first) => {
   root.append(h('h2.scene-title.display', {}, winnerTitle(winners)), row);
   confetti(root);
   return pianoFall(root, members);
+};
+
+/** For games that keep records. With 1 player there is no podium, only the score. */
+export const recordScene = (soloTitle: string): Scene => (root, first, ...rest) => {
+  const { scores, records } = first.view.data as FinalTv;
+  if (scores.length > 1) {
+    const update = finalScene(root, first, ...rest);
+    const names = records.filter((r) => r.beaten).map((r) => byId(first, r.id).nick);
+    if (names.length) root.querySelector('.scene-title')!.after(h('div.podium-line', {}, `New record: ${names.join(', ')}`));
+    return update;
+  }
+  const [{ id, best, beaten, note }] = records;
+  const p = byId(first, id);
+  root.append(
+    h('h2.scene-title.display', {}, beaten ? 'A new record!' : soloTitle),
+    h('div.solo', {}, avatar(p, 'happy'),
+      h('div', {}, h('div.solo-score.display', {}, String(scores[0].score)), h('p', {}, `${p.nick} ${note}`),
+        h('p', {}, beaten ? 'Better than ever before' : `The record of ${p.name} is ${best}`))));
+  confetti(root);
 };
 
 const ORDINALS = ['', '1st', '2nd', '3rd'];

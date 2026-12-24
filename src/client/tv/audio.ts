@@ -46,6 +46,7 @@ const EFFECTS: Sfx[] = [
   'pencil', 'crumple', 'sewing',
   'howl', 'church', 'heartbeat', 'rooster', 'siren',
   'boing', 'buzzing', 'sizzle', 'zap',
+  'skid', 'putt', 'cup', 'static', 'build',
 ];
 export const preload = () => EFFECTS.forEach((name) => load(`/audio/sfx/${name}.mp3`));
 

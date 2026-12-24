@@ -2,6 +2,8 @@ import { Step, type GameContext, type Player } from './game.ts';
 import { nameOf } from './narrator.ts';
 
 const HURRY_MS = 15_000;
+/** Who plays alone has no clock. After this long, the game moves on without them. */
+const CALM_MS = 8 * 60_000;
 /** A breath between a line and the next step. */
 const BREATH_MS = 400;
 
@@ -11,14 +13,16 @@ export abstract class TimedGame {
   private hurry = new Step();
   private closing = new Step();
   private next?: () => void;
+  private clockless = false;
 
   constructor(protected ctx: GameContext) {}
 
   protected abstract isDone(player: Player): boolean;
 
   /** Waits for everybody, or until the time is up, and then calls `next`. */
-  protected collect(ms: number, next: () => void, hurry = true) {
+  protected collect(ms: number, next: () => void, hurry = true, clockless = false) {
     this.stop();
+    this.clockless = clockless;
     this.next = next;
     this.step.after(ms, () => {
       this.ctx.sfx('timeup');
@@ -26,6 +30,12 @@ export abstract class TimedGame {
     });
     if (hurry && ms > 1.5 * HURRY_MS) this.hurry.after(ms - HURRY_MS, () => this.nag());
     this.ctx.push();
+  }
+
+  /** Like `collect`, but without a clock for somebody who plays alone. */
+  protected collectCalmly(ms: number, next: () => void) {
+    if (this.ctx.players.length > 1) this.collect(ms, next);
+    else this.collect(CALM_MS, next, false, true);
   }
 
   private nag() {
@@ -66,7 +76,7 @@ export abstract class TimedGame {
   }
 
   protected timer() {
-    return this.next && this.step.view();
+    return this.next && !this.clockless ? this.step.view() : undefined;
   }
 
   presence(_player: Player) {

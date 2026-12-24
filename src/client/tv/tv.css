@@ -88,6 +88,7 @@ body.dev #app { position: relative; flex: 1; height: auto; min-height: 0; }
 
 /* Timer */
 .timer { position: absolute; right: 84px; top: 48px; width: 140px; height: 140px; border-radius: 48% 52% 50% 50%; background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 62px; box-shadow: 6px 8px 0 rgba(0, 0, 0, .22); }
+.timer.long { font-size: 46px; }
 .timer.hot { background: var(--sun); animation: throb .5s ease-in-out infinite; }
 @keyframes throb { 50% { transform: scale(1.14) rotate(5deg); } }
 
@@ -399,3 +400,8 @@ body.dev #app { position: relative; flex: 1; height: auto; min-height: 0; }
 .escaped .avatar { width: 280px; margin: 0 auto; }
 .escaped .nick { font-size: 40px; }
 .left-behind { margin-top: 40px; }
+
+/* The end for somebody who played alone */
+.solo { display: flex; align-items: center; justify-content: center; margin-top: 90px; font-size: 44px; }
+.solo .avatar { width: 440px; height: 460px; margin-right: 90px; }
+.solo-score { font-size: 190px; color: var(--sun); }

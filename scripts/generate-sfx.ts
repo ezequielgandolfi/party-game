@@ -302,6 +302,21 @@ const effects: Record<Sfx, () => Track> = {
     for (let i = 0; i < 9; i++) t.add({ at: i * 0.075, len: 0.07, from: 120 + (i % 3) * 65, wave: 'saw', dull: 0.2, decay: 1, vol: 0.5 }).add({ at: i * 0.075, len: 0.06, wave: 'noise', dull: 0.05, decay: 3, vol: 0.35 });
     return t;
   },
+  skid: () => new Track(0.6).add({ len: 0.36, from: 900, to: 1500, wave: 'saw', dull: 0.6, attack: 0.03, decay: 1, vibrato: 0.06, vol: 0.22 }).add({ len: 0.36, wave: 'noise', dull: 0.7, attack: 0.08, decay: 1.5, vol: 0.5 })
+    .add({ at: 0.36, len: 0.2, from: 170, to: 60, decay: 5, vol: 1 }).add({ at: 0.36, len: 0.08, wave: 'noise', dull: 0.5, decay: 6, vol: 0.8 }),
+  putt: () => new Track(0.3).add({ len: 0.05, wave: 'noise', dull: 0.3, decay: 8, vol: 0.6 }).add({ len: 0.16, from: 1250, to: 820, wave: 'tri', decay: 8, vol: 0.9 }).add({ len: 0.2, from: 300, to: 160, decay: 7, vol: 0.6 }),
+  cup: () => {
+    const t = new Track(1.3);
+    [0, 0.1, 0.17, 0.22].forEach((at, i) => t.add({ at, len: 0.09, from: 760 - i * 60, to: 520, wave: 'tri', decay: 7, vol: 0.9 - i * 0.18 }).add({ at, len: 0.04, wave: 'noise', dull: 0.5, decay: 7, vol: 0.4 }));
+    return melody(t, [0, 0, 0, 79, 84, 88], 0.11, { len: 0.4, wave: 'tri', decay: 5, vol: 0.3 });
+  },
+  static: () => {
+    const t = new Track(0.55).add({ len: 0.5, wave: 'noise', dull: 0.1, attack: 0.01, decay: 2, vol: 0.35 });
+    for (let i = 0; i < 5; i++) t.add({ at: i * 0.08, len: 0.05, from: 90 + (i % 3) * 700, wave: 'square', dull: 0.4, decay: 2, vol: 0.2 });
+    return t;
+  },
+  build: () => new Track(0.6).add({ len: 0.16, from: 420, to: 170, wave: 'tri', decay: 7, vol: 0.9 }).add({ len: 0.05, wave: 'noise', dull: 0.4, decay: 7, vol: 0.7 })
+    .add({ at: 0.17, len: 0.18, from: 520, to: 210, wave: 'tri', decay: 7, vol: 1 }).add({ at: 0.17, len: 0.05, wave: 'noise', dull: 0.4, decay: 7, vol: 0.8 }).add({ at: 0.3, len: 0.25, from: hz(84), decay: 6, vol: 0.2 }),
   howl: () => new Track(2.6).add({ len: 0.7, from: 270, to: 590, wave: 'tri', attack: 0.12, decay: 0.2, vibrato: 0.01, vol: 0.55 })
     .add({ at: 0.66, len: 1.1, from: 590, to: 560, wave: 'tri', attack: 0.04, decay: 0.4, vibrato: 0.022, vol: 0.55 })
     .add({ at: 1.72, len: 0.85, from: 545, to: 230, wave: 'tri', attack: 0.04, decay: 1.8, vibrato: 0.02, vol: 0.42 })

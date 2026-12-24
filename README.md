@@ -57,6 +57,11 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | **One Bad Night** | 3-10 | Secret roles, a night full of swaps, one argument and one vote |
 | **The Village Committee** | 5-10 | A secret cult hides in the village council, and passes its laws |
 | **Crime Scene** | 3-10 | An expert knows who did it and with what, but may only give strange clues |
+| **The Cellar** | 1-6 | Fight, heal or run through a dungeon made of cards, all with the same deck |
+| **No Brakes** | 1-8 | Norbert slides until he hits something. Find the shortest way to the door |
+| **Terrible Town Planning** | 1-10 | Everybody builds a town with the same pieces, for very different goals |
+| **Something Is Different** | 1-6 | Watch the cameras of an empty hotel, and report what has changed |
+| **Crazy Golf** | 1-6 | Nine tiny holes with slopes, ponds and moles. Everybody plays at once |
 
 Ideas for more games: [docs/game-ideas.md](docs/game-ideas.md).
 

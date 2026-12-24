@@ -1,4 +1,4 @@
-import type { PodiumPhone, ScorePhone, VotePhone } from '../../games/common/view.ts';
+import type { FinalPhone, PodiumPhone, ScorePhone, VotePhone } from '../../games/common/view.ts';
 import { Clock } from '../lib/clock.ts';
 import { h, replace } from '../lib/dom.ts';
 import { fitScreen } from './fit.ts';
@@ -83,6 +83,15 @@ export const toLobby = (ctx: PhoneContext) => h('button.big', { onclick: () => c
 
 export const finalScreen = (nothing: string): Screen => (root, first, ctx) => {
   scoresScreen(nothing)(root, first, ctx);
+  if (first.me.vip) root.append(toLobby(ctx));
+};
+
+/** For games that keep records, also for 1 player. */
+export const recordScreen = (nothing: string): Screen => (root, first, ctx) => {
+  const { record, alone, score } = first.view.data as FinalPhone;
+  if (alone) root.append(h('div.score', {}, h('p', {}, record.beaten ? 'A new record' : 'You finished with'), h('div.display', {}, String(score))));
+  else scoresScreen(nothing)(root, first, ctx);
+  root.append(h('p.lead', {}, `You ${record.note}.${record.beaten && !alone ? ' Your new record!' : record.best > score ? ` Your record is ${record.best}.` : ''}`));
   if (first.me.vip) root.append(toLobby(ctx));
 };
 

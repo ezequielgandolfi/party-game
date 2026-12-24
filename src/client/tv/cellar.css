@@ -1,0 +1,55 @@
+.cellar-top { height: 130px; text-align: center; }
+.cellar-title { font-size: 66px; }
+.cellar-top p { margin-top: 8px; font-size: 32px; }
+.cellar-shafts { position: absolute; left: 60px; right: 60px; top: 200px; display: flex; justify-content: center; }
+.cellar-shaft { position: relative; width: 285px; margin: 0 9px; }
+.cellar-shaft.away { opacity: .4; }
+.cellar-shafts[data-count=few] .cellar-shaft { width: 540px; margin: 0 20px; }
+.cellar-shafts[data-count=one] .cellar-shaft { display: flex; width: 1500px; margin-left: 180px; }
+.cellar-hole { position: relative; height: 420px; border-radius: 12px 12px 0 0; background: linear-gradient(#5b4a3c, #2a2130 60%, #120e1c); box-shadow: inset 0 14px 0 rgba(0, 0, 0, .35); overflow: hidden; }
+.cellar-shafts[data-count=one] .cellar-hole { flex: 1; height: 600px; border-radius: 12px; }
+.cellar-climber { position: absolute; left: 0; right: 0; top: 0; height: 270px; transition: transform .8s cubic-bezier(.3, 1.2, .5, 1); }
+.cellar-shafts[data-count=one] .cellar-climber { height: 420px; }
+.cellar-climber .avatar { position: absolute; left: 50%; top: 10px; width: 118px; margin-left: -59px; }
+.cellar-shafts[data-count=few] .avatar, .cellar-shafts[data-count=one] .cellar-climber .avatar { left: 26px; margin-left: 0; }
+.cellar-shafts[data-count=one] .cellar-climber .avatar { width: 200px; }
+.cellar-rope { position: absolute; left: 50%; bottom: 100%; width: 8px; height: 700px; margin: 0 0 -20px -4px; background: #c9a35c; }
+.cellar-shafts[data-count=few] .cellar-rope { left: 85px; }
+.cellar-shafts[data-count=one] .cellar-rope { left: 126px; }
+.cellar-shake .avatar { animation: jolt .4s; }
+.cellar-verdict { position: absolute; left: 0; right: 0; top: 40%; z-index: 2; padding: 14px 0 8px; font-size: 38px; text-align: center; transform: rotate(-4deg); animation: pop-in .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.cellar-verdict:empty { display: none; }
+[data-state=dead] .cellar-verdict { background: var(--tomato); }
+[data-state=out] .cellar-verdict { background: var(--mint); color: var(--ink); }
+[data-state=late] .cellar-verdict { background: var(--ink); }
+.cellar-stats { padding: 14px 16px 10px; border-radius: 0 0 12px 12px; background: var(--paper); color: var(--ink); }
+.cellar-shafts[data-count=one] .cellar-stats { flex: none; width: 520px; margin-left: 40px; padding: 40px; border-radius: 12px; }
+.cellar-who { display: flex; justify-content: space-between; align-items: center; height: 54px; font-weight: 800; font-size: 27px; line-height: 1; }
+.cellar-points { flex: none; margin-left: 10px; font-size: 38px; color: #a3541d; }
+.cellar-health { display: flex; align-items: center; margin-top: 6px; }
+.cellar-health svg { display: block; width: 36px; }
+.cellar-health div { flex: 1; height: 24px; margin: 0 12px 0 8px; border-radius: 12px; background: rgba(0, 0, 0, .18); overflow: hidden; }
+.cellar-health i { display: block; height: 100%; background: #ff4d6d; transform-origin: 0 50%; transition: transform .4s; }
+.cellar-health b { min-width: 46px; font-size: 32px; text-align: right; }
+.cellar-weapon { display: flex; align-items: center; height: 58px; margin-top: 6px; font-size: 32px; white-space: nowrap; }
+.cellar-weapon svg { display: block; width: 50px; }
+.cellar-weapon b { margin: 0 10px; }
+.cellar-weapon small { font-size: 24px; }
+.cellar-deed { height: 64px; font-size: 24px; line-height: 1.1; }
+.cellar-hurt { color: #c22a14; }
+.cellar-heal { color: #12694f; }
+.cellar-fresh { animation: pop-in .25s cubic-bezier(.3, 1.5, .5, 1) both; }
+.cellar-shafts[data-count=one] .cellar-stats { font-size: 40px; }
+.cellar-shafts[data-count=one] .cellar-who, .cellar-shafts[data-count=one] .cellar-weapon, .cellar-shafts[data-count=one] .cellar-deed { height: auto; margin-bottom: 34px; font-size: 40px; }
+.cellar-shafts[data-count=one] .cellar-points { font-size: 72px; }
+.cellar-shafts[data-count=one] .cellar-deed { min-height: 90px; margin: 0; font-size: 34px; }
+.cellar-shafts[data-count=one] .cellar-weapon { margin-top: 34px; }
+.cellar-shafts[data-count=one] .cellar-weapon svg { width: 90px; }
+.cellar-shafts[data-count=one] .cellar-weapon small { font-size: 32px; }
+.cellar-room { position: absolute; right: 18px; top: 34px; display: grid; grid-template-columns: repeat(2, 150px); grid-gap: 14px; }
+.cellar-mini { position: relative; height: 166px; padding: 10px 14px; border-radius: 12px; animation: pop-in .25s both; }
+.cellar-mini svg { display: block; width: 122px; height: 146px; }
+.cellar-mini b { position: absolute; left: 6px; top: 6px; padding: 6px 10px 2px; border-radius: 8px; background: var(--ink); font-size: 30px; }
+.cellar-shafts[data-count=one] .cellar-room { right: 40px; top: 60px; grid-template-columns: repeat(2, 230px); grid-gap: 24px; }
+.cellar-shafts[data-count=one] .cellar-mini { height: 230px; }
+.cellar-shafts[data-count=one] .cellar-mini svg { width: 202px; height: 210px; }

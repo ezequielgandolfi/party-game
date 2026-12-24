@@ -1,7 +1,7 @@
 export type GameId =
   | 'bluff' | 'ship' | 'brain' | 'doodle' | 'agents' | 'monster'
   | 'dial' | 'rooms' | 'count' | 'dice' | 'clues' | 'tasks' | 'defuse' | 'sheep'
-  | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends' | 'gifts' | 'funeral' | 'queue' | 'dungeon' | 'lift' | 'quip' | 'story' | 'percent' | 'trolley' | 'snails' | 'train' | 'waiters' | 'board' | 'rent' | 'gremlin' | 'smell' | 'grandma' | 'manor' | 'island' | 'customs' | 'directors' | 'fake' | 'heist' | 'telephone' | 'oneline' | 'shirts' | 'impostor' | 'badnight' | 'village' | 'crime' | 'idea';
+  | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends' | 'gifts' | 'funeral' | 'queue' | 'dungeon' | 'lift' | 'quip' | 'story' | 'percent' | 'trolley' | 'snails' | 'train' | 'waiters' | 'board' | 'rent' | 'gremlin' | 'smell' | 'grandma' | 'manor' | 'island' | 'customs' | 'directors' | 'fake' | 'heist' | 'telephone' | 'oneline' | 'shirts' | 'impostor' | 'badnight' | 'village' | 'crime' | 'idea' | 'spot' | 'golf' | 'town' | 'brakes' | 'cellar';
 
 /** What the lead player can filter the games by, in the order of the buttons. */
 export const TAGS = {
@@ -143,7 +143,8 @@ export type Sfx =
   | 'till' | 'hammer' | 'latch' | 'bang' | 'click'
   | 'pencil' | 'crumple' | 'sewing'
   | 'howl' | 'church' | 'heartbeat' | 'rooster' | 'siren'
-  | 'boing' | 'buzzing' | 'sizzle' | 'zap';
+  | 'boing' | 'buzzing' | 'sizzle' | 'zap'
+  | 'skid' | 'putt' | 'cup' | 'static' | 'build';
 
 export type Music = 'lobby' | 'think' | 'ship' | 'spooky' | 'calm' | 'tense' | 'farm' | 'race' | 'west' | 'sneak' | 'island' | 'swing' | 'lounge' | 'studio' | 'night' | 'noir' | 'mayhem' | 'none';
 

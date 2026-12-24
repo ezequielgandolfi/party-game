@@ -871,4 +871,107 @@ export const RULES: Record<GameId, Rules> = {
       'If the expert forgets a page, it stays empty.',
     ],
   },
+  town: {
+    goal: 'Build the best town out of the same pieces that everybody gets.',
+    play: [
+      'Every turn shows 2 pieces of 2 tiles. Choose one, tap where it goes, tap again to turn it, and press Build.',
+      'You can build anywhere that is empty. Your phone shows how many points the piece gives there.',
+      'The residents have 3 goals, which change every game.',
+    ],
+    win: [
+      'House: 3 points next to a road, or 1 without one. Each factory next to it takes 2 away.',
+      'Shop: 2 for each house next to it. Park: 1 for each different thing next to it.',
+      'Factory: 4, wherever it is. Pond: 1, and 1 more for each pond next to it.',
+      'Road: 1 for each tile of your longest road.',
+      'Goals: 6, 10 or 14 points for the first to reach one, and half of it for everybody later.',
+    ],
+    know: [
+      'Next to means above, below, left or right. Corners do not count.',
+      'If several of you reach a goal in the same turn, all of them get the full points.',
+      'A goal that you reached stays yours, whatever you build later.',
+      'There are 12 turns of 45 seconds. If you are too slow, Norbert builds for you. Alone, there is no clock.',
+      'The ? on your phone shows what everything is worth.',
+    ],
+  },
+  brakes: {
+    goal: 'Get Norbert to the green door with as few moves as possible. He cannot stop by himself.',
+    play: [
+      'Everybody has the same floor on their phone. Swipe, and Norbert slides until a wall, the goose or some jam stops him.',
+      'He has to stop exactly at the green door. Sliding past it does not count.',
+      'You arrived? Your moves count, and you can look for a shorter way until the time is up.',
+      'In some rounds there is a goose, which slides like Norbert. Tap it, then swipe. Its moves count too.',
+    ],
+    win: [
+      'The shortest way of all gives 100 points. One move more gives 70, two more 50, and anything longer 30.',
+      'Whoever was the first with the best way of the round gets 30 more.',
+      'There are 8 rounds. The most points win.',
+    ],
+    know: [
+      'You have 2 minutes. Once somebody finds the shortest way, the others have 30 seconds.',
+      'Alone, there is no clock.',
+      'For juniors, one move does not count.',
+      'Undo and Start over cost nothing.',
+    ],
+  },
+  cellar: {
+    goal: 'Get through a deck of 44 cards with some of your hearts left. Alone, or against the others in the same cellar.',
+    play: [
+      'Every room has 4 cards. Deal with 3 of them, in any order. The last one stays for the next room.',
+      'Monsters take as many hearts as their number. With a weapon, you only lose the difference.',
+      'A weapon wears out: after a monster, it only works on weaker ones. Finding a new weapon replaces it.',
+      'Food gives hearts back, but only once in each room, and never more than you started with.',
+      'You may run away before touching anything in a room, but not from two rooms in a row. Those cards return at the end.',
+    ],
+    win: [
+      'Each monster that is gone gives its number in points, even if you are eaten later. The one that eats you gives nothing.',
+      'Getting out: 50 points, and 5 more for every heart you have left.',
+      'There are 2 cellars. The most points win.',
+    ],
+    know: [
+      'Everybody gets the same cards in the same order, until somebody runs away.',
+      'Every cellar has something special, which the TV shows at the top.',
+      'You have 5 minutes for each cellar. Alone, there is no clock.',
+      'The monsters go from 2 to 14, two of each. Weapons and food go from 2 to 10.',
+    ],
+  },
+  golf: {
+    goal: 'Get your ball into the hole with as few strokes as possible. Everybody plays at the same time.',
+    play: [
+      'Drag back anywhere on your phone, like a slingshot, and let go. The further you pull, the harder you hit.',
+      'Balls do not touch each other. You can hit again as soon as yours stops.',
+      'Sand slows you down, ice does not. Slopes push the way of their arrows, and red posts throw you back.',
+      'Water costs one more stroke, and you play again from the same place.',
+      'A mole takes your ball to the other mole of the same colour.',
+    ],
+    win: [
+      'Finishing at par gives 100 points. Each stroke less gives 30 more, each stroke over it takes 20 away.',
+      'Finishing late still gives 10 points. Not finishing gives nothing.',
+      'A hole in one gives 50 more. There are 9 holes, and the most points win.',
+    ],
+    know: [
+      'You have 8 strokes and 80 seconds for each hole. Alone, there is no clock.',
+      'If the ball is too fast, it flies over the hole.',
+      'For juniors, one stroke does not count.',
+    ],
+  },
+  spot: {
+    goal: 'Guard an empty hotel until the morning. Say what has changed before too much is wrong.',
+    play: [
+      'First you see all 5 rooms as they should be. Remember them.',
+      'At night the TV goes from camera to camera. Things only change in rooms that are not on the TV.',
+      'You see something? Choose the room and the kind of change on your phone, and report it. Anybody can.',
+      'Something can be gone, new, moved, bigger or smaller, upside down, or have another colour. Or somebody is standing there.',
+      'Show it on your phone puts a room on the TV for a while.',
+    ],
+    win: [
+      'Each change that you report first gives 100 points. A wrong report takes 25 away.',
+      'If you all survive the night, everybody gets 200 points. The most points win.',
+    ],
+    know: [
+      'Each red lamp on the TV is a change that nobody has reported. With 4 of them, the night is over.',
+      'After a wrong report you have to wait 8 seconds. Being a little later than somebody else costs nothing.',
+      'Small things on a table can change too.',
+      'The night takes four and a half minutes, and it gets busier.',
+    ],
+  },
 };

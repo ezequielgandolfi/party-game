@@ -58,6 +58,11 @@ import { impostor } from '../games/impostor/server.ts';
 import { badnight } from '../games/badnight/server.ts';
 import { village } from '../games/village/server.ts';
 import { crime } from '../games/crime/server.ts';
+import { cellar } from '../games/cellar/server.ts';
+import { brakes } from '../games/brakes/server.ts';
+import { town } from '../games/town/server.ts';
+import { golf } from '../games/golf/server.ts';
+import { spot } from '../games/spot/server.ts';
 import { idea } from '../games/idea/server.ts';
 import type { FromClient } from '../shared/protocol.ts';
 import { cleanSettings } from '../shared/voice.ts';
@@ -91,7 +96,7 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
 };
 
-const games = [bluff, knows, five, idea, doodle, brain, dial, costume, alibi, clues, closest, hire, agents, monster, haunted, dice, skulls, friends, tasks, sheep, count, defuse, ship, gifts, funeral, queue, dungeon, lift, quip, story, percent, trolley, snails, train, waiters, board, rent, gremlin, smell, grandma, manor, island, customs, directors, fake, heist, telephone, oneline, shirts, impostor, badnight, village, crime].filter((game: GameDefinition) => !game.draft);
+const games = [bluff, knows, five, idea, spot, golf, town, brakes, cellar, doodle, brain, dial, costume, alibi, clues, closest, hire, agents, monster, haunted, dice, skulls, friends, tasks, sheep, count, defuse, ship, gifts, funeral, queue, dungeon, lift, quip, story, percent, trolley, snails, train, waiters, board, rent, gremlin, smell, grandma, manor, island, customs, directors, fake, heist, telephone, oneline, shirts, impostor, badnight, village, crime].filter((game: GameDefinition) => !game.draft);
 const rooms = new Map<string, Room>();
 const studio = new VoiceStudio({
   data: VOICE_DATA,

@@ -1,0 +1,34 @@
+.cellar-bar { flex: none; display: flex; align-items: center; padding: calc(8px * var(--fit)) 12px calc(5px * var(--fit)); border-radius: 12px; background: rgba(0, 0, 0, .35); }
+.cellar-hearts { flex: none; display: flex; align-items: center; font-size: 24px; }
+.cellar-hearts svg { display: block; width: 28px; margin-right: 7px; }
+.cellar-arm { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; white-space: nowrap; }
+.cellar-arm svg { display: block; width: 34px; height: 34px; margin-right: 5px; }
+.cellar-arm small { margin-left: 7px; font-size: 14px; }
+.cellar-left { flex: none; text-align: right; line-height: 1; }
+.cellar-left small { font-size: 13px; }
+.cellar-ouch { animation: bad .4s; }
+.cellar-yum { animation: ok .5s; }
+.cellar-cards { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); grid-gap: 9px; margin: 9px 0; }
+.cellar-card { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0; padding: calc(7px * var(--fit)) 7px calc(5px * var(--fit)); border: 4px solid transparent; border-radius: 14px; color: var(--ink); overflow: hidden; animation: fresh .2s; }
+.cellar-card[aria-pressed=true] { border-color: var(--sun); box-shadow: 0 0 0 3px var(--sun); }
+.cellar-value { position: absolute; left: 7px; top: 7px; padding: 5px 9px 2px; border-radius: 8px; background: var(--ink); color: var(--paper); font-size: 23px; }
+.cellar-pic { flex: 1; min-height: 0; width: 100%; }
+.cellar-pic svg { display: block; width: 100%; height: 100%; }
+.cellar-name { flex: none; margin: 3px 0; font-weight: 800; font-size: calc(16px * var(--fit)); line-height: 1; }
+.cellar-cost { flex: none; padding: 4px 12px 1px; border-radius: 9px; background: #1d7f63; color: #fff; font-weight: 800; font-size: calc(17px * var(--fit)); line-height: 1.15; }
+.cellar-minus { background: #b3301c; }
+.cellar-fatal { background: var(--ink); color: var(--sun); }
+.cellar-foot { flex: none; display: flex; align-items: stretch; height: 56px; text-align: center; }
+.cellar-foot p { margin: auto; font-size: 17px; }
+.cellar-foot button { border-radius: 12px; font-weight: 800; font-size: 18px; line-height: 1.05; }
+.cellar-run { flex: 1; padding-top: 4px; background: var(--paper); color: var(--ink); }
+.cellar-do { flex: 1; min-width: 0; margin-right: 8px; padding: 4px 4px 0; background: var(--sun); color: var(--ink); }
+.cellar-do span { display: block; font-size: 14px; }
+.cellar-back { flex: none; width: 48px; background: rgba(0, 0, 0, .35); }
+.cellar-done { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.cellar-done .display { margin-bottom: 14px; font-size: 40px; color: var(--sun); }
+.cellar-done p { margin-bottom: 8px; font-size: 21px; line-height: 1.15; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .cellar-cards { grid-template-columns: repeat(4, 1fr); }
+  .cellar-foot { height: 48px; }
+}

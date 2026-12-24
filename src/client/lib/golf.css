@@ -1,0 +1,3 @@
+.golf-ball { position: absolute; left: 0; top: 0; will-change: transform; }
+.golf-ball i { display: block; width: 100%; height: 100%; border-radius: 50%; border: .12em solid #1d1a2f; background: #fff; box-shadow: inset -.12em -.16em 0 rgba(0, 0, 0, .22); }
+.golf-ball.golf-gone { visibility: hidden; }

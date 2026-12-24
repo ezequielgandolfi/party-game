@@ -1,0 +1,47 @@
+.scene[data-scene=town-intro] .game-title { font-size: 128px; }
+.town-top { display: flex; margin-top: -24px; padding-right: 160px; }
+.town-top > div:first-child { flex: none; width: 420px; }
+.town-top .round-tag { font-size: 27px; white-space: nowrap; }
+.town-offers { display: flex; margin-top: 12px; }
+.town-pair { width: 190px; margin-right: 22px; border: 6px solid var(--paper); border-radius: 10px; overflow: hidden; box-shadow: 0 8px 0 rgba(0, 0, 0, .22); animation: pop-in .3s cubic-bezier(.3, 1.6, .5, 1) both; }
+.town-pair svg { display: block; width: 100%; }
+.town-goals { flex: 1; display: flex; }
+.town-goal { flex: 1; display: flex; min-width: 0; height: 172px; margin-left: 16px; padding: 14px 14px 8px; border-radius: 12px; background: var(--paper); color: var(--ink); line-height: 1.05; }
+.town-goal > b { flex: none; width: 58px; height: 58px; margin-right: 12px; padding-top: 13px; border-radius: 50%; background: var(--sun); font-size: 34px; text-align: center; }
+.town-goal small { display: block; font-size: 20px; }
+.town-goal p { margin-top: 5px; font-weight: 800; font-size: 25px; }
+.town-by { display: flex; margin-top: 6px; }
+.town-by .avatar { width: 34px; margin-right: 3px; }
+.town-goal.met > b { background: var(--mint); }
+.town-cards { position: absolute; left: 60px; right: 60px; top: 252px; display: flex; flex-wrap: wrap; justify-content: center; }
+.town-card { width: 500px; margin: 0 24px; transition: opacity .3s; }
+.town-card.away { opacity: .4; }
+.town-map { height: 500px; border: 8px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 0 rgba(0, 0, 0, .22); }
+.town-done .town-map { border-color: var(--sun); }
+.town-map svg { display: block; width: 100%; height: 100%; }
+.town-shake { animation: jolt .3s; }
+.town-label { display: flex; align-items: center; height: 82px; line-height: 1.05; }
+.town-label .avatar { flex: none; width: 62px; margin-right: 12px; }
+.town-label > div:nth-child(2) { flex: 1; min-width: 0; }
+.town-name { display: block; font-size: 32px; }
+.town-label small { display: block; font-size: 24px; }
+.town-label > b { font-size: 54px; color: var(--sun); }
+.town-cards[data-count=some] .town-card { width: 326px; margin: 24px 14px 0; }
+.town-cards[data-count=some] .town-map { height: 326px; }
+.town-cards[data-count=some] .town-label { height: 110px; }
+.town-cards[data-count=some] .town-name { font-size: 25px; }
+.town-cards[data-count=some] .town-label small { font-size: 21px; }
+.town-cards[data-count=some] .town-label > b { font-size: 42px; }
+.town-cards[data-count=many] .town-card { width: 300px; margin: 0 25px 6px; }
+.town-cards[data-count=many] .town-map { width: 236px; height: 236px; margin: 0 auto; border-width: 5px; }
+.town-cards[data-count=many] .town-label { height: 60px; }
+.town-cards[data-count=many] .town-label .avatar { width: 40px; margin-right: 8px; }
+.town-cards[data-count=many] .town-name { font-size: 21px; }
+.town-cards[data-count=many] .town-label small { font-size: 20px; }
+.town-cards[data-count=many] .town-label > b { font-size: 34px; }
+[data-stage=show] { top: 210px; }
+.town-help { position: absolute; right: 90px; top: 268px; width: 520px; }
+.town-help > div { display: flex; align-items: center; min-height: 88px; font-size: 26px; line-height: 1.1; }
+.town-help i { flex: none; width: 72px; height: 72px; margin-right: 18px; border-radius: 8px; overflow: hidden; }
+.town-help svg { display: block; }
+.town-help ~ .town-cards, [data-scene=town-build] .town-cards[data-count=few] { top: 250px; }

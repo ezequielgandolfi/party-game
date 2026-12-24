@@ -1,11 +1,11 @@
 import { minigame, type MinigameId } from '../../games/idea/minigames.ts';
-import { ROUNDS, type Gesture, type IdeaFinalPhone, type IdeaPhone, type Result } from '../../games/idea/view.ts';
+import type { Gesture, IdeaPhone, Result } from '../../games/idea/view.ts';
 import type { PhoneState } from '../../shared/protocol.ts';
 import { h } from '../lib/dom.ts';
 import { IDEA } from '../lib/idea-art.ts';
 import { endingText, ideaPanel } from '../lib/idea.ts';
 import '../lib/idea.css';
-import { introScreen, scoresScreen, toLobby } from './common.ts';
+import { introScreen, recordScreen } from './common.ts';
 import { fitScreen } from './fit.ts';
 import type { Screen } from './main.ts';
 import { CHORES } from './idea/chores.ts';
@@ -197,17 +197,9 @@ const play: Screen = (root, first, ctx) => {
   };
 };
 
-const final: Screen = (root, first, ctx) => {
-  const { best, alone, score } = first.view.data as IdeaFinalPhone;
-  if (alone) root.append(h('div.score', {}, h('p', {}, best.beaten ? 'A new record' : 'You finished with'), h('div.display', {}, String(score))));
-  else scoresScreen('The goose will remember you')(root, first, ctx);
-  root.append(h('p.lead', {}, `You survived ${best.saved} of ${ROUNDS}.${best.beaten && !alone ? ' Your new record!' : best.best > score ? ` Your record is ${best.best}.` : ''}`));
-  if (first.me.vip) root.append(toLobby(ctx));
-};
-
 export const ideaScreens: Record<string, Screen> = {
   'idea:intro': introScreen,
   'idea:ready': ready,
   'idea:play': play,
-  'idea:final': final,
+  'idea:final': recordScreen('The goose will remember you'),
 };
