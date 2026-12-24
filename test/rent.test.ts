@@ -199,6 +199,8 @@ test('the first with enough points wins at once', () => {
 test('new cards cost 2 coins, and nobody buys what they cannot pay', () => {
   const { inner, data, set, shop, act, who } = begin(3);
   inner.shop[0] = cardOf('tower');
+  // Only one of each card exists, so the deck must not deal it again.
+  inner.deck = inner.deck.filter((c: { id: string }) => c.id !== 'tower');
   set(0, { coins: 6 });
   shop();
   act(0, 'buy', 'tower');

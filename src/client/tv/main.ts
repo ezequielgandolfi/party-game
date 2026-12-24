@@ -55,6 +55,7 @@ import { impostorScenes } from './impostor.ts';
 import { badnightScenes } from './badnight.ts';
 import { villageScenes } from './village.ts';
 import { crimeScenes } from './crime.ts';
+import { ideaScenes } from './idea.ts';
 import { knowsScenes } from './knows.ts';
 import { lobby } from './lobby.ts';
 import { monsterScenes } from './monster.ts';
@@ -86,6 +87,7 @@ const SCENES: Record<string, Scene> = {
   ...fiveScenes,
   ...knowsScenes,
   ...crimeScenes,
+  ...ideaScenes,
   ...villageScenes,
   ...badnightScenes,
   ...impostorScenes,

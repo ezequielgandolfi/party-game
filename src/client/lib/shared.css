@@ -62,6 +62,7 @@
   --badnight: #2c2a5e;
   --village: #4f6b2a;
   --crime: #6b1f2b;
+  --idea: #5d7f10;
 }
 /* The colour of each game, used by both screens */
 [data-game=bluff], [data-id=bluff] { --game: var(--bluff); }
@@ -116,6 +117,7 @@
 [data-game=badnight], [data-id=badnight] { --game: var(--badnight); }
 [data-game=village], [data-id=village] { --game: var(--village); }
 [data-game=crime], [data-id=crime] { --game: var(--crime); }
+[data-game=idea], [data-id=idea] { --game: var(--idea); }
 * { box-sizing: border-box; margin: 0; }
 body { font-family: Grandstander, sans-serif; font-weight: 600; color: var(--ink); }
 .display { font-family: Chango, sans-serif; font-weight: 400; line-height: 1.02; }

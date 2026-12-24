@@ -828,6 +828,26 @@ export const RULES: Record<GameId, Rules> = {
       'Whoever is sent away becomes a ghost, who cannot vote but can haunt the hall.',
     ],
   },
+  idea: {
+    goal: 'Survive 24 tiny disasters. The quicker you save yourself, the more points you get.',
+    play: [
+      'A danger appears on your phone, with a moving hand that shows what to do: tap, rub, drag, flick, hold or draw circles.',
+      'Save yourself before the fuse burns out. Everybody plays at the same time, and the TV shows what happened to each of you.',
+      'Sometimes the only right move is to do nothing at all.',
+      'It gets faster every 4 rounds. A danger may come back later, with less time and more trouble.',
+    ],
+    win: [
+      'Alive: 100 points, and up to 50 more for the time you had left. Where nobody can be faster, everybody alive gets 25 more.',
+      'Not alive: nothing. You are back for the next round.',
+      'You touched what you were told not to touch: 50 points less.',
+      'The last 4 rounds count double. The most points win.',
+    ],
+    know: [
+      'The game remembers the best score of each name, so you can also play alone against your own record.',
+      'Juniors have more time.',
+      'If you plug leaks with a mouse, each click stays in, because a mouse has only one finger.',
+    ],
+  },
   crime: {
     goal: 'Find out who did it, with which weapon, and which evidence was left behind. All three must be right.',
     play: [

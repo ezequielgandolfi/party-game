@@ -35,6 +35,7 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | **What Happened Next** | 3-10 | Everybody writes one part of a story without seeing the rest. Then you hear the result |
 | **Percent Panic** | 2-10 | One guesses a percentage, and the others bet on higher or lower |
 | **Wrong Track** | 3-10 | Fill two tracks with people and convince the driver to take the other one |
+| **It Seemed Like a Good Idea** | 1-10 | Survive 24 tiny disasters on your phone, faster and faster: bears, wasps, dynamite and toast |
 | **Snail Derby** | 3-8 | Snails race on top of each other. Bet early, and drop lettuce or salt on the track |
 | **The Worst Train Robbery** | 3-6 | Plan your robbery in secret. Then all plans happen at once, on the same train |
 | **Robot Waiters** | 2-6 | Program a robot to deliver soup. Then all robots move, and most of the soup is spilled |

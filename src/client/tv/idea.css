@@ -1,0 +1,30 @@
+.idea-shout { display: flex; align-items: center; justify-content: center; height: 130px; margin-top: 4px; font-size: 76px; line-height: 1.05; text-align: center; white-space: nowrap; text-shadow: 0 7px 0 rgba(0, 0, 0, .28); }
+.idea-shout.fresh { animation: pop-in .3s cubic-bezier(.3, 1.7, .5, 1) both; }
+[data-scene=idea-arena] .round-tag.jump b { animation: jolt .4s 3; }
+.idea-bar { height: 26px; margin: 0 60px; border-radius: 13px; background: rgba(0, 0, 0, .3); overflow: hidden; }
+.idea-bar i { display: block; height: 100%; background: var(--paper); transform-origin: 0 50%; }
+.idea-seats { position: absolute; left: 50px; right: 50px; top: 300px; display: grid; grid-template-columns: repeat(var(--n), 1fr); justify-items: center; font-size: 16.5px; }
+.idea-seat { position: relative; text-align: center; transition: opacity .3s; }
+.idea-seat.away { opacity: .3; }
+.idea-seat .idea-panel { margin: 0 auto; box-shadow: 0 8px 0 rgba(0, 0, 0, .25); }
+.idea-name { display: flex; justify-content: center; margin-top: 18px; font-weight: 800; font-size: 32px; line-height: 1.1; white-space: nowrap; }
+.idea-name b { margin-left: 14px; color: var(--sun); }
+.idea-note { height: 74px; font-size: 32px; line-height: 1.1; }
+.idea-mark { position: absolute; z-index: 3; right: -14px; top: -20px; padding: 10px 16px 8px; border-radius: 12px; font-size: 38px; transform: rotate(6deg); }
+.idea-mark:empty { display: none; }
+.idea-mark.win { background: var(--mint); color: var(--ink); animation: pop-in .2s both; }
+.idea-mark.fail { background: var(--ink); animation: pop-in .2s both; }
+.idea-mark.wrong { background: var(--tomato); animation: pop-in .2s both; }
+.idea-seats[data-count=one] { font-size: 20.5px; }
+.idea-seats[data-count=some] { font-size: 11.6px; top: 370px; }
+.idea-seats[data-count=many] { font-size: 8.6px; top: 286px; }
+[data-count=some] .idea-seat { width: 350px; }
+[data-count=some] .idea-name { font-size: 27px; }
+[data-count=some] .idea-note { font-size: 27px; }
+[data-count=many] .idea-seat { width: 340px; height: 288px; }
+[data-count=many] .idea-name { margin-top: 12px; font-size: 24px; }
+[data-count=many] .idea-note { height: 50px; font-size: 23px; line-height: 1.05; }
+[data-count=many] .idea-mark { right: 30px; top: 6px; padding: 7px 12px 5px; font-size: 25px; }
+.idea-solo { display: flex; align-items: center; justify-content: center; margin-top: 90px; font-size: 44px; }
+.idea-solo .avatar { width: 440px; height: 460px; margin-right: 90px; }
+.idea-solo-score { font-size: 190px; color: var(--sun); }

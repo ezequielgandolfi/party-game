@@ -1,0 +1,47 @@
+.idea-ready { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.idea-ready > * { flex: none; }
+.idea-ready > b { margin-bottom: 8px; padding: 5px 14px 1px; border-radius: 8px; background: var(--sun); color: var(--ink); }
+.idea-ready .display { font-size: calc(36px * var(--fit)); line-height: 1.08; animation: idea-in .25s cubic-bezier(.3, 1.6, .5, 1) both; }
+.idea-ready p { font-weight: 800; font-size: calc(21px * var(--fit)); line-height: 1.15; }
+.idea-demo { width: calc(210px * var(--fit)); margin: calc(8px * var(--fit)) 0; }
+.idea-demo svg { display: block; overflow: visible; }
+.idea-hand { animation: idea-tap .3s ease-in-out infinite alternate; }
+@keyframes idea-tap { from { transform: translateY(-14px); } to { transform: translateY(8px) scale(.9); } }
+[data-gesture=nothing] .idea-hand { animation: idea-off 1.1s ease-in-out infinite alternate; }
+@keyframes idea-off { from { transform: translateX(-40px) rotate(-30deg); opacity: .25; } to { transform: translateX(-74px) rotate(-46deg); opacity: .6; } }
+[data-gesture=moment] .idea-hand { animation: idea-once 1.2s ease-in-out infinite; }
+[data-gesture=calm] .idea-hand { animation: idea-once .9s ease-in-out infinite; }
+@keyframes idea-once { 0%, 55%, 100% { transform: translateY(-18px); } 72% { transform: translateY(10px) scale(.86); } }
+[data-gesture=right] .idea-hand { animation: idea-hops 1.2s steps(1) infinite; }
+@keyframes idea-hops { 0% { transform: translate(-60px, -10px); } 33% { transform: translate(54px, -20px); } 66% { transform: translate(6px, 20px); } }
+[data-gesture=rub] .idea-hand { animation: idea-rub .3s ease-in-out infinite alternate; }
+@keyframes idea-rub { from { transform: translate(-50px, 8px); } to { transform: translate(50px, -8px); } }
+[data-gesture=trace] .idea-hand, [data-gesture=careful] .idea-hand { animation: idea-wave 1.4s linear infinite; }
+@keyframes idea-wave { 0% { transform: translate(-70px, 0); } 25% { transform: translate(-35px, -24px); } 50% { transform: translate(0, 0); } 75% { transform: translate(35px, 24px); } 100% { transform: translate(70px, 0); } }
+[data-gesture=place] .idea-hand, [data-gesture=move] .idea-hand { animation: idea-carry 1s ease-in-out infinite alternate; }
+@keyframes idea-carry { 0%, 15% { transform: translate(-60px, 14px) scale(.92); } 85%, 100% { transform: translate(60px, -14px) scale(.92); } }
+[data-gesture=flick] .idea-hand { animation: idea-flick .7s ease-in infinite; }
+@keyframes idea-flick { 0%, 40% { transform: translate(-40px, 10px) scale(.9); opacity: 1; } 70% { transform: translate(80px, -30px); opacity: 0; } 100% { transform: translate(-40px, 10px); opacity: 0; } }
+[data-gesture=hold] .idea-hand, [data-gesture=balance] .idea-hand { animation: idea-hold 1.8s ease-in-out infinite; }
+@keyframes idea-hold { 0%, 100% { transform: translateY(-20px); } 20%, 80% { transform: translateY(8px) scale(.86); } }
+[data-gesture=spin] .idea-hand { animation: idea-circle .8s linear infinite; }
+@keyframes idea-circle { from { transform: rotate(0) translateX(44px) rotate(0) scale(.8); } to { transform: rotate(360deg) translateX(44px) rotate(-360deg) scale(.8); } }
+
+.idea-fuse { flex: none; height: 12px; border-radius: 6px; background: rgba(0, 0, 0, .3); overflow: hidden; }
+.idea-fuse i { display: block; height: 100%; background: var(--paper); transform-origin: 0 50%; }
+.idea-text { flex: none; padding: 6px 0 4px; font-weight: 800; font-size: 20px; line-height: 1.05; text-align: center; }
+.idea-arena { flex: 1; min-height: 0; border-radius: 16px; background: rgba(0, 0, 0, .25); overflow: hidden; touch-action: none; }
+.idea-arena > svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.idea-verdict { position: fixed; z-index: 5; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 16px; background: var(--ink); color: var(--paper); text-align: center; animation: idea-in .18s ease-out both; }
+.idea-verdict.win { background: #1d6f58; }
+.idea-verdict .idea-panel { flex: none; margin: 14px 0; font-size: 9px; font-size: min(1.4vh, 2.8vw, 14px); }
+.idea-verdict b { min-height: 48px; font-size: 44px; color: var(--sun); }
+.idea-verdict p { font-weight: 800; font-size: 21px; line-height: 1.15; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .idea-ready { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 4px 14px; align-content: center; }
+  .idea-ready > b { grid-column: span 2; }
+  .idea-ready .idea-demo { grid-row: span 2; grid-column: 2; justify-self: center; }
+  .idea-verdict .idea-panel { margin: 6px 0; font-size: 2.2vh; }
+  .idea-verdict b { min-height: 38px; font-size: 34px; }
+  .idea-verdict p { font-size: 19px; }
+}

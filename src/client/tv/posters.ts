@@ -4,6 +4,7 @@ import { MOON, portrait, SHEEP_ART } from '../lib/badnight.ts';
 import { BADGE, CHALK, icon, portrait as suspect } from '../lib/crime.ts';
 import { CAP, GOODS_ART, suitcaseSvg } from '../lib/customs.ts';
 import { GREMLIN } from '../lib/gremlin.ts';
+import { IDEA } from '../lib/idea.ts';
 import { LAMP, MOUSTACHES } from '../lib/impostor.ts';
 import { JURY, pencil } from '../lib/oneline.ts';
 import { teeArt } from '../lib/shirts.ts';
@@ -213,6 +214,10 @@ const ART: Record<GameId, string> = {
   village: `<path d="M0 0h600v270H0z" fill="#4b2a5e"/><path d="M300 100L-40-60h680z" fill="${SUN}" opacity=".16"/><path d="M196 270V110q0-104 104-104t104 104v160z" fill="#7a1f3a" stroke="#5a3822" stroke-width="12"/>${inset(IDOL, 204, 20, 192, 230)}
     <path d="M0 214q300-34 600 0v56H0z" fill="#a67a4c" stroke="${INK}" stroke-width="5"/>${inset(HOOD.replace('0 0 200 210', '0 -20 200 234'), 28, 66, 142, 150)}${inset(HOOD.replace('0 0 200 210', '0 -20 200 234'), 430, 66, 142, 150)}${inset(SEAL.village, 92, 198, 66, 66)}${inset(SEAL.goose, 442, 196, 70, 70)}
     ${[190, 410].map((x) => `<path d="M${x - 9} 226v-46h18v46z" fill="${PAPER}" stroke="${INK}" stroke-width="4"/><path d="M${x} 148q12 18 0 28-12-10 0-28z" fill="${SUN}" stroke="${TOMATO}" stroke-width="3"/>`).join('')}`,
+  idea: `<path d="M0 0h600v270H0z" fill="#9edcff"/><path d="M0 206h600v64H0z" fill="#5aa04a"/><circle cx="300" cy="150" r="118" fill="#fff6e0" opacity=".45"/>
+    <g transform="translate(92 158) scale(1.5)">${IDEA.bear}</g>${inset(avatarSvg(6).replace('<svg ', '<svg data-mood="panic" '), 228, 92, 144, 152)}
+    <g transform="translate(396 176) rotate(14) scale(1.05)">${IDEA.dynamite}</g><g transform="translate(508 160) scale(1.35)">${IDEA.goose}</g>
+    <g transform="translate(204 58) scale(.75)">${IDEA.wasp}</g><g transform="translate(424 60) scale(-.75 .75)">${IDEA.wasp}</g><g transform="translate(300 54) rotate(-10) scale(1)">${IDEA.toast}</g>`,
   crime: `<path d="M0 0h600v270H0z" fill="#a9784a"/><g fill="#8a5f38">${Array.from({ length: 40 }, (_, i) => `<circle cx="${(i * 97) % 600}" cy="${(i * 61) % 270}" r="3"/>`).join('')}</g><path d="M300-20L-40 270h680z" fill="${SUN}" opacity=".2"/>
     ${[[-6, 22, 34, 31, false], [5, 440, 22, 8, true]].map(([deg, x, y, seed, female]) => turned(deg as number, x as number, y as number, `<path d="M0 0h140v172H0z" fill="${PAPER}" stroke="${INK}" stroke-width="4"/><path d="M10 10h120v126H10z" fill="#9aa5a0"/>${inset(suspect({ seed: seed as number, female: female as boolean }), 14, 10, 112, 126)}`)).join('')}
     <path d="M190 26h220v218H190z" fill="#33324a" stroke="${INK}" stroke-width="5"/>${inset(CHALK, 196, 44, 208, 110)}${inset(icon('fish'), 212, 158, 76, 76)}${inset(icon('candle'), 312, 158, 76, 76)}
