@@ -129,7 +129,8 @@ class FuneralGame extends TurnGame implements Game {
   start() {
     this.ctx.music('spooky');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('funeralIntro') + 1000, () => this.introduce(0));
+    this.ctx.say('funeralIntro');
+    this.step.hold(() => this.introduce(0));
   }
 
   private introduce(at: number) {
@@ -483,6 +484,7 @@ export const funeral: GameDefinition<Content> = {
   min: 3,
   max: 5,
   minutes: 20,
+  party: 'rivals',
   tags: ['dark', 'cards'],
   intro: 'funeralIntro',
   lines: [...Object.values(FAMILIES).flatMap((f) => f.members.map(nameLine)), ...linesFor([...SAD, ...HAPPY, ...ENDINGS])],

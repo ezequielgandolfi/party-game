@@ -49,7 +49,8 @@ class RoomsGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('door');
-    this.step.after(this.ctx.say('roomsIntro') + 1000, () => this.enterHouse());
+    this.ctx.say('roomsIntro');
+    this.step.hold(() => this.enterHouse());
   }
 
   private enterHouse() {
@@ -303,6 +304,7 @@ export const rooms: GameDefinition = {
   min: 3,
   max: 10,
   minutes: 10,
+  party: 'rivals',
   tags: ['kids', 'cards', 'risk'],
   intro: 'roomsIntro',
   create: (ctx) => new RoomsGame(ctx),

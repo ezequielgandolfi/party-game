@@ -79,8 +79,8 @@ class AgentsGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    const spoken = this.ctx.say(this.mode === 'coop' ? 'agentsCoopIntro' : 'agentsIntro');
-    this.step.after(spoken + 1000, () => (this.mode === 'coop' ? this.deal() : this.chooseTeams()));
+    this.ctx.say(this.mode === 'coop' ? 'agentsCoopIntro' : 'agentsIntro');
+    this.step.hold(() => (this.mode === 'coop' ? this.deal() : this.chooseTeams()));
   }
 
   private chooseTeams() {
@@ -476,7 +476,8 @@ export const agents: GameDefinition = {
   min: 3,
   max: 10,
   minutes: 15,
-  tags: ['kids', 'team', 'words'],
+  party: 'teams',
+  tags: ['kids', 'words'],
   intro: 'agentsIntro',
   lines: TEAM_LINES,
   prepare: () => ({ content: undefined, lines: TEAM_LINES }),

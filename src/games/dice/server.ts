@@ -66,7 +66,8 @@ class DiceGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('rattle');
-    this.step.after(this.ctx.say('diceIntro') + 1000, () => this.nextRound(this.active));
+    this.ctx.say('diceIntro');
+    this.step.hold(() => this.nextRound(this.active));
   }
 
   private nextRound(starter: Player) {
@@ -372,6 +373,7 @@ export const dice: GameDefinition = {
   min: 2,
   max: 8,
   minutes: 15,
+  party: 'rivals',
   tags: ['lies', 'dice'],
   intro: 'diceIntro',
   create: (ctx) => new DiceGame(ctx),

@@ -97,7 +97,8 @@ class GrandmaGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('grandmaIntro') + 1000, () => this.nextRound());
+    this.ctx.say('grandmaIntro');
+    this.step.hold(() => this.nextRound());
   }
 
   private nextRound() {
@@ -644,7 +645,8 @@ export const grandma: GameDefinition<Reason[]> = {
   min: 3,
   max: 6,
   minutes: 15,
-  tags: ['kids', 'hide', 'board', 'team'],
+  party: 'one',
+  tags: ['kids', 'hide', 'board'],
   intro: 'grandmaIntro',
   lines: REASONS.map((r) => r.line),
   prepare: () => {

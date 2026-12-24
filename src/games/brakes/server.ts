@@ -67,6 +67,7 @@ export const brakes: GameDefinition<undefined> = {
   min: 1,
   max: 8,
   minutes: 10,
+  party: 'rivals',
   tags: ['kids', 'quick'],
   intro: 'brakesIntro',
   create: (ctx) => new BrakesGame(ctx),

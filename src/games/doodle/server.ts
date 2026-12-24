@@ -61,7 +61,8 @@ class DoodleGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('doodleIntro') + 1000, () => this.startDrawing());
+    this.ctx.say('doodleIntro');
+    this.step.hold(() => this.startDrawing());
   }
 
   private startDrawing() {
@@ -268,6 +269,7 @@ export const doodle: GameDefinition<Prompt[]> = {
   min: 3,
   max: MAX_PLAYERS,
   minutes: 15,
+  party: 'rivals',
   tags: ['kids', 'draw', 'lies'],
   intro: 'doodleIntro',
   prepare: () => ({ content: pickUnused('doodle', PROMPTS, MAX_PROMPTS), lines: [] }),

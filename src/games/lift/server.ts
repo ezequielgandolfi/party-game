@@ -63,7 +63,8 @@ class LiftGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('liftIntro') + 1000, () => this.nextRound());
+    this.ctx.say('liftIntro');
+    this.step.hold(() => this.nextRound());
   }
 
   private nextRound() {
@@ -347,6 +348,7 @@ export const lift: GameDefinition = {
   min: 2,
   max: 10,
   minutes: 10,
+  party: 'rivals',
   tags: ['kids', 'cards', 'risk'],
   intro: 'liftIntro',
   create: (ctx) => new LiftGame(ctx),

@@ -23,7 +23,7 @@ function levelTwo() {
   const cards = (i: number) => (game.playerView(players[i]).data as CountPhone).cards;
   const ready = () => players.forEach((p) => game.action(p, 'ready', undefined));
   game.start();
-  mock.timers.tick(2000);
+  game.skip();
   ready();
   game.action(players[0], 'play', 10);
   game.action(players[1], 'play', 40);

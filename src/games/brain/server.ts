@@ -62,7 +62,8 @@ class BrainGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('brainIntro') + 1000, () => this.startWriting());
+    this.ctx.say('brainIntro');
+    this.step.hold(() => this.startWriting());
   }
 
   private startWriting() {
@@ -309,6 +310,7 @@ export const brain: GameDefinition<Question[]> = {
   min: 3,
   max: 10,
   minutes: 10,
+  party: 'rivals',
   tags: ['kids', 'words', 'people'],
   intro: 'brainIntro',
   lines: QUESTIONS.map((q) => q.text),

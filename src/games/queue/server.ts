@@ -104,7 +104,8 @@ class QueueGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('queueIntro') + 1000, () => this.startDay());
+    this.ctx.say('queueIntro');
+    this.step.hold(() => this.startDay());
   }
 
   private startDay() {
@@ -442,6 +443,7 @@ export const queue: GameDefinition<Deck> = {
   min: 2,
   max: 5,
   minutes: 10,
+  party: 'rivals',
   tags: ['dark', 'cards'],
   intro: 'queueIntro',
   lines: ALL_NOBLES.flatMap((n) => n.lines),

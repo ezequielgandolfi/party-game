@@ -97,7 +97,8 @@ class DungeonGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('dungeonIntro') + 1000, () => this.nextRound(pick(this.ctx.players)));
+    this.ctx.say('dungeonIntro');
+    this.step.hold(() => this.nextRound(pick(this.ctx.players)));
   }
 
   private nextRound(starter: Player) {
@@ -551,6 +552,7 @@ export const dungeon: GameDefinition = {
   min: 2,
   max: 4,
   minutes: 15,
+  party: 'rivals',
   tags: ['cards', 'risk', 'lies'],
   intro: 'dungeonIntro',
   create: (ctx) => new DungeonGame(ctx),

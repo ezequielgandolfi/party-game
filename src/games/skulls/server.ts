@@ -65,7 +65,8 @@ class SkullsGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('skullsIntro') + 1000, () => this.nextRound(this.active));
+    this.ctx.say('skullsIntro');
+    this.step.hold(() => this.nextRound(this.active));
   }
 
   private nextRound(starter: Player) {
@@ -408,6 +409,7 @@ export const skulls: GameDefinition = {
   min: 3,
   max: 6,
   minutes: 10,
+  party: 'rivals',
   tags: ['lies', 'risk', 'cards'],
   intro: 'skullsIntro',
   create: (ctx) => new SkullsGame(ctx),

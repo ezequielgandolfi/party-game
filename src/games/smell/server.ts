@@ -89,7 +89,8 @@ class SmellGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('storm');
-    this.step.after(this.ctx.say('smellIntro') + 1000, () => this.askWho());
+    this.ctx.say('smellIntro');
+    this.step.hold(() => this.askWho());
   }
 
   private askWho() {
@@ -813,6 +814,7 @@ export const smell: GameDefinition = {
   min: 3,
   max: 7,
   minutes: 15,
+  party: 'one',
   tags: ['dark', 'hide'],
   intro: 'smellIntro',
   create: (ctx) => new SmellGame(ctx),

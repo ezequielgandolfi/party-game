@@ -41,7 +41,8 @@ class CellarGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('cellarIntro') + 1000, () => this.nextCellar());
+    this.ctx.say('cellarIntro');
+    this.step.hold(() => this.nextCellar());
   }
 
   private nextCellar() {
@@ -216,6 +217,7 @@ export const cellar: GameDefinition<undefined> = {
   min: 1,
   max: 6,
   minutes: 8,
+  party: 'rivals',
   tags: ['cards', 'risk'],
   intro: 'cellarIntro',
   create: (ctx) => new CellarGame(ctx),

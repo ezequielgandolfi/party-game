@@ -51,7 +51,8 @@ class LockedGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('lockedinIntro') + 1000, () => this.nextRoom());
+    this.ctx.say('lockedinIntro');
+    this.step.hold(() => this.nextRoom());
   }
 
   private get alone() {
@@ -335,7 +336,8 @@ export const lockedin: GameDefinition<undefined> = {
   min: 1,
   max: 6,
   minutes: 20,
-  tags: ['kids', 'team', 'talk'],
+  party: 'together',
+  tags: ['kids', 'talk'],
   intro: 'lockedinIntro',
   create: (ctx) => new LockedGame(ctx),
 };

@@ -89,7 +89,8 @@ class OnelineGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('onelineIntro') + 1000, () => this.startRound());
+    this.ctx.say('onelineIntro');
+    this.step.hold(() => this.startRound());
   }
 
   private startRound() {
@@ -519,6 +520,7 @@ export const oneline: GameDefinition<Thing[]> = {
   min: 4,
   max: 10,
   minutes: 15,
+  party: 'hidden',
   tags: ['kids', 'draw', 'roles', 'lies'],
   intro: 'onelineIntro',
   lines: [...SUBJECT_NAMES, ...THINGS.map((t) => t.text)].map((text) => spoken(text).text),

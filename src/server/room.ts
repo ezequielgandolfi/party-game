@@ -2,12 +2,13 @@ import { randomBytes } from 'node:crypto';
 import type { WebSocket } from 'ws';
 import { NICKNAMES, type LineKey } from '../narration/lines.ts';
 import {
-  LOOK_COUNT, type Browse, type DevAction, type FromClient, type PublicPlayer, type SceneView, type Sfx, type ToPhone, type ToTv, type UpdateView,
+  LOOK_COUNT, type Browse, type DevAction, type FromClient, type Opening, type PublicPlayer, type SceneView, type Sfx, type ToPhone, type ToTv, type UpdateView,
 } from '../shared/protocol.ts';
 import { readFavorites, saveFavorite } from './favorites.ts';
 import type { Game, GameContext, GameDefinition, Player, Prepared } from './game.ts';
 import { linesOf, nameOf, nickname, type Narrator, type Part } from './narrator.ts';
 import { pick } from './random.ts';
+import { countPlay, isSort, readSort, saveSort, sortGames } from './shelf.ts';
 import { markUsed, pickUnused } from './used.ts';
 
 export const MAX_PLAYERS = 10;
@@ -48,7 +49,10 @@ export class Room {
   private newcomers: Player[] = [];
   private greeting = false;
   private gameCount = 0;
-  private browsed = 0;
+  private browsed?: string;
+  /** Whether the game waits for the lead player before its first round. */
+  private introducing = false;
+  private explained?: NodeJS.Timeout;
   private rules = false;
   private onlyFavorites = false;
   private onlyPlayable = false;
@@ -243,6 +247,7 @@ export class Room {
       else if (action === 'end') this.exitGame();
       else {
         this.interrupt();
+        this.endIntroduction();
         this.game.run.dev(action, this.game.players.find((p) => p.id === value));
       }
       return;
@@ -255,6 +260,8 @@ export class Room {
 
   private skip() {
     this.interrupt();
+    if (this.introducing) countPlay(this.game!.def.id);
+    this.endIntroduction();
     this.game?.run.skip();
   }
 
@@ -300,6 +307,9 @@ export class Room {
       case 'room:end':
         if (vip && this.game) this.exitGame();
         return;
+      case 'room:ready':
+        if (vip && this.introducing) this.skip();
+        return;
       case 'room:skip':
         if (vip && this.game?.run.canSkip()) this.skip();
         return;
@@ -323,6 +333,11 @@ export class Room {
         this.push();
         return;
       }
+      case 'room:sort':
+        if (!vip || this.playing || !isSort(value)) return;
+        saveSort(value);
+        this.show(this.browse().shown[0] ?? sortGames(this.options.games)[0].id);
+        return;
       case 'room:only':
         if (!vip || this.playing) return;
         if (value === 'favorites') this.onlyFavorites = !this.onlyFavorites;
@@ -333,7 +348,7 @@ export class Room {
         this.push();
         return;
       case 'room:rules':
-        if (!vip || this.playing) return;
+        if (!vip || (this.playing && !this.introducing)) return;
         this.rules = Boolean(value);
         this.sfx(this.rules ? 'whoosh' : 'card');
         this.push();
@@ -371,7 +386,7 @@ export class Room {
   }
 
   private show(id: string) {
-    this.browsed = this.options.games.findIndex((g) => g.id === id);
+    this.browsed = id;
     this.rules = false;
     this.sfx('card');
     this.push();
@@ -382,7 +397,7 @@ export class Room {
     if (!def || !this.canStart(by, def)) return;
     this.starting = def.name;
     this.rules = false;
-    this.browsed = this.options.games.indexOf(def);
+    this.browsed = def.id;
     this.push();
     await this.options.narrator.whenReady(this.opening(def), START_WAIT_MS);
     this.starting = undefined;
@@ -420,9 +435,17 @@ export class Room {
     this.game = { def, run, players, lines: prepared?.lines ?? [] };
     this.autoplay = setInterval(() => players.forEach((p) => p.virtual && run.autoplay(p)), 1000);
     this.interrupt();
+    this.introducing = true;
     run.start();
     this.push();
+    this.explained = setTimeout(() => this.push(), this.talking());
     this.options.narrator.studio.wake();
+  }
+
+  private endIntroduction() {
+    this.introducing = false;
+    this.rules = false;
+    clearTimeout(this.explained);
   }
 
   upload(token: string, photo: Buffer) {
@@ -456,12 +479,18 @@ export class Room {
 
   dispose() {
     clearInterval(this.autoplay);
+    this.endIntroduction();
     clearTimeout(this.boredom);
     this.game?.run.dispose();
   }
 
   private vip() {
     return this.players.find((p) => p.connected && !p.virtual);
+  }
+
+  private openingView(): Opening | undefined {
+    if (!this.introducing) return undefined;
+    return this.talking() ? 'explaining' : 'ready';
   }
 
   /** Hidden while nobody has the remote, because they cover the QR code. */
@@ -480,23 +509,25 @@ export class Room {
   });
 
   private gameInfo() {
-    return this.options.games.map(({ id, name, tagline, min, max, minutes, tags }) => ({ id, name, tagline, min, max, minutes, tags }));
+    return this.options.games.map(({ id, name, tagline, min, max, minutes, party, tags }) => ({ id, name, tagline, min, max, minutes, party, tags }));
   }
 
   /** The filters and what they leave. If the last game is filtered out, the next one after it is chosen instead. */
   private browse(): Browse {
-    const { games } = this.options;
+    const games = sortGames(this.options.games);
     const favorites = readFavorites();
     const count = this.players.filter((p) => p.connected).length;
     const matches = (g: GameDefinition) =>
       (!this.onlyFavorites || favorites.includes(g.id)) && (!this.onlyPlayable || (count >= g.min && count <= g.max));
-    const fromLast = [...games.slice(this.browsed), ...games.slice(0, this.browsed)];
+    const last = Math.max(0, games.findIndex((g) => g.id === this.browsed));
+    const fromLast = [...games.slice(last), ...games.slice(0, last)];
     return {
       pick: (fromLast.find(matches) ?? fromLast[0]).id,
       shown: games.filter(matches).map((g) => g.id),
       favorites: games.filter((g) => favorites.includes(g.id)).map((g) => g.id),
       onlyFavorites: this.onlyFavorites,
       onlyPlayable: this.onlyPlayable,
+      sort: readSort(),
     };
   }
 
@@ -519,6 +550,7 @@ export class Room {
       ...this.browse(),
       rules: this.showRules,
       starting: this.starting,
+      opening: this.openingView(),
       view: this.game ? this.scoped(this.game.run.tvView()) : { scene: 'lobby', data: {} },
     };
   }
@@ -536,6 +568,7 @@ export class Room {
       ...this.browse(),
       rules: this.showRules,
       starting: this.starting,
+      opening: this.openingView(),
       canSkip: this.vip() === player && Boolean(this.game?.run.canSkip()),
       view: playing ? this.scoped(this.game!.run.playerView(player)) : { scene: this.game ? 'waiting' : 'lobby', data: {} },
     };

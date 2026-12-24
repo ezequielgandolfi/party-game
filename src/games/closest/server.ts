@@ -35,7 +35,8 @@ class ClosestGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('closestIntro') + 1000, () => this.nextQuestion());
+    this.ctx.say('closestIntro');
+    this.step.hold(() => this.nextQuestion());
   }
 
   private get question() {
@@ -253,6 +254,7 @@ export const closest: GameDefinition<NumberQuestion[]> = {
   min: 3,
   max: 10,
   minutes: 10,
+  party: 'rivals',
   tags: ['quiz', 'risk'],
   intro: 'closestIntro',
   lines: QUESTIONS.flatMap((q) => [q.text, answerLine(q)]),

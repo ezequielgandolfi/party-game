@@ -43,7 +43,8 @@ class CostumeGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('costumeIntro') + 1000, () => this.nextRound());
+    this.ctx.say('costumeIntro');
+    this.step.hold(() => this.nextRound());
   }
 
   private get teller() {
@@ -272,6 +273,7 @@ export const costume: GameDefinition<undefined> = {
   min: 3,
   max: 8,
   minutes: 10,
+  party: 'one',
   tags: ['lies', 'cards'],
   intro: 'costumeIntro',
   create: (ctx) => new CostumeGame(ctx),

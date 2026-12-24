@@ -317,8 +317,9 @@ to choose an amount, `ctx.stream` for real-time movement (see Sneaky Sheep), and
 photos from the phones (see Silly Tasks).
 
 1. Create `src/games/<id>/server.ts` that exports a `GameDefinition`, and add its id to `GameId` in
-   `src/shared/protocol.ts`. The lobby shows its `tags` and `minutes`, how long it
-   usually takes, and the lead player can filter by them. Use `kids` or `dark` only if it's clearly one or the other.
+   `src/shared/protocol.ts`. The lobby shows its `party` (who plays against whom), `tags` and `minutes`, how long it
+   usually takes, and the lead player can filter by them. Its `start` says the introduction and then calls
+   `this.step.hold` with the first round, which waits until the lead player is ready. Use `kids` or `dark` only if it's clearly one or the other.
 2. Add it to `games` in `src/server/index.ts`. With `draft: true` in its definition, the lobby hides it until it's finished.
 3. Add its TV screens in `src/client/tv/<id>.ts` and phone screens in `src/client/phone/<id>.ts`, using `<id>:<scene>` as
    the key, with their styles in a CSS file next to each. Styles reach every game, so start their names with

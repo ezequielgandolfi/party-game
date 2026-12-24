@@ -54,7 +54,8 @@ class RemovalsGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('removalsIntro') + 1000, () => this.nextFloor());
+    this.ctx.say('removalsIntro');
+    this.step.hold(() => this.nextFloor());
   }
 
   private nextFloor() {
@@ -288,6 +289,7 @@ export const removals: GameDefinition<PieceId[][]> = {
   min: 1,
   max: 8,
   minutes: 8,
+  party: 'rivals',
   tags: ['kids', 'risk'],
   intro: 'removalsIntro',
   prepare: () => ({ content: newLoads(), lines: [] }),

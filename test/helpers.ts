@@ -57,6 +57,7 @@ function playThrough(definition: GameDefinition, count: number, idle: boolean, j
   const game = definition.create(ctx, definition.prepare?.().content);
   const scenes = new Set<string>();
   game.start();
+  game.skip();
   for (let second = 0; second < 7200; second++) {
     const { scene } = game.tvView();
     scenes.add(scene.split('-')[0]);

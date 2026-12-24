@@ -49,7 +49,8 @@ class DogsGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('dogsIntro') + 1000, () => this.nextMeadow());
+    this.ctx.say('dogsIntro');
+    this.step.hold(() => this.nextMeadow());
   }
 
   private nextMeadow() {
@@ -279,7 +280,8 @@ export const dogs: GameDefinition<Level[]> = {
   min: 1,
   max: 6,
   minutes: 8,
-  tags: ['kids', 'team', 'quick'],
+  party: 'together',
+  tags: ['kids', 'quick'],
   intro: 'dogsIntro',
   prepare: () => ({ content: newLevels(), lines: [] }),
   create: (ctx, levels) => new DogsGame(ctx, levels),

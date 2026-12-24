@@ -60,7 +60,8 @@ class TunnelGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('tunnelIntro') + 1000, () => this.nextRound());
+    this.ctx.say('tunnelIntro');
+    this.step.hold(() => this.nextRound());
   }
 
   private nextRound() {
@@ -354,6 +355,7 @@ export const tunnel: GameDefinition<undefined> = {
   min: 3,
   max: 10,
   minutes: 15,
+  party: 'hidden',
   tags: ['cards', 'roles', 'lies', 'board'],
   intro: 'tunnelIntro',
   create: (ctx) => new TunnelGame(ctx),

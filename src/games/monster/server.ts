@@ -80,7 +80,8 @@ class MonsterGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('roar');
-    this.step.after(this.ctx.say('monsterIntro') + 1000, () => this.ask());
+    this.ctx.say('monsterIntro');
+    this.step.hold(() => this.ask());
   }
 
   private ask() {
@@ -446,6 +447,7 @@ export const monster: GameDefinition<Content> = {
   min: 2,
   max: 10,
   minutes: 10,
+  party: 'rivals',
   tags: ['kids', 'quiz', 'quick'],
   intro: 'monsterIntro',
   lines: Object.values(QUESTIONS).flatMap((all) => all.map((q) => q.id)),

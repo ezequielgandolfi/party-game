@@ -60,7 +60,8 @@ export class CountGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('countIntro') + 1000, () => this.deal());
+    this.ctx.say('countIntro');
+    this.step.hold(() => this.deal());
   }
 
   /** Juniors get fewer cards in the higher levels. */
@@ -354,7 +355,8 @@ export const count: GameDefinition = {
   min: 2,
   max: 6,
   minutes: 10,
-  tags: ['kids', 'team', 'cards'],
+  party: 'together',
+  tags: ['kids', 'cards'],
   intro: 'countIntro',
   create: (ctx) => new CountGame(ctx),
 };

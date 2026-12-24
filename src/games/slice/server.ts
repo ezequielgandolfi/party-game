@@ -78,7 +78,8 @@ class SliceGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('sliceIntro') + 1000, () => {
+    this.ctx.say('sliceIntro');
+    this.step.hold(() => {
       this.phase = 'cake';
       this.serve();
     });
@@ -356,6 +357,7 @@ export const slice: GameDefinition<Content> = {
   min: 2,
   max: MAX,
   minutes: 8,
+  party: 'rivals',
   tags: ['kids', 'risk', 'quick'],
   intro: 'sliceIntro',
   lines: NAMES.map((n) => spoken(n.id)),

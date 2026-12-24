@@ -78,7 +78,8 @@ class ThinkingGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('thinkingIntro') + 1000, () => {
+    this.ctx.say('thinkingIntro');
+    this.step.hold(() => {
       this.phase = 'think';
       this.ctx.music('think');
       this.begin();
@@ -273,6 +274,7 @@ export const thinking: GameDefinition<Thing[]> = {
   min: 1,
   max: 10,
   minutes: 12,
+  party: 'rivals',
   tags: ['kids', 'quiz', 'words'],
   intro: 'thinkingIntro',
   lines: THINGS.map((t) => `${t.id}.`),

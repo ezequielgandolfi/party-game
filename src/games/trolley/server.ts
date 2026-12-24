@@ -111,7 +111,8 @@ class TrolleyGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('trolleyIntro') + 1000, () => this.nextRound());
+    this.ctx.say('trolleyIntro');
+    this.step.hold(() => this.nextRound());
   }
 
   private get firstSpeaker(): Side {
@@ -656,6 +657,7 @@ export const trolley: GameDefinition<Content> = {
   min: 3,
   max: 10,
   minutes: 20,
+  party: 'teams',
   tags: ['dark', 'talk'],
   intro: 'trolleyIntro',
   lines: [...TEAM_LINES, ...read(GOOD), ...read(TERRIBLE)],

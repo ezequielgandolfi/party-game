@@ -110,7 +110,8 @@ class BadnightGame extends TimedGame implements Game {
   start() {
     this.ctx.music('night');
     this.ctx.sfx('church');
-    this.step.after(this.ctx.say('badnightIntro') + 1000, () => this.deal());
+    this.ctx.say('badnightIntro');
+    this.step.hold(() => this.deal());
   }
 
   protected stop() {
@@ -689,6 +690,7 @@ export const badnight: GameDefinition<Content> = {
   min: 3,
   max: 10,
   minutes: 15,
+  party: 'hidden',
   tags: ['dark', 'roles', 'lies', 'talk'],
   intro: 'badnightIntro',
   lines: [...SHEEP.map((s) => `${s.text}.`), ...GOSSIP.map((q) => q.text)],

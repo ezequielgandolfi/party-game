@@ -44,7 +44,8 @@ class FiveGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('fiveIntro') + 1000, () => this.begin());
+    this.ctx.say('fiveIntro');
+    this.step.hold(() => this.begin());
   }
 
   private begin() {
@@ -268,6 +269,7 @@ export const five: GameDefinition<undefined> = {
   min: 2,
   max: 10,
   minutes: 5,
+  party: 'rivals',
   tags: ['kids', 'quick'],
   intro: 'fiveIntro',
   lines: SHOUTS,

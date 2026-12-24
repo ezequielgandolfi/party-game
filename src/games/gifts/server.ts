@@ -71,7 +71,8 @@ class GiftsGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('giftsIntro') + 1000, () => this.startTurn(this.starter));
+    this.ctx.say('giftsIntro');
+    this.step.hold(() => this.startTurn(this.starter));
   }
 
   private startTurn(player: Player) {
@@ -312,6 +313,7 @@ export const gifts: GameDefinition = {
   min: 3,
   max: 6,
   minutes: 20,
+  party: 'rivals',
   tags: ['lies', 'cards'],
   intro: 'giftsIntro',
   create: (ctx) => new GiftsGame(ctx),

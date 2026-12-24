@@ -3,11 +3,21 @@ export type GameId =
   | 'dial' | 'rooms' | 'count' | 'dice' | 'clues' | 'tasks' | 'defuse' | 'sheep'
   | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends' | 'gifts' | 'funeral' | 'queue' | 'dungeon' | 'lift' | 'quip' | 'story' | 'percent' | 'trolley' | 'snails' | 'train' | 'waiters' | 'board' | 'rent' | 'gremlin' | 'smell' | 'grandma' | 'manor' | 'island' | 'customs' | 'directors' | 'fake' | 'heist' | 'telephone' | 'oneline' | 'shirts' | 'impostor' | 'badnight' | 'village' | 'crime' | 'idea' | 'tunnel' | 'slice' | 'lockedin' | 'disappoint' | 'dogs' | 'nonsense' | 'thinking' | 'stairs' | 'potions' | 'afterdark' | 'desk' | 'overthrow' | 'removals' | 'cake' | 'vending' | 'solitaire' | 'house' | 'adventure' | 'letters' | 'roll' | 'geese' | 'peaks' | 'spot' | 'golf' | 'town' | 'brakes' | 'cellar';
 
+/** Who plays against whom. Every game has exactly one. */
+export const PARTIES = {
+  rivals: 'All against all',
+  together: 'All together',
+  teams: 'Teams',
+  one: 'One against all',
+  hidden: 'Hidden enemy',
+  solo: 'Solo',
+};
+export type Party = keyof typeof PARTIES;
+
 /** What the lead player can filter the games by, in the order of the buttons. */
 export const TAGS = {
   kids: 'Good with kids',
   dark: 'Adults',
-  team: 'Teamwork',
   lies: 'Bluffing',
   roles: 'Secret roles',
   hide: 'Hide and seek',
@@ -24,6 +34,13 @@ export const TAGS = {
   quick: 'Fast hands',
 };
 export type Tag = keyof typeof TAGS;
+
+/** The orders that the lead player can put the games in. */
+export const SORTS = { name: 'A to Z', played: 'Most played', fresh: 'Least played', short: 'Shortest first' };
+export type Sort = keyof typeof SORTS;
+
+/** Before the first round, Norbert explains the game, and then everybody waits until the lead player is ready. */
+export type Opening = 'explaining' | 'ready';
 
 /** How many avatars there are. Their drawings are in `src/client/lib/avatar.ts`. */
 export const LOOK_COUNT = 24;
@@ -52,6 +69,7 @@ export interface GameInfo {
   max: number;
   /** How long a game usually takes. */
   minutes: number;
+  party: Party;
   tags: Tag[];
 }
 
@@ -91,6 +109,7 @@ export interface Browse {
   onlyFavorites: boolean;
   /** Only games for the number of players in the lobby. */
   onlyPlayable: boolean;
+  sort: Sort;
 }
 
 export interface TvState extends Browse {
@@ -108,6 +127,7 @@ export interface TvState extends Browse {
   rules: boolean;
   /** Name of a game that waits a moment for its first recordings. */
   starting?: string;
+  opening?: Opening;
   view: SceneView;
 }
 
@@ -121,6 +141,7 @@ export interface PhoneState extends Browse {
   games: GameInfo[];
   rules: boolean;
   starting?: string;
+  opening?: Opening;
   canSkip: boolean;
   view: SceneView;
 }

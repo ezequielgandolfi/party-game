@@ -73,7 +73,8 @@ export class TasksGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('tasksIntro') + 1000, () => this.startShooting());
+    this.ctx.say('tasksIntro');
+    this.step.hold(() => this.startShooting());
   }
 
   private startShooting() {
@@ -365,6 +366,7 @@ export const tasks: GameDefinition<Content> = {
   min: 3,
   max: 10,
   minutes: 15,
+  party: 'rivals',
   tags: ['kids', 'draw', 'quick'],
   intro: 'tasksIntro',
   lines: TASKS.map((t) => t.id),

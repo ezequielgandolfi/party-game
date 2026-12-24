@@ -51,7 +51,8 @@ export abstract class ShortestGame<Step> extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say(`${this.id}Intro`) + 1000, () => this.nextRound());
+    this.ctx.say(`${this.id}Intro`);
+    this.step.hold(() => this.nextRound());
   }
 
   private nextRound() {

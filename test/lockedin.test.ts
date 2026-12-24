@@ -84,7 +84,8 @@ test('everybody searches other furniture, only its owner sees the notes, and the
   const players = crew(3);
   const game = lockedin.create(fakeContext(players).ctx, undefined);
   game.start();
-  mock.timers.tick(20_000);
+  game.skip();
+  mock.timers.tick(18_000);
   const phone = (i: number) => game.playerView(players[i]).data as LockedPhone;
   const ids = players.flatMap((_, i) => phone(i).spots.map((s) => s.id));
   assert.equal(new Set(ids).size, 9);
@@ -107,7 +108,8 @@ test('a wrong code blocks the lock for a moment, and leaving with time left is w
   const players = crew(2);
   const game = lockedin.create(fakeContext(players).ctx, undefined);
   game.start();
-  mock.timers.tick(20_000);
+  game.skip();
+  mock.timers.tick(18_000);
   const tv = () => game.tvView().data as LockedTv;
   game.dev!('wrong', players[0]);
   const { n } = tv().event!;

@@ -54,7 +54,8 @@ class SolitaireGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('solitaireIntro') + 1000, () => this.dealCards());
+    this.ctx.say('solitaireIntro');
+    this.step.hold(() => this.dealCards());
   }
 
   private dealCards() {
@@ -261,6 +262,7 @@ export const solitaire: GameDefinition<undefined> = {
   min: 1,
   max: 6,
   minutes: 10,
+  party: 'rivals',
   tags: ['kids', 'cards'],
   intro: 'solitaireIntro',
   create: (ctx) => new SolitaireGame(ctx),

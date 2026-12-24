@@ -99,7 +99,8 @@ class FakeGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('fakeIntro') + 1000, () => this.nextSeason());
+    this.ctx.say('fakeIntro');
+    this.step.hold(() => this.nextSeason());
   }
 
   private nextSeason() {
@@ -654,6 +655,7 @@ export const fake: GameDefinition<Painting[]> = {
   min: 3,
   max: 5,
   minutes: 15,
+  party: 'rivals',
   tags: ['money', 'lies', 'cards'],
   intro: 'fakeIntro',
   lines: allLines,

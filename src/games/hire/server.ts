@@ -55,7 +55,8 @@ class HireGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('hireIntro') + 1000, () => this.nextRound());
+    this.ctx.say('hireIntro');
+    this.step.hold(() => this.nextRound());
   }
 
   private get boss() {
@@ -338,6 +339,7 @@ export const hire: GameDefinition<Content> = {
   min: 3,
   max: 10,
   minutes: 15,
+  party: 'rivals',
   tags: ['talk', 'cards'],
   intro: 'hireIntro',
   lines: JOBS.map((j) => `${j.text}.`),

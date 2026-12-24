@@ -62,7 +62,8 @@ class SheepGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('baa');
-    this.step.after(this.ctx.say('sheepIntro') + 1000, () => this.play());
+    this.ctx.say('sheepIntro');
+    this.step.hold(() => this.play());
   }
 
   private play() {
@@ -397,6 +398,7 @@ export const sheep: GameDefinition = {
   min: 3,
   max: 8,
   minutes: 10,
+  party: 'rivals',
   tags: ['kids', 'hide', 'quick'],
   intro: 'sheepIntro',
   create: (ctx) => new SheepGame(ctx),

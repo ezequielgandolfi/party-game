@@ -60,7 +60,7 @@ function shapeOf(state: TvState | PhoneState) {
     if (typeof v === 'string' && /^(phase|stage|step|kind|mode|role|result)$/.test(key)) return `${key}=${v}`;
     return v === undefined || v === null || v === false || (Array.isArray(v) && !v.length) ? '' : key;
   });
-  return [scene.replace(/^\d+:/, '').split('-')[0], ...shape].filter(Boolean).join(' ');
+  return [scene.replace(/^\d+:/, '').split('-')[0], state.opening ?? '', ...shape].filter(Boolean).join(' ');
 }
 
 async function play(count: number) {
@@ -87,6 +87,7 @@ async function play(count: number) {
   if (!running()) throw new Error(`${id} did not start with ${count} players`);
   for (let second = 0, after = 0; second < 7200 && after < 12; second++) {
     const now = running()!;
+    if (second === 60) phones[0].act('room:ready');
     if (now.run.tvView().scene === 'final') after++;
     now.players.forEach((p) => now.run.autoplay(p));
     mock.timers.tick(1000);

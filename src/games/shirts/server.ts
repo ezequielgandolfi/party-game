@@ -118,7 +118,8 @@ class ShirtsGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('shirtsIntro') + 1000, () => this.startDrawing());
+    this.ctx.say('shirtsIntro');
+    this.step.hold(() => this.startDrawing());
   }
 
   // Drawing
@@ -720,6 +721,7 @@ export const shirts: GameDefinition<Content> = {
   min: 3,
   max: 8,
   minutes: 15,
+  party: 'rivals',
   tags: ['kids', 'draw', 'words'],
   intro: 'shirtsIntro',
   lines: THEMES.map((t) => t.id),

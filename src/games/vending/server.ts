@@ -48,7 +48,8 @@ class VendingGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('vendingIntro') + 1000, () => this.nextWeek());
+    this.ctx.say('vendingIntro');
+    this.step.hold(() => this.nextWeek());
   }
 
   private get alone() {
@@ -244,6 +245,7 @@ export const vending: GameDefinition<undefined> = {
   min: 1,
   max: 4,
   minutes: 12,
+  party: 'rivals',
   tags: ['kids', 'money', 'board'],
   intro: 'vendingIntro',
   create: (ctx) => new VendingGame(ctx),

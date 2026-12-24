@@ -72,7 +72,8 @@ class DisappointGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('disappointIntro') + 1000, () => {
+    this.ctx.say('disappointIntro');
+    this.step.hold(() => {
       this.phase = 'quiz';
       this.ask();
     });
@@ -280,6 +281,7 @@ export const disappoint: GameDefinition<Question[][]> = {
   min: 1,
   max: 10,
   minutes: 10,
+  party: 'rivals',
   tags: ['quiz', 'risk', 'kids'],
   intro: 'disappointIntro',
   lines: LEVELS.flat().map((q) => q.id),

@@ -158,7 +158,8 @@ class ManorGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('storm');
-    this.step.after(this.ctx.say('manorIntro') + 1000, () => this.showMotives());
+    this.ctx.say('manorIntro');
+    this.step.hold(() => this.showMotives());
   }
 
   private showMotives() {
@@ -658,6 +659,7 @@ export const manor: GameDefinition = {
   min: 3,
   max: 8,
   minutes: 15,
+  party: 'rivals',
   tags: ['dark', 'board'],
   intro: 'manorIntro',
   create: (ctx) => new ManorGame(ctx),

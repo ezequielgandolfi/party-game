@@ -60,7 +60,8 @@ class TownGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('townIntro') + 1000, () => {
+    this.ctx.say('townIntro');
+    this.step.hold(() => {
       this.phase = 'town';
       markUsed('town-goals', this.content.goals);
       this.ctx.music('studio');
@@ -238,6 +239,7 @@ export const town: GameDefinition<Content> = {
   min: 1,
   max: 10,
   minutes: 7,
+  party: 'rivals',
   tags: ['kids', 'board'],
   intro: 'townIntro',
   prepare() {

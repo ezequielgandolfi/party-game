@@ -113,7 +113,8 @@ class VillageGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('villageIntro') + 1000, () => this.showRoles());
+    this.ctx.say('villageIntro');
+    this.step.hold(() => this.showRoles());
   }
 
   private showRoles() {
@@ -854,6 +855,7 @@ export const village: GameDefinition<Law[]> = {
   min: 5,
   max: 10,
   minutes: 20,
+  party: 'hidden',
   tags: ['dark', 'roles', 'lies', 'talk'],
   intro: 'villageIntro',
   lines: [...LAWS.village, ...LAWS.goose].map((l) => spoken(l.text).text),

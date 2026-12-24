@@ -73,7 +73,8 @@ class ShipGame implements Game {
     this.ctx.music('none');
     this.ctx.sfx('start');
     this.dealPanels();
-    this.step.after(this.ctx.say('shipIntro') + 1000, () => this.fly());
+    this.ctx.say('shipIntro');
+    this.step.hold(() => this.fly());
   }
 
   private dealPanels() {
@@ -391,7 +392,8 @@ export const ship: GameDefinition = {
   min: 2,
   max: 4,
   minutes: 10,
-  tags: ['kids', 'team', 'quick'],
+  party: 'together',
+  tags: ['kids', 'quick'],
   intro: 'shipIntro',
   create: (ctx) => new ShipGame(ctx),
 };

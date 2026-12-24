@@ -67,7 +67,8 @@ class AlibiGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('alibiIntro') + 1000, () => this.nextRound());
+    this.ctx.say('alibiIntro');
+    this.step.hold(() => this.nextRound());
   }
 
   private get suspects() {
@@ -334,6 +335,7 @@ export const alibi: GameDefinition<Content> = {
   min: 3,
   max: 8,
   minutes: 15,
+  party: 'teams',
   tags: ['talk', 'lies'],
   intro: 'alibiIntro',
   lines: [...CRIMES, ...QUESTIONS].map((c) => c.text),

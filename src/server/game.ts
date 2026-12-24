@@ -31,6 +31,7 @@ export interface GameContext {
 }
 
 export interface Game {
+  /** Introduces the game, and then holds a step that `skip` fires once the players are ready. */
   start(): void;
   action(player: Player, action: string, value: unknown): void;
   presence(player: Player): void;
@@ -80,6 +81,12 @@ export class Step {
     this.total = ms;
     this.endsAt = Date.now() + ms;
     this.handle = setTimeout(() => this.fire(), ms);
+  }
+
+  /** Waits for `fire`, however long it takes. For the introduction, which ends when the lead player is ready. */
+  hold(fn: () => void) {
+    this.cancel();
+    this.fn = fn;
   }
 
   fire() {

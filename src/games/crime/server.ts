@@ -147,8 +147,9 @@ class CrimeGame extends TurnGame implements Game {
   start() {
     this.ctx.music('noir');
     this.ctx.sfx('start');
-    const intro = this.ctx.say('crimeIntro');
-    this.step.after((this.coop ? this.ctx.say('crimeTogether') : intro) + 1000, () => this.startCase());
+    this.ctx.say('crimeIntro');
+    if (this.coop) this.ctx.say('crimeTogether');
+    this.step.hold(() => this.startCase());
   }
 
   private startCase() {
@@ -904,7 +905,8 @@ export const crime: GameDefinition<Content> = {
   min: 3,
   max: 10,
   minutes: 15,
-  tags: ['dark', 'team', 'roles', 'lies', 'talk'],
+  party: 'hidden',
+  tags: ['dark', 'roles', 'lies', 'talk'],
   intro: 'crimeIntro',
   lines: [...[...VICTIMS, ...FINDS].map((v) => v.text), ...[...SUSPECTS, ...WEAPONS, ...EVIDENCE].map((c) => spoken(c.name).text)],
   prepare() {

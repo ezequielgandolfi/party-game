@@ -1,4 +1,4 @@
-import type { PhoneState } from '../../shared/protocol.ts';
+import { PARTIES, SORTS, type PhoneState } from '../../shared/protocol.ts';
 import { avatar } from '../lib/avatar.ts';
 import { h, replace } from '../lib/dom.ts';
 import { sizeOf, styleOf } from '../lib/find.ts';
@@ -69,9 +69,11 @@ function remote(ctx: PhoneContext) {
   const title = h('h2');
   const favorites = h('button.filter.filter-heart', { onclick: () => ctx.act('room:only', 'favorites') }, h('i', { html: HEART }), 'Favorites');
   const playable = h('button.filter', { onclick: () => ctx.act('room:only', 'playable') });
+  const sort = h('select.filter', { 'aria-label': 'Order of the games', onchange: () => ctx.act('room:sort', sort.value) },
+    ...Object.entries(SORTS).map(([value, label]) => h('option', { value }, label))) as HTMLSelectElement;
   const favorite = h('div.remote-heart');
   const box = h('div.remote-box', {}, card, favorite);
-  const el = h('div.remote', {}, h('div.remote-top', {}, title, toggle), h('div.filters', {}, favorites, playable), all.el, box, keys, rules);
+  const el = h('div.remote', {}, h('div.remote-top', {}, title, toggle), h('div.filters', {}, favorites, playable, sort), all.el, box, keys, rules);
   function showList(on: boolean) {
     all.el.hidden = !on;
     for (const part of [box, keys, rules]) part.hidden = on;
@@ -104,13 +106,14 @@ function remote(ctx: PhoneContext) {
       card.dataset.id = g.id;
       press(favorites, onlyFavorites);
       press(playable, state.onlyPlayable);
+      sort.value = state.sort;
       const crowd = `${people} ${people === 1 ? 'player' : 'players'}`;
       playable.textContent = `For ${crowd}`;
       replace(favorite, !none && heart(ctx, g, state.favorites.includes(g.id)));
       if (none) replace(card, h('b.display', {}, 'Nothing here'), h('span', {}, onlyFavorites && !state.favorites.length
         ? 'You have no favorites yet. Turn this off, and tap the heart of a game that you like.' : `No ${onlyFavorites ? 'favorite' : 'game'} is for ${crowd}.`));
       else replace(card, h('small', {}, `${shown.indexOf(g.id) + 1} of ${shown.length}`), h('b.display', {}, g.name), h('span', {}, g.tagline),
-        h('div.tags', {}, h('b', {}, sizeOf(g)), ...styleOf(g).map((label) => h('i', {}, label))));
+        h('div.tags', {}, h('b', {}, sizeOf(g)), h('em', {}, PARTIES[g.party]), ...styleOf(g).map((label) => h('i', {}, label))));
       open = state.rules;
       el.classList.toggle('reading', open);
       back.textContent = open ? '▲' : '‹';
@@ -145,7 +148,7 @@ export const lobby: Screen = (root, _first, ctx) => {
   let shown = '';
   return (state) => {
     junior.checked = state.me.junior;
-    const key = JSON.stringify([state.players, state.starting, state.pick, state.rules, state.shown, state.favorites, state.onlyFavorites, state.onlyPlayable]);
+    const key = JSON.stringify([state.players, state.starting, state.pick, state.rules, state.shown, state.favorites, state.onlyFavorites, state.onlyPlayable, state.sort]);
     if (key === shown) return;
     shown = key;
     const { me, starting } = state;

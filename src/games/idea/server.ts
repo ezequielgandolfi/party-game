@@ -71,7 +71,8 @@ class IdeaGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('ideaIntro') + 1000, () => this.begin());
+    this.ctx.say('ideaIntro');
+    this.step.hold(() => this.begin());
   }
 
   private begin() {
@@ -243,6 +244,7 @@ export const idea: GameDefinition<undefined> = {
   min: 1,
   max: 10,
   minutes: 5,
+  party: 'rivals',
   tags: ['kids', 'quick'],
   intro: 'ideaIntro',
   lines: SHOUTS,

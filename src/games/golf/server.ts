@@ -42,7 +42,8 @@ class GolfGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('golfIntro') + 1000, () => this.nextHole());
+    this.ctx.say('golfIntro');
+    this.step.hold(() => this.nextHole());
   }
 
   private get hole() {
@@ -222,6 +223,7 @@ export const golf: GameDefinition<Hole[]> = {
   min: 1,
   max: 6,
   minutes: 12,
+  party: 'rivals',
   tags: ['kids'],
   intro: 'golfIntro',
   prepare: () => ({ content: pickUnused('golf-holes', HOLES, HOLES_PLAYED).sort((a, b) => a.par - b.par), lines: [] }),

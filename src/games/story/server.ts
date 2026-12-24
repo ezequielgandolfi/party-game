@@ -134,7 +134,8 @@ class StoryGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('storyIntro') + 1000, () => this.startWriting());
+    this.ctx.say('storyIntro');
+    this.step.hold(() => this.startWriting());
   }
 
   private startWriting() {
@@ -574,6 +575,7 @@ export const story: GameDefinition<Template[]> = {
   min: 3,
   max: 10,
   minutes: 15,
+  party: 'rivals',
   tags: ['kids', 'words'],
   intro: 'storyIntro',
   lines: linesOf(TEMPLATES),

@@ -36,6 +36,8 @@ body.dev #app { position: relative; flex: 1; height: auto; min-height: 0; }
 @keyframes nudge { 50% { transform: scale(1.05) rotate(-1deg); } }
 
 /* Norbert */
+.opening { position: absolute; left: 290px; bottom: 62px; max-width: 1240px; padding: 20px 36px 16px; border-radius: 22px; background: var(--sun); color: var(--ink); font-size: 38px; line-height: 1.2; opacity: 0; transform: translateY(40px); transition: opacity .3s, transform .3s cubic-bezier(.3, 1.5, .5, 1); }
+.opening.show { opacity: 1; transform: none; }
 .host { position: absolute; left: 60px; bottom: -30px; width: 1300px; height: 230px; }
 .norbert { position: absolute; left: 0; bottom: 0; width: 200px; }
 .nb-head { transform-origin: 120px 186px; animation: droop 6s ease-in-out infinite; }

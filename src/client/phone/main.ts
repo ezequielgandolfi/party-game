@@ -84,6 +84,7 @@ import { tunnelScreens } from './tunnel.ts';
 import { ideaScreens } from './idea.ts';
 import { knowsScreens } from './knows.ts';
 import { lobby, waiting } from './lobby.ts';
+import { opening } from './opening.ts';
 import { lookPicker } from './looks.ts';
 import { monsterScreens } from './monster.ts';
 import { shipScreens } from './ship.ts';
@@ -277,7 +278,7 @@ function header(state: PhoneState) {
 }
 
 function vipMenu(state: PhoneState, spot: Element) {
-  const wanted = !state.me.vip || state.game === 'lobby' ? '' : state.canSkip ? 'skip' : 'end';
+  const wanted = !state.me.vip || state.game === 'lobby' || state.opening ? '' : state.canSkip ? 'skip' : 'end';
   if ((spot as HTMLElement).dataset.kind === wanted) return;
   (spot as HTMLElement).dataset.kind = wanted;
   if (!wanted) replace(spot);
@@ -298,15 +299,17 @@ function vipMenu(state: PhoneState, spot: Element) {
 
 function render(state: PhoneState) {
   document.body.dataset.game = state.game;
-  const key = `${state.game}:${state.view.scene}`;
+  const isOpening = state.opening && (state.game !== 'waiting' || state.me.vip);
+  const scene = isOpening ? 'opening' : sceneName(state.view.scene);
+  const key = `${state.game}:${isOpening ? scene : state.view.scene}`;
   if (key !== current) {
     current = key;
     toast.classList.remove('show');
     document.body.classList.remove('full');
     const main = h('main');
     replace(app, header(state), main);
-    main.dataset.scene = `${state.game}-${sceneName(state.view.scene)}`;
-    update = SCREENS[`${state.game}:${sceneName(state.view.scene)}`](main, state, ctx);
+    main.dataset.scene = `${state.game}-${scene}`;
+    update = (isOpening ? opening : SCREENS[`${state.game}:${scene}`])(main, state, ctx);
     scrollTo(0, 0);
   }
   vipMenu(state, app.querySelector('.menu-spot')!);

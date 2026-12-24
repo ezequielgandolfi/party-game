@@ -133,7 +133,7 @@ From a terminal, use `sudo party-game update`. If the new version doesn't start,
 | Path | Holds |
 |---|---|
 | `/etc/party-game/party-game.env` | Settings. `sudo party-game restart` applies them |
-| `/var/lib/party-game` | Content already played in each game (delete a `used-*.json` file to start that game over), what Norbert said last (`said.json`), and his recordings in `voice` |
+| `/var/lib/party-game` | Content already played in each game (delete a `used-*.json` file to start that game over), what Norbert said last (`said.json`), the order of the games and how often each was played (`shelf.json`), and his recordings in `voice` |
 | `/opt/party-game` | The last releases, Node.js and the voice tools |
 
 | Setting | Default | Use |

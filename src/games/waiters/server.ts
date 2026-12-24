@@ -68,7 +68,8 @@ class WaitersGame extends TimedGame implements Game {
     markUsed('waiters', [this.place]);
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('waitersIntro') + 1000, () => this.nextRound());
+    this.ctx.say('waitersIntro');
+    this.step.hold(() => this.nextRound());
   }
 
   /** The first one moves first, and goes to the end of the line in the next round. */
@@ -386,6 +387,7 @@ export const waiters: GameDefinition<Place> = {
   min: 2,
   max: 6,
   minutes: 20,
+  party: 'rivals',
   tags: ['kids', 'board'],
   intro: 'waitersIntro',
   prepare: () => ({ content: pickUnused('waiters', PLACES, 1)[0], lines: [] }),

@@ -108,7 +108,8 @@ class PercentGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('percentIntro') + 1000, () => (this.asked.length ? this.startAnswers() : this.nextRound()));
+    this.ctx.say('percentIntro');
+    this.step.hold(() => (this.asked.length ? this.startAnswers() : this.nextRound()));
   }
 
   private startAnswers() {
@@ -501,6 +502,7 @@ export const percent: GameDefinition<Content> = {
   min: 2,
   max: 10,
   minutes: 10,
+  party: 'rivals',
   tags: ['quiz', 'people'],
   intro: 'percentIntro',
   lines: [...WORLD, ...ROOM].map((q) => q.text),

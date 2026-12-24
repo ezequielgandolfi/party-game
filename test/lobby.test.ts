@@ -13,6 +13,7 @@ import { Screen } from './helpers.ts';
 
 process.env.DATA_DIR = mkdtempSync(join(tmpdir(), 'party-'));
 const { Room } = await import('../src/server/room.ts');
+const { dice } = await import('../src/games/dice/server.ts');
 
 const settle = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
 
@@ -26,8 +27,8 @@ async function lobby() {
     return parts.length ? [{ text: 'x', ms: 3000 }] : [];
   };
   const narrator = { clips, whenReady: async () => {}, studio: { wake() {} } } as unknown as Narrator;
-  const games = [['dice', 2, 8], ['ship', 2, 4], ['fake', 5, 10], ['heist', 1, 5]]
-    .map(([id, min, max]) => ({ id, name: id, tagline: '', min, max, minutes: 10, tags: [] })) as unknown as GameDefinition[];
+  const games = [['ship', 'The Ship', 2, 4, 15], ['dice', 'Dice', 2, 8, 10], ['heist', 'Heist', 1, 5, 25], ['fake', 'A Fake', 5, 10, 20]]
+    .map(([id, name, min, max, minutes]) => ({ id, name, tagline: '', min, max, minutes, party: 'rivals', tags: [], create: dice.create })) as unknown as GameDefinition[];
   const room = new Room({ code: 'ABCD', joinUrl: '', qr: '', games, narrator, version: '1', update: () => undefined });
   const [tv, ana, ben] = [new Screen(), new Screen(), new Screen()];
   room.addTv(tv as unknown as WebSocket, false);
@@ -67,11 +68,11 @@ test('players change their name, and Norbert makes a remark instead of welcoming
 test('the remote goes only through favorites and games for this many players', async () => {
   const { tv, ana, ben } = await lobby();
   const shown = () => tv.state.shown.join(' ');
-  assert.equal(shown(), 'dice ship fake heist');
+  assert.equal(shown(), 'dice fake heist ship');
   ana.act('room:only', 'playable');
-  assert.equal(shown(), 'dice ship heist');
+  assert.equal(shown(), 'dice heist ship');
   ana.act('room:browse', -1);
-  assert.equal(tv.state.pick, 'heist');
+  assert.equal(tv.state.pick, 'ship');
   ana.act('room:browse', 1);
   assert.equal(tv.state.pick, 'dice');
   ben.act('room:favorite', 'dice');
@@ -86,8 +87,51 @@ test('the remote goes only through favorites and games for this many players', a
   assert.equal(shown(), 'ship');
   assert.equal(tv.state.pick, 'ship', 'the next one that matches');
   ana.act('room:only', 'playable');
-  assert.equal(shown(), 'ship fake');
-  assert.deepEqual((await lobby()).tv.state.favorites, ['ship', 'fake'], 'they are still there in another room');
+  assert.equal(shown(), 'fake ship');
+  assert.deepEqual((await lobby()).tv.state.favorites, ['fake', 'ship'], 'they are still there in another room');
+});
+
+test('the lead player starts the first round when everybody is ready, and can read the rules or go back', async () => {
+  const { tv, ana, ben } = await lobby();
+  ana.act('room:start', 'ship');
+  await settle();
+  assert.equal(tv.state.opening, 'explaining');
+  mock.timers.tick(3000);
+  assert.equal(ana.state.opening, 'ready');
+  const intro = tv.state.view.scene;
+  mock.timers.tick(3_600_000);
+  assert.equal(tv.state.view.scene, intro, 'it waits as long as they want');
+  ana.act('room:rules', true);
+  assert.equal(tv.state.rules, true);
+  ben.act('room:ready');
+  assert.equal(tv.state.opening, 'ready');
+  ana.act('room:ready');
+  assert.deepEqual([tv.state.opening, tv.state.rules], [undefined, false]);
+  assert.notEqual(tv.state.view.scene, intro);
+  ana.act('room:rules', true);
+  assert.equal(tv.state.rules, false);
+  ana.act('room:end');
+  ana.act('room:start', 'ship');
+  await settle();
+  ana.act('room:end');
+  assert.deepEqual([tv.state.game, tv.state.opening], ['lobby', undefined]);
+});
+
+test('the lead player chooses the order of the games, and it stays', async () => {
+  const { tv, ana, ben } = await lobby();
+  const shown = () => tv.state.shown.join(' ');
+  ben.act('room:sort', 'short');
+  ana.act('room:sort', 'toString');
+  assert.equal(shown(), 'dice fake heist ship');
+  ana.act('room:sort', 'short');
+  assert.equal(shown(), 'dice ship fake heist');
+  assert.equal(tv.state.pick, 'dice');
+  ana.act('room:sort', 'played');
+  assert.equal(shown(), 'ship dice fake heist', 'the previous test played it');
+  assert.equal(tv.state.pick, 'ship');
+  assert.equal((await lobby()).tv.state.sort, 'played');
+  ana.act('room:sort', 'fresh');
+  assert.equal(shown(), 'dice fake heist ship');
 });
 
 test('Norbert tells jokes only while nobody does anything, and then gives up', async () => {

@@ -39,7 +39,8 @@ class NonsenseGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('nonsenseIntro') + 1000, () => {
+    this.ctx.say('nonsenseIntro');
+    this.step.hold(() => {
       this.phase = 'map';
       this.ctx.music('mayhem');
       this.ctx.sfx('whoosh');
@@ -211,7 +212,8 @@ export const nonsense: GameDefinition<undefined> = {
   min: 1,
   max: 4,
   minutes: 15,
-  tags: ['kids', 'team', 'board'],
+  party: 'together',
+  tags: ['kids', 'board'],
   intro: 'nonsenseIntro',
   create: (ctx) => new NonsenseGame(ctx),
 };

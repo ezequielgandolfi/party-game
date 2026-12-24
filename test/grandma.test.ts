@@ -25,6 +25,7 @@ function hunt(count = 3) {
   const { ctx } = fakeContext(players);
   const game = grandma.create(ctx, grandma.prepare!().content) as any;
   game.start();
+  game.skip();
   while (game.scene !== 'town') mock.timers.tick(1000);
   const [first, second] = game.family;
   const stand = (at: number, family: number[], dog = 35) => {
@@ -78,6 +79,7 @@ test('the glowing stops always include the right one', () => {
       if (game.scene === 'town' && !game.caught) assert.ok(game.known.includes(game.at), `${game.at} is not in ${game.known} after ${game.news?.kind}`);
     };
     game.start();
+    game.skip();
     while (game.scene !== 'final') {
       for (const p of players) game.autoplay(p);
       mock.timers.tick(1000);

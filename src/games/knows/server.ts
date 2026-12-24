@@ -49,7 +49,8 @@ class KnowsGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('knowsIntro') + 1000, () => this.startAnswering());
+    this.ctx.say('knowsIntro');
+    this.step.hold(() => this.startAnswering());
   }
 
   private startAnswering() {
@@ -273,6 +274,7 @@ export const knows: GameDefinition<Question[]> = {
   min: 3,
   max: 10,
   minutes: 10,
+  party: 'rivals',
   tags: ['kids', 'people'],
   intro: 'knowsIntro',
   lines: QUESTIONS.map((q) => q.text),

@@ -35,7 +35,8 @@ class PeaksGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('peaksIntro') + 1000, () => this.nextDeal());
+    this.ctx.say('peaksIntro');
+    this.step.hold(() => this.nextDeal());
   }
 
   private nextDeal() {
@@ -180,6 +181,7 @@ export const peaks: GameDefinition<undefined> = {
   min: 1,
   max: 6,
   minutes: 8,
+  party: 'rivals',
   tags: ['kids', 'cards'],
   intro: 'peaksIntro',
   create: (ctx) => new PeaksGame(ctx),

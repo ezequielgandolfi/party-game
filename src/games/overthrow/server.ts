@@ -39,7 +39,8 @@ class OverthrowGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('overthrowIntro') + 1000, () => {
+    this.ctx.say('overthrowIntro');
+    this.step.hold(() => {
       this.phase = 'fight';
       this.ctx.music('tense');
       this.enter();
@@ -222,7 +223,8 @@ export const overthrow: GameDefinition<undefined> = {
   min: 1,
   max: 4,
   minutes: 12,
-  tags: ['team', 'cards'],
+  party: 'together',
+  tags: ['cards'],
   intro: 'overthrowIntro',
   create: (ctx) => new OverthrowGame(ctx),
 };

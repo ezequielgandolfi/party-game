@@ -43,7 +43,8 @@ class BluffGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('bluffIntro') + 1000, () => this.startLies());
+    this.ctx.say('bluffIntro');
+    this.step.hold(() => this.startLies());
   }
 
   private startLies() {
@@ -179,6 +180,7 @@ export const bluff: GameDefinition<Fact[]> = {
   min: 3,
   max: 10,
   minutes: 10,
+  party: 'rivals',
   tags: ['kids', 'lies', 'quiz'],
   intro: 'bluffIntro',
   lines: FACTS.map((f) => f.text),

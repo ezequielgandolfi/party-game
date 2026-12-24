@@ -59,6 +59,7 @@ export const letters: GameDefinition<undefined> = {
   min: 1,
   max: 10,
   minutes: 9,
+  party: 'rivals',
   tags: ['words', 'quick'],
   intro: 'lettersIntro',
   create: (ctx) => new LettersGame(ctx),

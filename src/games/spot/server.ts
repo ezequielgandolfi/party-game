@@ -62,7 +62,8 @@ class SpotGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('spotIntro') + 1000, () => {
+    this.ctx.say('spotIntro');
+    this.step.hold(() => {
       markUsed('spot-rooms', this.cameras.map((c) => c.room));
       this.phase = 'tour';
       this.ctx.music('calm');
@@ -279,7 +280,8 @@ export const spot: GameDefinition<Room[]> = {
   min: 1,
   max: 6,
   minutes: 7,
-  tags: ['kids', 'team'],
+  party: 'together',
+  tags: ['kids'],
   intro: 'spotIntro',
   prepare: () => ({ content: pickUnused('spot-rooms', ROOMS, CAMERAS), lines: [] }),
   create: (ctx, rooms) => new SpotGame(ctx, rooms),

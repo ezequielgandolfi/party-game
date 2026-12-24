@@ -36,7 +36,8 @@ class CakeGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('cakeIntro') + 1000, () => this.nextCase());
+    this.ctx.say('cakeIntro');
+    this.step.hold(() => this.nextCase());
   }
 
   private nextCase() {
@@ -198,6 +199,7 @@ export const cake: GameDefinition<undefined> = {
   min: 1,
   max: 1,
   minutes: 20,
+  party: 'solo',
   tags: ['kids'],
   intro: 'cakeIntro',
   lines: SUSPECTS.map((_, i) => itWas(i)),

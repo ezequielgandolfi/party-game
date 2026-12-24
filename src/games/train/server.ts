@@ -115,7 +115,8 @@ class TrainGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('whistle');
-    this.step.after(this.ctx.say('trainIntro') + 1000, () => this.nextRound());
+    this.ctx.say('trainIntro');
+    this.step.hold(() => this.nextRound());
   }
 
   private nextRound() {
@@ -640,6 +641,7 @@ export const train: GameDefinition = {
   min: 3,
   max: 6,
   minutes: 15,
+  party: 'rivals',
   tags: ['kids', 'board', 'cards'],
   intro: 'trainIntro',
   create: (ctx) => new TrainGame(ctx),

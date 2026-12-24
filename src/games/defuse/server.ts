@@ -54,7 +54,8 @@ class DefuseGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('defuseIntro') + 1000, () => this.brief());
+    this.ctx.say('defuseIntro');
+    this.step.hold(() => this.brief());
   }
 
   private nextInLine() {
@@ -366,7 +367,8 @@ export const defuse: GameDefinition = {
   min: 3,
   max: 6,
   minutes: 15,
-  tags: ['kids', 'team', 'talk'],
+  party: 'together',
+  tags: ['kids', 'talk'],
   intro: 'defuseIntro',
   create: (ctx) => new DefuseGame(ctx),
 };

@@ -111,7 +111,8 @@ class TelephoneGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('telephoneIntro') + 1000, () => this.startRound());
+    this.ctx.say('telephoneIntro');
+    this.step.hold(() => this.startRound());
   }
 
   private startRound() {
@@ -611,6 +612,7 @@ export const telephone: GameDefinition<Sentence[]> = {
   min: 3,
   max: MAX_PLAYERS,
   minutes: 15,
+  party: 'rivals',
   tags: ['kids', 'draw', 'words'],
   intro: 'telephoneIntro',
   lines: linesOf(SENTENCES),

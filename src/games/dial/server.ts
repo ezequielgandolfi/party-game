@@ -53,7 +53,8 @@ class DialGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('dialIntro') + 1000, () => this.startWriting());
+    this.ctx.say('dialIntro');
+    this.step.hold(() => this.startWriting());
   }
 
   private startWriting() {
@@ -287,6 +288,7 @@ export const dial: GameDefinition = {
   min: 3,
   max: 10,
   minutes: 10,
+  party: 'rivals',
   tags: ['words', 'people', 'talk'],
   intro: 'dialIntro',
   create: (ctx) => new DialGame(ctx),

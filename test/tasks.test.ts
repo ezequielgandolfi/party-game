@@ -20,7 +20,7 @@ function shooting(size: number) {
   const { ctx } = fakeContext(players);
   const game = tasks.create(ctx, tasks.prepare!().content);
   game.start();
-  mock.timers.tick(2000);
+  game.skip();
   const tv = () => game.tvView().data as TasksTv;
   const phone = (i: number) => game.playerView(players[i]).data as TasksPhone;
   const scene = () => game.tvView().scene;

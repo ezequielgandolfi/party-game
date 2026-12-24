@@ -173,7 +173,8 @@ class IslandGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('storm');
-    this.step.after(this.ctx.say('islandIntro') + 1000, () => this.morning());
+    this.ctx.say('islandIntro');
+    this.step.hold(() => this.morning());
   }
 
   private morning() {
@@ -1150,6 +1151,7 @@ export const island: GameDefinition = {
   min: 3,
   max: 10,
   minutes: 15,
+  party: 'rivals',
   tags: ['talk', 'people', 'dark'],
   intro: 'islandIntro',
   create: (ctx) => new IslandGame(ctx),

@@ -56,7 +56,8 @@ class MuseumGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('afterdarkIntro') + 1000, () => this.nextFloor());
+    this.ctx.say('afterdarkIntro');
+    this.step.hold(() => this.nextFloor());
   }
 
   private nextFloor() {
@@ -355,7 +356,8 @@ export const afterdark: GameDefinition<undefined> = {
   min: 1,
   max: 4,
   minutes: 18,
-  tags: ['kids', 'team', 'hide', 'board'],
+  party: 'together',
+  tags: ['kids', 'hide', 'board'],
   intro: 'afterdarkIntro',
   create: (ctx) => new MuseumGame(ctx),
 };

@@ -9,7 +9,7 @@ const STEP = 260;
 const section = (title: string, lines: string[] = []) =>
   lines.length > 0 && h('section', {}, h('h3.display', {}, title), h('ul', {}, ...lines.map((line) => h('li', {}, line))));
 
-/** The rules of a game, on top of the lobby. The lead player's phone scrolls and closes it. */
+/** The rules of a game, on top of the lobby or its introduction. The lead player's phone scrolls and closes it. */
 export function rulesWindow() {
   const name = h('h2.display');
   const text = h('div.rules-text');
@@ -44,11 +44,12 @@ export function rulesWindow() {
       }
       const vip = state.players.find((p) => p.vip);
       replace(help, h('b', {}, vip?.name ?? 'Somebody'), ' scrolls and closes this with the phone');
-      if (shown === state.pick) return;
-      shown = state.pick;
-      const { goal, play, win, know } = RULES[state.pick];
-      sheet.dataset.id = state.pick;
-      replace(name, state.games.find((g) => g.id === state.pick)!.name);
+      const id = state.game === 'lobby' ? state.pick : state.game;
+      if (shown === id) return;
+      shown = id;
+      const { goal, play, win, know } = RULES[id];
+      sheet.dataset.id = id;
+      replace(name, state.games.find((g) => g.id === id)!.name);
       replace(text, h('p.rules-goal', {}, goal), section('How to play', play), section('Points and winning', win), section('Good to know', know));
       scroll(0);
     },

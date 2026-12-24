@@ -126,7 +126,8 @@ class DirectorsGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('directorsIntro') + 1000, () => this.meet());
+    this.ctx.say('directorsIntro');
+    this.step.hold(() => this.meet());
   }
 
   private meet() {
@@ -765,6 +766,7 @@ export const directors: GameDefinition<Deal[]> = {
   min: 3,
   max: 6,
   minutes: 15,
+  party: 'rivals',
   tags: ['dark', 'money', 'talk', 'lies'],
   intro: 'directorsIntro',
   lines: [...MILLIONS, ...DEALS.map((d) => `${d.text}.`)],

@@ -99,7 +99,8 @@ class CustomsGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('customsIntro') + 1000, () => this.startRound());
+    this.ctx.say('customsIntro');
+    this.step.hold(() => this.startRound());
   }
 
   private startRound() {
@@ -506,6 +507,7 @@ export const customs: GameDefinition = {
   min: 3,
   max: 6,
   minutes: 15,
+  party: 'rivals',
   tags: ['lies', 'money', 'cards'],
   intro: 'customsIntro',
   create: (ctx) => new CustomsGame(ctx),

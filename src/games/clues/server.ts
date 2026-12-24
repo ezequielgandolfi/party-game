@@ -72,7 +72,8 @@ class CluesGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('cluesIntro') + 1000, () => this.nextTurn());
+    this.ctx.say('cluesIntro');
+    this.step.hold(() => this.nextTurn());
   }
 
   private nextTurn() {
@@ -357,6 +358,7 @@ export const clues: GameDefinition = {
   min: 3,
   max: 8,
   minutes: 15,
+  party: 'rivals',
   tags: ['kids', 'words'],
   intro: 'cluesIntro',
   create: (ctx) => new CluesGame(ctx),

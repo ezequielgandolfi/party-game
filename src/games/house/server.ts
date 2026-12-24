@@ -59,7 +59,8 @@ class HouseGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('houseIntro') + 1000, () => {
+    this.ctx.say('houseIntro');
+    this.step.hold(() => {
       this.phase = 'table';
       this.ctx.music('lounge');
       this.askStakes();
@@ -314,6 +315,7 @@ export const house: GameDefinition<undefined> = {
   min: 1,
   max: 8,
   minutes: 10,
+  party: 'rivals',
   tags: ['kids', 'cards', 'risk'],
   intro: 'houseIntro',
   create: (ctx) => new HouseGame(ctx),

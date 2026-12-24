@@ -105,7 +105,8 @@ class HeistGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('door');
-    this.step.after(this.ctx.say('heistIntro') + 1000, () => this.nextRound());
+    this.ctx.say('heistIntro');
+    this.step.hold(() => this.nextRound());
   }
 
   private nextRound() {
@@ -657,6 +658,7 @@ export const heist: GameDefinition = {
   min: 4,
   max: 10,
   minutes: 15,
+  party: 'rivals',
   tags: ['dark', 'lies', 'money', 'risk'],
   intro: 'heistIntro',
   create: (ctx) => new HeistGame(ctx),

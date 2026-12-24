@@ -99,7 +99,8 @@ class QuipGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('quipIntro') + 1000, () => this.nextWriting());
+    this.ctx.say('quipIntro');
+    this.step.hold(() => this.nextWriting());
   }
 
   private get writing(): Writing | undefined {
@@ -461,6 +462,7 @@ export const quip: GameDefinition<Content> = {
   min: 3,
   max: 10,
   minutes: 15,
+  party: 'rivals',
   tags: ['words'],
   intro: 'quipIntro',
   lines: [...PROMPTS, ...FINALS].map((p) => p.id),

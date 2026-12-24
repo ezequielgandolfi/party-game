@@ -102,7 +102,8 @@ class BoardGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('boardIntro') + 1000, () => {
+    this.ctx.say('boardIntro');
+    this.step.hold(() => {
       markUsed('board', [this.board]);
       this.toBoard();
       this.play([
@@ -1021,6 +1022,7 @@ export const board: GameDefinition<Board> = {
   min: 2,
   max: 8,
   minutes: 20,
+  party: 'rivals',
   tags: ['kids', 'board', 'dice', 'quick'],
   intro: 'boardIntro',
   lines: SHOUTS,

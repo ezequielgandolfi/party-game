@@ -103,7 +103,8 @@ class ImpostorGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('impostorIntro') + 1000, () => this.startRound());
+    this.ctx.say('impostorIntro');
+    this.step.hold(() => this.startRound());
   }
 
   private startRound() {
@@ -510,6 +511,7 @@ export const impostor: GameDefinition<Pair[]> = {
   min: 4,
   max: 10,
   minutes: 15,
+  party: 'hidden',
   tags: ['kids', 'roles', 'lies', 'talk'],
   intro: 'impostorIntro',
   lines: PAIRS.flatMap((p) => p.questions),

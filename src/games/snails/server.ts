@@ -58,7 +58,8 @@ class SnailsGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('snailsIntro') + 1000, () => this.nextRace());
+    this.ctx.say('snailsIntro');
+    this.step.hold(() => this.nextRace());
   }
 
   private nextRace() {
@@ -474,6 +475,7 @@ export const snails: GameDefinition<undefined> = {
   min: 3,
   max: 8,
   minutes: 20,
+  party: 'rivals',
   tags: ['kids', 'board', 'dice', 'money'],
   intro: 'snailsIntro',
   lines: names,

@@ -55,7 +55,8 @@ class PotionsGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('potionsIntro') + 1000, () => this.nextDay());
+    this.ctx.say('potionsIntro');
+    this.step.hold(() => this.nextDay());
   }
 
   private nextDay() {
@@ -207,6 +208,7 @@ export const potions: GameDefinition<undefined> = {
   min: 1,
   max: 1,
   minutes: 10,
+  party: 'solo',
   tags: ['kids', 'dark'],
   intro: 'potionsIntro',
   create: (ctx) => new PotionsGame(ctx, newShop()),

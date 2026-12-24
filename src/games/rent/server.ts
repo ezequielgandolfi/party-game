@@ -118,7 +118,8 @@ class RentGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('rentIntro') + 1000, () => this.openPick());
+    this.ctx.say('rentIntro');
+    this.step.hold(() => this.openPick());
   }
 
   private openPick() {
@@ -746,6 +747,7 @@ export const rent: GameDefinition = {
   min: 2,
   max: 6,
   minutes: 20,
+  party: 'rivals',
   tags: ['kids', 'board', 'dice'],
   intro: 'rentIntro',
   create: (ctx) => new RentGame(ctx),

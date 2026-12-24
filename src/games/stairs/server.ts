@@ -42,7 +42,8 @@ class StairsGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('stairsIntro') + 1000, () => this.nextFloor());
+    this.ctx.say('stairsIntro');
+    this.step.hold(() => this.nextFloor());
   }
 
   private get kind() {
@@ -299,6 +300,7 @@ export const stairs: GameDefinition<undefined> = {
   min: 1,
   max: 1,
   minutes: 15,
+  party: 'solo',
   tags: ['cards', 'risk'],
   intro: 'stairsIntro',
   create: (ctx) => new StairsGame(ctx),

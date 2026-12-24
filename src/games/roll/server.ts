@@ -55,7 +55,8 @@ class RollGame extends TurnGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('rollIntro') + 1000, () => {
+    this.ctx.say('rollIntro');
+    this.step.hold(() => {
       this.phase = 'climb';
       this.ctx.music('swing');
       this.beginTurn(this.seat);
@@ -255,6 +256,7 @@ export const roll: GameDefinition<undefined> = {
   min: 1,
   max: 6,
   minutes: 10,
+  party: 'rivals',
   tags: ['kids', 'dice', 'risk'],
   intro: 'rollIntro',
   create: (ctx) => new RollGame(ctx),

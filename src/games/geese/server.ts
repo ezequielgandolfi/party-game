@@ -43,7 +43,8 @@ class GeeseGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('geeseIntro') + 1000, () => this.nextField());
+    this.ctx.say('geeseIntro');
+    this.step.hold(() => this.nextField());
   }
 
   private nextField() {
@@ -214,7 +215,8 @@ export const geese: GameDefinition<undefined> = {
   min: 1,
   max: 6,
   minutes: 8,
-  tags: ['kids', 'team'],
+  party: 'together',
+  tags: ['kids'],
   intro: 'geeseIntro',
   create: (ctx) => new GeeseGame(ctx),
 };

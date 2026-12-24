@@ -53,7 +53,8 @@ class DeskGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('deskIntro') + 1000, () => this.nextNight());
+    this.ctx.say('deskIntro');
+    this.step.hold(() => this.nextNight());
   }
 
   private nextNight() {
@@ -203,6 +204,7 @@ export const desk: GameDefinition<Rule[]> = {
   min: 1,
   max: 1,
   minutes: 10,
+  party: 'solo',
   tags: ['kids', 'dark'],
   intro: 'deskIntro',
   lines: ALL_RULES.map(textOf),

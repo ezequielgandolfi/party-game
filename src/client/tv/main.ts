@@ -86,6 +86,7 @@ import { tunnelScenes } from './tunnel.ts';
 import { ideaScenes } from './idea.ts';
 import { knowsScenes } from './knows.ts';
 import { lobby } from './lobby.ts';
+import { opening } from './opening.ts';
 import { monsterScenes } from './monster.ts';
 import { logo, stream, type Scene } from './scenes.ts';
 import { shipClear, shipFly, shipIntro, shipLost, shipWon } from './ship.ts';
@@ -229,7 +230,9 @@ function render(state: TvState) {
     const name = `${state.game}:${sceneName(current)}`;
     const root = h('section.scene', { 'data-scene': name.replace(':', '-') });
     scenes.append(root);
-    update = SCENES[name](root, state);
+    const draw = SCENES[name](root, state);
+    const wait = state.opening && opening(root);
+    update = wait ? (s) => { draw?.(s); wait(s); } : draw;
   }
   update?.(state);
 }

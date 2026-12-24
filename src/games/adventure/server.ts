@@ -53,7 +53,8 @@ class AdventureGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('adventureIntro') + 1000, () => this.open());
+    this.ctx.say('adventureIntro');
+    this.step.hold(() => this.open());
   }
 
   private get story() {
@@ -222,7 +223,8 @@ export const adventure: GameDefinition<Content> = {
   min: 1,
   max: 10,
   minutes: 8,
-  tags: ['kids', 'team', 'talk'],
+  party: 'together',
+  tags: ['kids', 'talk'],
   intro: 'adventureIntro',
   lines: [...SETTINGS.flatMap((s) => s.openings), ...linesOf(STORIES)],
   prepare() {

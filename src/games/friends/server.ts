@@ -68,7 +68,8 @@ class FriendsGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('friendsIntro') + 1000, () => this.startTurn(this.active));
+    this.ctx.say('friendsIntro');
+    this.step.hold(() => this.startTurn(this.active));
   }
 
   /** One player has to do something, and it's done for them if they don't. */
@@ -438,6 +439,7 @@ export const friends: GameDefinition = {
   min: 3,
   max: 6,
   minutes: 10,
+  party: 'rivals',
   tags: ['lies', 'cards', 'roles', 'money'],
   intro: 'friendsIntro',
   create: (ctx) => new FriendsGame(ctx),

@@ -103,7 +103,8 @@ class GremlinGame extends TimedGame implements Game {
   start() {
     this.ctx.music('none');
     this.ctx.sfx('start');
-    this.step.after(this.ctx.say('gremlinIntro') + 1000, () => {
+    this.ctx.say('gremlinIntro');
+    this.step.hold(() => {
       this.phase = 'roles';
       this.ctx.music('sneak');
       this.collect(ROLES_MS + this.ctx.say('gremlinRoles'), () => this.nextHour());
@@ -683,6 +684,7 @@ export const gremlin: GameDefinition<Template[]> = {
   min: 3,
   max: 10,
   minutes: 15,
+  party: 'hidden',
   tags: ['roles', 'lies', 'quick', 'talk'],
   intro: 'gremlinIntro',
   prepare: () => ({ content: pickUnused('gremlin-reports', TEMPLATES, TEMPLATES.length), lines: [] }),

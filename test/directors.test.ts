@@ -43,6 +43,7 @@ function begin(count: number, hand: Card[] = []) {
   const money = (p: Player) => phone(p).money;
   for (const p of players) (game as any).hands.set(p, [...hand]);
   game.start();
+  game.skip();
   until(() => game.tvView().scene.startsWith('round') && tv().stage === 'bargain');
   return { players, game, tv, phone, until, by, seats, offer, sign, pay, money, rejected };
 }
