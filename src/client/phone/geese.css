@@ -1,0 +1,15 @@
+.geese-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.geese-body .mapp { margin: 8px -6px; }
+.geese-body .mapp-sheet { background: var(--ink); border-radius: 8px; overflow: hidden; }
+.geese-new { animation: fresh .2s; }
+.geese-foot { flex: none; }
+.geese-info { display: flex; align-items: center; justify-content: space-between; height: 28px; font-weight: 800; font-size: 16px; white-space: nowrap; }
+.geese-info svg { display: inline-block; width: 22px; height: 20px; margin-right: 3px; vertical-align: -3px; }
+.geese-modes { display: flex; }
+.geese-modes button { flex: 1; height: 50px; margin: 0 3px; padding-top: 4px; border: 4px solid transparent; border-radius: 12px; background: rgba(0, 0, 0, .3); font-weight: 800; font-size: 18px; }
+.geese-modes [aria-pressed=true] { background: var(--sun); color: var(--ink); border-color: var(--paper); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .geese-body { flex-direction: row; }
+  .geese-body .mapp { margin: 2px 0; }
+  .geese-foot { width: 250px; align-self: center; margin-left: 12px; }
+}

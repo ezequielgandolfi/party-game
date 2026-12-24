@@ -40,6 +40,11 @@ import { brakesLines } from './games/brakes.ts';
 import { townLines } from './games/town.ts';
 import { golfLines } from './games/golf.ts';
 import { spotLines } from './games/spot.ts';
+import { peaksLines } from './games/peaks.ts';
+import { geeseLines } from './games/geese.ts';
+import { rollLines } from './games/roll.ts';
+import { lettersLines } from './games/letters.ts';
+import { adventureLines } from './games/adventure.ts';
 import { ideaLines } from './games/idea.ts';
 import { knowsLines } from './games/knows.ts';
 import { fiveLines } from './games/five.ts';
@@ -1719,6 +1724,11 @@ export const LINES = {
   ...fiveLines,
   ...knowsLines,
   ...ideaLines,
+  ...adventureLines,
+  ...lettersLines,
+  ...rollLines,
+  ...geeseLines,
+  ...peaksLines,
   ...spotLines,
   ...golfLines,
   ...townLines,
@@ -1772,6 +1782,11 @@ export const BUNDLED: LineKey[] = [
   'fiveIntro',
   'knowsIntro',
   'ideaIntro',
+  'adventureIntro',
+  'lettersIntro',
+  'rollIntro',
+  'geeseIntro',
+  'peaksIntro',
   'spotIntro',
   'golfIntro',
   'townIntro',

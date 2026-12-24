@@ -974,4 +974,98 @@ export const RULES: Record<GameId, Rules> = {
       'The night takes four and a half minutes, and it gets busier.',
     ],
   },
+  peaks: {
+    goal: 'Take three mountains of cards apart, faster and with longer rows than the others.',
+    play: [
+      'Everybody has the same deal on their phone. Your own card is at the bottom.',
+      'Tap a free card that is one higher or one lower than yours, whatever its colour. It becomes your new card.',
+      'The ace goes next to the king and next to the two.',
+      'If nothing fits, tap the stock to turn over a new card.',
+    ],
+    win: [
+      'A card gives 10 points, and 5 more for each card before it in the same row. Turning over a card ends the row.',
+      'The top of a mountain gives 30 more. Clearing everything gives 100, and 10 for each card left in the stock.',
+      'The first one to clear a deal gets 30 more. The most points after 5 deals win.',
+    ],
+    know: [
+      'Every deal can be cleared, but it is easy to spoil it.',
+      'You have two and a half minutes for each deal. Alone, there is no clock.',
+    ],
+  },
+  geese: {
+    goal: 'Open every place without a goose, all of you on the same field.',
+    play: [
+      'Tap a patch of grass on your phone to walk there.',
+      'A number says how many geese are hiding in the 8 places around it. No number means none.',
+      'You know where a goose is? Choose Goose here and put a sign, so that nobody steps on it. Tap the sign again to remove it.',
+      'Everybody walks at the same time, and everybody can use all signs.',
+    ],
+    win: [
+      'Each safe step gives 10 points, and a cleared field gives everybody 50. A goose takes 30 away.',
+      'There are 5 fields. The most points win, but only if you do not lose all hearts first.',
+    ],
+    know: [
+      'You share 3 hearts. A goose costs one, and a cleared field gives one back.',
+      'After a bite you have to wait 4 seconds.',
+      'Nobody ever has to guess: the numbers always show a safe place.',
+      'You have 3 minutes for each field. Alone, there is no clock.',
+    ],
+  },
+  roll: {
+    goal: 'Be the first to reach the top of 3 ladders, or 2 with 4 or more players.',
+    play: [
+      'Roll four dice and make two pairs. Each pair climbs one step on the ladder with its sum, from 2 to 12.',
+      'Then roll again, or stop. When you stop, your steps are safe, and it is the next one\'s turn.',
+      'You can climb 3 different ladders in one turn. After that, only those count.',
+      'If no pair fits, you fall, and lose all the steps of this turn.',
+      'Once somebody has reached a top and stopped, that ladder is closed, and everybody else falls off it.',
+    ],
+    win: [
+      'Whoever finishes enough ladders wins, with 200 points more.',
+      'Each finished ladder gives 100 points, and each step on an open one 5.',
+    ],
+    know: [
+      'The 7 comes up most often, so its ladder is the longest. The 2 and the 12 are rare, and short.',
+      'You have 30 seconds to decide. Then you stop automatically.',
+      'Alone, you play against Norbert, without a clock. He does not cheat.',
+    ],
+  },
+  letters: {
+    goal: 'Turn one word into another one, in as few steps as possible.',
+    play: [
+      'The TV shows two words. Your phone starts with the first one.',
+      'Tap a letter, and then the one that replaces it. You only see letters that make a word.',
+      'Go on until you have the second word. For example: cat, cot, dot, dog.',
+      'Letters that are already right turn green, but sometimes you have to change them anyway.',
+      'You can undo, start over, and look for a shorter way.',
+    ],
+    win: [
+      'The shortest way gives 100 points. One step more gives 70, two more 50, and any other way 30.',
+      'Whoever finds the best way first gets 30 more. The most points after 6 words win.',
+    ],
+    know: [
+      'You have two and a half minutes. Once somebody finds the shortest way, the others have 30 seconds.',
+      'The words get further apart in each round.',
+      'Juniors may take one step more without losing points. Alone, there is no clock.',
+    ],
+  },
+  adventure: {
+    goal: 'Survive the story together, and be the one with the best ideas.',
+    play: [
+      'Norbert tells what happens. Each of you votes on the phone for what you all do next.',
+      'The most votes decide. In a tie, Norbert chooses.',
+      'You find things on the way. With the right thing, there is a golden choice, which always ends well. It uses the thing up.',
+      'After 6 chapters comes the finale, which is more dangerous, and has more gold.',
+    ],
+    win: [
+      'You voted for what happened, and it ended well? That gives 50 points.',
+      'You voted against it, and it ended badly? That gives 20.',
+      'At the end, everybody gets 10 points for each coin, and 100 if you are still alive. The most points win.',
+    ],
+    know: [
+      'You start with 3 hearts for all of you, and can have up to 5. Without any, the story is over.',
+      'You have 40 seconds after Norbert has finished talking. Alone, there is no clock.',
+      'There are 5 stories, and the chapters are different each time.',
+    ],
+  },
 };

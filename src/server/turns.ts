@@ -16,16 +16,21 @@ export abstract class TurnGame extends TimedGame {
   protected waitFor(player: Player, ms: number, otherwise: () => void) {
     this.upNext = player;
     this.ctx.buzz(player, 200);
-    this.collect(ms + this.ctx.talking(), () => {
+    this.collectCalmly(ms + this.ctx.talking(), () => {
       this.stop();
       otherwise();
     });
-    if (!player.connected) this.grace.after(GRACE_MS, () => this.step.fire());
+    if (!player.connected) this.giveUpSoon();
+  }
+
+  /** Nobody has to wait for a player who is alone, so a phone that sleeps decides nothing. */
+  private giveUpSoon() {
+    if (this.ctx.players.length > 1) this.grace.after(GRACE_MS, () => this.step.fire());
   }
 
   /** Whether this player can decide now. */
   protected mayAct(player: Player) {
-    return this.active === player && !!this.timer();
+    return this.active === player && this.collecting;
   }
 
   /** Whoever comes after this player and can play, which may be the same one again. */
@@ -49,9 +54,9 @@ export abstract class TurnGame extends TimedGame {
 
   presence(player: Player) {
     if (!this.active) super.presence(player);
-    else if (player === this.active && this.timer()) {
+    else if (player === this.active && this.collecting) {
       if (player.connected) this.grace.cancel();
-      else this.grace.after(GRACE_MS, () => this.step.fire());
+      else this.giveUpSoon();
     }
   }
 }

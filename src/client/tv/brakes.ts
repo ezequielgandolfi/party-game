@@ -41,7 +41,7 @@ const floor: Scene = (root, first) => {
   return (state) => {
     clock?.set(state.view.timer);
     const now = state.view.data as BrakesTv;
-    const over = now.stage === 'replay';
+    const { over } = now;
     if (over && !replayed) {
       root.querySelector('.timer')?.remove();
       replay(now.shortest!);

@@ -56,6 +56,6 @@ test('a phone cannot invent a route, and a shorter one replaces a longer one', (
   assert.equal(seat(0).best, best.length + 1);
   game.action(players[1], 'route', best);
   game.action(players[0], 'route', best);
-  assert.equal((game.tvView().data as any).stage, 'replay');
+  assert.equal((game.tvView().data as any).over, true);
   assert.deepEqual([seat(0).gained, seat(1).gained], [100, 130]);
 });

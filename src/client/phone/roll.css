@@ -1,0 +1,17 @@
+.roll-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.roll-body h2 { flex: none; margin: 0 0 6px; font-size: 22px; }
+.roll-bars svg { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
+.roll-dice { flex: none; display: flex; justify-content: center; margin: 8px 0; font-size: 42px; }
+.roll-dice i { margin: 0 4px; }
+.roll-do { flex: none; }
+.roll-do button { display: block; width: 100%; height: 48px; margin-top: 7px; padding-top: 4px; border-radius: 13px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 20px; }
+.roll-do .roll-again { background: var(--sun); }
+.roll-do p { padding: 10px 0; font-size: 18px; font-weight: 800; }
+.roll-many { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 -4px; }
+.roll-do.roll-many button { width: calc(50% - 8px); margin-left: 4px; margin-right: 4px; font-size: 18px; }
+@media (min-height: 530px) { .roll-do button { height: 58px; margin-top: 10px; } .roll-dice { margin: 16px 0; font-size: 54px; } }
+@media (orientation: landscape) and (max-height: 500px) {
+  .roll-body { display: grid; grid-template-columns: 1.2fr 1fr; grid-column-gap: 20px; align-content: center; }
+  .roll-body h2 { grid-column: 1 / 3; }
+  .roll-bars { grid-row: 2 / 4; align-self: center; }
+}

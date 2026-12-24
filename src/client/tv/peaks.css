@@ -1,0 +1,28 @@
+.peaks-head { position: absolute; left: 60px; top: 40px; }
+.peaks-head p { margin-top: 6px; font-weight: 800; font-size: 34px; }
+.peaks-seats { position: absolute; left: 60px; right: 60px; top: 190px; display: flex; flex-wrap: wrap; justify-content: center; }
+.peaks-seat { position: relative; width: 570px; height: 330px; margin: 0 15px 20px; padding: 14px 20px; border: 6px solid transparent; border-radius: 20px; background: rgba(0, 0, 0, .25); }
+.peaks-seat.peaks-cleared { border-color: var(--sun); }
+.peaks-seat.peaks-stuck .peaks-board { opacity: .45; }
+.peaks-who { display: flex; align-items: center; height: 62px; }
+.peaks-who .avatar { flex: none; width: 54px; margin-right: 14px; }
+.peaks-who span { flex: 1; font-weight: 800; font-size: 28px; line-height: 1; }
+.peaks-who b { font-size: 42px; color: var(--sun); }
+.peaks-board svg { display: block; height: 216px; width: 400px; }
+.peaks-pile { position: absolute; right: 18px; top: 86px; width: 104px; text-align: center; }
+.peaks-pile svg { display: block; width: 92px; height: 158px; margin: 0 auto; }
+.peaks-pile p { margin-top: 8px; font-weight: 800; font-size: 24px; white-space: nowrap; }
+.peaks-note { position: absolute; left: 20px; width: 400px; top: 150px; text-align: center; font-size: 46px; color: var(--sun); }
+.peaks-streak { position: absolute; left: 24px; top: 88px; padding: 7px 14px 2px; border-radius: 10px; background: var(--tomato); font-weight: 800; font-size: 28px; }
+.peaks-seats[data-count=few] .peaks-seat { height: 640px; }
+.peaks-seats[data-count=few] .peaks-board svg { width: 526px; height: 360px; }
+.peaks-seats[data-count=few] .peaks-pile { left: 20px; right: 20px; top: 454px; width: auto; display: flex; align-items: center; justify-content: center; }
+.peaks-seats[data-count=few] .peaks-pile svg { margin: 0 26px 0 0; }
+.peaks-seats[data-count=few] .peaks-pile p { font-size: 34px; }
+.peaks-seats[data-count=few] .peaks-note { width: 526px; top: 220px; }
+.peaks-seats[data-count=one] .peaks-seat { width: 1300px; height: 640px; }
+.peaks-seats[data-count=one] .peaks-board svg { width: 960px; height: 530px; }
+.peaks-seats[data-count=one] .peaks-pile { right: 50px; top: 160px; width: 200px; }
+.peaks-seats[data-count=one] .peaks-pile svg { width: 180px; height: 312px; }
+.peaks-seats[data-count=one] .peaks-pile p { font-size: 34px; }
+.peaks-seats[data-count=one] .peaks-note { width: 960px; top: 300px; font-size: 80px; }

@@ -62,6 +62,11 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | **Terrible Town Planning** | 1-10 | Everybody builds a town with the same pieces, for very different goals |
 | **Something Is Different** | 1-6 | Watch the cameras of an empty hotel, and report what has changed |
 | **Crazy Golf** | 1-6 | Nine tiny holes with slopes, ponds and moles. Everybody plays at once |
+| **Three Peaks** | 1-6 | Take mountains of cards apart, one higher or one lower, all with the same deal |
+| **Mind the Geese** | 1-6 | Cross a field of sleeping geese together. The numbers say where they are |
+| **One More Roll** | 1-6 | Climb ladders with dice, and stop before you fall. Alone, you race against Norbert |
+| **One Letter Off** | 1-10 | Turn a cat into a dog, one letter at a time |
+| **Norbert's Terrible Adventure** | 1-10 | Norbert tells a story, and everybody votes for what happens next |
 
 Ideas for more games: [docs/game-ideas.md](docs/game-ideas.md).
 

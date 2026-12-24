@@ -13,7 +13,8 @@ High Places** (3-6), **Regifting** (3-6), **Full Lift** (2-10), **A Lovely Funer
 of Directors** (3-6), **Fake Masterpiece** (3-5), **The Heist** (4-10), **Doodle Telephone** (3-10), **One Line Each**
 (4-10), **Shirt Factory** (3-8), **The Impostor** (4-10), **One Bad Night** (3-10), **The Village Committee** (5-10),
 **Crime Scene** (3-10), **It Seemed Like a Good Idea** (1-10), **The Cellar** (1-6), **No Brakes** (1-8), **Terrible
-Town Planning** (1-10), **Something Is Different** (1-6) and **Crazy Golf** (1-6).
+Town Planning** (1-10), **Something Is Different** (1-6), **Crazy Golf** (1-6), **Three Peaks** (1-6), **Mind the Geese**
+(1-6), **One More Roll** (1-6), **One Letter Off** (1-10) and **Norbert's Terrible Adventure** (1-10).
 
 We usually play with 3 people, sometimes 6, and rarely 10. Themes stay free of sexual content. What players type is up to
 them. Everything planned as a new game for a group is built. What is left are extras for those games, and games
@@ -27,6 +28,8 @@ that also work with 1 player.
 ## More for the new games
 
 - **Five Seconds:** more challenges. They can arrive a few at a time, in `src/games/five/`.
+- **Norbert's Terrible Adventure:** more chapters and settings, in `src/games/adventure/scenes.ts`. It has 80 chapters now,
+  enough for about 10 games without a repeat.
 - **Defuse It:** two teams with the same bomb, for 7 to 10 players.
 - **Silly Tasks:** tasks for pairs, such as a photo of two people who look like one.
 
@@ -274,22 +277,16 @@ For 1 player, `Ending` in `src/server/ending.ts` keeps the best score of each pl
 and `collectCalmly` of `TimedGame` leaves out the clock. Norbert reacts to events and not to every move, because these games have many small moves. Avoid anything that needs
 split-second timing between the phone and the TV, since Wi-Fi and the Chromecast add delay.
 
-⭐ marks what to build first.
-
 | Game | Players | In the style of | Effort |
 |---|---|---|---|
-| Three Peaks | 1-6 | TriPeaks | Low |
 | Norbert's Solitaire | 1-6 | Klondike | Medium |
 | Overthrow | 1-4 | Regicide | Medium |
 | The House Always Wins | 1-8 | Blackjack | Low |
-| One More Roll | 1-6 | Can't Stop | Low |
 | Museum After Dark | 1-4 | Burgle Bros. | High |
 | The Nonsense Epidemic | 1-4 | Pandemic | Medium to high |
-| Mind the Geese | 1-6 | Minesweeper | Low |
 | Norbert Is Thinking of Something | 1-10 | 20 Questions | Medium |
 | Locked In With Norbert | 1-6 | Escape rooms | High |
 | The Vending Machine | 1-4 | Luck Be a Landlord | Medium |
-| ⭐ Norbert's Terrible Adventure | 1-10 | Choose your own path | Medium to high |
 | Who Wants to Disappoint Norbert? | 1-10 | Who Wants to Be a Millionaire? | Low |
 | The Front Desk | 1 | Papers, Please | Medium |
 | Who Ate the Cake? | 1 | Logic grid puzzles | Medium to high |
@@ -297,19 +294,13 @@ split-second timing between the phone and the TV, since Wi-Fi and the Chromecast
 | Potion Shop | 1 | Potion Craft, Mastermind | Low to medium |
 | Wobbly Removals | 1-8 | Tricky Towers | Medium to high |
 | Good Dog, Bad Sheep | 1-6 | Sheepdog trials | Medium |
-| One Letter Off | 1-10 | Word ladders | Low |
 | The Wrong Tunnel | 3-10 | Saboteur | Medium |
 | The Last Slice | 2-8 | I cut, you choose | Low |
-
-### Three Peaks
-Clear three mountains of cards by tapping one that is one higher or lower than the last. With more players, everybody
-races on the same deal.
-- **Needs:** deals that can be won, and one tap per move on the phone.
 
 ### Norbert's Solitaire
 The classic. Tap a card on the phone and it moves to the best legal place, without dragging. The TV shows the whole table.
 - **Needs:** deals that can be won, undo, and a phone layout that avoids looking back and forth at the TV.
-- **Reuses:** the deck and the race of Three Peaks.
+- **Reuses:** the race of Three Peaks, and its cards in `src/client/lib/peaks.ts`.
 
 ### Overthrow
 Co-op. Use number cards to defeat the jacks, queens and kings. Each suit has its own power.
@@ -318,10 +309,6 @@ Co-op. Use number cards to defeat the jacks, queens and kings. Each suit has its
 Norbert deals and sometimes cheats. Beat the bank, or catch him at it. Only worthless chips.
 - **Needs:** ways to cheat that can be noticed on the TV, but not easily.
 
-### One More Roll
-Climb with dice, and stop before you lose the whole turn. Alone, you race against Norbert.
-- **Reuses:** `src/client/lib/tumble.ts`.
-
 ### Museum After Dark
 Co-op. Sneak past guards who follow rules that you can learn, and leave with the painting.
 - **Reuses:** `src/client/phone/map.ts`.
@@ -329,10 +316,6 @@ Co-op. Sneak past guards who follow rules that you can learn, and leave with the
 ### The Nonsense Epidemic
 Co-op. Stop four kinds of silliness from spreading across the map before everybody has caught it.
 - **Needs:** a role for each player, and balance for 1 to 4.
-
-### Mind the Geese
-Clear a field full of angry geese, together or taking turns.
-- **Needs:** fields that never need a guess.
 
 ### Norbert Is Thinking of Something
 Ask yes-or-no questions from a list on the phone, and guess what it is. He sighs at every question.
@@ -345,10 +328,6 @@ Search rooms, find codes and combine objects. With more players, everybody searc
 ### The Vending Machine
 Add one odd object per turn to a machine that must earn more each week. Objects help or ruin their neighbours.
 - **Needs:** 60+ objects, and balance over a whole game.
-
-### Norbert's Terrible Adventure
-Norbert tells a story, and you choose or vote what happens next. There are many bad endings.
-- **Needs:** a lot of writing: 10+ stories with many branches, or scenes that combine.
 
 ### Who Wants to Disappoint Norbert?
 Climb a ladder of questions with unhelpful lifelines, and stop before you lose it all.
@@ -382,10 +361,6 @@ Everybody stacks the same absurd furniture in their own lift, one piece at a tim
 Each phone is a dog. Together, drive the flock into the pen before the time is up. Alone, you have two dogs.
 - **Needs:** sheep that flee in a believable way. **Reuses:** the flock and the streaming of Sneaky Sheep.
 
-### One Letter Off
-Change one letter at a time to get from one word to another, such as from COLD to WARM. The shortest way wins.
-- **Needs:** an offline list of common words, and a solver, like the one of No Brakes.
-
 ### The Wrong Tunnel
 Everybody digs one tunnel to the gold with path cards, but some of you are paid by the competition.
 - **Reuses:** the pieces of Terrible Town Planning, `src/client/phone/hand.ts` and `src/server/accusation.ts`.
@@ -416,7 +391,7 @@ Every game should be fun to play again and again with as few repeated questions 
 ## Adding a game
 
 Shared parts: `src/server/timed.ts` (timed phases), `turns.ts` (one player at a time decides), `scoreboard.ts`,
-`podium.ts` (an ending without points), `lies.ts` (write a lie, then vote), `ballot.ts` and
+`podium.ts` (an ending without points), `src/games/common/shortest.ts` (who finds the shortest way), `lies.ts` (write a lie, then vote), `ballot.ts` and
 `src/client/phone/ballot.ts` (vote for the best texts), `text.ts`, the `common.ts` files for TV and phone screens,
 `src/client/phone/easel.ts` for drawing, also one line each on a shared drawing that `livePicture` shows on the TV, `src/client/lib/cards.ts` and `src/client/phone/hand.ts` for cards,
 `src/client/tv/fly.ts` to move something across the TV, `src/client/tv/pieces.ts` for pieces that walk on a board,

@@ -75,6 +75,11 @@ export abstract class TimedGame {
     this.closing.cancel();
   }
 
+  /** Whether something is still open, even without a clock. */
+  protected get collecting() {
+    return !!this.next;
+  }
+
   protected timer() {
     return this.next && !this.clockless ? this.step.view() : undefined;
   }

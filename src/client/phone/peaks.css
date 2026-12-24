@@ -1,0 +1,23 @@
+.peaks-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.peaks-body .mapp { margin: 8px -4px; }
+.peaks-card { position: absolute; padding: 0; background: none; }
+.peaks-card svg { display: block; width: 100%; height: 100%; }
+.peaks-card.peaks-shut { pointer-events: none; }
+.peaks-card.peaks-no { animation: bad .3s; }
+.peaks-foot { flex: none; display: flex; align-items: center; justify-content: center; }
+.peaks-foot svg { display: block; width: 62px; height: 106px; }
+.peaks-stock { position: relative; padding: 0; background: none; }
+.peaks-stock b { position: absolute; left: 0; right: 0; bottom: 8px; color: #fff; font-size: 24px; text-shadow: 0 2px 0 var(--ink); }
+.peaks-stock:disabled { opacity: .3; }
+.peaks-mine { margin: 0 14px; }
+.peaks-info { width: 104px; font-weight: 800; font-size: 16px; line-height: 1.1; }
+.peaks-info b { display: block; font-size: 30px; color: var(--sun); }
+.peaks-over { position: absolute; left: 0; right: 0; top: 34%; z-index: 2; text-align: center; font-size: 42px; color: var(--sun); text-shadow: 0 3px 0 var(--ink); pointer-events: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .peaks-body { flex-direction: row; }
+  .peaks-foot { width: 250px; }
+  .peaks-foot svg { flex: none; }
+  .peaks-info { order: -1; width: 92px; font-size: 14px; }
+  .peaks-info b { font-size: 26px; }
+  .peaks-mine { margin: 0 8px; }
+}

@@ -1,0 +1,15 @@
+.roll-wall { position: absolute; left: 270px; top: 26px; width: 1010px; height: 830px; }
+.roll-wall > svg { position: absolute; left: 0; top: 0; }
+.roll-piece { position: absolute; left: 0; top: 0; width: 50px; transition: transform .5s ease-out; }
+.roll-piece .avatar, .roll-piece svg { display: block; width: 50px; }
+.roll-piece.roll-now { z-index: 2; filter: drop-shadow(0 0 7px #ffc63a) drop-shadow(0 0 4px #ffc63a); }
+.roll-side { position: absolute; left: 1330px; right: 50px; top: 40px; }
+.roll-side h2 { height: 96px; max-width: 390px; font-size: 40px; line-height: 1.05; }
+.roll-dice { display: flex; margin: 26px 0 18px; font-size: 84px; }
+.roll-dice i { margin-right: 12px; }
+.roll-text { height: 84px; font-weight: 800; font-size: 32px; line-height: 1.1; color: var(--sun); }
+.roll-row { display: flex; align-items: center; height: 74px; margin-top: 8px; padding: 0 20px 0 12px; border: 5px solid transparent; border-radius: 14px; background: rgba(0, 0, 0, .25); }
+.roll-row.roll-turn { border-color: var(--sun); }
+.roll-row .avatar, .roll-row > svg { flex: none; width: 52px; height: 58px; margin-right: 14px; }
+.roll-row span { flex: 1; font-weight: 800; font-size: 28px; line-height: 1; }
+.roll-row b { font-size: 34px; color: var(--sun); }

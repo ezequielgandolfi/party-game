@@ -63,6 +63,11 @@
   --village: #4f6b2a;
   --crime: #6b1f2b;
   --idea: #5d7f10;
+  --adventure: #4a3f7a;
+  --letters: #3d4f8f;
+  --roll: #7a3f4e;
+  --geese: #3a6f35;
+  --peaks: #2d6c93;
   --spot: #3a4a6b;
   --golf: #2f6b3a;
   --town: #8a6a1f;
@@ -123,6 +128,11 @@
 [data-game=village], [data-id=village] { --game: var(--village); }
 [data-game=crime], [data-id=crime] { --game: var(--crime); }
 [data-game=idea], [data-id=idea] { --game: var(--idea); }
+[data-game=adventure], [data-id=adventure] { --game: var(--adventure); }
+[data-game=letters], [data-id=letters] { --game: var(--letters); }
+[data-game=roll], [data-id=roll] { --game: var(--roll); }
+[data-game=geese], [data-id=geese] { --game: var(--geese); }
+[data-game=peaks], [data-id=peaks] { --game: var(--peaks); }
 [data-game=spot], [data-id=spot] { --game: var(--spot); }
 [data-game=golf], [data-id=golf] { --game: var(--golf); }
 [data-game=town], [data-id=town] { --game: var(--town); }

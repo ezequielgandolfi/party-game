@@ -1,0 +1,29 @@
+.letters-body { flex: 1; min-height: 0; display: flex; flex-direction: column; text-align: center; }
+.letters-word { display: flex; justify-content: center; }
+.letters-word i { display: flex; align-items: center; justify-content: center; width: 1.3em; height: 1.3em; margin: 0 .1em; padding-top: .06em; border-radius: .2em; background: var(--paper); color: var(--ink); font-family: Chango, sans-serif; font-style: normal; }
+.letters-goal { flex: none; display: flex; align-items: center; justify-content: center; margin-top: 6px; font-weight: 800; font-size: 20px; }
+.letters-goal span { margin-right: 10px; }
+.letters-way { flex: none; height: 22px; margin-top: 6px; overflow: hidden; display: flex; justify-content: flex-end; white-space: nowrap; font-weight: 800; font-size: 16px; opacity: .8; }
+.letters-way span { margin: 0 auto; }
+.letters-now { flex: none; display: flex; justify-content: center; margin-top: 6px; }
+.letters-now button { width: 62px; height: 64px; margin: 0 4px; padding: 4px 0 0; border: 4px solid transparent; border-radius: 13px; background: var(--paper); color: var(--ink); font-family: Chango, sans-serif; font-size: 34px; }
+.letters-now .letters-right { background: #9fe3c4; }
+.letters-now [aria-pressed=true] { background: var(--sun); border-color: #fff; }
+.letters-choices { flex: 1; min-height: 0; display: flex; flex-wrap: wrap; align-content: flex-start; padding-top: 14px; justify-content: center; }
+.letters-choices button { width: 42px; height: 42px; margin: 3px; padding: 3px 0 0; border-radius: 10px; background: rgba(0, 0, 0, .35); font-family: Chango, sans-serif; font-size: 22px; }
+.letters-choices p { max-width: 280px; font-weight: 800; font-size: 17px; }
+.letters-note { flex: none; height: 24px; font-weight: 800; font-size: 16px; white-space: nowrap; }
+.letters-perfect .letters-note { color: var(--sun); }
+.letters-keys { flex: none; display: flex; }
+.letters-keys button { flex: 1; min-width: 0; height: 46px; margin: 0 3px; padding: 3px 4px 0; border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 16px; line-height: 1; }
+.letters-keys button:last-child { background: var(--sun); }
+.letters-keys button:disabled { opacity: .45; }
+.letters-hit .letters-now button { animation: fresh .3s; background: var(--sun); }
+@media (min-height: 530px) { .letters-now { margin-top: 16px; } .letters-now button { height: 72px; } .letters-choices button { width: 48px; height: 48px; } }
+@media (orientation: landscape) and (max-height: 500px) {
+  .letters-body { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: 40px 26px 76px 1fr 48px; grid-column-gap: 16px; }
+  .letters-goal, .letters-way, .letters-now, .letters-note { grid-column: 1; }
+  .letters-choices { grid-column: 2; grid-row: 1 / 5; }
+  .letters-keys { grid-column: 1 / 3; }
+  .letters-note { align-self: center; }
+}

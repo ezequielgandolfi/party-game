@@ -1,0 +1,15 @@
+.geese-field { position: absolute; top: 34px; border: 6px solid var(--ink); border-radius: 12px; background: var(--ink); overflow: hidden; }
+.geese-new { animation: pop-in .25s both; }
+.geese-side { position: absolute; left: 1230px; right: 60px; top: 50px; }
+.geese-hearts { display: flex; margin: 16px 0 6px; }
+.geese-hearts i { width: 84px; margin-right: 14px; }
+.geese-hearts i.geese-lost { opacity: .2; }
+.geese-hearts svg { display: block; width: 84px; height: 78px; }
+.geese-left { width: 460px; min-height: 124px; font-weight: 800; font-size: 32px; line-height: 1.1; color: var(--sun); }
+.geese-row { display: flex; align-items: center; height: 78px; margin-top: 9px; padding: 0 22px 0 14px; border-radius: 14px; background: rgba(0, 0, 0, .25); }
+.geese-row .avatar { flex: none; width: 58px; margin-right: 16px; }
+.geese-row span { flex: 1; font-weight: 800; font-size: 30px; }
+.geese-row small { margin-right: 20px; font-size: 26px; }
+.geese-row b { font-size: 42px; color: var(--sun); }
+.geese-row.geese-hurt { animation: bad .6s; background: var(--tomato); }
+.geese-over { position: absolute; left: 270px; width: 912px; top: 330px; text-align: center; font-size: 100px; color: var(--sun); text-shadow: 0 8px 0 var(--ink); }

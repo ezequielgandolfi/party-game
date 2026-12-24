@@ -60,6 +60,11 @@ import { brakesScenes } from './brakes.ts';
 import { townScenes } from './town.ts';
 import { golfScenes } from './golf.ts';
 import { spotScenes } from './spot.ts';
+import { peaksScenes } from './peaks.ts';
+import { geeseScenes } from './geese.ts';
+import { rollScenes } from './roll.ts';
+import { lettersScenes } from './letters.ts';
+import { adventureScenes } from './adventure.ts';
 import { ideaScenes } from './idea.ts';
 import { knowsScenes } from './knows.ts';
 import { lobby } from './lobby.ts';
@@ -93,6 +98,11 @@ const SCENES: Record<string, Scene> = {
   ...knowsScenes,
   ...crimeScenes,
   ...ideaScenes,
+  ...adventureScenes,
+  ...lettersScenes,
+  ...rollScenes,
+  ...geeseScenes,
+  ...peaksScenes,
   ...spotScenes,
   ...golfScenes,
   ...townScenes,

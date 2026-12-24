@@ -1,0 +1,12 @@
+.adventure-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.adventure-body h2 { flex: none; margin-bottom: calc(10px * var(--fit)); font-size: calc(24px * var(--fit)); }
+.adventure-options button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: calc(68px * var(--fit)); margin-top: calc(9px * var(--fit)); padding: 5px 14px 2px; border: 4px solid transparent; border-radius: 15px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(20px * var(--fit)); line-height: 1.05; }
+.adventure-options .adventure-golden { background: var(--sun); }
+.adventure-options i { flex: none; width: 36px; height: 36px; margin-right: 10px; }
+.adventure-options svg { display: block; width: 36px; height: 36px; }
+.adventure-options button:disabled { opacity: .4; }
+.adventure-options button.adventure-mine { opacity: 1; border-color: #fff; background: #9fe3c4; }
+.adventure-gain { flex: none; font-size: 60px; color: var(--sun); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .adventure-options { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 10px; }
+}

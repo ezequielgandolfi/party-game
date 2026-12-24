@@ -2,7 +2,11 @@ import type { GameId } from '../../shared/protocol.ts';
 import { avatarSvg } from '../lib/avatar.ts';
 import type { Thing } from '../../games/spot/rooms.ts';
 import { PIECES } from '../lib/brakes.ts';
+import { backArt, figureArt } from '../lib/adventure.ts';
+import { cellArt } from '../lib/geese.ts';
+import { cardArt } from '../lib/peaks.ts';
 import { roomArt } from '../lib/spot.ts';
+import { DOTS as PIPS } from '../lib/tumble.ts';
 import { cellarArt } from '../lib/cellar.ts';
 import { MOON, portrait, SHEEP_ART } from '../lib/badnight.ts';
 import { BADGE, CHALK, icon, portrait as suspect } from '../lib/crime.ts';
@@ -249,6 +253,15 @@ const ART: Record<GameId, string> = {
     <ellipse cx="478" cy="180" rx="44" ry="24" fill="${INK}" stroke="${PAPER}" stroke-width="5"/><path d="M478 180V42" stroke="${PAPER}" stroke-width="9" stroke-linecap="round"/><path d="M482 40l86 28-86 28z" fill="${TOMATO}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`,
   spot: `<path d="M0 0h600v270H0z" fill="#14182e"/>${SPOT_SCREENS.map(([x, y, wall, things]) => `<g transform="translate(${x} ${y})"><path d="M-6-6h278v158H-6z" fill="${INK}" stroke="#4d6075" stroke-width="5"/>${inset(roomArt({ wall, floor: '#7a5a3a', pattern: 'stripes' }, things), 0, 0, 266, 142)}</g>`).join('')}
     <circle cx="42" cy="78" r="9" fill="${TOMATO}"/><circle cx="342" cy="78" r="9" fill="${TOMATO}"/>${inset(avatarSvg(6).replace('<svg ', '<svg data-mood="panic" '), 246, 158, 108, 114)}`,
+  peaks: `<path d="M0 0h600v270H0z" fill="#8fd0e8"/><circle cx="520" cy="56" r="34" fill="${SUN}"/><path d="M-20 270L130 40l90 130L310 20l110 160 60-80 140 170z" fill="#5b7fa6" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M130 40l-36 55 24-8 18 14 20-16zM310 20l-42 70 28-10 20 18 24-20 18 8z" fill="${PAPER}"/>
+    ${[[25, 100, -12], [12, 210, -3], [37, 320, 5], [49, 430, 13]].map(([c, x, deg]) => turned(deg, x + 50, 190, inset(cardArt(c), -52, -90, 104, 180))).join('')}`,
+  geese: `<path d="M0 0h600v270H0z" fill="#4f9a4a"/>${[-1, 1, 2, -3, -1, -1, 1, 0, 3, -1, -3, 2, 2, 2, -4, -2, 3, -1].map((cell, i) => inset(`<svg viewBox="0 0 40 40">${cellArt(cell)}</svg>`, (i % 6) * 100, Math.floor(i / 6) * 90 - 5, 100, 100)).join('')}`,
+  roll: `<path d="M0 0h600v270H0z" fill="#23265e"/><path d="M150 270V60l150-54 150 54v210z" fill="#7a3f4e" stroke="${INK}" stroke-width="6"/>${[[200, 80], [272, 46], [344, 80], [272, 140]].map(([x, y]) => `<path d="M${x} ${y}h56v62h-56z" fill="${SUN}" stroke="${INK}" stroke-width="5"/><path d="M${x + 28} ${y}v62M${x} ${y + 31}h56" stroke="${INK}" stroke-width="3"/>`).join('')}
+    ${turned(12, 150, 150, `<path d="M-26-140v300M26-140v300${Array.from({ length: 7 }, (_, i) => `M-26 ${-116 + i * 40}h52`).join('')}" stroke="${INK}" stroke-width="18"/><path d="M-26-140v300M26-140v300${Array.from({ length: 7 }, (_, i) => `M-26 ${-116 + i * 40}h52`).join('')}" stroke="#d9a441" stroke-width="9"/>`)}${inset(avatarSvg(6).replace('<svg ', '<svg data-mood="panic" '), 88, 60, 116, 124)}
+    ${[[430, 170, -14, 4], [512, 156, 11, 2]].map(([x, y, deg, face]) => turned(deg, x + 40, y + 40, inset(`<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="20" fill="${PAPER}" stroke="${INK}" stroke-width="6"/>${PIPS[face]}</svg>`, -44, -44, 88, 88))).join('')}`,
+  letters: `<path d="M0 0h600v270H0z" fill="#3d4f8f"/>${[['CAT', 60, -8, 1], ['COT', 228, 4, 1], ['DOG', 396, -5, 2]].map(([word, x, deg, fresh], n) => turned(Number(deg), Number(x) + 72, 135, [...String(word)].map((l, i) =>
+    `<rect x="-38" y="${-122 + i * 82}" width="76" height="76" rx="14" fill="${n && (i === fresh || n === 2) ? SUN : PAPER}" stroke="${INK}" stroke-width="5"/><text x="0" y="${-65 + i * 82}" text-anchor="middle" font-family="Chango" font-size="50" fill="${INK}">${l}</text>`).join(''))).join('')}`,
+  adventure: `${inset(backArt('castle'), 0, -34, 600, 338)}${inset(figureArt('dragon'), 20, 70, 190, 190)}<path d="M300 250Q250 226 196 240V112q56-14 104 10 48-24 104-10v128q-54-14-104 10z" fill="${PAPER}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M300 122v128M222 142q32-6 58 6M222 168q32-6 58 6M222 194q32-6 58 6M320 148q26-12 58-6M320 174q26-12 58-6M320 200q26-12 58-6" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>${inset(figureArt('pirate'), 404, 76, 180, 180)}`,
 };
 
 export const poster = (id: GameId) => `<svg viewBox="0 0 600 270" aria-hidden="true">${ART[id]}</svg>`;

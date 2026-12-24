@@ -14,7 +14,7 @@ const flat = (...parts: string[]) => `<g stroke="none">${parts.join('')}</g>`;
 const legs = (w: number, from: number, to: number, inset = 14) => r(inset, from, 16, to - from, WOOD, 3) + r(w - inset - 16, from, 16, to - from, WOOD, 3);
 
 /** Each fills the box of its kind, with `c` as the colour that can change. */
-const ART: Record<Kind, (c: string) => string> = {
+export const ART: Record<Kind, (c: string) => string> = {
   rug: (c) => o(280, 55, 276, c, 52) + `<g opacity=".5">${o(280, 55, 220, 'none', 36)}</g>` + o(280, 55, 120, PAPER, 18),
   painting: (c) => r(4, 4, 182, 142, GOLD) + r(20, 20, 150, 110, c, 2) + p('M20 130l46-60 34 36 22-22 48 46z', '#33506b') + o(140, 46, 14, PAPER),
   clock: (c) => o(60, 60, 56, c) + o(60, 60, 42, PAPER) + p('M60 60V30M60 60l20 12'),
@@ -84,7 +84,7 @@ const ART: Record<Kind, (c: string) => string> = {
   hat: (c) => p('M26 48Q22 6 55 6t29 42z', c) + o(55, 52, 51, c, 13) + p('M26 42q29 10 58 0'),
 };
 
-const VISITOR_ART: Record<Visitor, string> = {
+export const VISITOR_ART: Record<Visitor, string> = {
   ghost: p('M12 290Q0 4 90 6t78 284l-26-22-26 24-26-24-26 24-26-24z', '#f4f7ff') + flat(o(66, 96, 12, INK, 18), o(114, 96, 12, INK, 18), o(90, 146, 14, INK, 20)),
   shadow: `<g stroke="none">${p('M46 60Q44 6 75 6t29 54l30 40-8 130-18-4-6 190H82l-7-140-7 140H48l-6-190-18 4-8-130z', '#0c0a16')}${o(64, 44, 5, '#fff')}${o(88, 44, 5, '#fff')}</g>`,
   goose: p('M70 196v28H50M110 196v28H90') + p('M54 44Q54 8 84 8t30 36v60q40 0 58-20 6 116-76 116-60 0-60-56 0-30 18-44z', '#fff') + p('M56 42L10 54l46 18z', '#f08a24') + flat(o(78, 42, 6, INK)) + p('M66 24l22 10'),
