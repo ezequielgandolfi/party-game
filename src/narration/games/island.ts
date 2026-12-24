@@ -88,6 +88,8 @@ export const islandLines = {
   islandTalk: [
     'Let us talk. Or shout. It is your island.', 'Time to talk about it, like adults. Or like you.', 'Look each other in the eyes. See who blinks.', 'The fire is lit. Start accusing.', 'What a lovely circle of liars.', 'Who has something in the bag? Now is the time.',
     'Discuss. I will be here, enjoying it.', 'Count the food. Then count the people. Then talk.', 'A quiet evening by the fire. I give it ten seconds.', 'Everybody has an opinion. Please have them one after the other.', 'Tell the truth, if you still remember how.', 'You have a little time, and a lot to explain.',
+    'Discuss it calmly. The coconuts are listening, and they are the clever ones here.',
+    'Talk. Remember that you have to share a beach with these people. Or not, soon.',
   ],
   islandCouldLeave: [
     'The raft has a place for each of you. You could simply go. Tonight.', 'There is room for everybody. I am as disappointed as you are happy.', 'You could leave now, all together. Or stay, and ruin it.', 'Enough places. This is the moment where sensible people leave.',

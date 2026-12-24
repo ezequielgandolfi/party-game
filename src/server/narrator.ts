@@ -9,6 +9,10 @@ import type { VoiceStudio } from './voice/studio.ts';
 
 export type Part = LineKey | { text: string };
 
+/** Every recording ends with 250 ms of silence. A name that ends the sentence starts during it, without a pause. */
+const JOIN_MS = 250;
+const isOpen = (text: string) => !/[.!?]["')]*$/.test(text);
+
 const estimate = (text: string) => 500 + text.length * 65;
 
 /** Lines that start with this say the names that follow them first: "Ana. Of course it was." */
@@ -71,7 +75,10 @@ export class Narrator {
       else texts.unshift(text);
       names = typeof part === 'string' ? 0 : names + 1;
     }
-    return texts.map((text) => this.clip(text));
+    return texts.map((text, i) => {
+      const clip = this.clip(text);
+      return clip.url && isOpen(text) && i < texts.length - 1 ? { ...clip, ms: clip.ms - JOIN_MS } : clip;
+    });
   }
 
   /** Waits until these can be spoken, but never longer than `ms`. One recorded line of a kind is enough. */

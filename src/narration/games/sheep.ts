@@ -95,6 +95,11 @@ export const sheepLines = {
     'Pure wool, no spy. Try again, if you have a tag left.',
     'Nothing under that wool but more sheep.',
     'Wrong. The real spies are smiling now. Look for smiling sheep.',
+    'You have ruined the evening of an innocent sheep. How does that feel?',
+    'It was only a sheep. It has never lied to anybody. Unlike you lot.',
+    'An innocent victim. It will need wool therapy.',
+    'Wrong one. That is why you are not a police officer.',
+    'You have shot at breakfast, lunch and a pullover.',
   ],
   sheepAllJobs: [
     'Somebody has finished every job. It was one of those sheep. That is all I am saying.',

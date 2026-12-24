@@ -86,6 +86,13 @@ export const telephoneLines = {
   telephoneWrong: [
     'These two sentences have never met.', 'Wrong number. Please hang up and be ashamed.', 'Nothing is left. Not even the full stop.', 'The message went out for milk, and never came back.', 'I have checked twice. It really is the same book.', 'One end of the line is in this room. The other end is on the moon.',
     'We started with a sentence. We finished with a cry for help.', 'Everybody did their best. That is what frightens me.', 'If this were a real telephone, you would now be talking to a goat.', 'You did not lose the thread. You ate it.', 'It would have been quicker to shout nonsense out of the window.', 'Total loss. The insurance will want to see the drawings.',
+    'Completely different. This is how wars start.',
+    'One sentence went in. A cry for help came out.',
+    'No. Not even in a dream. Not even with a fever.',
+    'And that is why nobody asks you to pass on a message.',
+    'Look at the first one. Look at the last one. Look at yourselves.',
+    'Somewhere in the middle, somebody stopped caring. We know who.',
+    'Your family doctor should see this chain of events.',
   ],
   telephoneAwards: [
     'The books are closed. Now for the prizes, which cost me nothing.', 'All the pages have been counted, weighed and dusted. Here are the awards.', 'Straighten your backs. It is time for the awards.', 'We end with a small ceremony. The carpet was red, once.',

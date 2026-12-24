@@ -1,11 +1,14 @@
 /** Runs the speech model in its own process, so it never slows the game down and its memory is freed when it ends. */
-import { rmSync, writeFileSync } from 'node:fs';
-import { constants, cpus, setPriority } from 'node:os';
+import { existsSync, rmSync, writeFileSync } from 'node:fs';
+import { constants, setPriority } from 'node:os';
 import { openRecorder, type Job } from './recorder.ts';
 
 const [tools, data] = process.argv.slice(2);
 // A normal exit makes the speech engine print a crash.
-process.on('disconnect', () => process.kill(process.pid, 'SIGTERM'));
+const quit = () => process.kill(process.pid, 'SIGTERM');
+process.on('disconnect', quit);
+/** While recording, it doesn't notice that the server is gone until it answers. */
+const answer = (message: unknown) => process.send!(message, undefined, undefined, (err) => err && quit());
 setPriority(constants.priority.PRIORITY_LOW);
 try {
   // If the computer runs out of memory, Linux should stop this process before any other.
@@ -15,20 +18,21 @@ try {
 }
 
 const model = `${data}/model`;
+const complete = `${model}/complete`;
 try {
-  const threads = cpus().length >= 4 ? 2 : 1;
-  const record = await openRecorder({ tools, model, clips: `${data}/clips`, speech: `${data}/speech`, threads });
+  const record = await openRecorder({ tools, model, clips: `${data}/clips`, speech: `${data}/speech`, threads: 1 });
+  writeFileSync(complete, '');
   process.on('message', async (job: Job) => {
     try {
-      process.send!({ clip: await record(job) });
+      answer({ clip: await record(job) });
     } catch (err) {
-      process.send!({ error: String(err) });
+      answer({ error: String(err) });
     }
   });
-  process.send!({ ready: true });
+  answer({ ready: true });
 } catch (err) {
   console.error('The voice tools did not start:', err);
   // An interrupted download would fail the same way every time.
-  rmSync(model, { recursive: true, force: true });
+  if (!existsSync(complete)) rmSync(model, { recursive: true, force: true });
   process.exit(1);
 }

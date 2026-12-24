@@ -33,6 +33,7 @@ export const boardLines = {
     'Tap your die. It likes to be asked nicely.', 'Please roll. The board is waiting.', 'Look at your phone. There is a die in it.', 'Another walk. It is healthy, they tell me.',
     'If you have an item, this would be the moment.', 'Check what is ahead of you, before it checks you.', 'Your legs have rested enough.', 'I love this part. It is the part where I do nothing.',
     'Roll, everybody. Try to look hopeful.', 'We continue. I have not changed any of the traps. Or have I.', 'Somebody will do well now. Statistically.', 'The dice are warm. Do not ask why.',
+    'Dice again. The brain may stay in the box.',
   ],
   boardDouble: [
     'Two rounds left. From now on, coins and traps count double. I did this to upset whoever is winning.', 'The end is near. Everything counts double now. The good things, and the much funnier bad things.',
@@ -43,11 +44,19 @@ export const boardLines = {
     '{name} You are last. I felt something, so here is a gift.', '{name} This is for you. It is not pity. It is exactly pity.', '{name} I found this in my pocket. It is yours now.',
     '{name} Do not thank me. Just stop being last.', '{name} A present, from the management.', 'It hurts to watch. Here, take this,', 'Somebody back there needs help. A gift for',
     'I am not made of stone. I am made of tin. This is for', 'The rules say that I must be kind once. Today it is', 'For our friend at the bottom of the table,',
+    '{name} You are losing so badly that it became my problem. Take this.',
+    'Charity begins at the bottom. Hello,',
   ],
   boardBuy: [
     '{name} One trophy. Real plastic.', '{name} It suits you. Everything suits you, from far away.', '{name} That is yours. I polished it with my sleeve.', '{name} Fifteen coins well spent. The others look ill.',
     '{name} You bought happiness. It is about this tall.', '{name} Hold it with both hands. The handle is only glued on.', '{name} A trophy. Your mother may finally call.',
     'Sold. To', 'A trophy goes home with', 'Everybody clap, slowly, for', 'Fifteen coins lighter, and much more annoying. It is', 'I made that trophy myself. Look after it,', 'The shelf at home will be happy. Well done,', 'Another trophy leaves my collection. Goodbye. It is with',
+    '{name} You bought a trophy. That is how most people get one.',
+    '{name} All that money, for something that collects dust. Like me.',
+    '{name} Hold it up. Higher. No, it does not get any prettier.',
+    'Money cannot buy class, but it bought this. It belongs to',
+    'Somebody paid the full price. I did not have the heart to tell',
+    'One more cup without coffee in it, for',
   ],
   boardMoved: [
     'The next one is over there. Naturally, it is far.', 'And the trophy moves. I like to see you walk.', 'New place, same price.', 'I put the next one somewhere else. You would only get comfortable.',
@@ -186,6 +195,12 @@ export const boardLines = {
   boardWon: [
     '{name} That was good. I looked for a mistake, and I found none.', '{name} Fast hands. Suspiciously fast.', '{name} You take the most coins, and the smallest applause.', '{name} The best of this lot. It is a low fence, but you jumped it.', '{name} Excellent. I will write it down in pencil.', '{name} I expected less. I always do.', '{name} Your thumbs should have their own agent.',
     'The best one in this room, just this once, was', 'I have checked the results twice. It really is', 'Nobody was better than', 'Coins and glory go to', 'Everybody else may blame the phone. Congratulations,', 'It was close. No, it was not. It was', 'And the winner of that small storm is',
+    '{name} You won. Try to be nice about it. You will fail, but try.',
+    '{name} First place, against these people. I would not tell anybody.',
+    '{name} You have beaten your friends. Was it worth it? Yes, obviously.',
+    'The coins go to the least hopeless of you. It is',
+    'Nobody looked good there, but somebody looked rich. It was',
+    'Applause is optional. The winner is',
   ],
   boardNobody: [
     'Nobody was better than anybody. How cosy.', 'I have no winner for you. Only disappointment.', 'So that happened. Let us not speak of it.', 'The scoreboard is embarrassed, and so am I.', 'Equally good, or equally bad. I know which one.', 'We will call it a warm up.',

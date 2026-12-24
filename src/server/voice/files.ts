@@ -7,7 +7,13 @@ const EFFECT_VERSION = 2;
 
 const hash = (...parts: unknown[]) => createHash('sha1').update(parts.join('|')).digest('hex').slice(0, 12);
 
-export const textKey = (text: string) => hash(text);
+const keys = new Map<string, string>();
+/** Remembered, because the studio looks up all the lines after every recording. */
+export function textKey(text: string) {
+  let key = keys.get(text);
+  if (!key) keys.set(text, (key = hash(text)));
+  return key;
+}
 export const clipFolder = (s: VoiceSettings) => hash(EFFECT_VERSION, s.voice, s.speed, s.pitch, s.robot);
 /** Pitch and robot effect are added later, so changing only those doesn't need the speech model again. */
 export const speechFolder = (s: VoiceSettings) => `${s.voice}-${s.speed}`;

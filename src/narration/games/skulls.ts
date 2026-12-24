@@ -16,10 +16,16 @@ export const skullsLines = {
   skullsRound: [
     'Everybody, one disc on the table.', 'A flower or a skull. Decide quickly, and look bored.', 'Put one down. Do not tell me. I already know.', 'Discs on the table, please.', 'A new round. The same shifty faces.', 'Hide something nice. Or do not.',
     'One disc, face down. Yes, face down.', 'Choose well. Everybody is watching your eyebrows.', 'Time to plant something.', 'Flowers for your friends. Perhaps.', 'Put down a disc, and forget what it was.', 'Again. Try to be less obvious.', 'Let us see who gardens and who digs graves.', 'First disc, everybody.',
+    'Choose a disc. Flowers are for lovers. Skulls are for this family.',
+    'New round. Put something down, and lie with your eyebrows.',
+    'One disc each. If it is a skull, look hungry. If it is a flower, also look hungry.',
   ],
   skullsOpen: [
     'The first bid comes from', 'Somebody is confident. It is', 'And the bidding is open, thanks to', 'It begins. The brave one is', 'No more discs. We have a bid from', 'Listen to that. A bid from', 'The garden is closed by', 'Here we go. The first to speak is',
     '{name} You opened the bids. Now everybody suspects you.', '{name} A bid. Is it a trap?', '{name} You sound sure. That is how it starts.', '{name} That is the first bid. Who believes it?', '{name} Bold. Or bait.', '{name} So you think you can find flowers.',
+    'Confidence, without any reason for it, from',
+    '{name} Big words. Your hands are shaking, though.',
+    '{name} You have opened the bidding, and possibly your grave.',
   ],
   skullsBold: [
     'That is a lot of flowers.', 'I would not turn over that many. I do not have hands.', 'That is brave. It rhymes with grave.', 'Somebody should stop this.', 'Higher and higher. I love this part.', 'That number is not modest.', 'Is that courage, or a bad memory?', 'I am taking notes for the funeral.', 'That many? Out loud?', 'Careful. Somebody wants you to win this bid.', 'The skulls are smiling. They always are.', 'This will end well for somebody.',
@@ -27,6 +33,9 @@ export const skullsLines = {
   skullsFlip: [
     'Everybody else is out. Turn them over,', 'The highest bid belongs to', 'Now prove it,', 'You said it, you do it,', 'Your own discs first,', 'Let us see those flowers,', 'No way back now,', 'Slowly, please. I want to enjoy this,',
     '{name} The table is yours. So is the risk.', '{name} Begin with your own. I hope you remember them.', '{name} You wanted this. Turn them over.', '{name} Everybody passed. That should worry you.', '{name} Show us the flowers.', '{name} It is your bid. Good luck. I mean it, a little.',
+    'The time for talking is over. It was too long anyway. Go on,',
+    '{name} Everybody gave up, because they want to watch this.',
+    '{name} Pick your discs. Pretend that you have good friends.',
   ],
   skullsSuccess: [
     'Nothing but flowers. Well done,', 'A whole bouquet for', 'Not one skull. I am surprised by', 'That was a perfect bid from', 'Flowers, flowers, flowers. Bravo,', 'They all let it happen. A point for', 'A clean garden for', 'Correct, and irritating. It is',

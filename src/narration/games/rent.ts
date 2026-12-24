@@ -34,6 +34,11 @@ export const rentLines = {
     'Rent collected, without hitting anybody. How modern.', 'Look at that. Mathematics with claws.', 'Those numbers match. I checked. Slowly.', 'The dice did all the work, as usual.', 'More points. The others are smiling with their teeth closed.',
     'Lovely. I will add it to the list of things I do not have.', 'That will pay for a new roof. To sit on.', 'Three equal ones. Somebody practised at breakfast.', 'And the bill goes to the mayor.', 'Good roll. I felt nothing, but it was good.',
     'Rent paid in full. By people you nearly stepped on.', 'That is how you do it. Apparently.', 'The dice like you. The city does not.', 'A small fortune, in a very large hand.', 'Ka-ching, as the young people do not say.',
+    'Points. You destroyed homes for those. Well done.',
+    'Three the same. Even a broken monster is right twice a day.',
+    'More points. Crime pays, and it has scales.',
+    'You are getting ahead. At the cost of a small town.',
+    'Money, for doing nothing but standing there. You are a landlord now.',
   ],
   rentCoins: [
     'Coins. From between somebody\'s cushions, I suspect.', 'Shopping money. What could go wrong.', 'You shook a bank, and it worked.', 'Loose change. The bus fell over, and there it was.', 'So many coins. You sound like a drawer.',
@@ -42,11 +47,19 @@ export const rentLines = {
   rentHeal: [
     'Feeling better? The buildings are not.', 'A little rest, and back to ruining things.', 'Hearts. How sweet. I may need a bucket.', 'You look healthier. Still ugly, but healthier.', 'Somebody ate their vegetables. Not you, Broccolisaurus.', 'All better. Pity.',
     'The doctor used a ladder.', 'Good as new. New was not that good either.', 'A few stitches, and some of that bridge.', 'The bruises are gone. The smell stays.', 'That is what hiding outside is for.', 'Back in shape. Whatever shape that is.',
+    'Hearts again. Not in the emotional way. You do not do that.',
+    'All better. The people you stepped on are less lucky.',
+    'You heal quickly. The city has been in therapy for years.',
   ],
   rentHit: [
     'That will leave a mark, and a crater.', 'Ouch. I felt that in my batteries.', 'Somebody call a builder.', 'A very firm handshake.', 'There goes the library.', 'That was not a hug.', 'Violence. On a school night.', 'I think you broke the weather.',
     'Excellent aim. For something with that face.', 'That noise was the cinema.', 'The museum of glass is closed today. And tomorrow.', 'Rude, but effective.', 'Somebody will want an ice pack. A big one. An iceberg.', 'Right in the balcony.', 'You could have written a letter.',
     'The citizens are screaming again. It is their hobby.', 'Now that is how you ring a doorbell.', 'Bang. Another car park.', 'I would say sorry, if I were you. I would not mean it.', 'Slap of the day. So far.',
+    'That hurt. Somebody has had a difficult childhood.',
+    'Straight in the face. It is an improvement.',
+    'Violence is never the answer. But it was a good question.',
+    'I heard something break. It was a rib, or a rental contract.',
+    'There goes a tooth. It has killed a pigeon.',
   ],
   rentArmour: [
     'Clang. Nothing. How embarrassing.', 'The saucepan says no.', 'That hit was mostly noise.', 'Was that an attack, or a breeze?', 'The helmet did not even wake up.', 'All that shouting, for nothing.', 'It bounced. Try again with feelings.', 'Not a scratch. The kitchen wins.',
@@ -64,6 +77,11 @@ export const rentLines = {
   rentStay: [
     'Still here. Stubborn, like a stain.', 'Not leaving. The rent is too good.', 'Somebody is very attached to this place.', 'Staying. I would have left. I have a brain.', 'That is brave. Or the legs do not work.', 'You will need a bigger plaster.',
     'It takes more than that. Not much more.', 'The tenant refuses to move. Classic.', 'Staying put, and bleeding points. No, the other way round.', 'Head down, claws up. Fine.', 'The sign on the door still says no.', 'Comfortable, are we.',
+    'Still in town. Everybody else has moved away because of you.',
+    'You stay. The smell has started to pay rent as well.',
+    'Leaving was an option. Pride was another. You picked badly.',
+    'Not moving. My uncle did that on a railway line.',
+    'You will stay until it hurts. It will hurt.',
   ],
   rentOut: [
     '{name} Down you go. That was my favourite bridge.', '{name} Asleep, on top of three streets.', '{name} Out cold. Your deposit is gone as well.', '{name} That is what the ground looks like from close by.', '{name} Take a nap. The city will build around you.', '{name} You fell over. The map has changed.',
@@ -90,6 +108,7 @@ export const rentLines = {
   ],
   rentTomato: [
     'Tomatoes. At a monster. That will teach it.', 'Somebody brought vegetables. Fruit. I do not care.', 'Please do not feed the monsters.', 'Good throw. Terrible manners.', 'That is somebody\'s salad.', 'The audience has opinions, and groceries.', 'Keep throwing. It makes the time go faster.', 'You will clean that up.',
+    'More tomatoes. The people have no army, but they do have salad.',
   ],
   rentWinner: [
     '{name} That is enough. The city is yours. What is left of it.', '{name} You win. Please pay for the bridges.', '{name} The new owner of everything, and most of it is rubble.', '{name} Congratulations. You have the biggest feet, and the most rent.',

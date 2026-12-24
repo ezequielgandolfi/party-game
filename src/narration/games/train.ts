@@ -37,6 +37,7 @@ export const trainLines = {
     'And nothing. Beautiful.', 'A bold move against thin air.', 'That was for nobody. They did not enjoy it.', 'I will write that down as practice.', 'Nothing there. There was, earlier.', 'What a waste of a card.', 'The plan said yes. The train said no.',
     'Somebody should have looked first.', 'A very convincing nothing.', 'That sound was your plan, landing on its face.', 'Good form. Wrong place.', 'The furniture is frightened, at least.', 'Lovely. Now with somebody there, next time.', 'I believe that is called being early. Or late.',
     'Even the tumbleweed is embarrassed.', 'It looked better on the phone.', 'No target, no loot, no comment.', 'An empty spot, thoroughly robbed.', 'That happened. Sort of.', 'The passengers are taking notes. Mostly question marks.', 'Impressive. If you close your eyes.', 'Somewhere, a real bandit is crying.',
+    'Nothing. You have robbed the air. The air wants it back.',
   ],
   trainBump: [
     'That is the end of the train. Trains have those.', 'A wall. It was there before.', 'There is no more train in that direction.', 'Straight into the wood. The wood won.', 'One more step, and you would be a pedestrian.', 'The train is only so long. We did measure it.',

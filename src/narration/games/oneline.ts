@@ -25,6 +25,9 @@ export const onelineLines = {
   onelineTurn: [
     '{name} Your line, please.', '{name} Add something. Anything with a beginning and an end.', '{name} One line. I will be counting.', '{name} Now you. Look as if you know what it is.', '{name} Show us that you belong here.', '{name} The paper is yours. Give it back soon.', '{name} The portraits are looking at your finger.', '{name} It needs something. Perhaps not from you, but here we are.', '{name} A line, if you can spare one.', '{name} Please continue this accident.', '{name} Do not lift your finger until you mean it.', '{name} Step up to the paper.',
     'The next line is by', 'The pencil goes to', 'Now watch closely. Here comes', 'And who improves this? Hopefully,', 'Let us see what is known by', 'The jury turns its heads to', 'More ink, courtesy of', 'Next at the paper is', 'All eyes on the finger of', 'Another line, another suspect. It is', 'It could still be saved by', 'We hand the ink to',
+    'Lower your hopes, and raise the pencil for',
+    '{name} One line. My printer has more feeling, but go on.',
+    '{name} Hold the pencil by the end that writes. No, the other one.',
   ],
   onelineLap: [
     'Once more around. It is not finished, sadly.', 'Everybody gets another line. Use it to explain the previous one.', 'We go around again. The paper did not object.', 'Another line for all of you. By now, you should see something.', 'Second helpings. Look at what is there, and add to it.', 'Back to the first artist. The drawing has come so far, and yet.',
@@ -37,6 +40,13 @@ export const onelineLines = {
   onelineRemark: [
     'A line. Definitely a line.', 'Interesting. I say that when I am not interested.', 'Did you mean to do that?', 'The jury has raised an eyebrow. It only has one.', 'That changes everything. Or nothing.', 'I see. No, I do not.', 'Brave. Or lost.', 'That was drawn with great confidence. I wonder why.', 'Hmm.', 'A curve. How suspicious.',
     'Somebody in this room is sweating. It is not me.', 'My sensors call that a smudge.', 'It looks more like something now. I will not say what.', 'That line has a secret.', 'Was that art, or did you slip?', 'The portrait on the left has seen worse. Once.', 'Lovely. Next to the other lines, I mean.', 'I would ask what it is, but I know that you will lie.', 'And that goes there, does it?', 'The paper took that rather well.', 'A very careful line. Careful people worry me.', 'That could be a leg. Everything could be a leg.', 'Bold. I will tell the insurance.', 'So that is how you hold a finger.',
+    'You went to school for how long?',
+    'That line has made things worse. I did not think it could.',
+    'A child could have done that. A child would have stopped.',
+    'I have seen better lines at the post office.',
+    'Somewhere, an art teacher has dropped a cup.',
+    'It is not wrong. It is only sad.',
+    'Was that your arm, or an earthquake?',
   ],
   onelineSkip: [
     '{name} The paper waited, and you did not come.', '{name} No line. An empty space is also a statement.', '{name} You missed your turn. The jury wrote it down.', '{name} That was nothing. I looked twice.', '{name} Time is up, and your ink is dry.', '{name} You have added some silence to the work.',

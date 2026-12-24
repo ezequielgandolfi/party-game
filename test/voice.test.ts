@@ -12,7 +12,7 @@ import { DEFAULT_VOICE } from '../src/shared/voice.ts';
 
 const settled = () => new Promise((r) => setTimeout(r, 5));
 
-function begin(data = mkdtempSync(join(tmpdir(), 'party-'))) {
+function begin(data = mkdtempSync(join(tmpdir(), 'party-')), workers = 1) {
   const jobs: string[] = [];
   const pending: (() => void)[] = [];
   const recorder = {
@@ -27,7 +27,7 @@ function begin(data = mkdtempSync(join(tmpdir(), 'party-'))) {
     },
     stop() {},
   };
-  const studio = new VoiceStudio({ data, bundled: data, recorder, general: ['g1', 'g2'], background: ['b1', 'b2'] });
+  const studio = new VoiceStudio({ data, bundled: data, recorders: Array.from({ length: workers }, () => ({ ...recorder })), general: ['g1', 'g2'], background: ['b1', 'b2'] });
   const finish = async (count: number) => {
     for (let i = 0; i < count; i++) {
       pending.shift()!();
@@ -49,6 +49,36 @@ test('records urgent lines first, and skips the ones that cannot be recorded', a
   await finish(4);
   assert.equal(studio.view().state, 'ready');
   studio.stop();
+});
+
+test('several record at once, but only after the first recording worked, and fewer during a game', async () => {
+  const { studio, jobs, finish } = begin(undefined, 4);
+  let playing = false;
+  studio.playing = () => playing;
+  studio.pinned = () => ['p1', 'p2', 'p3', 'p4'];
+  studio.wake();
+  assert.equal(jobs.length, 1);
+  await finish(1);
+  assert.equal(jobs.length, 5);
+  playing = true;
+  await finish(2);
+  assert.equal(jobs.length, 5, 'two of them stop');
+  await finish(1);
+  assert.equal(jobs.length, 6);
+  playing = false;
+  studio.wake();
+  await finish(4);
+  assert.equal(studio.view().state, 'ready');
+  assert.equal(new Set(jobs).size, jobs.length, 'nothing is recorded twice');
+  studio.stop();
+});
+
+test('a name at the end of a sentence follows without a pause', () => {
+  const { studio } = begin();
+  studio.clip = () => ({ url: 'x', ms: 1000 });
+  const ms = (...texts: string[]) => new Narrator(studio).clips(texts.map((text) => ({ text }))).map((c) => c.ms);
+  assert.deepEqual(ms('Ana.', 'I will call you', 'Sir Onion.'), [1000, 750, 1000]);
+  assert.deepEqual(ms('Who did it?', 'It was', 'Ana.', 'And'), [1000, 750, 1000, 1000]);
 });
 
 test('a new voice waits for its main lines and for the game to end, and survives a restart', async () => {

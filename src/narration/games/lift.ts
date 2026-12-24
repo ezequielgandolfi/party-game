@@ -33,6 +33,12 @@ export const liftLines = {
   liftFull: [
     'That lift has no more room. Just so you know.', 'No space left inside. Nobody breathe.', 'Full. The next one will regret it.', 'That is the limit. The cable is making a noise.', 'Cosy in there. Too cosy.', 'I can see a nose against the glass.', 'No places left. I look forward to the next one.',
     'That one is packed like sardines, with luggage.', 'So many passengers, and one shared smell.', 'The floor is bending. That is probably normal.', 'One more, and I get to press the alarm.', 'Somebody in there has an elbow in their ear.', 'All the places are taken. Keep walking.', 'The lift is full, and so is my heart. No. Only the lift.',
+    'Full. It smells like seven perfumes and one lie.',
+    'Nobody else in there. It is already a very close family.',
+    'Full lift. Somebody has pressed all the buttons.',
+    'No more room. Somebody in there has had garlic.',
+    'It is packed. They are breathing in turns.',
+    'No more, please. The cable has started to pray.',
   ],
   liftKing: [
     'His Majesty is in the lift. Seven complaints, and all of them in writing.', 'Make way for the king. He brought his own complaints.', 'The king never takes the stairs. Sadly.', 'Royalty has entered the lift. Do not be the one who breaks it.',
@@ -41,10 +47,23 @@ export const liftLines = {
   liftLow: [
     'Too low for every lift. Which one do you want,', 'Nobody in there wants to stand behind that number. Choose a lift,', 'That passenger pushes in. Pick a lift to empty,', 'A very small number, and a decision for', 'Everybody out of one lift, please. The choice belongs to', 'That one fits nowhere. Point at a lift,', 'Somebody will have to leave. Ask', 'The lowest of the low. No offence,', 'One lift must be cleared by', 'Smaller than all of them. Take your pick,', 'Those poor people were already inside. Now it is up to',
     '{name} Your number is too low. Empty a lift.', '{name} Choose a lift, and take its complaints.', '{name} Which lift do you want to ruin?', '{name} Pick the cheap one. Or show off.', '{name} No lift suits your guest. You must throw some people out.', '{name} That was low. Now choose.', '{name} You get a whole lift to yourself. And the bill.', '{name} Somebody has to leave, and you decide who.', '{name} Take a lift. The people inside will write to you.', '{name} Your guest refuses to queue. Which lift?',
+    'Your passenger is as small as your chances. Pick a lift,',
+    'Nobody respects that number. Choose who has to leave,',
+    'So many full lifts, and one tiny problem. It was sent by',
+    'That number could not scare a pigeon. Which lift,',
+    'A small guest with big elbows. Where to,',
+    '{name} You have brought a child to a lift fight. Choose one.',
+    '{name} That number is an insult. Pick a lift, and take the rubbish.',
+    '{name} Too low. We have all been there. You live there. Which lift?',
+    '{name} Empty one of them. The passengers will remember your face.',
   ],
   liftOver: [
     'One too many. The guilty one is', 'Too many people, too few places, and one culprit,', 'That is my alarm. Thank you,', 'Everybody out. You can blame', 'The lift has stopped. So has my respect for', 'Did nobody count? I am looking at', 'A lovely crunch. It was caused by', 'They are all writing letters now. To', 'That cable was new. Send the bill to', 'Stuck between two floors, because of', 'That last passenger was sent by',
     '{name} You broke my lift.', '{name} There is a sign with a limit. You can read.', '{name} They all know it was you.', '{name} That passenger should have taken the stairs.', '{name} The complaints are yours. All of them.', '{name} You squeezed. It did not work.', '{name} Please apologise to all these people.', '{name} That was one guest too many.', '{name} I heard the floor crack from here.', '{name} Your guest had only one job. Not to get in.',
+    'Gravity would like to thank',
+    '{name} You have broken a lift with one person. That takes talent.',
+    '{name} Maths is hard. Falling is easy.',
+    '{name} They are all fine in there. They are also all writing down your name.',
   ],
   liftHeavy: [
     'What a terrible lift to break. Congratulations,', 'I need a bigger complaint box for', 'All the worst guests at once, and they all hate', 'That will be in the newspaper. Page one,', 'The complaints arrive by lorry. Sign here,', 'Out of all the lifts, you chose that one,',

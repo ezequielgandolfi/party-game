@@ -30,6 +30,8 @@ export const smellLines = {
     'Breakfast is cancelled. You are breakfast.', 'Time to go outside. I will stay here, in pieces.', 'Make a plan. Then make a better one.', 'Go somewhere useful, or go somewhere safe. There is no both.', 'The weather is mild, with a chance of being eaten.',
     'Leave the wreck one at a time, and stop whispering.', 'I would come with you, but I have no legs. How sad for me.', 'Look at your cards. So does somebody else.', 'Today is a lovely day to be somewhere else.',
     'Quickly, please. Its stomach is making that noise again.', 'Pack light. You may have to run.',
+    'Another morning, and you are all still in one piece. I had to change my notes.',
+    'Choose a place to hide. It can smell fear, and also whatever that is.',
   ],
   smellNorth: [
     'A smell, from the north.', 'The nose turns north.', 'It came from the north. Unmistakable.', 'Somebody up north needs a bath.', 'The north wind brings bad news.', 'Sniff. North. I can almost smell it myself.',
@@ -40,6 +42,9 @@ export const smellLines = {
     'A smell, from the south.', 'The nose turns south.', 'Something ripe has gone south.', 'It is coming from the south, like most bad ideas.', 'The trail goes south. So does your luck.', 'Sniff. South. No doubt about it.',
     'South, says the nose. The nose is never wrong.', 'Somebody down south forgot the soap.', 'A warm breeze from the south, with a hint of person.', 'It smells you, down there in the south.', 'One of you went south. The flies went too.', 'The south has lost its fresh air.',
     'There is a cloud above the south. It is not weather.', 'South. I have asked the plants, and they agree.',
+    'South. It smells like a gym, and also like guilt.',
+    'Something in the south has not washed since the crash.',
+    'The wind comes from the south. It is asking to be let go.',
   ],
   smellNoTrail: [
     'Nothing. The air is clean. How unusual for this group.', 'It sniffs, and finds only air.', 'No trail today. Somebody discovered soap.', 'The nose is confused. So am I.', 'It smells nothing. It looks hurt.', 'A day without smells. Please frame it.',
@@ -64,6 +69,17 @@ export const smellLines = {
   smellHunt: [
     'The creature has an idea. Oh dear.', 'And now, something unpleasant.', 'It did not come with empty paws.', 'This was not in the brochure either.', 'It has been practising.', 'A little surprise from the landlord.', 'Nature is full of wonders. This is not one.', 'Oh, that is a nasty one.',
     'It learned that from a documentary.', 'I am going to close my eyes. I have none. Never mind.', 'Things are about to get worse.', 'The creature plays with its food. And with cards.', 'I did not know that it could do that.', 'That seems unfair. I approve.',
+    'It has changed its plans. You are still in them.',
+    'The beast knows a trick. You know nothing. It is a fair fight.',
+    'That is new. That is new and horrible.',
+    'Nature is beautiful. Nature is also about to do this.',
+    'It has been reading about you. Mostly recipes.',
+    'Something is different tonight. The creature is wearing a napkin.',
+    'It cheats. I would too, with those legs.',
+    'I should have warned you about this. I did not want to interrupt.',
+    'It is not angry. It is only good at its job.',
+    'You thought that it was simple. The creature thought that you were.',
+    'Here comes a surprise. The kind with claws.',
   ],
   smellNobody: [
     'Nobody is there. It pretends that it only came to look.', 'It has pounced on some grass.', 'Empty. It will tell the others it was not hungry.', 'It found a sock. It will eat the sock.', 'Wrong place. The nose will be blamed for this.', 'All that running, for nothing. It hates exercise.',

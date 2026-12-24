@@ -22,6 +22,7 @@ export const impostorLines = {
   impostorLineup: [
     'Boards up, please. Let us see what you wrote.', 'Face the front, and show us your answers.', 'The statements are in. Lights, please.', 'One at a time, into the lamp.', 'Let us read what you told the police.', 'Stand up straight. This is going on your record.',
     'Here come the answers. Try to look normal.', 'Do not smile at the camera. Nobody is that happy.', 'The wall is ready, and so are the witnesses.', 'I have your answers. Some of them are words.', 'Turn your boards around, slowly.', 'We begin with the evidence, if you can call it that.',
+    'Hold up your boards. This is as good as you will ever look on camera.',
   ],
   impostorSilent: [
     '{name} You left the form empty, so I filled it in.', '{name} No answer from you. I made something up.', '{name} You kept silent. That is your right, but I wrote something anyway.', '{name} Your board was blank. I have lovely handwriting.',
@@ -30,14 +31,17 @@ export const impostorLines = {
   impostorWonder: [
     'Interesting. What do you think I asked?', 'Read them again. What could the question be?', 'One of these does not feel right. Or several.', 'So those are the answers. Guess what the question was.', 'I know what you were asked. Most of you do, too.', 'Take a good look. This made sense a minute ago.',
     'Is anybody nervous? Not yet, I think.', 'If your answer looks strange up there, stay calm.', 'Hmm. I will let that hang there for a moment.', 'Some of you are frowning. Good.', 'Answers without a question. It is like a normal family dinner.', 'You all look so sure of yourselves. I will fix that.',
+    'What did I ask? One of you has no idea. More than usual, I mean.',
   ],
   impostorReal: [
     'This is what I really asked.', 'And now, the real question.', 'Here is what everybody was asked. Nearly everybody.', 'The question on the official form was this.', 'Hold on to your excuses. The question was', 'Ready? You were supposed to answer this.',
     'Let me lower the sign. The question was', 'Most of you read this on your phone.', 'If this surprises you, do not show it.', 'I asked one thing. I asked it like this.', 'Now watch each other. The question was', 'The true question, straight from the file.',
+    'You thought you knew. That is the sad thing about you. The question was',
   ],
   impostorHold: [
     'Hold the card on your phone, and learn who you are.', 'Your card tells you if that was your question. Hide it well.', 'Everybody reads their card now. Same face, please, whatever it says.', 'Put a finger on your card. Nobody else needs to see it.', 'Check your phone. If it is bad news, smile.', 'Read your card in secret. Then get your story ready.',
     'Now hold your card. No gasping.', 'Look at your card, and look bored about it.', 'The card on your phone knows the truth. Read it quickly.', 'Press the card, read it, and breathe normally.', 'Your phone has a private message from the police.', 'Read the card. Then find somebody to blame.',
+    'Read your card in silence. If you are the liar, look normal. For you.',
   ],
   impostorLamp: [
     '{name} You are in the light first. Explain your answer.', '{name} Why did you write that? Take your time. Not too much.', '{name} Please tell the room what you were thinking.', '{name} Start talking. The rest of you may interrupt.', '{name} The light likes you. Defend yourself.', '{name} That answer needs a story. Go on.', '{name} You begin. When the light moves, the next one explains.',
@@ -50,10 +54,12 @@ export const impostorLines = {
   impostorVote: [
     'Enough. Who had the wrong question? Vote in secret.', 'Pick your impostor. You may also accuse nobody.', 'Time to decide. Point with your phone, not your finger.', 'Who made it all up? Tap a face.', 'Make your accusation. The paperwork is my problem.', 'Vote now. If you think that everybody is honest, there is a button for that.',
     'Choose somebody. Friendship is not evidence.', 'One vote each. Use it on a liar, if you can.', 'Whose story had holes in it? Vote.', 'The talking is over. Now you can be mean in silence.', 'Accuse one person, or nobody at all.', 'Your verdict, please. A bad one is also fine.',
+    'Choose somebody to blame. It is the oldest game there is.',
   ],
   impostorCount: [
     'The verdicts are arriving. Oh, that one is harsh.', 'This is who you believe the least.', 'Let us count. It is mostly suspicion.', 'Your accusations, one by one.', 'Here they come. Please do not look at the person next to you.', 'The files are open. Somebody will not like this.',
     'I have sorted the accusations by weight.', 'Now we see who tells a bad story.', 'Votes for everybody. Well, for some more than others.', 'Listen to that sound. That is trust, breaking.', 'The numbers are in, and they are rude.', 'Up on the wall they go.',
+    'Your trust in each other, in numbers. Small numbers.',
   ],
   impostorNoVotes: [
     'You accused no one, not even no one. Impressive.', 'There are no votes. The police go home early.', 'Not one accusation. The forms stay white.', 'You all forgot to vote. The impostor did not mind.', 'Silence. That is not how a court works.', 'No votes. I will count them again. Still none.',
@@ -96,6 +102,8 @@ export const impostorLines = {
   ],
   impostorScores: [
     'The police have added it all up.', 'Your points, before the next round of lies.', 'This is what honesty pays. And the other thing.', 'Here is your criminal record so far.', 'Some numbers, while the lamp cools down.', 'Look at the points. Then trust each other even less.', 'Lying seems to be worth it. Do not tell the children.', 'The score so far. Every moustache has a price.',
+    'Points for lying, points for finding liars, and none for being a good person.',
+    'These are the scores. The police are not angry. They are only disappointed.',
   ],
   impostorWinner: [
     'The least honest, or the most suspicious, of all is', 'The golden moustache goes to', 'Promoted to chief of police, against all advice, is', 'The case is closed. The winner is', 'The best nose for lies, or the best lies, belong to', 'Released with all the points is', 'Nobody will ever believe this person again. The winner is', 'We salute, with one finger on the moustache,',

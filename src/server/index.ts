@@ -65,7 +65,7 @@ import { extraLines, mainLines, Narrator, spoken } from './narrator.ts';
 import { pick } from './random.ts';
 import { Room } from './room.ts';
 import { Updater } from './updater.ts';
-import { RecorderProcess } from './voice/process.ts';
+import { RecorderProcess, voiceWorkers } from './voice/process.ts';
 import { VoiceStudio } from './voice/studio.ts';
 
 declare const __VERSION__: string;
@@ -96,9 +96,8 @@ const rooms = new Map<string, Room>();
 const studio = new VoiceStudio({
   data: VOICE_DATA,
   bundled: join(WEB_ROOT, 'audio/voice'),
-  recorder: existsSync(join(VOICE_TOOLS, 'node_modules/kokoro-js'))
-    ? new RecorderProcess(join(APP_ROOT, 'voice-worker.js'), [VOICE_TOOLS, VOICE_DATA])
-    : undefined,
+  recorders: Array.from({ length: existsSync(join(VOICE_TOOLS, 'node_modules/kokoro-js')) ? voiceWorkers() : 0 }, () =>
+    new RecorderProcess(join(APP_ROOT, 'voice-worker.js'), [VOICE_TOOLS, VOICE_DATA])),
   general: mainLines(),
   background: [...extraLines(), ...games.flatMap((game) => game.lines ?? []).map(spoken)],
 });

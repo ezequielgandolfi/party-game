@@ -30,10 +30,16 @@ export const villageLines = {
     '{name} Stand up, turn around, and wait for the votes.', '{name} Your name is on the paper. The village decides.',
     'Yes or no to this clerk? It is', 'Please vote about the mayor, and about', 'The pen is offered to', 'The mayor trusts one person. Do you? It is', 'Hands on your phones. The clerk would be',
     'A vote for this pair is a vote for', 'The mayor has pointed at', 'Can we give a pen to', 'The clerk could be a disaster, or it could be', 'Everybody votes at once. The question is',
+    '{name} They want to give you power. They have not met you.',
   ],
   villagePassed: [
     'The village says yes. The village often regrets that.', 'Elected. Barely anybody cheered.', 'More yes than no. We have a council.', 'That is a yes. Write down who wanted this.', 'They may govern. Lock up the silver.', 'You voted for them. Remember that later, when you shout.',
     'Approved. Now two people go behind a curtain with three cards.', 'The pair is in office. The office is a cupboard.', 'Yes it is. Democracy is quick when nobody thinks.', 'A majority. Those are often wrong, but always loud.', 'We have a mayor, a clerk, and a bad feeling.', 'Accepted. The hammer has spoken, and so have you.',
+    'Yes, says the village. It also said yes to the volcano festival.',
+    'Elected. The bar was low, and they had to climb to reach it.',
+    'A majority. It only shows that most people were not listening.',
+    'They have won. Now they will become different people. It takes about a minute.',
+    'Accepted. Take a photo. This is the last time that everybody agrees.',
   ],
   villageFailed: [
     'No. The hat moves on.', 'The village refuses. The mayor pretends not to care.', 'Not enough votes. Somebody will cry in the car park.', 'Rejected. Give back the hat.', 'That is a no. The next mayor, please.', 'Nobody governs, and nothing gets better.',
@@ -50,6 +56,9 @@ export const villageLines = {
   villageDraw: [
     'The mayor gets three laws, and throws one away. In secret, sadly.', 'Three cards for the mayor. One of them will never be seen again.', 'The curtain closes. The mayor is reading three laws.', 'One law goes into the fire. Only the mayor knows which.', 'Three laws, two hands, no witnesses.', 'The mayor looks at the cards. Everybody else, look at the mayor.',
     'Behind that curtain, a law is about to disappear.', 'The mayor may drop one card. Watch the eyebrows.', 'Mayor, hold a card to read it. Then get rid of one.', 'The first secret of this round is being made now.', 'The mayor is choosing. It seems to hurt.', 'Three cards, and one bin. Good luck to all of us.',
+    'The mayor has three laws, and none of them is about potholes.',
+    'Three laws in one hand, and our future in the other. The mayor has dropped things before.',
+    'The mayor is reading. The lips are moving. Give it time.',
   ],
   villageClerk: [
     'Two laws are left. The clerk passes one of them.', 'The cards go to the clerk, who will blame the mayor.', 'Now the clerk decides. The pen is shaking.', 'Two cards for the clerk. One becomes the law.', 'The clerk has the last word, and the worst handwriting.', 'Over to the clerk. Try to look as if you had a choice.',
@@ -70,6 +79,7 @@ export const villageLines = {
   villageDecree: [
     'Hear the new law of the village.', 'The ink is wet. From today on, this is the law.', 'Quiet, please. The clerk has stamped something.', 'By order of two people you elected.', 'It is official, and there is nothing you can do.', 'The curtain opens. This is what they came up with.', 'Somebody hold my hand. The new law says', 'Ring the bell. We have a law.', 'I shall read it once, and without joy.', 'The council has decided the following.',
     'Here it comes. Look at their faces, not at the paper.', 'And now a sentence that changes everything, slightly.', 'The paper is folded. I unfold it, with gloves.', 'Attention, villagers, and whatever else is in the room.',
+    'The council has worked for a whole minute. This is the result.',
   ],
   villageDull: [
     'A village law. Dull, kind, and perfectly safe.', 'How lovely. I nearly felt something.', 'That is a good law. The geese are hissing.', 'Sensible. Either they are honest, or they are patient.', 'One more for the village. Do not get used to it.', 'Nothing terrible happened. I am as surprised as you are.', 'A decent law, from decent people. Allegedly.', 'The village sleeps well tonight.', 'It will change nothing, in the best possible way.', 'Harmless. My favourite kind of progress.',
@@ -86,6 +96,7 @@ export const villageLines = {
   villageTalk: [
     'Discuss it. The history is on the wall, and it does not lie. You do.', 'Time to argue. Mayor and clerk, tell us what you had.', 'Ask them about the cards. Then ask them again.', 'Point at the wall, raise your voice, and call it politics.', 'Who voted for this? The wall remembers.', 'Mayor and clerk, your phones let you explain yourselves. Truth is optional.',
     'Now you may shout. Please take turns, or do not.', 'Look at the columns. Somebody is in too many bad ones.', 'The meeting is open for insults.', 'Say what you think. Leave out the part about the hair.', 'Compare their stories. One of them has a hole in it.', 'Talk to each other. I will be over here, not caring.', 'Accusations, please. One at a time, or all together.', 'The floor is yours. It is also dirty.',
+    'Discuss it. Somebody at this table is lying, and somebody else is just like that.',
   ],
   villageClash: [
     'Those two stories do not fit together.', 'Interesting. One of you has counted wrong, on purpose.', 'The mayor says one thing, the clerk another. Lovely.', 'That does not add up. I am good at adding.', 'Somebody is lying, and it is not the wall.', 'Two people, two cards, two truths. One is too many.', 'I heard a story, and then I heard the opposite.', 'Oh good, a contradiction. I was getting sleepy.',

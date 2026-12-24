@@ -64,6 +64,10 @@ export const quipLines = {
     'The answers, in no order, and with no apology.', 'Time to read. Try to look innocent.', 'These came from you. All of them.', 'One of these is yours. Do not wave.',
     'Curtain, please. Slowly, for drama. Never mind.', 'I will not read these aloud. I have a reputation.', 'Look at the stage, and lower your voices.', 'This is what your heads contain.',
     'Everything has arrived. Some of it is even spelled right.', 'Lights up. Let us meet your answers.',
+    'You had a minute, and you wrote this. With your real brains.',
+    'Here come your jokes. I have put on my waterproof face.',
+    'Let us read it. Somebody thought of this, and then pressed send.',
+    'Your answers. My lawyers have seen them. They have a few questions.',
   ],
   quipJudge: [
     'If you did not write one of these, vote. If you did, stare at the ceiling.', 'Audience, choose the better one. Or the less bad one.', 'Your phones are open for votes.',
@@ -76,6 +80,12 @@ export const quipLines = {
     'Reward the funniest one. It may belong to somebody you dislike.', 'Everybody is the jury now. That explains the noise.', 'Pick your favourites. The rest get my pity.',
     'Now give somebody a reason to be smug.', 'Medals, please. They are not real gold. Nothing here is.', 'You know which one is yours. Choose another.', 'Decide who was funny. Be quick. It fades.',
     'The voting begins. Bribes go in the box by the door.', 'Read them again, and then be generous. Once.',
+    'Give medals to the funny ones. You will know them. People laughed.',
+    'Reward talent. If there is none, reward effort. If there is none, sigh.',
+    'The medals are ready. They are chocolate, and they are out of date.',
+    'Choose the best one. It is not yours. It was never going to be yours.',
+    'Judge your friends. You do it all day, but now there are points.',
+    'Pick your favourites. Jealousy is normal. Please keep it off the sofa.',
   ],
   quipHelp: [
     'Somebody has asked for my help. I will not say who. I will only smile.', 'One of you is using my jokes now. Half the points, all of the shame.', 'I have just written an answer for a person in this room.',

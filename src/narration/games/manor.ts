@@ -41,6 +41,12 @@ export const manorLines = {
     'Everybody else is somewhere else. Think quickly,', 'Such a private little moment for the count and', 'I hear breathing. It is the count, and', 'The perfect opportunity goes to',
     '{name} You are alone with him. I am not here.', '{name} Nobody can see you. Do what you must.', '{name} He has his back to you. He usually does.', '{name} Is that something heavy behind your back?', '{name} It is just the two of you. How romantic. How brief.',
     '{name} If you have a plan, this is the time.', '{name} No witnesses. No excuses either.', '{name} Your hands are shaking. Use both.', '{name} Go on. I will hum loudly.', '{name} The count says hello. Be polite. Then be quick.', '{name} You have him all to yourself.',
+    'An old man, a closed door, and no morals. Hello,',
+    'He has no witnesses, and you have no conscience. Go on,',
+    'All that money, and only one heartbeat in the way of',
+    '{name} He trusts you. How stupid of him.',
+    '{name} You are alone with him. Think of the money. Then think of nothing else.',
+    '{name} He never liked you. This is a good time to talk about it.',
   ],
   manorCrowd: [
     'The count has company. Nobody dares.', 'Too many eyes. Everybody smiles.', 'What a crowd around one old man. How caring.', 'Not here. Somebody is watching.', 'A weapon behind every back, and small talk in front.', 'They all came to say good evening. Of course.',
@@ -53,6 +59,8 @@ export const manorLines = {
   manorSquash: [
     'What goes up must come down on somebody.', 'Something heavy is hanging above him. He has not looked up since 1960.', 'Gravity will do most of the work.', 'A simple plan. Large, and downwards.', 'I would not stand there. He stands there.',
     'It weighs more than his whole family.', 'The rope is thin. The plan is thinner.', 'This will leave a mark on the parquet.', 'A shadow grows around his feet. He thinks it is evening.', 'If this works, we can post him.',
+    'It weighs a ton, and it hangs by a string. So does his future.',
+    'He is standing on the cross. I drew it there this morning. For no reason.',
   ],
   manorBoom: [
     'There is a fuse. It is short. So is the count.', 'It hisses. He thinks it is the cat.', 'I would step back. Further. Into another house.', 'This one comes with its own fireworks.', 'He never liked loud noises. This is only one.',
@@ -77,6 +85,9 @@ export const manorLines = {
     'Everybody else, how lucky should he be?', 'Save him, or trust that others will. They will not.', 'Spend your luck. Or keep it, and blame somebody.', 'Now give in secret. I will tell everybody later.', 'Somebody has to pay for this. In luck.',
     'How much is he worth to you? Be honest. Then lie.', 'You could give nothing. I would never say who. Yes, I would.', 'Remember, if he goes now, somebody else wins.', 'Think of it as charity, for selfish reasons.', 'A little luck from everybody would do. That never works.',
     'He needs luck. You have some. It is awkward.', 'Look around. Who is going to be cheap this time?', 'Luck, please. He has no idea that he needs it.', 'You are all that stands between him and the furniture.',
+    'Will you spend luck on him? He never spent anything on you.',
+    'Somebody could save him. Somebody always could. That is what the funeral is for.',
+    'Decide how lucky he is. Please hide your disappointment if it works.',
   ],
   manorSaved: [
     'He lives. Nobody is more surprised than I am. He is not surprised at all.', 'Not a scratch. It is almost rude.', 'He noticed nothing. He never does.', 'That should have worked on an elephant.', 'Still standing. Leaning, but standing.',

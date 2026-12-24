@@ -114,6 +114,7 @@ From a terminal, use `sudo party-game update`. If the new version doesn't start,
 | `PORT` | `4700` | Port to listen on |
 | `HOST` | every address | Address to listen on |
 | `PUBLIC_URL` | taken from the TV's address | Address in the QR code, for example behind a reverse proxy |
+| `VOICE_WORKERS` | 1 to 4, by cores and memory | How many of Norbert's lines to record at once |
 
 The photos of Silly Tasks stay in the server's memory and disappear when the game ends.
 
@@ -131,8 +132,9 @@ text-to-speech model that runs on the computer, without sending anything to the 
   What the open rooms need comes first: player names, then the questions of the next game. Everything else follows.
 - **Later:** recordings are kept, so only new lines are recorded. A line that isn't ready in time shows as a subtitle.
 - **New voice:** Norbert keeps the old one until all his main lines are recorded and no game is running.
-- **Resources:** about 0.5 GB of disk for the tools, 0.1 GB for the model and 0.15 GB for recordings. While recording
-  it uses 0.5 to 1 GB of memory and up to two processor cores, at the lowest priority.
+- **Resources:** about 0.5 GB of disk for the tools, 0.1 GB for the model and 0.15 GB for recordings. It
+  records up to 4 lines at once, or 2 during a game, at the lowest priority. Each one uses a processor core and about
+  0.5 GB of memory. The number depends on the computer, and `VOICE_WORKERS` changes it.
 
 ## Release
 

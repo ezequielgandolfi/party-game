@@ -23,6 +23,14 @@ export const hireLines = {
   hireNext: [
     'Next, please. It is', 'Come in, sit down,', 'The next candidate is', 'Tell us about yourself,', 'You have less than a minute,', 'Please welcome, with low expectations,', 'The door opens. It is', 'Now we must listen to', 'We have an appointment with', 'Straighten your tie,', 'Who sent this one? Ah. It is', 'The boss will now see',
     '{name} Come in. Leave the goat outside.', '{name} Convince us. Begin.', '{name} Why you? Why, though?', '{name} Sit down. The boss is watching.', '{name} You may talk now. Make it good.', '{name} Tell us why we need you.', '{name} It is your turn. Smile with fewer teeth.', '{name} Sell yourself. Cheaply, if needed.', '{name} The boss has one minute and no patience.', '{name} Your application was very short. Please explain.',
+    'Somebody left the gate open. Here comes',
+    'We have run out of good ones. Please send in',
+    'Hide the good biscuits. The next one is',
+    'The robots will take all the jobs, except the one for',
+    '{name} Your references laughed, and then they hung up.',
+    '{name} Where do you see yourself in five years? Not here.',
+    '{name} We read your letter. We read it aloud, at the party.',
+    '{name} Come in. Sell yourself. Start low.',
   ],
   hireDecide: [
     'You have heard them all. I am sorry. Now decide,', 'One of them must get the job. That is the law. Choose,', 'Take your time. No, do not. Who is it,', 'It is a hard choice between bad and worse. Good luck,', 'Which disaster do you prefer,', 'The company is in your hands,', 'Pick somebody. We can always fire them later,', 'Who starts on Monday,',

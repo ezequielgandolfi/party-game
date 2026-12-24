@@ -26,6 +26,7 @@ export const countLines = {
     'New level. Less talking, more staring. Press the button to begin.',
     'I have shuffled the cards. It was the best part of my day. Are you ready?',
     'Get comfortable, and get quiet. The button starts the silence.',
+    'New numbers. Look at them, say nothing, and press. Silence suits you.',
   ],
   countLast: [
     'This is the last level. Many cards, few words. No words, in fact.',
@@ -86,6 +87,7 @@ export const countLines = {
     'Finished. For a moment, I forgot that you were here. That is a compliment.',
     'The cards are in a row, and nobody cried. A good level.',
     'Done. Science cannot explain this. Science was not invited.',
+    'Level done. You are at your best when nobody speaks. Remember that.',
   ],
   countWin: [
     'All levels complete. You are one mind now. Please choose who gets to use it.',

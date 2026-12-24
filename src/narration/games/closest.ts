@@ -17,14 +17,30 @@ export const closestLines = {
     'Here is a number for you to miss.', 'Think of a number. A good one, for once.', 'The next question. Do not count on your fingers.', 'Another number that you do not know.', 'Listen well. It will not help, but listen.', 'This one is easy. For me.',
     'Get your numbers ready.', 'I wonder how wrong you can be.', 'The next one. Take a wild guess. You always do.', 'Now, a little arithmetic of despair.', 'Question time. Fingers on the numbers.', 'I know this one by heart. I have no heart, but still.',
     'Let us see who is the least lost.', 'A fine question. Your answers may be less fine.',
+    'This has one right answer, and you have none of them.',
+    'Guess a number. You do it with your taxes, too.',
+    'Nobody knows this. That has never stopped you from talking.',
+    'A new question. Confidence is free, so take plenty.',
   ],
   closestBet: [
     'Here are the guesses. Bet on somebody who is not you.', 'Two chips each. Put them on the least silly number.', 'Look at these numbers. One of them is less wrong. Which?', 'Place your bets. The far ends pay more, for a good reason.', 'Time to trust a friend. With chips, not with secrets.',
     'Who looked confident? Do not bet on them.', 'Two chips. You may split them, like a coward.', 'Now you see what the others think. I am sorry about that.', 'These are your guesses. I have framed one of them for my wall. Bet.', 'Would you bet on your own number? Be honest.',
     'Your chips, please. It is not real money. Relax.', 'Choose the best guess. There may not be one.',
+    'Somebody here may know it. Put your chips on them, not on love.',
+    'Bet on the best guess. Friendship is not a strategy.',
+    'Here are all the numbers. Some of them are cries for help.',
+    'Which number looks right? None? Good. Now pick one.',
+    'Place your chips. Losing them will teach you something. Probably not.',
+    'Two chips. Zero information. Just like the real stock market.',
   ],
   closestReveal: [
     'No more bets.', 'The chips are down. Here it comes.', 'Hands away from the table.', 'And now, the truth.', 'Let us see.', 'Hold on to your chips. Oh, too late.', 'The real number is on its way.', 'I have known it all along.', 'Deep breath, everybody.', 'Time to be disappointed.', 'Here comes the answer.', 'Ready? You are not.',
+    'The truth is coming. It did not dress up for you.',
+    'Say goodbye to your chips.',
+    'Now the number. Please hold on to somebody you blame.',
+    'Reality is about to knock. Loudly.',
+    'I know the answer. I have enjoyed not telling you.',
+    'And now, facts. They will hurt a little.',
   ],
   closestExact: [
     'Exactly right. That is suspicious,', 'To the very number. I checked twice. It was', 'Perfect. I do not say that often. It was', 'Somebody has read a book. It was', 'Not close. Correct. Well done,', 'That is the precise number. Explain yourself,', 'Spot on. I need a moment. It was',
@@ -33,6 +49,7 @@ export const closestLines = {
   closestNear: [
     'The closest guess came from', 'The least wrong of you was', 'Wrong, but beautifully wrong. It was', 'Nobody was right. Somebody was nearer. It was', 'Best of a mixed bunch. Well done,', 'That was a decent guess by', 'A small round of applause for', 'The chips love',
     '{name} Closest. That is the name of the game.', '{name} Not right, but you win. Life is strange.', '{name} The best guess was yours.', '{name} You were the nearest. Take the points.', '{name} Less wrong than everybody else. Congratulations.', '{name} A good guess. We will call it knowledge.',
+    'Everybody was lost, but one of you was lost nearby. It was',
   ],
   closestAwful: [
     'None of you were near. The least dreadful was', 'That was not even the right neighbourhood. Points for', 'I have seen better guesses from a potato. The best was', 'Everybody was lost. The least lost was', 'We will not speak of this again. Points go to', 'Terrible. All of it. And yet, a winner. It is',

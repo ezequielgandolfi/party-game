@@ -44,6 +44,7 @@ export const funeralLines = {
   funeralTwist: [
     'It was not what it seemed. Not at all, for', 'Let us read that page again, more carefully. It is about', 'Everything we believed was upside down, says', 'There was a second letter. It changes everything for',
     '{name} That last bit of news was held the wrong way up.', '{name} It turns out the opposite was true.', '{name} New information has arrived. It is always the butler who brings it.', '{name} Fate has turned around, and stepped on your foot.',
+    '{name} Good news and bad news. They got mixed up at the hospital.',
   ],
   funeralForget: [
     'A loud bump, and an empty head. It belongs to', 'Something fell from a shelf, and landed on', 'No memories, no worries, and no idea what a spoon is. Poor', 'Who are all these people? A fair question from',
