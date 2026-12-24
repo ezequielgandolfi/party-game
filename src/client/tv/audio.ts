@@ -5,7 +5,8 @@ const MUSIC_VOLUME = 0.32;
 const DUCKED_VOLUME = 0.09;
 
 const AudioCtx: typeof AudioContext = window.AudioContext ?? (window as any).webkitAudioContext;
-const ctx = new AudioCtx();
+// Larger buffers: the default low-latency output sounds bad on weak TV devices such as a Chromecast.
+const ctx = new AudioCtx({ latencyHint: 'playback' });
 const musicGain = ctx.createGain();
 musicGain.gain.value = MUSIC_VOLUME;
 musicGain.connect(ctx.destination);
