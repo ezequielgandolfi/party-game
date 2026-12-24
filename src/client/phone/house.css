@@ -1,0 +1,30 @@
+.house-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.house-head { flex: none; display: flex; align-items: center; justify-content: space-between; margin-bottom: calc(8px * var(--fit)); }
+.house-head h2 { margin: 0; font-size: calc(23px * var(--fit)); text-align: left; }
+.house-purse { flex: none; display: flex; align-items: center; margin-left: 10px; font-size: calc(23px * var(--fit)); color: var(--sun); }
+.house-purse svg { display: block; width: 26px; margin-right: 6px; }
+.house-fan { flex: 0 1 190px; min-height: 60px; margin: calc(6px * var(--fit)) 0; }
+.house-fan:empty { display: none; }
+.house-fan svg { display: block; width: 100%; height: 100%; }
+.house-asks .house-fan { display: none; }
+.house-do { flex: none; }
+.house-asks .house-do { flex: 0 1 460px; min-height: 0; display: flex; flex-direction: column; }
+.house-do p { padding: calc(8px * var(--fit)) 0; font-size: calc(20px * var(--fit)); line-height: 1.2; }
+.house-do .house-said { font-weight: 800; font-size: calc(28px * var(--fit)); color: var(--sun); }
+.house-do button { display: block; width: 100%; min-height: calc(62px * var(--fit)); margin-top: calc(11px * var(--fit)); padding: 8px 10px 4px; border-radius: 13px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(23px * var(--fit)); line-height: 1.05; }
+.house-do .house-more { background: var(--sun); }
+.house-do .house-bet { display: flex; align-items: center; padding-left: 18px; text-align: left; }
+.house-bet:disabled { opacity: .4; }
+.house-bet svg { display: block; width: 40px; margin: -4px 14px 0 0; }
+.house-bet b { width: 58px; font-size: calc(28px * var(--fit)); }
+.house-claims { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); grid-gap: calc(9px * var(--fit)); }
+.house-do .house-claims button { min-height: 0; margin: 0; padding: 4px 6px 1px; font-size: calc(18px * var(--fit)); }
+.house-do .house-claims .house-honest { background: var(--mint); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .house-claims { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .house-body { justify-content: space-evenly; }
+  .house-do { display: flex; justify-content: center; flex-wrap: wrap; }
+  .house-asks .house-do { flex-wrap: nowrap; }
+  .house-do p { width: 100%; padding: 3px 0; }
+  .house-do > button { flex: 1; width: auto; margin: 0 6px; }
+}

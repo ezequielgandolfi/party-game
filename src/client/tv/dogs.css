@@ -1,0 +1,46 @@
+[data-scene=dogs-intro] .game-title { font-size: 104px; }
+.dogs-field { position: absolute; left: 32px; top: 30px; border-radius: 22px; box-shadow: 0 0 0 7px #7a4720; }
+.dogs-ground svg { display: block; border-radius: 22px; }
+.dogs-sheep, .dogs-dog { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.dogs-sheep > div { position: absolute; left: -42px; top: -48px; width: 84px; height: 70px; }
+.dogs-dog > div { position: absolute; left: -56px; top: -58px; width: 112px; height: 75px; }
+.dogs-sheep svg, .dogs-dog svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dogs-left > div { transform: scaleX(-1); }
+.dogs-walks svg { animation: dogs-trot .4s ease-in-out infinite; }
+.dogs-scared svg { animation-duration: .24s; }
+.dogs-runs svg { animation: dogs-trot .26s ease-in-out infinite; }
+.dogs-swims svg { clip-path: inset(-20px 0 34% 0); }
+.dogs-dog b { position: absolute; left: -100px; top: 20px; width: 200px; text-align: center; background: none !important; color: #fff; font-size: 24px; line-height: 1; text-shadow: 0 0 5px var(--ink), 0 0 5px var(--ink), 0 2px 3px var(--ink); white-space: nowrap; }
+.dogs-dog span { display: none; position: absolute; left: -70px; top: -112px; width: 140px; padding: 10px 0 6px; border-radius: 16px; background: var(--paper); color: var(--ink); font-size: 30px; text-align: center; }
+.dogs-dog.dogs-barks span { display: block; animation: pop-in .2s both; }
+.dogs-dog.dogs-barks::before { content: ''; position: absolute; left: -360px; top: -360px; width: 720px; height: 720px; border: 10px solid var(--paper); border-radius: 50%; animation: dogs-wave .7s ease-out both; }
+.dogs-goal { position: absolute; left: -23px; top: -23px; width: 46px; height: 46px; border: 7px dashed; border-radius: 50%; opacity: .95; }
+.dogs-goal.dogs-there { opacity: 0; }
+.dogs-side { position: absolute; left: 1704px; right: 22px; top: 230px; text-align: center; }
+.dogs-side > b { display: block; font-size: 92px; white-space: nowrap; }
+.dogs-side > b small { display: block; margin-top: 4px; font-size: 38px; }
+.dogs-side > .dogs-enough { color: var(--sun); }
+.dogs-side span { display: block; margin-top: 12px; font-size: 26px; line-height: 1.15; min-height: 120px; }
+.dogs-bones i { display: block; width: 100px; margin: 14px auto 0; }
+.dogs-bones svg, .dogs-stars svg, .dogs-total svg { display: block; width: 100%; }
+.dogs-off { opacity: .22; }
+.dogs-title { position: absolute; left: 290px; top: 835px; display: flex; align-items: center; height: 50px; white-space: nowrap; }
+.dogs-title h2 { margin-left: 30px; font-size: 40px; }
+.dogs-banner { position: absolute; z-index: 200; left: 502px; top: 56px; width: 700px; padding: 26px 24px 20px; border-radius: 26px; background: var(--ink); text-align: center; animation: pop-in .35s both; }
+.dogs-banner.dogs-low { top: auto; bottom: 284px; }
+.dogs-banner.dogs-hide { display: none; }
+.dogs-banner b { display: block; color: var(--sun); font-size: 48px; }
+.dogs-banner p { margin-top: 12px; font-size: 31px; line-height: 1.15; }
+.dogs-stars { display: flex; justify-content: center; margin-top: 12px; }
+.dogs-stars i { width: 92px; margin: 0 14px; }
+.dogs-total { display: flex; align-items: center; justify-content: center; margin-top: 46px; font-size: 38px; }
+.dogs-total i { width: 130px; margin-right: 22px; }
+.dogs-total b { margin-right: 26px; font-size: 130px; }
+.dogs-total span { max-width: 860px; line-height: 1.2; }
+.dogs-team { display: flex; justify-content: center; margin-top: 60px; }
+.dogs-member { width: 270px; text-align: center; }
+.dogs-member .avatar { width: 170px; margin: 0 auto 12px; }
+.dogs-member b, .dogs-member span { display: block; font-size: 28px; line-height: 1.2; }
+.dogs-member span { color: var(--sun); }
+@keyframes dogs-trot { 50% { transform: translateY(-6px) rotate(-3deg); } }
+@keyframes dogs-wave { from { transform: scale(.1); opacity: .8; } to { transform: scale(1); opacity: 0; } }

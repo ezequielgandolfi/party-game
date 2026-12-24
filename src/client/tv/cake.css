@@ -1,0 +1,31 @@
+.cake-top { position: absolute; left: 60px; right: 60px; top: 26px; height: 84px; display: flex; align-items: center; justify-content: space-between; }
+.cake-evidence { display: flex; align-items: center; height: 84px; padding: 6px 36px 0 20px; border-radius: 16px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 40px; }
+.cake-evidence i { width: 88px; margin: -8px 20px 0 0; }
+.cake-evidence svg { display: block; }
+.cake-score { width: 260px; text-align: right; font-weight: 800; font-size: 32px; }
+.cake-score b { margin-left: 8px; font-size: 48px; color: var(--sun); }
+.cake-line { position: absolute; left: 40px; right: 40px; top: 122px; display: flex; justify-content: center; }
+.cake-suspect { position: relative; width: 350px; margin: 0 8px; padding: 10px 8px 12px; border-radius: 18px; background: rgba(0, 0, 0, .24); text-align: center; animation: pop-in .4s calc(var(--i) * .12s) both; }
+.cake-face { width: 176px; height: 194px; margin: 0 auto; transform-origin: 50% 100%; }
+.cake-face svg { display: block; width: 176px; height: 194px; }
+.cake-name { margin: -2px 0 8px; padding: 9px 4px 3px; border-radius: 10px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 31px; white-space: nowrap; }
+.cake-name i { margin-right: 12px; font-style: normal; opacity: .55; }
+.cake-slots { display: flex; justify-content: center; }
+.cake-slot { width: 110px; }
+.cake-slot i { display: flex; align-items: center; justify-content: center; width: 78px; height: 78px; margin: 0 auto; padding: 5px; border-radius: 12px; background: rgba(255, 246, 224, .16); font-style: normal; font-weight: 800; font-size: 44px; color: rgba(255, 246, 224, .5); }
+.cake-slot:not([data-key='-1']) i { background: var(--paper); animation: pop-in .3s; }
+.cake-slot svg { width: 66px; height: 66px; }
+.cake-slot small { font-weight: 800; font-size: 23px; }
+.cake-innocent { opacity: .35; }
+.cake-culprit { background: var(--tomato); box-shadow: 0 0 0 8px var(--sun); }
+.cake-culprit .cake-face { animation: cake-guilty .5s ease-in-out infinite alternate; }
+@keyframes cake-guilty { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.cake-clues { position: absolute; left: 60px; right: 60px; top: 536px; height: 316px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-rows: repeat(5, 1fr); grid-auto-flow: column; grid-auto-columns: 1fr; grid-gap: 4px 36px; }
+.cake-clues li { display: flex; align-items: center; font-weight: 800; font-size: 28px; line-height: 1.02; }
+.cake-clues li i { flex: none; width: 44px; height: 44px; margin-right: 16px; padding-top: 9px; border-radius: 50%; background: var(--sun); color: var(--ink); font-style: normal; font-size: 26px; text-align: center; }
+.cake-clues li.cake-used { opacity: .38; text-decoration: line-through; }
+.cake-verdict { position: absolute; left: 300px; right: 60px; top: 590px; text-align: center; font-size: 130px; color: var(--sun); text-shadow: 0 9px 0 var(--ink); }
+.cake-verdict small { margin-left: 40px; font-size: 90px; color: var(--paper); }
+.cake-closed .cake-clues { opacity: 0; }
+.cake-closed .cake-verdict { animation: pop-in .5s; }
+[data-scene=cake-intro] .game-title { font-size: 120px; }

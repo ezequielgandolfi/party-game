@@ -1,0 +1,11 @@
+.removals-lift { position: relative; overflow: hidden; }
+.removals-world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transition: transform .5s ease-out; }
+.removals-piece { position: absolute; will-change: transform; }
+.removals-piece svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.removals-platform { position: absolute; left: 0; top: 0; height: 24px; transform: translateX(-50%); border: 4px solid var(--ink); border-radius: 5px; background: repeating-linear-gradient(135deg, var(--sun) 0, var(--sun) 16px, var(--ink) 16px, var(--ink) 32px); }
+.removals-platform i { position: absolute; top: 20px; left: 14px; width: 14px; height: 900px; background: #55607a; border: 4px solid var(--ink); }
+.removals-platform i + i { left: auto; right: 14px; }
+.removals-hand { position: absolute; left: 0; top: 0; }
+.removals-held { filter: drop-shadow(0 0 6px #fff6e0); }
+.removals-beam { position: absolute; left: 0; top: 0; width: 1px; height: 1px; background: #fff6e0; opacity: .13; transform-origin: 0 0; }
+.removals-beam[hidden] { display: none; }

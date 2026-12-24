@@ -1,3 +1,4 @@
+import '../lib/old.ts';
 import './phone.css';
 import { LOOK_COUNT, type PhoneState, type ToPhone } from '../../shared/protocol.ts';
 import { avatar } from '../lib/avatar.ts';
@@ -63,6 +64,23 @@ import { geeseScreens } from './geese.ts';
 import { rollScreens } from './roll.ts';
 import { lettersScreens } from './letters.ts';
 import { adventureScreens } from './adventure.ts';
+import { houseScreens } from './house.ts';
+import { vendingScreens } from './vending.ts';
+import { solitaireScreens } from './solitaire.ts';
+import { cakeScreens } from './cake.ts';
+import { removalsScreens } from './removals.ts';
+import { overthrowScreens } from './overthrow.ts';
+import { deskScreens } from './desk.ts';
+import { afterdarkScreens } from './afterdark.ts';
+import { potionsScreens } from './potions.ts';
+import { stairsScreens } from './stairs.ts';
+import { thinkingScreens } from './thinking.ts';
+import { nonsenseScreens } from './nonsense.ts';
+import { dogsScreens } from './dogs.ts';
+import { disappointScreens } from './disappoint.ts';
+import { lockedinScreens } from './lockedin.ts';
+import { sliceScreens } from './slice.ts';
+import { tunnelScreens } from './tunnel.ts';
 import { ideaScreens } from './idea.ts';
 import { knowsScreens } from './knows.ts';
 import { lobby, waiting } from './lobby.ts';
@@ -195,6 +213,23 @@ const SCREENS: Record<string, Screen> = {
   ...knowsScreens,
   ...crimeScreens,
   ...ideaScreens,
+  ...tunnelScreens,
+  ...sliceScreens,
+  ...lockedinScreens,
+  ...disappointScreens,
+  ...dogsScreens,
+  ...nonsenseScreens,
+  ...thinkingScreens,
+  ...stairsScreens,
+  ...potionsScreens,
+  ...afterdarkScreens,
+  ...deskScreens,
+  ...overthrowScreens,
+  ...removalsScreens,
+  ...cakeScreens,
+  ...vendingScreens,
+  ...solitaireScreens,
+  ...houseScreens,
   ...adventureScreens,
   ...lettersScreens,
   ...rollScreens,

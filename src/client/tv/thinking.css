@@ -1,0 +1,30 @@
+.scene[data-scene=thinking-intro] .game-title { font-size: 124px; }
+.thinking-cloud { position: absolute; left: 70px; top: 40px; width: 700px; height: 525px; animation: thinking-float 5s ease-in-out infinite; }
+.thinking-cloud svg { display: block; width: 100%; }
+.thinking-word { position: absolute; left: 70px; right: 60px; top: 0; bottom: 10px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--ink); font-size: 260px; line-height: 1; animation: thinking-wonder 3s ease-in-out infinite; }
+.thinking-word.thinking-found { left: 90px; right: 90px; animation: pop-in .5s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes thinking-float { 50% { transform: translateY(12px); } }
+@keyframes thinking-wonder { 50% { transform: rotate(9deg); } }
+.thinking-dot { position: absolute; border: 7px solid var(--ink); border-radius: 50%; background: var(--paper); }
+.thinking-dot:nth-of-type(1) { left: 206px; top: 590px; width: 76px; height: 64px; }
+.thinking-dot:nth-of-type(2) { left: 178px; top: 682px; width: 54px; height: 46px; }
+.thinking-dot:nth-of-type(3) { left: 160px; top: 754px; width: 36px; height: 32px; }
+.thinking-side { position: absolute; left: 830px; top: 44px; width: 850px; }
+.thinking-side h2 { height: 62px; font-size: 48px; white-space: nowrap; }
+.thinking-row { display: flex; align-items: center; height: 40px; margin-top: 4px; padding: 0 0 0 18px; border-radius: 9px; background: rgba(0, 0, 0, .22); font-size: 27px; line-height: 1; animation: thinking-in .35s ease-out both; }
+.thinking-row:last-child { background: rgba(0, 0, 0, .45); }
+@keyframes thinking-in { from { transform: translateX(600px); } }
+.thinking-row span { flex: 1; padding-top: 4px; white-space: nowrap; }
+.thinking-row b { flex: none; width: 126px; height: 40px; padding-top: 4px; border-radius: 0 9px 9px 0; color: var(--ink); font-size: 27px; line-height: 38px; text-align: center; }
+.thinking-row .thinking-yes { background: var(--mint); }
+.thinking-row .thinking-no { background: var(--tomato); }
+.thinking-row .thinking-maybe { background: var(--sun); }
+.thinking-seats { position: absolute; left: 330px; right: 50px; top: 650px; display: flex; justify-content: center; }
+.thinking-seat { flex: 0 1 210px; min-width: 0; margin: 0 4px; padding: 8px 4px 4px; border: 5px solid transparent; border-radius: 18px; text-align: center; }
+.thinking-seat.thinking-asks { border-color: var(--sun); background: rgba(0, 0, 0, .25); }
+.thinking-seat .avatar { width: 98px; margin: 0 auto; }
+.thinking-many .thinking-seat { margin: 0; }
+.thinking-many .nick { font-size: 23px; }
+.thinking-many .avatar { width: 86px; }
+.thinking-note { height: 32px; margin-top: 4px; font-weight: 800; font-size: 25px; line-height: 1.1; opacity: .85; white-space: nowrap; }
+.thinking-note.thinking-good { color: var(--sun); opacity: 1; }

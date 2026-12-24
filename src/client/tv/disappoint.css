@@ -1,0 +1,35 @@
+.scene[data-scene=disappoint-intro] .game-title { font-size: 122px; }
+.disappoint-title { position: absolute; left: 96px; top: 44px; font-weight: 800; font-size: 34px; color: var(--sun); }
+.disappoint-question { position: absolute; left: 96px; top: 100px; width: 1230px; height: 230px; display: flex; align-items: center; font-weight: 800; font-size: 68px; line-height: 1.12; }
+.disappoint-question.disappoint-long { font-size: 58px; }
+.disappoint-options { position: absolute; left: 96px; top: 350px; width: 1230px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 118px; grid-gap: 22px 26px; }
+.disappoint-end .disappoint-options { visibility: hidden; }
+.disappoint-option { position: relative; display: flex; align-items: center; justify-content: center; padding: 8px 24px 4px; border-radius: 59px; background: #2b2f77; border: 6px solid #8f98ff; font-weight: 800; font-size: 42px; line-height: 1.05; text-align: center; animation: pop-in .35s cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * .1s) both; }
+.disappoint-option.disappoint-right { background: var(--mint); border-color: var(--paper); color: var(--ink); }
+.disappoint-option.disappoint-wrong { opacity: .55; }
+.disappoint-option .disappoint-faces { position: absolute; left: 0; right: 0; bottom: -30px; justify-content: center; }
+.disappoint-faces { display: flex; }
+.disappoint-faces .avatar { flex: none; width: 54px; margin-right: -14px; animation: pop-in .4s cubic-bezier(.3, 1.8, .5, 1) both; }
+.disappoint-ladder { position: absolute; left: 1400px; top: 224px; width: 440px; padding: 0 14px; border-left: 14px solid #b8793a; border-right: 14px solid #b8793a; }
+.disappoint-rung { display: flex; align-items: center; height: 66px; border-bottom: 9px solid #b8793a; }
+.disappoint-rung b { flex: none; width: 118px; padding-top: 6px; font-size: 34px; }
+.disappoint-rung .avatar { width: 48px; }
+.disappoint-rung .disappoint-out { opacity: .5; }
+.disappoint-safe { border-color: var(--sun); }
+.disappoint-safe b { color: var(--sun); }
+.disappoint-now { background: rgba(255, 246, 224, .2); }
+.disappoint-floor { border: 0; }
+.disappoint-floor b { font-size: 28px; }
+.disappoint-seats { position: absolute; left: 80px; top: 652px; width: 1270px; display: flex; justify-content: center; }
+.disappoint-seat { position: relative; flex: 0 1 190px; min-width: 0; padding: 0 3px; text-align: center; }
+.disappoint-seat .avatar { width: 88px; margin: 0 auto; }
+.disappoint-seat .nick { font-size: 24px; }
+.disappoint-many .avatar { width: 74px; }
+.disappoint-many .nick { font-size: 21px; }
+.disappoint-helps { position: absolute; left: 50%; top: 0; margin-left: 26px; }
+.disappoint-helps i { display: block; width: 36px; }
+.disappoint-helps svg { display: block; width: 100%; }
+.disappoint-note { height: 30px; margin-top: 3px; font-weight: 800; font-size: 25px; line-height: 1.1; white-space: nowrap; color: var(--mint); }
+.disappoint-many .disappoint-note { font-size: 21px; }
+.disappoint-note.disappoint-fallen { color: #ff9a86; }
+.disappoint-note.disappoint-stopped, .disappoint-note.disappoint-top { color: var(--sun); }

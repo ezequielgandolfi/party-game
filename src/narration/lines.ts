@@ -45,6 +45,23 @@ import { geeseLines } from './games/geese.ts';
 import { rollLines } from './games/roll.ts';
 import { lettersLines } from './games/letters.ts';
 import { adventureLines } from './games/adventure.ts';
+import { houseLines } from './games/house.ts';
+import { vendingLines } from './games/vending.ts';
+import { solitaireLines } from './games/solitaire.ts';
+import { cakeLines } from './games/cake.ts';
+import { removalsLines } from './games/removals.ts';
+import { overthrowLines } from './games/overthrow.ts';
+import { deskLines } from './games/desk.ts';
+import { afterdarkLines } from './games/afterdark.ts';
+import { potionsLines } from './games/potions.ts';
+import { stairsLines } from './games/stairs.ts';
+import { thinkingLines } from './games/thinking.ts';
+import { nonsenseLines } from './games/nonsense.ts';
+import { dogsLines } from './games/dogs.ts';
+import { disappointLines } from './games/disappoint.ts';
+import { lockedinLines } from './games/lockedin.ts';
+import { sliceLines } from './games/slice.ts';
+import { tunnelLines } from './games/tunnel.ts';
 import { ideaLines } from './games/idea.ts';
 import { knowsLines } from './games/knows.ts';
 import { fiveLines } from './games/five.ts';
@@ -1724,6 +1741,23 @@ export const LINES = {
   ...fiveLines,
   ...knowsLines,
   ...ideaLines,
+  ...tunnelLines,
+  ...sliceLines,
+  ...lockedinLines,
+  ...disappointLines,
+  ...dogsLines,
+  ...nonsenseLines,
+  ...thinkingLines,
+  ...stairsLines,
+  ...potionsLines,
+  ...afterdarkLines,
+  ...deskLines,
+  ...overthrowLines,
+  ...removalsLines,
+  ...cakeLines,
+  ...vendingLines,
+  ...solitaireLines,
+  ...houseLines,
   ...adventureLines,
   ...lettersLines,
   ...rollLines,
@@ -1782,6 +1816,23 @@ export const BUNDLED: LineKey[] = [
   'fiveIntro',
   'knowsIntro',
   'ideaIntro',
+  'tunnelIntro',
+  'sliceIntro',
+  'lockedinIntro',
+  'disappointIntro',
+  'dogsIntro',
+  'nonsenseIntro',
+  'thinkingIntro',
+  'stairsIntro',
+  'potionsIntro',
+  'afterdarkIntro',
+  'deskIntro',
+  'overthrowIntro',
+  'removalsIntro',
+  'cakeIntro',
+  'vendingIntro',
+  'solitaireIntro',
+  'houseIntro',
   'adventureIntro',
   'lettersIntro',
   'rollIntro',

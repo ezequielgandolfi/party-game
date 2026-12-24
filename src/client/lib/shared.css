@@ -63,6 +63,23 @@
   --village: #4f6b2a;
   --crime: #6b1f2b;
   --idea: #5d7f10;
+  --tunnel: #8a5a34;
+  --slice: #a8385f;
+  --lockedin: #5b6f9a;
+  --disappoint: #2a2f86;
+  --dogs: #4a8a4a;
+  --nonsense: #2a6b57;
+  --thinking: #5a3d8a;
+  --stairs: #2f4a7a;
+  --potions: #2f5a4a;
+  --afterdark: #2f3566;
+  --desk: #5a2a3a;
+  --overthrow: #6b2447;
+  --removals: #4a5a8c;
+  --cake: #8a3f5a;
+  --vending: #3b5f8a;
+  --solitaire: #1d6650;
+  --house: #8a4b1f;
   --adventure: #4a3f7a;
   --letters: #3d4f8f;
   --roll: #7a3f4e;
@@ -128,6 +145,23 @@
 [data-game=village], [data-id=village] { --game: var(--village); }
 [data-game=crime], [data-id=crime] { --game: var(--crime); }
 [data-game=idea], [data-id=idea] { --game: var(--idea); }
+[data-game=tunnel], [data-id=tunnel] { --game: var(--tunnel); }
+[data-game=slice], [data-id=slice] { --game: var(--slice); }
+[data-game=lockedin], [data-id=lockedin] { --game: var(--lockedin); }
+[data-game=disappoint], [data-id=disappoint] { --game: var(--disappoint); }
+[data-game=dogs], [data-id=dogs] { --game: var(--dogs); }
+[data-game=nonsense], [data-id=nonsense] { --game: var(--nonsense); }
+[data-game=thinking], [data-id=thinking] { --game: var(--thinking); }
+[data-game=stairs], [data-id=stairs] { --game: var(--stairs); }
+[data-game=potions], [data-id=potions] { --game: var(--potions); }
+[data-game=afterdark], [data-id=afterdark] { --game: var(--afterdark); }
+[data-game=desk], [data-id=desk] { --game: var(--desk); }
+[data-game=overthrow], [data-id=overthrow] { --game: var(--overthrow); }
+[data-game=removals], [data-id=removals] { --game: var(--removals); }
+[data-game=cake], [data-id=cake] { --game: var(--cake); }
+[data-game=vending], [data-id=vending] { --game: var(--vending); }
+[data-game=solitaire], [data-id=solitaire] { --game: var(--solitaire); }
+[data-game=house], [data-id=house] { --game: var(--house); }
 [data-game=adventure], [data-id=adventure] { --game: var(--adventure); }
 [data-game=letters], [data-id=letters] { --game: var(--letters); }
 [data-game=roll], [data-id=roll] { --game: var(--roll); }

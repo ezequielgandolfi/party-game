@@ -1,0 +1,53 @@
+.scene[data-scene=house-intro] .game-title { font-size: 128px; }
+.house-table { position: absolute; left: -100px; top: -260px; width: 2120px; height: 860px; border: 26px solid #7a4a2c; border-radius: 0 0 50% 50% / 0 0 46% 46%; background: #17694f; box-shadow: 0 16px 0 rgba(0, 0, 0, .25), inset 0 0 0 8px rgba(255, 246, 224, .18); }
+.house-dealer { position: absolute; left: 270px; top: 30px; width: 230px; }
+.house-dealer svg { display: block; width: 100%; }
+.house-cards { position: absolute; left: 640px; top: 48px; }
+.house-cards > div { position: absolute; top: 0; width: 130px; }
+.house-cards svg, .house-deck svg { display: block; width: 100%; }
+.house-deck { position: absolute; left: 1410px; top: 48px; width: 130px; height: 225px; }
+.house-deck > div { position: absolute; left: 0; top: 0; width: 100%; }
+.house-deck > div:nth-child(2) { left: -5px; top: -5px; }
+.house-deck > div:nth-child(3) { left: -10px; top: -10px; }
+.house-peeked .house-top { transform-origin: 100% 100%; animation: house-peek 1s ease-in-out; }
+.house-tapped { animation: house-tap .4s; }
+@keyframes house-peek { 30%, 70% { transform: rotate(24deg) translateY(-26px); } }
+@keyframes house-tap { 30%, 80% { transform: translateX(7px); } 55% { transform: translateX(-7px); } }
+.house-claimed { position: absolute; left: 1580px; top: 236px; width: 290px; font-size: 46px; line-height: 1; color: var(--sun); }
+.house-says { position: absolute; left: 960px; top: 304px; padding: 14px 40px 8px; border-radius: 40px; background: rgba(0, 0, 0, .38); font-weight: 800; font-size: 40px; line-height: 1.1; white-space: nowrap; transform: translateX(-50%); }
+.house-says.house-fair { background: var(--mint); color: var(--ink); }
+.house-says.house-foul { background: var(--tomato); color: var(--ink); }
+.house-count { position: absolute; left: 60px; top: 40px; width: 200px; font-weight: 800; font-size: 32px; line-height: 1.1; }
+.house-seats { position: absolute; left: 60px; right: 60px; top: 404px; display: flex; justify-content: center; }
+.house-seat { position: relative; flex: 0 1 340px; min-width: 0; padding: 0 6px; text-align: center; }
+.house-hand { position: relative; height: 182px; }
+.house-fan svg { display: block; height: 178px; max-width: 100%; margin: 0 auto; }
+.house-total { position: absolute; left: 50%; bottom: -14px; min-width: 68px; margin-left: -34px; padding: 6px 8px 0; border-radius: 16px; background: var(--ink); font-size: 34px; line-height: 1.2; }
+.house-total:empty { display: none; }
+.house-total.house-bust { background: var(--tomato); color: var(--ink); }
+.house-stake { display: flex; align-items: center; justify-content: center; height: 54px; margin-top: 18px; font-weight: 800; font-size: 30px; }
+.house-stake svg { display: block; width: 46px; margin-right: 8px; }
+.house-who { display: flex; align-items: center; justify-content: center; margin-top: 4px; padding: 8px; border: 5px solid transparent; border-radius: 18px; background: rgba(0, 0, 0, .25); text-align: left; }
+.house-done .house-who { border-color: var(--mint); }
+.house-who .avatar { flex: none; width: 88px; margin-right: 12px; }
+.house-who .nick { max-width: 200px; }
+.house-chips { display: flex; align-items: center; font-size: 34px; color: var(--sun); }
+.house-chips svg { display: block; width: 34px; margin-right: 8px; }
+.house-out { margin-top: 8px; font-weight: 800; font-size: 27px; line-height: 1.1; }
+.house-gain { font-size: 44px; line-height: 1; color: var(--mint); }
+.house-gain.house-minus { color: #ff9a86; }
+.house-out .house-wrong { font-size: 23px; opacity: .85; }
+.house-many .house-who { flex-direction: column; padding: 6px 2px; text-align: center; }
+.house-many .house-who .avatar { width: 62px; margin: 0; }
+.house-many .house-who .nick { font-size: 24px; }
+.house-many .house-chips { justify-content: center; font-size: 28px; }
+.house-many .house-out { font-size: 23px; }
+.house-many .house-gain { font-size: 38px; }
+.house-many .house-out .house-wrong { font-size: 21px; }
+.house-arm { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; visibility: hidden; pointer-events: none; }
+.house-arm.house-out-now { visibility: visible; }
+.house-arm > svg { display: block; width: 100%; height: 100%; }
+.house-many .house-hand { height: 146px; }
+.house-many .house-fan svg { height: 142px; }
+.house-many .house-stake { height: 44px; margin-top: 16px; }
+.house-many .house-stake svg { width: 38px; }

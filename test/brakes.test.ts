@@ -39,19 +39,25 @@ test('every new floor has a shortest route of the wanted length, and needs the g
 
 test('a phone cannot invent a route, and a shorter one replaces a longer one', () => {
   const players = crew(2);
-  const game = brakes.create(fakeContext(players).ctx, undefined);
-  game.start();
-  game.skip();
+  const begin = () => {
+    const game = brakes.create(fakeContext(players).ctx, undefined);
+    game.start();
+    game.skip();
+    const { puzzle } = game.tvView().data as any;
+    const best = solve(puzzle)!;
+    const first = slide(puzzle, puzzle.start, best[0]);
+    // A second push only does nothing when the first one did not end on jam.
+    return { game, best, wasted: slide(puzzle, first, best[0]).join() === first.join() };
+  };
+  let round = begin();
+  while (!round.wasted) round = begin();
+  const { game, best } = round;
   const seat = (i: number) => (game.tvView().data as any).seats[i];
-  const { puzzle } = game.tvView().data as any;
-  const best = solve(puzzle)!;
   game.action(players[0], 'route', []);
   game.action(players[0], 'route', [[5, 'up']]);
   game.action(players[0], 'route', 'win');
   assert.equal(seat(0).best, undefined);
-  const [[, way]] = best;
-  const stuck = slide(puzzle, slide(puzzle, puzzle.start, best[0]), best[0]);
-  const longer = [best[0], [0, way], ...solve(puzzle, stuck)!];
+  const longer = [best[0], ...best];
   game.action(players[0], 'route', longer);
   assert.equal(seat(0).best, best.length + 1);
   game.action(players[1], 'route', best);

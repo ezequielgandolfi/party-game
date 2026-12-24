@@ -1,0 +1,28 @@
+.thinking-body, .thinking-guess { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.thinking-guess, .thinking-guessing .thinking-body { display: none; }
+.thinking-guessing .thinking-guess { display: flex; }
+.thinking-guessing .time-bar { display: none; }
+.thinking-middle { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.thinking-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 104px); align-content: center; grid-gap: calc(9px * var(--fit)); }
+.thinking-grid button { min-width: 0; padding: 4px 8px 1px; border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(18px * var(--fit)); line-height: 1.08; }
+.thinking-know { flex: none; height: 52px; margin-top: 10px; padding-top: 4px; border-radius: 13px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 20px; line-height: 1; }
+.thinking-know:disabled { background: rgba(0, 0, 0, .3); color: var(--paper); }
+.thinking-text { font-size: calc(23px * var(--fit)); line-height: 1.25; }
+.thinking-latest p { font-size: calc(25px * var(--fit)); line-height: 1.2; }
+.thinking-latest b { display: inline-block; margin-top: 14px; padding: 10px 28px 5px; border-radius: 14px; color: var(--ink); font-size: calc(32px * var(--fit)); }
+.thinking-latest .thinking-yes { background: var(--mint); }
+.thinking-latest .thinking-no { background: var(--tomato); }
+.thinking-latest .thinking-maybe { background: var(--sun); }
+.thinking-thing { margin-top: 12px; font-size: calc(40px * var(--fit)); line-height: 1.1; color: var(--sun); }
+.thinking-bar { flex: none; display: flex; }
+.thinking-bar input { flex: 1; min-width: 0; height: 46px; padding: 4px 12px 0; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 800; font-size: 20px; }
+.thinking-bar button { flex: none; width: 82px; margin-left: 8px; border-radius: 12px; background: rgba(0, 0, 0, .3); font-weight: 800; }
+.thinking-found { flex: 1; min-height: 0; overflow: hidden; margin: 8px -4px 0; }
+.thinking-found button { display: inline-block; width: calc(50% - 8px); height: 42px; margin: 0 4px 7px; padding: 4px 4px 0; border-radius: 11px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 17px; line-height: 1; vertical-align: top; }
+.thinking-found p { padding: 12px 4px; font-size: 19px; text-align: center; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .thinking-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .thinking-know { height: 44px; margin-top: 8px; }
+  .thinking-latest b { margin-top: 8px; }
+}
+@media (min-width: 600px) { .thinking-found button { width: calc(25% - 8px); } }

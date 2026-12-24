@@ -1,0 +1,24 @@
+[data-scene=removals-intro] .game-title { font-size: 120px; }
+.removals-row { position: absolute; left: 36px; top: 34px; width: 1674px; display: flex; justify-content: center; }
+.removals-shaft { flex: none; }
+.removals-plate { display: flex; align-items: center; height: 88px; padding: 0 14px 0 8px; background: var(--paper); color: var(--ink); border-radius: 16px 16px 0 0; }
+.removals-plate .avatar { flex: none; width: 74px; height: 74px; margin-right: 8px; }
+.removals-plate > div:nth-child(2) { flex: 1; min-width: 0; }
+.removals-plate b, .removals-plate span { display: block; white-space: nowrap; overflow: hidden; font-size: 28px; line-height: 1.15; }
+.removals-plate span { font-size: 24px; opacity: .75; }
+.removals-plate > b.display { flex: none; padding-top: 6px; font-size: 44px; }
+.removals-hole { position: relative; border: 4px solid var(--ink); border-top: 0; background: #2d3856; overflow: hidden; box-sizing: content-box; width: calc(100% - 8px); }
+.removals-wall { position: absolute; left: 0; right: 0; top: -300px; bottom: -300px; background: linear-gradient(#232c46, #232c46) 0 0 / 100% 10px repeat-y; background-size: 100% 300px; background-image: linear-gradient(#1f2740 0, #1f2740 14px, transparent 14px, transparent 150px, rgba(255, 255, 255, .04) 150px, rgba(255, 255, 255, .04) 156px, transparent 156px); }
+[data-stage=ride] .removals-wall { animation: removals-ride .9s linear 3.4; }
+@keyframes removals-ride { from { transform: translateY(0); } to { transform: translateY(300px); } }
+.removals-best .removals-plate { background: var(--sun); }
+.removals-shaft.away { opacity: .5; }
+.removals-title { position: absolute; left: 290px; top: 838px; display: flex; align-items: center; height: 50px; white-space: nowrap; }
+.removals-title h2 { margin-left: 30px; font-size: 40px; }
+.removals-shaft { position: relative; }
+[data-tight] .removals-plate { position: relative; align-items: flex-start; padding: 5px 10px 0 6px; justify-content: space-between; }
+[data-tight] .removals-plate .avatar { width: 50px; height: 50px; margin: 0; }
+[data-tight] .removals-plate > div:nth-child(2) { position: static; }
+[data-tight] .removals-plate b { position: absolute; left: 0; right: 0; bottom: 5px; font-size: 19.5px; text-align: center; }
+[data-tight] .removals-plate span { position: absolute; z-index: 2; left: 8px; right: 8px; top: 752px; color: var(--paper); font-size: 22px; text-align: center; opacity: 1; text-shadow: 0 0 6px var(--ink), 0 0 6px var(--ink); }
+[data-tight] .removals-plate > b.display { position: static; padding-top: 10px; font-size: 36px; }

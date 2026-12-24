@@ -67,6 +67,23 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | **One More Roll** | 1-6 | Climb ladders with dice, and stop before you fall. Alone, you race against Norbert |
 | **One Letter Off** | 1-10 | Turn a cat into a dog, one letter at a time |
 | **Norbert's Terrible Adventure** | 1-10 | Norbert tells a story, and everybody votes for what happens next |
+| **Norbert's Solitaire** | 1-6 | The classic, with the same deal for everybody. Every deal can be won |
+| **Overthrow** | 1-4 | Co-op: defeat nine jacks, queens and kings with number cards. Each suit has its own power |
+| **The House Always Wins** | 1-8 | Blackjack against Norbert, who cheats. Win, or catch him at it |
+| **Museum After Dark** | 1-4 | Co-op: sneak past the guards, stop the lasers and leave with the painting |
+| **The Nonsense Epidemic** | 1-4 | Co-op: stop giggles, moustaches, yodelling and dancing from spreading across the map |
+| **Norbert Is Thinking of Something** | 1-10 | Ask yes-or-no questions until you know what it is. He sighs at every one |
+| **Locked In With Norbert** | 1-6 | Co-op: search three rooms, find the codes and get out. New puzzles every time |
+| **The Vending Machine** | 1-4 | Fill a machine with odd objects that help or ruin their neighbours. It must earn more every week |
+| **Who Wants to Disappoint Norbert?** | 1-10 | Climb a ladder of questions with unhelpful help, and stop before you fall |
+| **The Front Desk** | 1 | Check the papers of a monster hotel's guests, while the rules pile up |
+| **Who Ate the Cake?** | 1 | Five logic puzzles. Read the clues, fill in the grid and name the thief |
+| **The Long Stairs** | 1 | Climb twelve floors with a small deck of cards, and pick a new card after each fight |
+| **Potion Shop** | 1 | Mix ingredients, and work out what each one does before the customers leave |
+| **Wobbly Removals** | 1-8 | Stack absurd furniture in your lift, then survive the ride |
+| **Good Dog, Bad Sheep** | 1-6 | Co-op: every phone is a dog. Drive the flock home before the time is up |
+| **The Wrong Tunnel** | 3-10 | Dig to the gold together, but some of you are paid by the competition |
+| **The Last Slice** | 2-8 | One cuts an awful cake, and the others choose first. Everybody likes different toppings |
 
 Ideas for more games: [docs/game-ideas.md](docs/game-ideas.md).
 

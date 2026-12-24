@@ -1,0 +1,29 @@
+[data-scene=afterdark-intro] .game-title { font-size: 108px; }
+.afterdark-map { position: absolute; left: 270px; top: 28px; width: 972px; height: 810px; }
+.afterdark-layer { position: absolute; left: 0; top: 0; width: 972px; height: 810px; }
+.afterdark-layer svg { display: block; width: 972px; height: 810px; }
+.afterdark-thief, .afterdark-guard, .afterdark-mark { position: absolute; left: 0; top: 0; }
+.afterdark-thief > *, .afterdark-guard > svg { position: absolute; }
+.afterdark-thief .avatar { left: -33px; top: -36px; width: 66px; padding: 2px; border-radius: 50%; background: radial-gradient(var(--tint) 60%, transparent 62%); }
+.afterdark-guard > svg { left: -46px; top: -50px; width: 92px; height: 92px; }
+.afterdark-loot { display: none; left: 4px; top: 0; width: 46px; }
+.afterdark-carries .afterdark-loot { display: block; }
+.afterdark-boxed { opacity: .45; }
+.afterdark-mark { z-index: 5; font-size: 110px; color: var(--tomato); text-shadow: 0 0 0 var(--ink), 5px 5px 0 var(--ink), -4px -4px 0 var(--ink), 4px -4px 0 var(--ink), -4px 4px 0 var(--ink); line-height: 0; text-indent: -26px; }
+.afterdark-side { position: absolute; left: 1290px; right: 50px; top: 44px; }
+.afterdark-hearts { display: flex; margin: 14px 0 0; }
+.afterdark-hearts i { width: 58px; margin-right: 8px; }
+.afterdark-hearts svg { display: block; width: 58px; height: 54px; }
+.afterdark-hearts .afterdark-lost { opacity: .2; }
+.afterdark-rounds { display: flex; align-items: center; height: 84px; font-weight: 800; font-size: 32px; }
+.afterdark-rounds b { min-width: 78px; margin-right: 14px; font-size: 62px; color: var(--sun); }
+.afterdark-todo { height: 112px; margin: 0; font-weight: 800; font-size: 34px; line-height: 1.08; color: var(--sun); }
+.afterdark-row { display: flex; align-items: center; height: 104px; margin-top: 12px; padding: 0 22px 0 14px; border-left: 12px solid var(--tint); border-radius: 14px; background: rgba(0, 0, 0, .28); }
+.afterdark-row .avatar { flex: none; width: 72px; margin-right: 16px; }
+.afterdark-row div:nth-child(2) { flex: 1; min-width: 0; }
+.afterdark-row div b { display: block; font-size: 29px; line-height: 1; }
+.afterdark-row small { display: block; height: 28px; margin-top: 4px; font-size: 25px; color: var(--sun); }
+.afterdark-gadgets { display: flex; }
+.afterdark-gadgets svg { display: block; width: 62px; height: 62px; margin-left: 8px; }
+.afterdark-row > b { min-width: 96px; text-align: right; font-size: 38px; color: var(--sun); }
+.afterdark-over { position: absolute; left: 270px; width: 972px; top: 350px; text-align: center; font-size: 116px; color: var(--sun); text-shadow: 0 9px 0 var(--ink); }

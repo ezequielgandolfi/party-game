@@ -1068,4 +1068,317 @@ export const RULES: Record<GameId, Rules> = {
       'There are 5 stories, and the chapters are different each time.',
     ],
   },
+  house: {
+    goal: 'Win chips from Norbert at 21, and catch him when he cheats.',
+    play: [
+      'Risk 10, 20 or 50 chips on each of the 8 hands. You all start with 100, and they are worth nothing at all.',
+      'Take cards to get close to 21. A picture card counts 10, and an ace 1 or 11. With 5 cards, you are done.',
+      'With more than 21, you lose your stake at once. Norbert goes last.',
+      'In most hands he cheats, once. Afterwards, everybody secretly says what he did, or that he was honest.',
+    ],
+    win: [
+      'More than Norbert, or he goes over 21: you win your stake. The same: you keep it.',
+      '21 with your first two cards wins half as much again.',
+      'If you name his trick, you win the hand whatever your cards are, with 30 chips more.',
+      'A wrong accusation costs 20 chips. Seeing that he was honest gives 10.',
+    ],
+    know: [
+      'His tricks: swap his open card, pull a card from his sleeve, play a card that exists twice, peek at the deck, drop a card, take a chip, or count wrong.',
+      'Not everything that his arm does is a trick. Sometimes he only wipes the table or straightens the deck.',
+      'Without chips, he lends you 10.',
+    ],
+  },
+  solitaire: {
+    goal: 'Bring all four suits home, from the ace to the king, before the others do.',
+    play: [
+      'Everybody has the same cards on their phone. Tap a card and it moves to its best place, with the cards on top of it.',
+      'In the columns, a card goes on one that is one higher and has the other colour. Only a king goes to an empty column.',
+      'Tap the stock to turn over a card. You can go through it as often as you like.',
+      'You can undo everything, and tap a card that is home to take it back.',
+    ],
+    win: [
+      'Each card at home gives 10 points, and each hidden card that you turn over gives 5.',
+      'You are done once no card is hidden: the rest goes home alone. That gives 100 points, and 1 for every 3 seconds left.',
+      'The first one to finish gets 100 more, and then the others have 90 seconds left.',
+    ],
+    know: [
+      'The cards can always be solved, but it is easy to spoil them.',
+      'You have 10 minutes. Alone, there is no clock.',
+      'No way out? Go back a few steps, or give up and keep your points.',
+    ],
+  },
+  vending: {
+    goal: 'Fill your vending machine with odd objects that earn a lot together.',
+    play: [
+      'Each day everybody gets the same 3 objects to choose from. Put one of them in your own machine, or nothing.',
+      'Then every object earns what it is worth, and more or less because of its rule. "Next to it" means above, below, left or right.',
+      'An object can go in the place of another one. The old one is thrown away.',
+      'Some objects grow, eat their neighbours, or turn into something else at night.',
+      'A week has 4 days. In each of the 5 weeks, the machine must earn more: 30, 90, 160, 250 and 350 coins.',
+    ],
+    win: [
+      'Not enough coins? Norbert takes your most valuable object. If you play alone, your machine is closed.',
+      'All the coins that your machine earned are your points. The most points win.',
+    ],
+    know: [
+      'Tap a thing in your machine to read its rule again.',
+      'Before you put an object down, the button shows what the whole machine would earn today, without luck.',
+      'No object can earn less than 0.',
+    ],
+  },
+  cake: {
+    goal: 'Find out who ate each of the five cakes.',
+    play: [
+      'All clues are true. The suspects stand in a line, so left and right matter too.',
+      'On your phone, tap a box once for a cross and twice for a tick. There is a page for each question, and one with the clues.',
+      'Next to the empty plate, something was found. Whoever it belongs to is the thief.',
+    ],
+    win: [
+      'The right name is worth 100 points, or 50 on the second try. After two mistakes, the thief gets away.',
+      'Every right tick in your notes adds 10 points, and every wrong one costs 10.',
+    ],
+    know: ['You never have to guess: the clues prove everything.', 'A hint ticks one box for you and costs 20 points.', 'There is no clock.'],
+  },
+  removals: {
+    goal: 'Stack the furniture in your lift. The highest pile that still stands after the ride gives the most points.',
+    play: [
+      'Drag the piece on your phone to aim. Turn it if you like, and then let it go.',
+      'There are 8 pieces for each lift, the same for everybody. You see which one comes next.',
+      'Everybody works at their own speed. If you like your pile, you can close the doors before the last piece.',
+      'Then Norbert starts the lift, and it shakes. Only what is still on the platform counts.',
+    ],
+    win: [
+      'Every centimetre gives 1 point. Every piece that falls off costs 10, also during the ride.',
+      'With several players, the highest pile of each lift gives 50 more.',
+      'There are 3 lifts, each with a narrower platform and a rougher ride. The most points win.',
+    ],
+    know: [
+      'Round and pointed things are bad to stand on. They are better on top, or lying down.',
+      'Children get a wider platform.',
+    ],
+  },
+  overthrow: {
+    goal: 'Bring down three jacks, three queens and three kings together, before your three torches go out.',
+    play: [
+      'On your turn, attack with one card, with several of the same number, or with an ace and any other card.',
+      'The numbers are the damage, and the suits add their power. Spades make the attack of the royal weaker, and clubs hit twice as hard.',
+      'Hearts put that many thrown cards back under the deck. Diamonds deal that many new cards around the table.',
+      'If the royal is still there, they hit back: throw away cards that are worth at least the attack.',
+      'If you cannot pay, a torch goes out, and you lose your cards and get 4 new ones. Without any cards on your turn, you get 2.',
+    ],
+    win: [
+      'You win together when all nine are gone, and lose together without torches.',
+      'You get points for the numbers you play, 10 for each royal you finish, and 100 each if you win.',
+    ],
+    know: [
+      'The suit of a royal has no power against them. It still does damage.',
+      'Bring a royal down to exactly zero and they join you: they go on top of the deck, worth 10, 15 or 20.',
+      'You may talk about your cards as much as you like. The spades stay until the royal is gone.',
+    ],
+  },
+  desk: {
+    goal: 'Decide which monsters may sleep in the hotel, and earn the most coins.',
+    play: [
+      'The guest stands on the TV, next to the house rules and the date of today. The papers are on your phone.',
+      'If everything follows the rules, let the guest in. If only one thing breaks a rule, send the guest away.',
+      'There are 6 nights. Each night there is one more rule, and one more guest.',
+    ],
+    win: [
+      'Each right decision gives 10 coins, and a tip of up to 10 more. The tip shrinks for 40 seconds.',
+      'A night without a mistake gives 30 coins more.',
+      'A wrong decision is a complaint. With 5 complaints you lose the job, and the game ends.',
+    ],
+    know: [
+      'What a guest says never matters. Only the rules do.',
+      'Something odd that no rule forbids is fine.',
+      'The game is only for one player.',
+    ],
+  },
+  afterdark: {
+    goal: 'Steal one painting on each of the three floors, together, before the sun rises.',
+    play: [
+      'Everybody chooses a room at the same time and taps Go. Then all thieves move, and after them all guards.',
+      'One room away is silent. Two rooms away is running: the nearest guard comes to look where you stopped.',
+      'Stop in a room with a switch to turn it off. When all are off, stop at the painting to take it.',
+      'Then the alarm rings, and the guards go two rooms per round. Everybody has to get back to the lift.',
+    ],
+    win: [
+      'Each switch gives you 20 points, and taking the painting first gives 30.',
+      'When you get out, everybody gets 100 points, and 10 for each round that is left. The most points win.',
+    ],
+    know: [
+      'A guard walks along the line on the floor. He sees the room he is in and the next one on his way. Yellow rooms have light in them now, and pale ones get some during this round.',
+      'Whoever is seen goes back to the lift and costs a heart. The hearts belong to all of you. The painting stays where it fell.',
+      'Nobody is ever seen in the lift.',
+      'Each of you has a gadget for each floor, to use once. Alone, you have two.',
+      'Sunrise costs a heart too. A stolen painting gives one back.',
+      'There is always a way without a gadget and without noise.',
+    ],
+  },
+  potions: {
+    goal: 'Find out what each ingredient does, and sell the right potions.',
+    play: [
+      'Every ingredient has exactly one effect. Which one is different in every game.',
+      'On each of the 3 days you get 5 new ingredients and 5 new effects. The new ingredients have the new effects.',
+      'A customer needs 2, 3 or 4 effects. Mix that many ingredients on your phone.',
+      'A wrong mix tells you how many of the wanted effects were in it. It also shows one effect that was in it, and that nobody wanted.',
+    ],
+    win: [
+      'Every customer waits for 4 tries. The first one pays 20 coins per effect, and each wrong mix costs 5 coins per effect.',
+      'After 4 wrong mixes, the customer leaves without paying.',
+    ],
+    know: [
+      'There are 12 customers, 4 each day.',
+      'The notebook on your phone keeps all your mixes. Tap its table once for "no", twice for "yes".',
+      'You can always work it out from the clues. There is no clock.',
+      'The game is only for one player.',
+    ],
+  },
+  stairs: {
+    goal: 'Climb twelve floors alone, and beat whatever stands on the stairs.',
+    play: [
+      'On your turn you get 3 energy and 5 cards. Tap a card to play it, for the energy in its corner.',
+      'End your turn when you have done enough. Then the enemy does what it announced, and you get new cards.',
+      'After each fight you may take one of three cards for your deck.',
+      'On a landing you do one thing: rest, make a card better, or throw one away.',
+    ],
+    win: [
+      'You win if you beat the one who waits on the last floor.',
+      'Each floor gives 10 points. The top gives 100 more, and 1 for each health that you have left.',
+    ],
+    know: [
+      'Cover stops damage, but only until your next turn.',
+      'Shame costs an enemy that much health before each move, and goes down by 1.',
+      'Wobbly takes 50% more damage. Tired does 25% less. Grumpy adds to every hit. Prickly hurts whoever hits you.',
+      'The red steps on the TV are tough enemies. They leave something that helps in every fight.',
+    ],
+  },
+  thinking: {
+    goal: 'Find out what Norbert is thinking of, with as few questions as possible.',
+    play: [
+      'He thinks of 4 things, one after another. All of them are things that everybody knows.',
+      'In turns, one of you picks a question on the phone. Everybody sees the answer: yes, no, or it depends.',
+      'Once you know it, tap "I know it", type the first letters, and choose the thing. The others do not see what you said.',
+      'After 12 questions, or 4 after the first one who knows it, everybody else picks one of six things.',
+    ],
+    win: [
+      'A right guess gives 120 points after the first question, and 10 less for each further one, but at least 20.',
+      'Each wrong guess costs you 10 points of that, and you have to wait for the next answer.',
+      'The last chance gives 20 points.',
+    ],
+    know: [
+      '"It depends" means that people could argue about it, or that some are like that and others are not.',
+      'If Norbert does not know a word, he is not thinking of it.',
+    ],
+  },
+  nonsense: {
+    goal: 'Find the cures for all four kinds of nonsense, together, before there is too much panic.',
+    play: [
+      'On your turn you have 4 actions. Going along one road costs 1, and you can tap a town further away.',
+      'Calming one group of people costs 1. You also get a sample of that kind. You can carry 4.',
+      'Hand in all your samples at the institute for 1 action. 5 samples of the same kind are a cure.',
+      'After each turn a day ends, and new groups appear in 2 towns, or 3 later on.',
+    ],
+    win: [
+      'You win together when all four kinds are cured. You lose after 6 panics or 24 days.',
+      'Points: 5 for each group you calm, 10 for each useful sample, 40 for a cure. If you win, everybody gets 100, and 5 for each day left.',
+    ],
+    know: [
+      'A town holds 3 groups of a kind. One more, and it spreads to all towns next to it. That is a panic.',
+      'Every fourth night brings bad news: one town is full at once, and the towns that had news before come back first.',
+      'After a cure, one action calms all groups of that kind in a town.',
+      'Each of you has a role with a special talent. You see it on your phone.',
+      'Not your turn? Tap a town to show the others where to go.',
+    ],
+  },
+  dogs: {
+    goal: 'You are sheepdogs. Together, drive the flock into the pen before the time is up, in 6 meadows.',
+    play: [
+      'Drag on the map on your phone, and your dog runs there. Alone, you lead two dogs.',
+      'Sheep run away from dogs that come near, and like to stay together. Get behind them, on the side away from the gate.',
+      'A bark scares every sheep around, also far away. Then your dog needs 5 seconds to breathe.',
+      'Dogs jump over hedges and fences, and swim slowly. Sheep do neither.',
+      'A sheep that is inside the pen stays there.',
+    ],
+    win: [
+      'About three of every four sheep have to be home when the time is up. With fewer, you lose one of your 3 bones and try the same meadow again, with more time.',
+      'Enough sheep give 1 star, all of them 2, and all of them with a third of the time left 3.',
+      'You win after 6 meadows. Without bones the game is over, but you can try again from there.',
+    ],
+    know: [
+      'Dark sheep are bad: they do not follow the others, and you have to come closer to scare them.',
+      'More players bring more sheep.',
+    ],
+  },
+  disappoint: {
+    goal: 'Climb the ladder with right answers, and stop before you fall.',
+    play: [
+      'There are two ladders with 8 steps each: 10, 20, 40, 80, 150, 250, 400 and 700 points.',
+      'Everybody gets the same question at the same time. A right answer takes you one step up.',
+      'You can stop at any question, and keep what you have. Without an answer in time, you stop as well.',
+      'After a wrong answer you fall to the last safe step, which is 20 or 150, or to the floor.',
+      'You have three helps for the whole game: fifty-fifty, a friend, and the audience.',
+    ],
+    win: [
+      'Your points from both ladders count together.',
+      'Whoever has stopped or fallen can keep answering, for 10 points each time.',
+    ],
+    know: [
+      'Fifty-fifty only takes away one wrong answer.',
+      'A friend who is 70 percent sure is right 7 times out of 10. That is the truth, and it is the only good thing about them.',
+      'The audience likes the right answer a bit more than the others. Many of them just shout "bread".',
+      'Juniors get one wrong answer less to choose from.',
+    ],
+  },
+  lockedin: {
+    goal: 'Escape from three rooms before the time is up. You all work together.',
+    play: [
+      'Everybody has different furniture on the phone. Tap a piece to search it.',
+      'All things go in one bag that everybody shares. Notes stay with whoever found them, so read them out loud.',
+      'Some furniture needs a thing from the bag, and some needs a code. Some things only work after you put two of them together.',
+      'The codes come from the notes, and some also need something that is on the TV.',
+      'Any phone can enter the code of the door.',
+    ],
+    win: ['Finding something is worth 5 points, and opening a lock 20.', 'Leaving a room gives everybody 100 points, and 10 more for each full minute that is left.', 'Each wrong code takes 10 from that prize, and each hint 20.'],
+    know: ['The TV shows which locks need a code (blue) and which need a thing (yellow).', 'After a wrong code, that phone has to wait 4 seconds.', 'Alone there is no clock.', 'If somebody leaves, another player gets their furniture and notes.'],
+  },
+  slice: {
+    goal: 'Get the pieces of cake with the toppings that you like.',
+    play: [
+      'Your phone shows what you like: every whole topping is worth 10, 6, 3, 0 or −5 points to you. Keep it secret. It stays the same all game.',
+      'One of you cuts the cake with a finger. A swipe cuts the piece under it in two, until there is one piece for everybody.',
+      'The others choose a piece, one after another. Whoever cut the cake gets the last one.',
+      'Then the next one cuts another cake. Everybody cuts equally often.',
+    ],
+    win: [
+      'You get points for the toppings on your piece. Half a topping counts half. Plain cake is worth nothing.',
+      'At the end, everybody guesses the favourite topping of one other player, for 20 points.',
+      'The most points win.',
+    ],
+    know: [
+      'Watch what the others take. Then you know how to cut so that they leave the best for you.',
+      'If you do not choose in time, you get any piece.',
+      'Juniors see what each piece is worth to them.',
+    ],
+  },
+  tunnel: {
+    goal: 'Dig one tunnel from the ladder to the gold, in 3 rounds. But some of you may be paid by the competition, and want you to fail.',
+    play: [
+      'Your phone tells you in secret who pays you. Hold the card to read it.',
+      'On your turn, play a card or throw one away, and take a new one. After that comes the next player.',
+      'Tunnel cards must continue a tunnel that is connected to the ladder, and fit with all their neighbours. You may turn them around.',
+      'Break stops a player from digging until somebody plays Repair on them. Rockfall removes a piece of tunnel.',
+      'Map lets you look into one of the three boxes. One has the gold, the other two a stone. You may say what you saw, or lie.',
+      'When the gold is found or all cards are gone, everybody accuses somebody, or says that all are honest.',
+    ],
+    win: [
+      'With the gold, each honest digger gets 3 nuggets. Whoever laid the last piece gets 1 more, even if the competition pays them.',
+      'Without the gold, each player who is paid by the competition gets 4.',
+      'Accusing somebody who is paid gives 1. If nobody is, saying so gives 1. Being paid without a single vote also gives 1.',
+    ],
+    know: [
+      'With 3 or 4 players, at most one is paid. With 5 or 6 it is one or two, with 7 to 9 two or three, and with 10 three or four.',
+      'Dead ends are blocked by rocks. A rockfall can open the way again.',
+    ],
+  },
 };

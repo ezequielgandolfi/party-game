@@ -1,0 +1,29 @@
+[data-scene=tunnel-intro] .game-title { font-size: 122px; }
+.tunnel-sides { display: flex; justify-content: center; margin-top: 40px; }
+.tunnel-sides > div { display: flex; align-items: center; width: 760px; margin: 0 24px; padding: 26px 34px; border-radius: 26px; background: rgba(0, 0, 0, .3); font-weight: 800; font-size: 38px; line-height: 1.15; }
+.tunnel-sides i { flex: none; width: 170px; margin-right: 30px; }
+.tunnel-sides svg, .tunnel-map svg, .tunnel-row svg, .tunnel-line svg { display: block; width: 100%; }
+.tunnel-map { position: absolute; left: 34px; top: 34px; width: 1404px; height: 780px; border: 6px solid var(--ink); border-radius: 18px; overflow: hidden; box-sizing: content-box; }
+.tunnel-top { position: absolute; left: 1476px; top: 44px; font-weight: 800; font-size: 30px; }
+.tunnel-top .display { font-size: 58px; font-weight: 400; }
+.tunnel-top > div + div { margin-top: 14px; }
+.tunnel-top small { display: block; font-size: 26px; }
+.tunnel-pause .timer { visibility: hidden; }
+.tunnel-rows { position: absolute; left: 1472px; right: 26px; top: 216px; }
+.tunnel-row { display: flex; align-items: center; height: 88px; margin-bottom: 12px; padding: 0 14px 0 8px; border: 5px solid transparent; border-radius: 16px; background: rgba(0, 0, 0, .3); }
+.tunnel-row .avatar { flex: none; width: 66px; height: 68px; margin-right: 12px; }
+.tunnel-row b { flex: 1; min-width: 0; font-size: 31px; white-space: nowrap; }
+.tunnel-row i { flex: none; width: 54px; margin-right: 10px; }
+.tunnel-row span { flex: none; width: 38px; height: 50px; padding-top: 11px; border-radius: 6px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 28px; line-height: 1; text-align: center; }
+.tunnel-row.tunnel-active { border-color: var(--sun); background: rgba(255, 198, 58, .25); }
+.tunnel-row.away { opacity: .5; }
+.tunnel-rows[data-many] .tunnel-row { height: 57px; margin-bottom: 4px; }
+.tunnel-rows[data-many] .avatar { width: 44px; height: 46px; }
+.tunnel-rows[data-many] b { font-size: 26px; }
+.tunnel-rows[data-many] i { width: 42px; }
+.tunnel-rows[data-many] span { width: 32px; height: 40px; padding-top: 8px; font-size: 24px; }
+.tunnel-news { position: absolute; left: 290px; top: 836px; height: 48px; font-weight: 800; font-size: 36px; white-space: nowrap; color: var(--sun); }
+.tunnel-fresh { animation: pop-in .35s both; }
+.tunnel-line { display: flex; align-items: center; justify-content: center; height: 76px; margin-top: 12px; font-size: 36px; }
+.tunnel-line i { width: 70px; margin-right: 20px; }
+.tunnel-accuse { position: absolute; left: 60px; right: 60px; bottom: 210px; }

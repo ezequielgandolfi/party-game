@@ -1,0 +1,28 @@
+.vending-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.vending-side { flex: none; display: flex; flex-direction: column; }
+.vending-body .mapp { --worth: 12px; --pay: 17px; margin-top: 8px; }
+.vending-body .mapp-sheet { border-radius: 10px; background: #54508c; box-shadow: 0 0 0 4px var(--ink); }
+.vending-body .mapp { padding: 4px; }
+.vending-body .vending-cell { padding: 3px; }
+.vending-status { display: flex; justify-content: space-between; font-weight: 800; font-size: 16px; line-height: 1.2; }
+.vending-status span { color: var(--sun); }
+.vending-choices { display: flex; margin: 6px 0; }
+.vending-choice { position: relative; flex: 1; margin-right: 8px; padding: 5px; border: 4px solid transparent; border-radius: 12px; background: var(--paper); }
+.vending-choice:last-child { margin-right: 0; }
+.vending-choice.vending-on { border-color: var(--sun); background: #ffe7a6; }
+.vending-choice:disabled { opacity: .5; }
+.vending-choice svg { display: block; width: 100%; height: calc(46px * var(--fit)); }
+.vending-choice b { position: absolute; right: 4px; bottom: 3px; min-width: 24px; padding: 4px 5px 0; border-radius: 7px; background: var(--ink); color: #fff; font-size: 15px; line-height: 1.1; text-align: center; }
+.vending-info { height: 58px; overflow: hidden; font-weight: 600; font-size: calc(15px * var(--fit)); line-height: 1.15; }
+.vending-info b { margin-right: 8px; font-size: calc(18px * var(--fit)); color: var(--sun); }
+.vending-info small { display: inline; margin-right: 8px; font-size: calc(14px * var(--fit)); opacity: .85; }
+.vending-info small:empty { display: none; }
+.vending-go.big { margin-top: 6px; padding: 12px 8px 8px; font-size: 19px; line-height: 1.1; }
+.vending-go.vending-quiet { background: rgba(0, 0, 0, .28); color: var(--paper); }
+.vending-go:disabled { opacity: .5; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .vending-body { flex-direction: row-reverse; }
+  .vending-side { flex: 1; min-width: 0; margin-left: 14px; }
+  .vending-body .mapp { flex: none; width: 236px; margin: 0; }
+  .vending-info { flex: 1; min-height: 0; height: auto; }
+}

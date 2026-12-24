@@ -1,0 +1,24 @@
+.removals-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.removals-area { position: relative; flex: 1; min-height: 0; border: 4px solid var(--ink); border-radius: 14px; background: #2d3856; overflow: hidden; touch-action: none; }
+.removals-area .removals-lift { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.removals-next { position: absolute; left: 6px; top: 6px; width: 62px; padding: 5px 4px 4px; border-radius: 8px; background: rgba(29, 26, 47, .8); font-size: 13px; font-weight: 800; line-height: 1; text-align: center; pointer-events: none; }
+.removals-next i { display: block; height: 40px; margin-top: 3px; }
+.removals-next svg { display: block; width: 100%; height: 100%; }
+.removals-panel { flex: none; padding-top: 6px; text-align: center; }
+.removals-info { display: flex; align-items: center; justify-content: space-between; height: 28px; font-size: 16px; font-weight: 800; }
+.removals-info .display { font-size: 22px; color: var(--sun); }
+.removals-news { height: 25px; font-size: 18px; line-height: 1.4; white-space: nowrap; }
+.removals-news.removals-big { height: 84px; padding-top: 14px; font-size: 21px; line-height: 1.15; white-space: normal; }
+.removals-news .display { font-size: 40px; color: var(--sun); }
+.removals-keys { display: flex; margin-top: 4px; }
+.removals-key { flex: 1; height: 50px; margin: 0 4px; padding: 4px 0 0; border-radius: 13px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 20px; }
+.removals-send { flex: 1.6; background: var(--sun); }
+.removals-key:disabled, .removals-close:disabled { opacity: .4; }
+.removals-close { width: 100%; height: 36px; margin-top: 5px; padding: 3px 0 0; background: none; color: var(--paper); font-size: 16px; text-decoration: underline; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .removals-body { flex-direction: row; }
+  .removals-panel { align-self: center; width: 250px; padding: 0 0 0 12px; }
+  .removals-info { flex-wrap: wrap; height: auto; margin-bottom: 12px; }
+  .removals-info > * { width: 100%; }
+  .removals-news { height: 32px; }
+}

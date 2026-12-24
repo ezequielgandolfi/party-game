@@ -1,0 +1,19 @@
+.solitaire-table { position: relative; flex: 1; min-height: 0; margin: 6px -8px 0; }
+.solitaire-card, .solitaire-slot, .solitaire-stock { position: absolute; left: 0; top: 0; width: var(--card, 42px); padding: 0; background: none; }
+.solitaire-table svg { display: block; width: 100%; pointer-events: none; }
+.solitaire-card { transition: transform .16s ease-out; }
+.solitaire-still .solitaire-card { transition: none; }
+.solitaire-card.solitaire-calm { pointer-events: none; }
+.solitaire-card.solitaire-no svg { animation: bad .3s; }
+.solitaire-stock b { position: absolute; left: 0; right: 0; bottom: 4px; color: #fff; font-size: 17px; line-height: 1; text-shadow: 0 2px 0 var(--ink); }
+.solitaire-shut .solitaire-card { opacity: .35; }
+.solitaire-over { position: absolute; left: 0; right: 0; top: 42%; z-index: 40; text-align: center; font-size: 42px; color: var(--sun); text-shadow: 0 3px 0 var(--ink); pointer-events: none; }
+.solitaire-foot { flex: none; display: flex; align-items: center; margin-top: 8px; }
+.solitaire-foot button { width: 112px; height: 42px; padding-top: 3px; border-radius: 11px; background: rgba(0, 0, 0, .32); font-weight: 800; font-size: 17px; }
+.solitaire-foot button:first-child { background: var(--sun); color: var(--ink); }
+.solitaire-foot button:disabled { opacity: .4; }
+.solitaire-foot b { flex: 1; text-align: center; font-size: 25px; color: var(--sun); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .solitaire-foot { margin-top: 5px; }
+  .solitaire-foot button { height: 36px; }
+}

@@ -1,0 +1,41 @@
+.cake-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+.cake-tabs, .cake-foot { display: flex; margin: 0 -3px; }
+.cake-tabs button, .cake-foot button { flex: 1; height: 42px; margin: 0 3px; padding-top: 4px; border: 3px solid transparent; border-radius: 10px; background: rgba(0, 0, 0, .3); font-weight: 800; font-size: 16px; white-space: nowrap; }
+.cake-tabs [aria-pressed=true] { background: var(--paper); color: var(--ink); }
+.cake-found { margin: 7px 0 5px; font-weight: 800; font-size: 15px; line-height: 1.1; text-align: center; color: var(--sun); }
+.cake-sheet { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.cake-foot { margin-top: 8px; }
+.cake-foot .cake-accuse { flex: 1.5; background: var(--sun); color: var(--ink); }
+.cake-foot button:disabled { opacity: .4; }
+.cake-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 58px repeat(var(--n), minmax(0, 1fr)); grid-template-rows: 46px repeat(var(--n), minmax(0, 64px)); grid-gap: 3px; }
+.cake-head, .cake-who { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; min-height: 0; font-weight: 800; font-size: 11px; line-height: 1; white-space: nowrap; }
+.cake-head i svg { display: block; width: 32px; height: 32px; }
+.cake-who { justify-content: center; }
+.cake-who i { flex: 1; min-height: 0; max-height: 44px; }
+.cake-who svg { display: block; width: auto; height: 100%; }
+.cake-cell { min-width: 0; min-height: 0; padding: 3px 0 0; border-radius: 8px; background: rgba(255, 246, 224, .2); font-weight: 800; font-size: 26px; line-height: 1; }
+.cake-no { color: #ffb3a5; }
+.cake-implied { opacity: .5; }
+.cake-yes { background: var(--mint); color: var(--ink); }
+.cake-cluelist { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.cake-cluelist button { display: flex; align-items: center; width: 100%; min-height: 44px; margin-bottom: 4px; padding: 7px 8px 4px 4px; border-radius: 8px; background: rgba(0, 0, 0, .25); font-weight: 800; font-size: 17px; line-height: 1.1; text-align: left; }
+.cake-cluelist b { flex: none; width: 26px; text-align: center; color: var(--sun); }
+.cake-cluelist .cake-used { opacity: .4; text-decoration: line-through; }
+.cake-lineup { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.cake-lineup button { flex: 1; min-height: 0; max-height: 84px; display: flex; align-items: center; margin-bottom: 5px; padding: 3px 12px; border-radius: 10px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 21px; }
+.cake-lineup button:disabled { opacity: .35; text-decoration: line-through; }
+.cake-lineup i { height: 100%; margin-right: 14px; }
+.cake-lineup svg { display: block; width: auto; height: 100%; max-height: 74px; }
+@media (min-height: 530px) { .cake-found { font-size: 17px; } .cake-grid { grid-template-rows: 60px repeat(var(--n), minmax(0, 74px)); } .cake-head i svg { width: 42px; height: 42px; } }
+@media (orientation: landscape) and (max-height: 500px) {
+  .full[data-game=cake] #app { max-width: none; }
+  .cake-body { grid-template-columns: 210px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); grid-column-gap: 14px; }
+  .cake-sheet { grid-column: 2; grid-row: 1 / 4; }
+  .cake-foot { grid-column: 1; }
+  .cake-side, .cake-foot { grid-column: 1; }
+  .cake-tabs, .cake-foot { flex-wrap: wrap; }
+  .cake-tabs button { flex: 1 0 40%; margin-bottom: 5px; }
+  .cake-foot button, .cake-foot .cake-accuse { flex: 1 0 90%; margin-bottom: 5px; }
+  .cake-grid { grid-template-rows: 40px repeat(var(--n), minmax(0, 1fr)); }
+  .cake-head i svg { width: 27px; height: 27px; }
+}

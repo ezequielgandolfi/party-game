@@ -1,0 +1,40 @@
+.potions-tabs { display: flex; margin-bottom: 8px; border-radius: 12px; background: rgba(0, 0, 0, .28); }
+.potions-tabs button { flex: 1; height: 40px; padding: 4px 0 0; border-radius: 12px; background: none; font-weight: 800; font-size: 18px; }
+.potions-tabs .potions-on { background: var(--paper); color: var(--ink); }
+.potions-icon { display: inline-block; flex: none; width: 34px; height: 34px; vertical-align: middle; }
+.potions-icon svg { display: block; width: 100%; height: 100%; }
+.potions-wants { display: flex; margin-bottom: 8px; }
+.potions-wants div { flex: 1; margin-right: 6px; padding: 6px 2px 2px; border-radius: 10px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 13px; text-align: center; }
+.potions-wants div:last-child { margin-right: 0; }
+.potions-wants .potions-icon { display: block; margin: 0 auto 2px; }
+.potions-shelf { display: grid; grid-template-columns: repeat(5, 1fr); grid-gap: 6px; }
+.potions-pick { position: relative; height: 56px; padding: 5px; border: 3px solid transparent; border-radius: 12px; background: rgba(0, 0, 0, .28); }
+.potions-pick svg { display: block; width: 100%; height: 40px; }
+.potions-pick.potions-in { border-color: var(--sun); background: #8a6a1a; }
+.potions-pick:disabled { opacity: .55; }
+.potions-known { position: absolute; right: -2px; bottom: -2px; width: 24px; height: 24px; border-radius: 6px; background: var(--paper); }
+.potions-known:empty { display: none; }
+.potions-known svg { height: 24px; }
+.potions-go.big { margin-top: 12px; padding: 14px 8px 9px; font-size: 21px; }
+.potions-go:disabled { opacity: .55; }
+.potions-last { margin-top: 14px; }
+.potions-last p:first-child { margin-bottom: 4px; font-weight: 800; font-size: 16px; }
+.potions-past { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 6px; padding: 5px 8px; border-radius: 10px; background: rgba(0, 0, 0, .28); font-weight: 800; font-size: 16px; }
+.potions-past.potions-good { background: #1d7f63; }
+.potions-past .potions-icon { width: 28px; height: 28px; margin-right: 2px; }
+.potions-past p { margin-left: 10px; white-space: nowrap; }
+.potions-past p .potions-icon, .potions-table .potions-line:first-child .potions-icon { padding: 1px; border-radius: 6px; background: var(--paper); }
+.potions-past .potions-side .potions-icon { background: #ffb3a6; }
+.potions-hint { margin-bottom: 6px; font-size: 16px; }
+.potions-table { margin-bottom: 14px; }
+.potions-line { display: grid; grid-template-columns: 42px repeat(5, 1fr); grid-gap: 4px; align-items: center; justify-items: center; margin-bottom: 4px; }
+.potions-mark { width: 100%; height: 38px; padding: 0; border-radius: 8px; background: rgba(0, 0, 0, .28); font-weight: 800; font-size: 26px; line-height: 38px; }
+.potions-mark.potions-no { color: #ff9c8d; }
+.potions-mark.potions-yes { background: #1d7f63; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .potions-wants .potions-icon { display: inline-block; width: 26px; height: 26px; margin: 0 6px 0 0; }
+  .potions-shelf { grid-template-columns: repeat(8, 1fr); }
+  .potions-pick { height: 48px; }
+  .potions-pick svg { height: 34px; }
+  .potions-go.big { margin-top: 8px; padding: 10px 8px 6px; }
+}

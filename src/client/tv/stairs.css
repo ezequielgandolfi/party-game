@@ -1,0 +1,75 @@
+.scene[data-scene=stairs-intro] .game-title { font-size: 130px; }
+.stairs-progress { position: absolute; left: 60px; top: 40px; }
+.stairs-steps { display: flex; align-items: flex-end; height: 104px; margin-top: 8px; }
+.stairs-steps i { width: 40px; background: rgba(0, 0, 0, .3); }
+.stairs-steps i[data-kind=tough] { background: rgba(242, 85, 61, .55); }
+.stairs-steps i[data-kind=landing] { background: rgba(63, 199, 160, .5); }
+.stairs-steps i[data-kind=boss] { background: rgba(242, 85, 61, .9); }
+.stairs-steps .stairs-done { background: var(--paper); opacity: .55; }
+.stairs-steps .stairs-here { background: var(--sun); animation: stairs-glow 1s ease-in-out infinite alternate; }
+@keyframes stairs-glow { to { opacity: .5; } }
+.stairs-me { position: absolute; left: 60px; top: 236px; width: 560px; }
+.stairs-hero { width: 250px; margin: 0 auto; }
+.stairs-nick { margin: 8px 0 10px; font-weight: 800; font-size: 36px; text-align: center; }
+.stairs-meter { width: 560px; }
+.stairs-bar { display: flex; align-items: center; height: 60px; }
+.stairs-bar span svg { display: block; width: 48px; }
+.stairs-bar > div:nth-child(2) { flex: 1; height: 38px; margin: 0 16px 0 12px; border: 4px solid var(--ink); border-radius: 19px; background: rgba(0, 0, 0, .4); overflow: hidden; }
+.stairs-bar i { display: block; height: 100%; background: #ff4d6d; transform-origin: 0 50%; transition: transform .4s; }
+.stairs-bar b { padding-top: 8px; font-size: 42px; line-height: 1; }
+.stairs-cover { display: flex; align-items: center; min-width: 104px; margin-left: 16px; }
+.stairs-cover svg { width: 46px; }
+.stairs-cover b { margin-left: 6px; color: var(--sky); }
+.stairs-chips { display: flex; flex-wrap: wrap; height: 52px; margin-top: 6px; }
+.stairs-chip { height: 44px; margin-right: 10px; padding: 9px 14px 0; border-radius: 10px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 26px; line-height: 1; white-space: nowrap; }
+.stairs-chip[data-status=shame] { background: #c3a0e2; }
+.stairs-chip[data-status=wobbly], .stairs-chip[data-status=tired] { background: #b9bfcc; }
+.stairs-chip[data-status=grumpy] { background: #ff9c86; }
+.stairs-chip[data-status=prickly] { background: #a7d28d; }
+.stairs-energy { display: flex; align-items: center; font-weight: 800; font-size: 28px; white-space: nowrap; }
+.stairs-energy b { margin-right: 14px; padding: 12px 18px 4px; border-radius: 14px; background: var(--ink); color: var(--sun); font-size: 40px; line-height: 1; }
+.stairs-them { position: absolute; right: 60px; top: 40px; width: 860px; }
+.stairs-name { margin-left: -260px; font-size: 58px; line-height: 1; text-align: right; white-space: nowrap; color: var(--sun); }
+.stairs-text { margin: 8px 0 0; font-weight: 800; font-size: 30px; text-align: right; }
+.stairs-ring { display: flex; flex-direction: row-reverse; align-items: center; height: 470px; }
+.stairs-foe { flex: none; width: 460px; }
+.stairs-foe svg { display: block; width: 100%; overflow: visible; animation: stairs-breathe 2.6s ease-in-out infinite; transform-origin: 50% 95%; }
+@keyframes stairs-breathe { 50% { transform: scale(1.03, .96); } }
+.stairs-foe.stairs-gone { transform: translateY(700px) rotate(80deg); opacity: 0; transition: transform 1.2s cubic-bezier(.5, 0, .9, .6), opacity 1.2s; }
+.stairs-hit { animation: jolt .4s; }
+.stairs-hop { animation: stairs-hop .5s; }
+@keyframes stairs-hop { 40% { transform: translateY(-40px); } }
+.stairs-intent { width: 340px; margin-right: 30px; padding: 22px 26px 16px; border-radius: 22px 22px 0 22px; background: var(--paper); color: var(--ink); line-height: 1.12; }
+.stairs-intent small { display: block; font-weight: 800; font-size: 24px; opacity: .65; }
+.stairs-intent b { display: block; font-size: 38px; }
+.stairs-intent span { display: block; margin-top: 8px; font-weight: 800; font-size: 30px; color: #b3301c; }
+.stairs-them .stairs-meter { margin-left: auto; }
+.stairs-deed { position: absolute; left: 640px; top: 640px; display: flex; align-items: center; width: 640px; }
+.stairs-deed i { flex: none; width: 130px; margin-right: 20px; padding: 10px; border-radius: 16px; background: var(--paper); }
+.stairs-deed svg { display: block; width: 100%; }
+.stairs-deed p { font-weight: 800; font-size: 32px; line-height: 1.15; }
+.stairs-deed b { display: block; font-size: 36px; }
+.stairs-deed span { display: block; color: var(--sun); }
+.stairs-fresh { animation: pop-in .25s cubic-bezier(.3, 1.5, .5, 1) both; }
+.stairs-items { position: absolute; left: 640px; top: 806px; display: flex; }
+.stairs-items span { display: flex; align-items: center; height: 56px; margin-right: 14px; padding: 4px 18px 0 10px; border-radius: 14px; background: rgba(0, 0, 0, .3); font-weight: 800; font-size: 26px; white-space: nowrap; }
+.stairs-items i { width: 46px; margin: -4px 10px 0 0; }
+.stairs-items svg { display: block; width: 100%; }
+.stairs-banner { position: absolute; left: 380px; top: 330px; width: 1160px; padding: 44px 0 26px; border-radius: 20px; background: var(--ink); color: var(--sun); font-size: 110px; text-align: center; transform: rotate(-3deg); animation: pop-in .4s both; }
+.stairs-banner:empty { display: none; }
+.stairs-title-big { position: absolute; left: 640px; right: 60px; top: 50px; font-size: 74px; color: var(--sun); }
+.stairs-under { position: absolute; left: 640px; right: 60px; top: 146px; font-weight: 800; font-size: 32px; }
+.stairs-offer { position: absolute; left: 60px; right: 60px; top: 250px; display: flex; justify-content: center; }
+.stairs-offer .stairs-card { margin: 0 34px; font-size: 48px; animation: pop-in .4s cubic-bezier(.3, 1.5, .5, 1) both; }
+.stairs-offer .stairs-card:nth-child(2) { animation-delay: .1s; }
+.stairs-offer .stairs-card:nth-child(3) { animation-delay: .2s; }
+.stairs-item { width: 500px; margin: 0 34px; padding: 34px; border-radius: 26px; background: var(--paper); color: var(--ink); text-align: center; animation: pop-in .4s both; }
+.stairs-item i { display: block; width: 230px; margin: 0 auto 18px; }
+.stairs-item b { display: block; font-size: 46px; line-height: 1.05; }
+.stairs-item span { display: block; margin-top: 12px; font-weight: 800; font-size: 32px; line-height: 1.15; }
+.stairs-window { position: absolute; left: 260px; top: 250px; width: 520px; }
+.stairs-calm { position: absolute; left: 900px; top: 220px; width: 900px; }
+.stairs-calm > .display { font-size: 76px; line-height: 1; color: var(--sun); }
+.stairs-calm p { margin: 14px 0 20px; font-weight: 800; font-size: 34px; }
+.stairs-calm ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.stairs-calm li { margin-bottom: 14px; padding: 18px 24px 12px; border-radius: 14px; background: var(--paper); color: var(--ink); font-size: 36px; line-height: 1.1; }

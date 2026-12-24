@@ -1,0 +1,43 @@
+.scene[data-scene=vending-intro] .game-title { font-size: 150px; }
+.vending-head { position: absolute; left: 60px; top: 36px; display: flex; align-items: center; }
+.vending-day { margin-left: 34px; font-size: 48px; }
+.vending-target { position: absolute; left: 60px; top: 112px; display: flex; align-items: center; font-weight: 800; font-size: 34px; }
+.vending-target b { margin-left: 18px; font-size: 56px; color: var(--sun); }
+.vending-floor { position: absolute; left: 50px; right: 50px; top: 190px; display: flex; justify-content: center; }
+.vending-machine { --worth: 21px; --pay: 33px; flex: none; margin: 0 10px; padding: 12px 16px 16px; border: 6px solid var(--ink); border-radius: 26px; background: #c9382b; }
+.vending-machine.vending-full { background: #1d7f63; }
+.vending-who { display: flex; align-items: center; height: 68px; }
+.vending-who .avatar { flex: none; width: 58px; margin-right: 14px; transition: transform .3s; }
+.vending-ready .vending-who .avatar { transform: translateY(-8px); }
+.vending-who span { flex: 1; font-weight: 800; font-size: 29px; line-height: 1; }
+.vending-who b { margin-left: 8px; font-size: 42px; color: var(--sun); }
+.vending-glass { position: relative; width: 380px; height: 380px; margin: 4px auto 14px; border: 6px solid var(--ink); border-radius: 14px; background: #54508c; overflow: hidden; }
+.vending-meter { position: relative; height: 50px; border: 5px solid var(--ink); border-radius: 14px; background: #54508c; overflow: hidden; }
+.vending-meter i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #e08a16; transform-origin: 0 0; transition: transform .8s .6s; }
+.vending-meter span { position: relative; display: block; padding-top: 4px; font-weight: 800; font-size: 30px; line-height: 1.2; text-align: center; }
+.vending-note { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(12, 10, 28, .82); font-size: 50px; color: var(--sun); }
+.vending-note[hidden] { display: none; }
+.vending-note small { font: 800 28px Grandstander, sans-serif; color: #fff; }
+.vending-taken svg { display: block; width: 130px; height: 130px; margin: 14px; }
+.vending-floor[data-count="4"] .vending-machine { width: 436px; }
+.vending-floor[data-count="4"] .vending-who span { font-size: 26px; }
+.vending-floor[data-count="3"] .vending-machine { --worth: 25px; --pay: 40px; width: 560px; }
+.vending-floor[data-count="3"] .vending-glass { width: 470px; height: 470px; }
+.vending-floor[data-count="1"] .vending-machine, .vending-floor[data-count="2"] .vending-machine { --worth: 26px; --pay: 50px; }
+.vending-floor[data-count="2"] .vending-glass { width: 500px; height: 500px; }
+.vending-floor[data-count="1"] .vending-glass { width: 530px; height: 530px; }
+.vending-floor[data-count="1"] .vending-machine { margin-left: 200px; }
+.vending-offers { flex: 1; margin-left: 20px; }
+.vending-offers p { margin: 6px 0 12px; font-weight: 800; font-size: 34px; }
+.vending-offer { display: flex; align-items: center; min-height: 184px; margin-bottom: 16px; padding: 12px 22px; border-radius: 18px; background: var(--paper); color: var(--ink); font-weight: 600; font-size: 31px; line-height: 1.12; }
+.vending-offer i { flex: none; width: 130px; margin-right: 22px; }
+.vending-offer svg { display: block; width: 130px; height: 130px; }
+.vending-offer b { display: block; font-size: 38px; }
+.vending-offer small { display: block; margin: 2px 0 6px; font-size: 27px; color: #9a3a1a; font-weight: 800; }
+.vending-floor[data-count="2"] .vending-offer { padding: 12px 14px; font-size: 25px; }
+.vending-floor[data-count="2"] .vending-offer i { width: 84px; margin-right: 14px; }
+.vending-floor[data-count="2"] .vending-offer svg { width: 84px; height: 84px; }
+.vending-floor[data-count="2"] .vending-offer b { font-size: 30px; }
+.vending-floor[data-count="2"] .vending-offer small { font-size: 23px; }
+.vending-floor[data-count="3"] { top: 204px; }
+.vending-floor[data-count="4"] { top: 232px; }

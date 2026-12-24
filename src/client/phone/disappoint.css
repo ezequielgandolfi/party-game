@@ -1,0 +1,21 @@
+.disappoint-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.disappoint-body h2 { text-align: center; }
+.disappoint-options { flex: 0 1 340px; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); grid-gap: calc(8px * var(--fit)); }
+.disappoint-options button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 4px 12px 1px; border: 3px solid transparent; border-radius: 14px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(21px * var(--fit)); line-height: 1.05; }
+.disappoint-options button:disabled { opacity: .6; }
+.disappoint-options small { flex: none; margin-left: 12px; padding: 4px 8px 1px; border-radius: 8px; background: #cfe6ff; font-size: calc(17px * var(--fit)); }
+.disappoint-options button.disappoint-mine:disabled { border-color: var(--ink); background: var(--sun); opacity: 1; }
+.disappoint-options button.disappoint-right:disabled { background: var(--mint); opacity: 1; }
+.disappoint-options button.disappoint-struck:disabled { text-decoration: line-through; opacity: .35; }
+.disappoint-result { flex: none; margin-top: calc(9px * var(--fit)); padding: calc(8px * var(--fit)) 12px calc(5px * var(--fit)); border-radius: 12px; background: rgba(0, 0, 0, .28); text-align: center; font-size: calc(17px * var(--fit)); line-height: 1.15; }
+.disappoint-helps { flex: none; display: flex; justify-content: center; margin-top: calc(9px * var(--fit)); }
+.disappoint-helps button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; height: calc(66px * var(--fit)); margin: 0 3px; border-radius: 12px; background: rgba(0, 0, 0, .28); font-weight: 800; font-size: calc(13px * var(--fit)); line-height: 1; }
+.disappoint-helps i { width: calc(32px * var(--fit)); margin-bottom: 4px; }
+.disappoint-helps svg { display: block; width: 100%; }
+.disappoint-stop { flex: none; height: calc(46px * var(--fit)); margin-top: calc(9px * var(--fit)); padding-top: 4px; border-radius: 13px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: calc(19px * var(--fit)); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .disappoint-options { flex-basis: 130px; grid-template-columns: 1fr 1fr; }
+  .disappoint-helps button { height: calc(44px * var(--fit)); flex-direction: row; font-size: calc(15px * var(--fit)); }
+  .disappoint-helps i { width: 28px; margin: 0 7px 0 0; }
+  .disappoint-stop { height: calc(40px * var(--fit)); }
+}

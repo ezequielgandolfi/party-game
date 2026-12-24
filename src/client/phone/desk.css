@@ -1,0 +1,28 @@
+.desk-papers { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.desk-paper { position: relative; flex: none; display: flex; margin-bottom: calc(8px * var(--fit)); padding: calc(7px * var(--fit)) 10px calc(4px * var(--fit)); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.desk-paper > div:not(.desk-photo) { flex: 1; min-width: 0; }
+.desk-paper h3 { margin: 0; font-size: calc(14px * var(--fit)); line-height: 1.1; color: #9a3a1a; }
+.desk-paper p { display: flex; align-items: baseline; line-height: 1.18; }
+.desk-paper p small { flex: none; margin-right: 7px; font-size: calc(14px * var(--fit)); opacity: .75; }
+.desk-paper p b { font-size: calc(18px * var(--fit)); }
+.desk-passport { background: #cfe3d2; }
+.desk-photo { flex: none; width: calc(92px * var(--fit)); margin-right: 10px; }
+.desk-photo svg { display: block; width: calc(92px * var(--fit)); height: calc(98px * var(--fit)); border: 3px solid var(--ink); border-radius: 6px; background: #f3e6c4; }
+.desk-pair { display: flex; }
+.desk-pair p { margin-right: 9px; }
+.desk-booking i { flex: none; align-self: center; width: calc(50px * var(--fit)); transform: rotate(-9deg); }
+.desk-booking svg { display: block; width: 100%; height: calc(50px * var(--fit)); }
+.desk-luggage, .desk-permit { display: block; }
+.desk-luggage { background: #f0d3a4; }
+.desk-permit { background: #dcd2f0; }
+.desk-stamps { flex: none; display: flex; }
+.desk-stamps button { flex: 1; height: 58px; padding: 4px 4px 0; border-radius: 12px; background: #1d7f63; color: #fff; font-weight: 800; font-size: 21px; box-shadow: 0 5px 0 rgba(0, 0, 0, .3); }
+.desk-stamps .desk-no { margin-right: 12px; background: #b3322a; }
+.desk-stamps button:active { transform: translateY(4px); box-shadow: none; }
+.desk-text { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; font-weight: 800; font-size: 22px; line-height: 1.2; }
+.desk-text b { display: block; margin-bottom: 8px; font-size: 42px; color: var(--sun); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .desk-papers { flex-flow: column wrap; align-content: space-between; justify-content: flex-start; }
+  .desk-paper { width: 49%; }
+  .desk-stamps button { height: 46px; }
+}

@@ -1,0 +1,26 @@
+.overthrow-top { flex: none; display: flex; align-items: center; margin-top: 6px; padding: calc(5px * var(--fit)) 12px 0; border-radius: 12px; background: rgba(0, 0, 0, .3); overflow: hidden; }
+.overthrow-face { flex: none; width: calc(66px * var(--fit)); height: calc(68px * var(--fit)); margin-right: 12px; overflow: hidden; }
+.overthrow-face svg { display: block; width: 100%; }
+.overthrow-top b { display: block; margin-bottom: 3px; font-size: calc(19px * var(--fit)); line-height: 1.05; color: var(--sun); }
+.overthrow-top span { display: block; padding-bottom: 4px; font-size: calc(15px * var(--fit)); line-height: 1.12; }
+.overthrow-hand { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, auto); grid-gap: calc(12px * var(--fit)) 7px; align-content: center; justify-content: center; padding: 9px 0 0; }
+.overthrow-hand[data-count=few] { grid-template-columns: repeat(3, auto); }
+.overthrow-card { width: calc(66px * var(--fit)); padding: 0; border-radius: 9px; background: none; transition: transform .12s; }
+[data-count=few] .overthrow-card { width: calc(78px * var(--fit)); }
+.overthrow-card svg { display: block; width: 100%; }
+.overthrow-card[aria-pressed=true] { transform: translateY(-7px); box-shadow: 0 0 0 4px var(--sun); }
+.overthrow-wait .overthrow-card { opacity: .65; }
+.overthrow-wake { animation: ok .5s; }
+.overthrow-text { flex: none; display: flex; align-items: center; justify-content: center; height: 40px; font-weight: 800; font-size: 16px; line-height: 1.1; text-align: center; }
+.overthrow-go { flex: none; width: 100%; padding: 14px 10px 9px; border-radius: 12px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 20px; line-height: 1.1; }
+.overthrow-go:disabled { opacity: .45; }
+@media (min-height: 520px) and (orientation: portrait) {
+  .overthrow-card { width: calc(78px * var(--fit)); }
+  [data-count=few] .overthrow-card { width: calc(96px * var(--fit)); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .overthrow-hand, .overthrow-hand[data-count=few] { grid-template-columns: repeat(8, auto); }
+  .overthrow-face { height: calc(48px * var(--fit)); width: 50px; }
+  .overthrow-text { height: 26px; }
+  .overthrow-go { padding: 9px 10px 5px; }
+}

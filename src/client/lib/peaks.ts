@@ -2,15 +2,15 @@ import { rankOf, spotsOf } from '../../games/peaks/deal.ts';
 import type { Shown } from '../../games/peaks/view.ts';
 
 const INK = '#1d1a2f';
-const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+export const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 /** For a 20x20 box. */
-const SUITS = [
+export const SUITS = [
   '<path d="M10 1q8 7 8 11a4 4 0 0 1-7 2l2 5H7l2-5a4 4 0 0 1-7-2q0-4 8-11z"/>',
   '<path d="M10 18L2 9q-2-7 4-7 3 0 4 3 1-3 4-3 6 0 4 7z"/>',
   '<circle cx="10" cy="6" r="4.4"/><circle cx="5.4" cy="12" r="4.4"/><circle cx="14.6" cy="12" r="4.4"/><path d="M10 9l3 10H7z"/>',
   '<path d="M10 1l7 9-7 9-7-9z"/>',
 ];
-const COLORS = [INK, '#d43a26', INK, '#d43a26'];
+export const COLORS = [INK, '#d43a26', INK, '#d43a26'];
 
 export const CARD = { width: 60, height: 104 };
 const STEP = { x: 63, y: 76 };

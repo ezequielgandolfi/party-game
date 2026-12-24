@@ -1,0 +1,11 @@
+.vending-cell { position: absolute; width: 25%; height: 25%; padding: 5%; background: none; border: 2px solid rgba(255, 255, 255, .14); box-shadow: inset 0 -5px 0 rgba(255, 255, 255, .16); }
+.vending-cell svg { display: block; width: 100%; height: 100%; }
+.vending-cell b { position: absolute; right: 3%; bottom: 3%; min-width: 1.5em; padding: .14em .2em 0; border-radius: .4em; background: var(--ink); color: #fff; font-weight: 800; font-size: var(--worth); line-height: 1.15; text-align: center; }
+.vending-cell em { position: absolute; left: 0; right: 0; top: 24%; color: var(--sun); font: 400 var(--pay) Chango, sans-serif; line-height: 1; text-align: center; text-shadow: 0 3px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink); animation: vending-pay .5s both; }
+.vending-ghost svg { opacity: .75; }
+.vending-picked { border-color: var(--sun); box-shadow: inset 0 0 0 2px var(--sun); }
+.vending-new svg { animation: vending-new .5s; }
+.vending-gone svg { animation: vending-gone 1s 1.6s both; }
+@keyframes vending-pay { from { transform: translateY(60%) scale(.3); opacity: 0; } }
+@keyframes vending-new { from { transform: translateY(-70%); } 70% { transform: translateY(6%); } }
+@keyframes vending-gone { to { transform: scale(0) rotate(200deg); } }

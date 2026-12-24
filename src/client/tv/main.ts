@@ -1,3 +1,4 @@
+import '../lib/old.ts';
 import './tv.css';
 import type { FromClient, ToTv, TvState } from '../../shared/protocol.ts';
 import { h, sceneName } from '../lib/dom.ts';
@@ -65,6 +66,23 @@ import { geeseScenes } from './geese.ts';
 import { rollScenes } from './roll.ts';
 import { lettersScenes } from './letters.ts';
 import { adventureScenes } from './adventure.ts';
+import { houseScenes } from './house.ts';
+import { vendingScenes } from './vending.ts';
+import { solitaireScenes } from './solitaire.ts';
+import { cakeScenes } from './cake.ts';
+import { removalsScenes } from './removals.ts';
+import { overthrowScenes } from './overthrow.ts';
+import { deskScenes } from './desk.ts';
+import { afterdarkScenes } from './afterdark.ts';
+import { potionsScenes } from './potions.ts';
+import { stairsScenes } from './stairs.ts';
+import { thinkingScenes } from './thinking.ts';
+import { nonsenseScenes } from './nonsense.ts';
+import { dogsScenes } from './dogs.ts';
+import { disappointScenes } from './disappoint.ts';
+import { lockedinScenes } from './lockedin.ts';
+import { sliceScenes } from './slice.ts';
+import { tunnelScenes } from './tunnel.ts';
 import { ideaScenes } from './idea.ts';
 import { knowsScenes } from './knows.ts';
 import { lobby } from './lobby.ts';
@@ -98,6 +116,23 @@ const SCENES: Record<string, Scene> = {
   ...knowsScenes,
   ...crimeScenes,
   ...ideaScenes,
+  ...tunnelScenes,
+  ...sliceScenes,
+  ...lockedinScenes,
+  ...disappointScenes,
+  ...dogsScenes,
+  ...nonsenseScenes,
+  ...thinkingScenes,
+  ...stairsScenes,
+  ...potionsScenes,
+  ...afterdarkScenes,
+  ...deskScenes,
+  ...overthrowScenes,
+  ...removalsScenes,
+  ...cakeScenes,
+  ...vendingScenes,
+  ...solitaireScenes,
+  ...houseScenes,
   ...adventureScenes,
   ...lettersScenes,
   ...rollScenes,

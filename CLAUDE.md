@@ -45,6 +45,7 @@ Nothing may be cut off or need zooming, whatever the screen.
   check a much shorter screen too, since the keyboard covers about half of it.
 - **Old browser:** the TV is a Chromecast, so the target is Chrome 69. esbuild converts syntax, not missing features:
   no flexbox `gap`, `aspect-ratio`, `replaceAll` or `Array.at`. CSS `min()` and `clamp()` need a fallback before them.
+  `src/client/lib/old.ts` adds `Object.fromEntries`.
 
 ## Patterns
 

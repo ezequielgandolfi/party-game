@@ -1,0 +1,37 @@
+.tunnel-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.tunnel-view { position: relative; flex: 1; min-height: 0; margin: 0 -10px; display: flex; flex-direction: column; }
+.tunnel-view .mapp-sheet { cursor: pointer; }
+.tunnel-people { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; padding: 0 8px; background: rgba(29, 26, 47, .93); border-radius: 12px; overflow: hidden; }
+.tunnel-people button { display: flex; align-items: center; width: 46%; height: 34px; margin: 2px 1.5%; padding: 0 6px; border: 3px solid transparent; border-radius: 10px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 15px; }
+.tunnel-people .avatar { flex: none; width: 25px; height: 26px; margin-right: 6px; }
+.tunnel-people span { padding-top: 3px; white-space: nowrap; }
+.tunnel-people button[aria-pressed=true] { background: var(--sun); border-color: var(--tomato); }
+.tunnel-panel { flex: none; }
+.tunnel-text { height: 28px; padding-top: 5px; font-weight: 800; font-size: 16px; line-height: 1.2; text-align: center; white-space: nowrap; }
+.tunnel-hand { display: flex; justify-content: center; height: 66px; margin: 0 -5px; }
+.tunnel-hand button { position: relative; flex: 0 1 66px; margin: 0 2px; padding: 0; border: 4px solid transparent; border-radius: 10px; background: var(--paper); overflow: hidden; }
+.tunnel-hand button:disabled { opacity: 1; }
+.tunnel-hand button[aria-pressed=true] { border-color: var(--sun); box-shadow: 0 0 0 2px var(--ink); }
+.tunnel-hand i { display: block; height: 100%; }
+.tunnel-hand svg { display: block; width: 100%; height: 100%; }
+.tunnel-hand small { position: absolute; left: 0; right: 0; bottom: 0; padding-top: 2px; background: var(--ink); color: var(--paper); font-weight: 800; font-size: 11px; line-height: 1.15; }
+.tunnel-keys { display: flex; margin: 6px -3px; }
+.tunnel-key { flex: 1; height: 42px; margin: 0 3px; padding: 3px 0 0; border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 18px; }
+.tunnel-key:disabled { opacity: .35; }
+.tunnel-send { background: var(--sun); }
+.tunnel-toss { flex: 1.35; background: rgba(0, 0, 0, .35); color: var(--paper); font-size: 15px; }
+.tunnel-verdict { text-align: center; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .tunnel-body { flex-direction: row; }
+  .tunnel-view { margin: 0; }
+  .tunnel-panel { align-self: center; width: 290px; padding-left: 12px; }
+}
+@media (min-height: 540px) and (orientation: portrait) {
+  .tunnel-people button { height: 40px; font-size: 16px; }
+  .tunnel-hand { height: 72px; }
+}
+@media (max-height: 539px) and (orientation: portrait) {
+  .tunnel-people[data-many=true] button { flex-direction: column; justify-content: center; width: 31%; height: 50px; margin: 2px 1%; padding: 0; font-size: 13px; }
+  .tunnel-people[data-many=true] .avatar { width: 23px; height: 24px; margin: 0; }
+  .tunnel-people[data-many=true] span { padding-top: 1px; line-height: 1.1; }
+}
