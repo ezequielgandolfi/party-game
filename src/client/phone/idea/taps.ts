@@ -138,7 +138,7 @@ const hair: Minigame = ({ turn, w, end, each, touch, draw, person }) => {
 };
 
 /** Something that must not be touched, under a big arrow and with changing words above it. */
-const tempting = (art: string, sayings: string[], [wall, floor]: [string, string]): Minigame => ({ w, ms, end, each, touch, draw, random }) => {
+export const tempting = (art: string, sayings: string[], [wall, floor]: [string, string]): Minigame => ({ w, ms, end, each, touch, draw, random }) => {
   draw(band(w, 0, H, wall) + band(w, 330, 70, floor));
   const arrow = draw(`<path d="M-26-60h52v50h26L0 40l-52-50h26z" fill="${SUN}"/>`, w / 2, 110);
   const thing = draw(art, w / 2, 280, 2.3);

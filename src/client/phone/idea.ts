@@ -8,6 +8,7 @@ import '../lib/idea.css';
 import { introScreen, scoresScreen, toLobby } from './common.ts';
 import { fitScreen } from './fit.ts';
 import type { Screen } from './main.ts';
+import { CHORES } from './idea/chores.ts';
 import { CRAFTS } from './idea/crafts.ts';
 import { DRAGS } from './idea/drags.ts';
 import { FLOATS } from './idea/floats.ts';
@@ -17,12 +18,14 @@ import { PICKS } from './idea/picks.ts';
 import { PUZZLES } from './idea/puzzles.ts';
 import { openStage, type Minigame } from './idea/stage.ts';
 import { TAPS } from './idea/taps.ts';
+import { RUBS } from './idea/rubs.ts';
+import { SPORTS } from './idea/sports.ts';
 import { TASKS } from './idea/tasks.ts';
 import { TIMING } from './idea/timing.ts';
 import { TRAVEL } from './idea/travel.ts';
 import './idea.css';
 
-const MINIGAMES: Record<MinigameId, Minigame> = { ...TAPS, ...DRAGS, ...MOVES, ...MOMENTS, ...PICKS, ...CRAFTS, ...FLOATS, ...PUZZLES, ...TIMING, ...TASKS, ...TRAVEL };
+const MINIGAMES: Record<MinigameId, Minigame> = { ...TAPS, ...DRAGS, ...MOVES, ...MOMENTS, ...PICKS, ...CRAFTS, ...FLOATS, ...PUZZLES, ...TIMING, ...TASKS, ...TRAVEL, ...CHORES, ...RUBS, ...SPORTS };
 
 const HINTS: Record<MinigameId, string> = {
   bear: 'Tap anywhere, as fast as you can',
@@ -113,6 +116,34 @@ const HINTS: Record<MinigameId, string> = {
   penguin: 'Tap the penguin before it lands',
   tightrope: 'Hold the side you want to lean to',
   straw: 'Drag it up the straw. Do not touch the sides',
+  heavy: 'Tap anywhere, faster than it sinks',
+  turkey: 'Tap the turkey. Each tap is a bite',
+  wetpaint: 'Hands off until the time is over',
+  tiptoe: 'One tap for each snore. Never in between',
+  spikes: 'Tap each one while it is calm',
+  ghosts: 'Tap the ghosts, and then the halves',
+  helmet: 'Rub until you can see again',
+  suncream: 'Rub everywhere. Lift your finger for more cream',
+  fizz: 'Rub up and down. Let go when it says so',
+  whale: 'Rub the green teeth. Lift your finger when it closes',
+  polar: 'Stroke it, not too fast and not too slow',
+  paintegg: 'Rub the egg while it turns',
+  badge: 'Drag along the dotted line',
+  knife: 'Swipe down on each mark, away from the paw',
+  bicycle: 'Drag on what is safe. Leave the rest',
+  petals: 'Flick the petals. Never the one with the bee',
+  hare: 'Flick the leaves away',
+  screws: 'Hold each screw, and let go on green',
+  gluecap: 'Draw circles, like the arrow',
+  bulbs: 'Draw a circle around each bulb',
+  bulls: 'Drag yourself out of the red row',
+  canoe: 'Drag left and right. Touch nothing',
+  dishes: 'Drag to catch every plate',
+  glider: 'Drag up and down, through the gaps',
+  spoon: 'Hold the side where the egg should go',
+  surf: 'Hold the side you want to lean to',
+  weights: 'Tap the side that is too low',
+  pisa: 'Hold to push, let go to rest. Stay on green',
 };
 
 const data = (s: PhoneState) => s.view.data as IdeaPhone;

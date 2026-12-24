@@ -18,7 +18,7 @@ interface Place {
   prop: IdeaArt;
   /** The colour of what covers people here. */
   goo?: string;
-  eater?: 'bear' | 'shark' | 'piranha';
+  eater?: IdeaArt;
   /** People stand in it, so sinking makes sense. */
   water?: boolean;
 }
@@ -116,6 +116,34 @@ export const PLACES: Record<MinigameId, Place> = {
   snowballs: { sky: '#cfe8f7', ground: '#fff', back: '<path d="M10 172v-46h90v46z" fill="#dbeaf3"/><path d="M10 126h20v-14H10zM46 126h20v-14H46zM80 126h20v-14H80z" fill="#dbeaf3"/>', prop: 'snowball', goo: '#fff' },
   candles: { sky: '#5b3a5a', ground: '#8a5a3a', back: '<path d="M0 20q75 50 150 0 75 50 150 0" fill="none" stroke="#ffc63a" stroke-width="5"/>', prop: 'candle', goo: '#ffd6e4' },
   roll: { sky: '#cdeff5', ground: '#9fc3dc', back: '<path d="M0 60h300M0 116h300M50 0v172M125 0v172M200 0v172M275 0v172" stroke="#fff" stroke-width="4"/>', prop: 'roll', goo: '#fff6e0' },
+  heavy: { sky: '#ffd9a0', ground: '#8a5a3a', back: '<path d="M0 182l40 14 22-12 30 22 26-18 40 16" fill="none" stroke="#4a2f1c" stroke-width="5"/>', prop: 'barbell' },
+  turkey: { sky: '#ffcf8f', ground: '#a33b2a', back: '<path d="M30 20h60v70H30z" fill="#26305a"/><path d="M57 20h6v70h-6zM30 52h60v6H30z" fill="#fff"/>', prop: 'turkey', goo: '#8a5a2c' },
+  wetpaint: { sky: '#bfe3c0', ground: '#5aa04a', back: `${pines('#3c8a4c')}`, prop: 'paintpot', goo: '#3fb4a0' },
+  tiptoe: { sky: '#3a3550', ground: '#5b5770', back: '<path d="M0 172V60Q150-40 300 60v112z" fill="#5b5770"/>', prop: 'bell', eater: 'bear' },
+  spikes: { sky: '#ffe9ad', ground: '#8fbf4d', back: `${pines('#5aa04a')}`, prop: 'spiky' },
+  ghosts: { sky: '#2f2a4a', ground: '#1d1a2f', back: '<path d="M30 24h60v80H30z" fill="#4a4472"/><circle cx="60" cy="56" r="18" fill="#fff6e0"/>', prop: 'spook' },
+  helmet: { sky: '#1d1a2f', ground: '#8d9aa5', back: '<g fill="#fff"><circle cx="40" cy="40" r="4"/><circle cx="120" cy="24" r="3"/><circle cx="210" cy="52" r="4"/><circle cx="270" cy="30" r="3"/></g><circle cx="90" cy="90" r="26" fill="#5cb8ff"/>', prop: 'spacehelmet' },
+  suncream: { sky: '#a7dcff', ground: '#f0d59a', back: '<circle cx="240" cy="36" r="26" fill="#ffc63a"/><path d="M0 150h300v22H0z" fill="#3fb4e0"/>', prop: 'cream', goo: '#fff' },
+  fizz: { sky: '#ffd6e4', ground: '#5b3a5a', back: '<path d="M0 20q75 50 150 0 75 50 150 0" fill="none" stroke="#ffc63a" stroke-width="5"/>', prop: 'fizzy', goo: '#d98a3a' },
+  whale: { ...SEA, prop: 'whale', eater: 'whale', goo: '#6bbf59' },
+  polar: { sky: '#cfe8f7', ground: '#fff', back: '<path d="M0 172l50-50 40 50zM200 172l60-70 40 70z" fill="#9fc3dc"/>', prop: 'polarbear', eater: 'polarbear' },
+  paintegg: { sky: '#ffe9ad', ground: '#8fbf4d', back: '<path d="M0 140h300v8H0z" fill="#fff"/><path d="M20 124h12v48H20zM80 124h12v48H80zM140 124h12v48h-12zM200 124h12v48h-12zM260 124h12v48h-12z" fill="#fff"/>', prop: 'easteregg', goo: '#ff8fb8' },
+  badge: { sky: '#e9e2d0', ground: '#8a5a3a', back: '<path d="M30 20h60v90H30z" fill="#3f7fb8"/><path d="M20 20h80v14H20z" fill="#2f5f8f"/>', prop: 'patch' },
+  knife: { sky: '#cdeff5', ground: '#b8712c', back: '<path d="M0 60h300M75 0v60M150 0v60M225 0v60" stroke="#fff" stroke-width="5"/>', prop: 'cleaver', goo: '#ff9a2e' },
+  bicycle: { sky: '#a7dcff', ground: '#8d9aa5', back: '<path d="M0 172q60-50 120-20 60-60 180 20z" fill="#5aa04a"/>', prop: 'bikehelmet' },
+  petals: { sky: '#ffd6e4', ground: '#6cb04a', back: `${pines('#5aa04a')}`, prop: 'daisy', goo: '#ffc63a' },
+  hare: { sky: '#ffd9a0', ground: '#a9713e', back: `${pines('#d9742a')}`, prop: 'rabbit', goo: '#d9742a' },
+  screws: { sky: '#bfe3c0', ground: '#4b8b3f', back: '<path d="M0 110h300v12H0zM0 146h300v12H0z" fill="#a9713e"/>', prop: 'drill', eater: 'bear' },
+  gluecap: { sky: '#c9c3e6', ground: '#8a5a3a', back: '<path d="M0 60h300v8H0z" fill="#6b4524"/><path d="M30 24h16v36H30zM54 30h16v30H54zM78 20h16v40H78z" fill="#3f7fb8"/>', prop: 'glue', goo: '#fff6e0' },
+  bulbs: { sky: '#26305a', ground: '#fff', back: `${pines('#1d5a3a')}`, prop: 'lightbulb' },
+  bulls: { sky: '#ffd9a0', ground: '#d9a05a', back: '<path d="M0 120h300v52H0z" fill="#a33b2a"/><path d="M0 132h300v8H0z" fill="#fff6e0"/>', prop: 'bull' },
+  canoe: { sky: '#bfe3c0', ground: '#2f86c9', back: `${pines('#2f6b3c')}`, prop: 'canoe', water: true, eater: 'shark' },
+  dishes: { sky: '#cdeff5', ground: '#8a5a3a', back: '<path d="M10 14h110v10H10zM10 70h110v10H10z" fill="#b98a63"/><g fill="#fff"><circle cx="34" cy="52" r="17"/><circle cx="74" cy="52" r="17"/></g>', prop: 'dish', goo: '#ff9a2e' },
+  glider: { sky: '#a7dcff', ground: '#5aa04a', back: '<path d="M0 172l80-90 70 60 60-80 90 110z" fill="#8fbf9a"/>', prop: 'glider' },
+  spoon: { sky: '#a7dcff', ground: '#6cb04a', back: '<path d="M0 30q38 30 75 0 38 30 75 0 38 30 75 0 38 30 75 0" fill="none" stroke="#f2553d" stroke-width="6"/>', prop: 'eggspoon', goo: '#ffc63a' },
+  surf: { ...SEA, prop: 'surfboard', eater: 'shark' },
+  weights: { sky: '#5b3a5a', ground: '#a9713e', back: '<path d="M0 0h50q-10 90-50 110zM300 0h-50q10 90 50 110z" fill="#a92c1c"/>', prop: 'barbell' },
+  pisa: { sky: '#a7dcff', ground: '#6cb04a', back: '<path d="M10 172V90h60v82z" fill="#e9d9b8"/><path d="M4 90h72L40 60z" fill="#c9603a"/>', prop: 'pisatower' },
 };
 
 const SMOKE = '<g fill="#8b8794"><circle cx="-20" cy="0" r="14"/><circle cx="4" cy="-12" r="18"/><circle cx="24" cy="2" r="13"/></g>';

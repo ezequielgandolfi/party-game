@@ -363,4 +363,116 @@ export const ENDINGS: Record<MinigameId, Endings> = {
     saved: ['You are rich now', 'Three layers of victory', 'Share it. Or do not'],
     accidents: [['covered', 'Wrapped up in it'], ['away', 'Hold on to the roll'], ['slip', 'Beaten to the last sheet']],
   },
+  heavy: {
+    saved: ['The floor thanks you', 'Light as a very heavy feather', 'You may put it down. Gently'],
+    accidents: [['squashed', 'It was heavier than you'], ['sink', 'Say hello to the neighbours downstairs'], ['shrunk', 'You are a little shorter now']],
+  },
+  turkey: {
+    saved: ['What turkey?', 'Not even a bone for the guests', 'You will not need breakfast'],
+    accidents: [['floating', 'So full. So round'], ['covered', 'The gravy fought back'], ['stuck', 'Bit the plate as well']],
+  },
+  wetpaint: {
+    saved: ['You believed a sign. Remarkable', 'The bench is dry now. Probably', 'Clean hands. A first'],
+    accidents: [['covered', 'It was wet'], ['stuck', 'It was wet, and it was glue'], ['slip', 'You found the wet floor too']],
+  },
+  tiptoe: {
+    saved: ['The bear dreams about you', 'Quieter than a sock', 'It never knew. You will never sleep'],
+    accidents: [['hugged', 'It sleeps better with company'], ['eaten', 'The bear eats in its sleep'], ['away', 'It snored out. You flew out']],
+  },
+  spikes: {
+    saved: ['They are softer than they look', 'You have a gentle finger', 'Now they follow you home'],
+    accidents: [['swollen', 'That one was not calm'], ['away', 'Straight into the next forest'], ['hugged', 'The bear pulls them out. One by one']],
+  },
+  ghosts: {
+    saved: ['They were only here for the snacks', 'The cellar is quiet now. Too quiet', 'Boo yourself'],
+    accidents: [['frozen', 'It went right through you'], ['shrunk', 'Scared down to this size'], ['floating', 'You are one of them now']],
+  },
+  helmet: {
+    saved: ['You can see. It is mostly nothing', 'Keep it on. That is the whole trick', 'The stars look better already'],
+    accidents: [['floating', 'You took it off'], ['frozen', 'Space is rather cold'], ['away', 'Wiped the rocket button']],
+  },
+  suncream: {
+    saved: ['White as a snowman. Safe as one', 'The sun has given up', 'You missed your ears. Of course'],
+    accidents: [['burnt', 'Medium, with salt'], ['swollen', 'Red is not your colour'], ['covered', 'That was the mayonnaise']],
+  },
+  fizz: {
+    saved: ['It is in orbit now', 'The ceiling has a new hole', 'Nobody gets a drink. Worth it'],
+    accidents: [['away', 'You held on'], ['covered', 'It opened on your side'], ['boom', 'A little too much fizz']],
+  },
+  whale: {
+    saved: ['It smiles. Everybody runs', 'No holes. It asked for a sticker', 'See you in six months, says the whale'],
+    accidents: [['eaten', 'The appointment ended early'], ['sink', 'It rinsed'], ['covered', 'It had fish. For years']],
+  },
+  polar: {
+    saved: ['It purrs. Bears do not purr', 'You are its favourite seal', 'A friend for life. Yours, hopefully'],
+    accidents: [['eaten', 'You stopped'], ['frozen', 'It took you home'], ['squashed', 'It wanted to sit on your lap']],
+  },
+  paintegg: {
+    saved: ['The hen does not recognise it', 'A museum would like to buy it', 'Too pretty to eat. For now'],
+    accidents: [['covered', 'You are the egg'], ['slip', 'You cannot make an omelette without you'], ['swollen', 'It was a dragon egg']],
+  },
+  badge: {
+    saved: ['A badge for sewing a badge', 'Straight stitches. Mostly', 'Grandma checks the back. Grandma nods'],
+    accidents: [['tied', 'You sewed yourself in'], ['stuck', 'Nice jumper. It is yours forever'], ['swollen', 'You found your finger']],
+  },
+  knife: {
+    saved: ['Even slices, and all your fingers', 'The rabbit applauds', 'The carrot did not feel a thing'],
+    accidents: [['slip', 'A carrot rolled away. So did you'], ['covered', 'Carrot soup. Everywhere'], ['shrunk', 'Cut down to size']],
+  },
+  bicycle: {
+    saved: ['Safe. And very fashionable', 'Your grandmother may breathe again', 'Ready to fall, professionally'],
+    accidents: [['slip', 'The fish did not protect you'], ['away', 'No brakes, says the label'], ['squashed', 'Wore the bicycle']],
+  },
+  petals: {
+    saved: ['They love you. Or a daisy does', 'The bee is speechless', 'Now it is a very sad stick'],
+    accidents: [['swollen', 'The bee loves you not'], ['covered', 'A lot of pollen'], ['frozen', 'Your heart got a cold answer']],
+  },
+  hare: {
+    saved: ['It was counting to a hundred', 'Your turn to hide', 'The hare says you cheated'],
+    accidents: [['hugged', 'That was not the hare'], ['slip', 'The hare left. By foot. Over you'], ['covered', 'You are the pile now']],
+  },
+  screws: {
+    saved: ['The bear admires the work', 'A good fence. The goose disagrees', 'Not one wobble. Well, one'],
+    accidents: [['eaten', 'It came through the gate'], ['zapped', 'The drill was wet'], ['squashed', 'The fence came down first']],
+  },
+  gluecap: {
+    saved: ['Sealed. Until somebody needs it', 'The table can be saved', 'Nobody is stuck. Unusual'],
+    accidents: [['stuck', 'That is your new chair'], ['covered', 'All of the glue. All of it'], ['tied', 'Glued to yourself']],
+  },
+  bulbs: {
+    saved: ['Visible from the moon', 'One of them blinks. Leave it', 'The electric company loves you'],
+    accidents: [['zapped', 'You light up the room'], ['tied', 'You make a lovely tree'], ['burnt', 'Too bright. Too close']],
+  },
+  bulls: {
+    saved: ['The bulls only wanted directions', 'Not a hoof on you', 'You dance well, for a red one'],
+    accidents: [['squashed', 'All four hooves'], ['away', 'Over the fence, and the next one'], ['slip', 'They were very sorry. Then they came back']],
+  },
+  canoe: {
+    saved: ['Dry feet. Wet everything else', 'The rocks wave goodbye', 'The salmon followed you for tips'],
+    accidents: [['sink', 'The canoe is now a hat'], ['eaten', 'Not a log. Never a log'], ['away', 'There was a waterfall']],
+  },
+  dishes: {
+    saved: ['Grandmother never knew', 'A tower of clean plates. Mostly clean', 'Now wash them'],
+    accidents: [['covered', 'They were not washed yet'], ['slip', 'That was the good china'], ['squashed', 'The cupboard came too']],
+  },
+  glider: {
+    saved: ['The birds let you into the group', 'A soft landing. In a hedge', 'The geese ask about your wings'],
+    accidents: [['slip', 'A bird sat on the map'], ['away', 'Caught a very good wind'], ['tied', 'Tangled in your own wings']],
+  },
+  spoon: {
+    saved: ['The egg wants to be your friend', 'First place. In the slow race', 'Boiled. You could have dropped it'],
+    accidents: [['covered', 'Scrambled'], ['slip', 'The egg won'], ['hugged', 'The mother is a bear. Somehow']],
+  },
+  surf: {
+    saved: ['The shark gives you a nine', 'The wave carried you. Take the credit', 'Sand everywhere. Even there'],
+    accidents: [['eaten', 'The shark gives you a ten'], ['sink', 'The board surfs better alone'], ['swollen', 'Hello, jellyfish']],
+  },
+  weights: {
+    saved: ['The judges put down their umbrellas', 'Strong. And almost straight', 'You may scratch your nose now'],
+    accidents: [['squashed', 'Three lamps. All of them red'], ['sink', 'Straight through the stage'], ['swollen', 'It landed on your foot. All of it']],
+  },
+  pisa: {
+    saved: ['Everybody has that photo. Now you too', 'It was already like that', 'The tower feels supported'],
+    accidents: [['squashed', 'It leans on you now'], ['away', 'Pushed back. By a tower'], ['slip', 'A bit too much help']],
+  },
 };
