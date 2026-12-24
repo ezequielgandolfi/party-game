@@ -10,6 +10,7 @@ import { finalScreen, introScreen, message, scoresScreen, timeBar } from './comm
 import { easel } from './easel.ts';
 import { fitScreen } from './fit.ts';
 import type { PhoneContext, Screen } from './main.ts';
+import { readyButton, secretCard } from './secret.ts';
 import './oneline.css';
 
 const RESEND_MS = 1500;
@@ -22,45 +23,19 @@ const advice = ({ word, first }: CardView) =>
   word ? (first ? 'You go first. Do not give it away!' : 'Draw a part of it. Do not give it away!')
     : first ? 'You go first. A big curve suits all!' : 'You do not know it. Copy the others!';
 
-/** Only readable while a finger holds it. Closed, it looks the same for everybody. */
-function secretCard(card: CardView, onRead?: () => void) {
-  const el = h('div.oneline-card', { role: 'button', 'aria-label': 'Hold to read' },
-    h('div.oneline-cover', {}, h('i', { html: SEAL }), h('b', {}, 'Hold to read')),
-    h('div.oneline-secret', {}, h('b', {}, card.word ?? 'You are the fraud'), h('span', {}, advice(card))));
-  let since = 0;
-  const close = () => {
-    if (since && performance.now() - since > 400) onRead?.();
-    since = 0;
-    el.classList.remove('oneline-open');
-  };
-  el.addEventListener('pointerdown', (e) => {
-    el.setPointerCapture(e.pointerId);
-    since = performance.now();
-    el.classList.add('oneline-open');
-  });
-  for (const kind of ['pointerup', 'pointercancel']) el.addEventListener(kind, close);
-  el.addEventListener('contextmenu', (e) => e.preventDefault());
-  return el;
-}
+const secret = (card: CardView) => ({ title: card.word ?? 'You are the fraud', text: advice(card) });
 
 const brief: Screen = (root, first, ctx) => {
   const clock = timeBar(root);
   document.body.classList.add('full');
   const { subject, card } = data(first);
-  const ready = h('button.big', { disabled: true, onclick: () => ctx.act('ready') }, 'Read your card first') as HTMLButtonElement;
-  let sent = false;
-  root.append(h('div.oneline-brief', {}, h('p.oneline-subject', {}, 'Please draw', h('b', {}, subject)), secretCard(card!, () => {
-    if (sent) return;
-    ready.disabled = false;
-    ready.textContent = 'I am ready';
-  }), ready));
-  fitScreen(root, '.oneline-brief, .oneline-card, .oneline-secret');
+  const ready = readyButton(() => ctx.act('ready'), 'I am ready', 'Read your card first');
+  root.append(h('div.oneline-brief', {}, h('p.oneline-subject', {}, 'Please draw', h('b', {}, subject)),
+    secretCard(secret(card!), { seal: SEAL, big: true, onRead: ready.unlock }), ready.el));
+  fitScreen(root, '.oneline-brief, .secret-cover');
   return (state) => {
     clock.set(state.view.timer);
-    if (!data(state).ready) return;
-    sent = true;
-    ready.disabled = true;
-    ready.textContent = 'Waiting for the others';
+    ready.update(Boolean(data(state).ready));
   };
 };
 
@@ -127,8 +102,8 @@ const watching = (talk: boolean): Screen => (root, first, ctx) => {
   const status = h('p.oneline-status');
   const pic = sheet(data(first).lines);
   const doubt = suspects(first, ctx);
-  const ready = h('button.big', { onclick: () => ctx.act('ready') }, 'Ready to vote') as HTMLButtonElement;
-  root.append(h('div.studio', {}, pic.spot, h('div.studio-side', {}, status, secretCard(data(first).card!), doubt.el, talk && ready)));
+  const ready = readyButton(() => ctx.act('ready'), 'Ready to vote');
+  root.append(h('div.studio', {}, pic.spot, h('div.studio-side', {}, status, secretCard(secret(data(first).card!), { seal: SEAL }), doubt.el, talk && ready.el)));
   fitScreen(root, '.studio');
   pic.fit();
   return (state) => {
@@ -139,9 +114,7 @@ const watching = (talk: boolean): Screen => (root, first, ctx) => {
     const isNext = d.next === state.me.id;
     status.classList.toggle('oneline-soon', isNext);
     status.textContent = talk ? 'Argue! Whose line is odd?' : isNext ? 'You are next!' : d.artist === state.me.id ? 'Your line is on the wall' : `${nameOf(state, d.artist ?? '')} is drawing`;
-    if (!talk || !d.ready) return;
-    ready.disabled = true;
-    ready.textContent = 'Waiting for the others';
+    ready.update(Boolean(d.ready));
   };
 };
 
@@ -162,7 +135,7 @@ const draw: Screen = (root, first, ctx) => {
       const again = setInterval(() => (root.isConnected ? send() : clearInterval(again)), RESEND_MS);
     },
   });
-  root.append(h('div.studio', {}, pad.spot, h('div.studio-side', {}, status, secretCard(card!))));
+  root.append(h('div.studio', {}, pad.spot, h('div.studio-side', {}, status, secretCard(secret(card!), { seal: SEAL }))));
   fitScreen(root, '.studio');
   pad.fit();
   return (state) => clock.set(state.view.timer);

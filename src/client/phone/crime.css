@@ -1,0 +1,80 @@
+[data-game=crime] { --secret: #3a2a4c; }
+.crime-study, .crime-pick, .crime-expert-page { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.crime-desk { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.crime-tabs { flex: none; display: flex; margin-bottom: calc(5px * var(--fit)); }
+.crime-tab { flex: 1; min-width: 0; height: calc(46px * var(--fit)); min-height: 36px; margin: 0 1px; padding: 3px 0 0; border: 3px solid transparent; border-radius: 9px; background: rgba(255, 246, 224, .22); overflow: hidden; }
+.crime-tab .avatar, .crime-tab i { display: block; width: calc(36px * var(--fit)); margin: 0 auto; }
+.crime-tab.crime-open { border-color: var(--sun); background: rgba(255, 246, 224, .6); }
+.crime-tab:disabled { opacity: .3; }
+[data-many].crime-tabs { display: grid; grid-template-columns: repeat(5, 1fr); grid-gap: 4px 0; }
+[data-many] .crime-tab { height: calc(38px * var(--fit)); min-height: 32px; }
+[data-many] .crime-tab .avatar, [data-many] .crime-tab i { width: calc(30px * var(--fit)); }
+.crime-who { flex: none; margin-bottom: calc(5px * var(--fit)); line-height: 1.08; text-align: center; }
+.crime-who b, .crime-who span { display: block; }
+.crime-who b { font-weight: 800; font-size: calc(17px * var(--fit)); }
+.crime-who span { font-size: calc(14px * var(--fit)); opacity: .85; }
+.crime-grid { flex: 1; min-height: 0; max-height: 340px; display: flex; }
+.crime-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.crime-col + .crime-col { margin-left: 6px; }
+.crime-item { position: relative; flex: 1; min-height: 34px; display: flex; align-items: center; width: 100%; margin-bottom: 5px; padding: 2px 5px 0; border: 3px solid transparent; border-radius: 9px; color: var(--ink); font-weight: 800; font-size: calc(16px * var(--fit)); line-height: 1; text-align: left; }
+.crime-item i { flex: none; width: calc(32px * var(--fit)); margin-right: 5px; }
+.crime-item svg, .crime-tab i svg { display: block; width: 100%; }
+.crime-item span { min-width: 0; }
+.crime-is-weapon { background: #f7cdbd; }
+.crime-is-evidence { background: #c5dfe8; }
+.crime-item[data-look=chosen] { border-color: var(--ink); background: var(--sun); }
+.crime-item[data-look=odd] { border-color: var(--sun); box-shadow: 0 0 0 2px var(--ink); }
+.crime-item[data-look=odd]::after { content: '!'; position: absolute; right: 0; top: 0; width: 20px; height: 20px; padding-top: 3px; border-radius: 50%; background: var(--sun); font-size: 17px; text-align: center; }
+.crime-item[data-look=out] { opacity: .38; text-decoration: line-through; }
+.crime-item:disabled { opacity: .6; }
+.crime-tip { flex: none; margin: calc(4px * var(--fit)) 0; font-size: calc(16px * var(--fit)); line-height: 1.12; text-align: center; }
+.crime-side { flex: none; }
+.crime-buttons { display: flex; margin-bottom: calc(8px * var(--fit)); }
+.crime-buttons button { flex: 1; min-width: 0; min-height: 46px; padding: 5px 6px 1px; border-radius: 10px; font-weight: 800; font-size: calc(18px * var(--fit)); line-height: 1; }
+.crime-buttons button + button { margin-left: 8px; }
+.crime-buttons button:disabled { opacity: .5; }
+.crime-red { background: var(--sun); color: var(--ink); }
+.crime-plain { background: rgba(255, 246, 224, .24); }
+[data-game=crime] .secret-card:not(.secret-big) { height: 60px; }
+.crime-sheet { flex: 1; min-height: 0; padding: 6px 12px 2px; border-radius: 8px; background: var(--paper); color: var(--ink); overflow: hidden; }
+.crime-sheet p { display: flex; align-items: center; justify-content: space-between; margin-bottom: calc(5px * var(--fit)); padding: calc(3px * var(--fit)) 0; line-height: 1.05; }
+.crime-sheet p + p { border-top: 2px solid rgba(29, 26, 47, .15); }
+.crime-sheet b { flex: none; max-width: 60%; margin-left: 8px; text-align: right; }
+.crime-sheet span { min-width: 0; font-size: calc(14px * var(--fit)); opacity: .8; }
+.crime-sheet b { font-weight: 800; font-size: calc(18px * var(--fit)); }
+.crime-questions { flex: 0 1 auto; padding-top: 12px; }
+.crime-questions p { display: block; }
+.crime-questions b, .crime-questions span { display: block; max-width: none; margin: 0; text-align: left; }
+.crime-questions p { margin-bottom: calc(9px * var(--fit)); }
+
+.crime-pick h2, .crime-expert-page h2 { flex: none; margin: 0 0 calc(8px * var(--fit)); font-size: calc(24px * var(--fit)); line-height: 1.05; text-align: center; }
+.crime-pick .big { margin-top: calc(9px * var(--fit)); padding: calc(15px * var(--fit)) 10px calc(10px * var(--fit)); font-size: calc(21px * var(--fit)); }
+.crime-options-pad { flex: 0 1 auto; display: flex; flex-wrap: wrap; justify-content: space-between; }
+.crime-option { width: calc(50% - 4px); min-height: calc(60px * var(--fit)); margin-bottom: 8px; padding: 6px 6px 2px; border-radius: 10px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(18px * var(--fit)); line-height: 1.02; }
+.crime-option.picked { background: var(--sun); box-shadow: 0 0 0 3px var(--ink); }
+.crime-option:disabled:not(.picked) { opacity: .5; }
+[data-scene=crime-expert] .crime-option { min-height: calc(46px * var(--fit)); margin-bottom: 6px; }
+.crime-drop { background: rgba(255, 246, 224, .3); color: var(--paper); font-size: calc(15px * var(--fit)); }
+.crime-drop.picked { color: var(--ink); }
+.crime-expert-page > .secret-card { margin-top: calc(6px * var(--fit)); }
+.crime-prepare .secret-card { margin-top: calc(4px * var(--fit)); }
+.crime-waits { opacity: .35; pointer-events: none; }
+.crime-target { display: flex; align-items: center; justify-content: center; }
+.crime-target .avatar { flex: none; width: 32px; margin-right: 6px; }
+.crime-notes { font-size: 21px; line-height: 1.4; text-align: center; }
+.crime-motive { text-transform: none; line-height: 1.15; }
+
+@media (orientation: landscape) and (max-height: 400px) {
+  .crime-study { flex-direction: row; }
+  .crime-study .crime-side { width: 270px; margin-left: 12px; }
+  .crime-study .crime-buttons { flex-direction: column; }
+  .crime-buttons button + button { margin: 7px 0 0; }
+  .crime-expert-page > .crime-options-pad .crime-option { width: calc(33.3% - 6px); }
+  .crime-prepare { display: flex; }
+  .crime-prepare > div { flex: 1; min-width: 0; }
+  .crime-prepare > div + div { margin-left: 14px; }
+  .crime-pick { flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
+  .crime-pick h2 { width: 100%; }
+  .crime-pick .crime-grid { height: calc(100% - 40px); }
+  .crime-pick .crime-side { width: 230px; margin-left: 12px; }
+}

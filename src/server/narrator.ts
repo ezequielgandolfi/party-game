@@ -84,7 +84,7 @@ export class Narrator {
   }
 
   texts(parts: Part[]) {
-    return parts.flatMap((part) => (typeof part === 'string' ? LINES[part].map(spoken) : [spoken(part.text)]));
+    return parts.flatMap((part) => (typeof part === 'string' ? (LINES[part] as readonly string[]).map(spoken) : [spoken(part.text)]));
   }
 
   /**

@@ -11,43 +11,16 @@ High Places** (3-6), **Regifting** (3-6), **Full Lift** (2-10), **A Lovely Funer
 (2-8), **Monster Rent** (2-6), **Gremlin on the Night Shift** (3-10), **It Can Smell You** (3-7), **Where Is Grandma?**
 (3-6), **Nobody Saw Anything** (3-8), **Nobody Gets Off This Island** (3-10), **Nothing to Declare** (3-6), **The Board
 of Directors** (3-6), **Fake Masterpiece** (3-5), **The Heist** (4-10), **Doodle Telephone** (3-10), **One Line Each**
-(4-10) and **Shirt Factory** (3-8).
+(4-10), **Shirt Factory** (3-8), **The Impostor** (4-10), **One Bad Night** (3-10), **The Village Committee** (5-10) and
+**Crime Scene** (3-10).
 
-We usually play with 3 people, sometimes 6, and rarely 10, so each idea says how it feels at those sizes.
-Themes stay free of sexual content. What players type is up to them.
-
-| Game | Players | At 3 | At 6 | At 10 | Good with a 9-year-old | Effort |
-|---|---|---|---|---|---|---|
-| The Impostor | 4-10 | No | Great | Great | Yes | Medium |
-| Crime Scene | 3-10 | Co-op | Great | Great | No, murder theme | Medium |
-| One Bad Night | 3-10 | OK | Great | Good | No, fast lying | Medium |
-| The Village Committee | 5-10 | No | Great | Great | No, long arguments | Medium |
-
-## Groups to build
-
-The last 4 games share parts, so they come together.
-
-| Group | Games | Shared parts to build | Reuses | New sounds |
-|---|---|---|---|---|
-| 7. Secret roles | The Impostor, One Bad Night, The Village Committee, Crime Scene | A role that shows only while you hold the screen, secret actions at night, a long argument with a clock | Accusation vote from group 4, cards from group 1 | Wolf, church bell, gavel, heartbeat |
-
-The extras for games that already exist, listed further down, come after these.
+We usually play with 3 people, sometimes 6, and rarely 10. Themes stay free of sexual content. What players type is up to
+them. Everything planned as a new game for a group is built. What is left are extras for those games, and the solo games.
 
 ## Words
 
 ### More for Same Brain
 - *In the style of Dito!* A round that gives extra points when **exactly one** other player gave your answer.
-
-## Secrets
-
-### The Impostor
-*In the style of Fakin' It and Spyfall.* Everyone gets the same secret question except one person, who gets a slightly
-different one. All answers appear on the TV, then everyone argues and votes. Works from 4, best from 5.
-- **Needs:** 120 question pairs.
-
-## Board games
-
-A board on the TV, and secret choices on the phones. None of them needs a list of questions.
 
 ## More for the new games
 
@@ -62,32 +35,10 @@ A board on the TV, and secret choices on the phones. None of them needs a list o
 - Endless mode with a saved record.
 - 5 or 6 players, which needs two more windows and a new balance.
 
-## Darker themes
-
-Crime, betrayal and dark humour, for when no children are playing. Still no sexual content.
-
-### Crime Scene
-*In the style of Deception: Murder in Hong Kong.* The TV shows weapons and evidence in front of each player. The
-murderer secretly picks one of each. A forensic expert knows the answer, but can only give limited clues, such as
-"Cause of death: suffocation". The rest argue and accuse.
-- **At 3:** co-op. The game picks the solution, and two detectives work with one expert.
-- **Needs:** 100 weapons, 200 pieces of evidence and 30 clue tiles.
-
-### One Bad Night
-*In the style of One Night Ultimate Werewolf.* Each phone gives a secret role, and some roles swap during the night, so
-players may have changed sides without knowing. One argument of five minutes, then one vote.
-- **Needs:** about 12 roles, and a good set of them for each number of players.
-
-### The Village Committee
-*In the style of Secret Hitler, without its theme.* A secret cult tries to pass its laws in a village council. The
-mayor and the clerk pick each law in secret, then blame the cards.
-- **Needs:** silly laws for both sides, and powers that unlock as the cult gets closer.
-
 ## Next games
 
-Solo entertainment, to build after the groups above. The TV shows the world and the phone holds the player's tools. Others
-on the sofa can shout advice. Puzzles are generated, so they don't run out, and each game saves a best score per player
-name.
+Solo entertainment. The TV shows the world and the phone holds the player's tools. Others on the sofa can shout advice.
+Puzzles are generated, so they don't run out, and each game saves a best score per player name.
 
 | Game | Players | Effort |
 |---|---|---|
@@ -138,7 +89,7 @@ Shared parts: `src/server/timed.ts` (timed phases), `turns.ts` (one player at a 
 `src/client/tv/fly.ts` to move something across the TV, `src/client/tv/pieces.ts` for pieces that walk on a board,
 `src/client/lib/tumble.ts` for rolling dice, `src/client/phone/plan.ts` to plan moves in order, `playChallenge` in
 `src/client/phone/five.ts` for tiny challenges, `src/server/accusation.ts` with the `accuse.ts` files for TV and phone to
-vote for a suspect, `src/client/phone/map.ts` to pick a place on a map, `src/server/deals.ts` for money and private
+vote for a suspect, `src/client/phone/secret.ts` for a secret card that only shows while held, `src/client/phone/map.ts` to pick a place on a map, `src/server/deals.ts` for money and private
 offers, `src/client/phone/cash.ts` to choose an amount, `ctx.stream` for real-time movement (see Sneaky Sheep), and `upload`
 and `photo` in a `Game` for photos from the phones (see Silly Tasks).
 

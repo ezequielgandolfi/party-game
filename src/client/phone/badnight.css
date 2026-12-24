@@ -1,0 +1,80 @@
+[data-game=badnight] { --secret: #3a3780; }
+[data-game=badnight] .secret-inside i { border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; }
+
+/* The card above other things: always as large, whatever it says */
+.badnight-hold { flex: none; height: calc(108px * var(--fit)); min-height: 0; }
+.badnight-hold .secret-cover { flex-direction: row; font-size: calc(23px * var(--fit)); }
+.badnight-hold .secret-cover i { width: calc(62px * var(--fit)); margin: 0 14px 0 0; }
+.badnight-hold .secret-inside { flex-direction: row; padding: 3px 8px 0 6px; text-align: left; }
+.badnight-hold .secret-inside i { width: calc(86px * var(--fit)); height: calc(86px * var(--fit)); margin: 0 10px 0 0; }
+.badnight-hold .secret-inside b { margin-bottom: 2px; font-size: calc(21px * var(--fit)); }
+.badnight-hold .secret-inside span { font-size: calc(16px * var(--fit)); line-height: 1.08; }
+.badnight-hold.badnight-slim { height: 74px; margin-bottom: 7px; }
+.badnight-slim .secret-cover i { width: 40px; }
+.badnight-slim .secret-inside i { width: calc(54px * var(--fit)); height: calc(54px * var(--fit)); }
+.badnight-slim .secret-inside b { font-size: calc(17px * var(--fit)); }
+.badnight-slim .secret-inside span { font-size: calc(14px * var(--fit)); line-height: 1.05; }
+
+.badnight-people { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-auto-rows: minmax(0, 150px); grid-gap: 7px; align-content: center; margin: calc(9px * var(--fit)) 0; }
+.badnight-people[data-count=some] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.badnight-people[data-count=many] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.badnight-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 4px 2px 2px; border: 4px solid transparent; border-radius: 13px; background: rgba(255, 246, 224, .2); line-height: 1; }
+.badnight-tile .avatar { width: calc(54px * var(--fit)); }
+.badnight-tile b { max-width: 100%; margin-top: 3px; font-size: calc(15px * var(--fit) * var(--long, 1)); letter-spacing: -.3px; white-space: nowrap; }
+[data-count=many] .badnight-tile .avatar { width: calc(38px * var(--fit)); }
+[data-count=many] .badnight-tile b { font-size: calc(12.5px * var(--fit) * var(--long, 1)); letter-spacing: -.6px; }
+.badnight-tile.picked { border-color: var(--sun); background: var(--paper); color: var(--ink); }
+.badnight-no { animation: badnight-no .35s; }
+@keyframes badnight-no { 25%, 75% { transform: translateX(-7px); } 50% { transform: translateX(7px); } }
+.badnight-middle { flex: none; display: flex; justify-content: center; }
+.badnight-middle .badnight-tile { flex: 1; max-width: 130px; margin: 0 4px; }
+.badnight-middle .badnight-card { font-size: calc(9.5px * var(--fit)); }
+[data-scene=badnight-night] .big { flex: none; margin-top: calc(9px * var(--fit)); padding: calc(15px * var(--fit)) 8px calc(11px * var(--fit)); font-size: calc(20px * var(--fit)); }
+.badnight-all .badnight-tile .avatar { width: calc(74px * var(--fit)); }
+.badnight-all[data-count=many] { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 110px); }
+.badnight-all[data-count=many] .badnight-tile .avatar { width: calc(52px * var(--fit)); }
+.full .badnight-ask { margin: calc(6px * var(--fit)) 0 0; font-size: calc(27px * var(--fit)); line-height: 1.12; text-align: center; }
+.badnight-note { flex: none; font-size: calc(15px * var(--fit)); line-height: 1.15; text-align: center; opacity: .85; }
+.badnight-bed { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.badnight-bed .lead { margin: 0 0 calc(22px * var(--fit)); }
+
+.badnight-talk, .badnight-mine-side { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.badnight-mine-side { flex: none; }
+.badnight-untimed .time-bar { visibility: hidden; }
+.badnight-about { flex: none; display: flex; align-items: center; justify-content: center; height: calc(42px * var(--fit)); margin: calc(7px * var(--fit)) 0; font-size: calc(16.5px * var(--fit)); line-height: 1.12; text-align: center; }
+.badnight-acts { flex: none; display: flex; }
+.badnight-acts button { flex: 1; min-width: 0; height: calc(50px * var(--fit)); margin: 0; padding: 4px 4px 0; border-radius: 12px; font-weight: 800; font-size: calc(17px * var(--fit)); line-height: 1; }
+.badnight-claim { margin-right: 8px; background: var(--paper); color: var(--ink); }
+.badnight-acts .badnight-claim { margin-right: 8px; }
+.badnight-claim:disabled, .badnight-acts .big:disabled { opacity: .5; }
+.badnight-picks { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 76px); grid-gap: 6px; align-content: center; margin-top: calc(10px * var(--fit)); }
+.badnight-pick { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 2px; border: 3px solid transparent; border-radius: 11px; background: var(--side); color: var(--ink); overflow: hidden; }
+.badnight-pick i { display: none; width: 38px; height: 38px; border-radius: 7px; overflow: hidden; }
+.badnight-pick svg { display: block; width: 100%; }
+.badnight-pick b { font-size: 14.5px; line-height: 1; letter-spacing: -.4px; }
+.badnight-open { border-color: var(--ink); background: var(--paper); }
+.badnight-mine { box-shadow: 0 0 0 3px var(--sun); }
+@media (min-height: 640px) { .badnight-pick i { display: block; } }
+
+.badnight-result { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: calc(20px * var(--fit)); line-height: 1.2; }
+.badnight-result .badnight-card { flex: none; font-size: calc(27px * var(--fit)); }
+.badnight-result h2 { margin: calc(12px * var(--fit)) 0 4px; color: var(--sun); font-size: calc(32px * var(--fit)); }
+.badnight-prize { margin-top: 6px; color: var(--sun); font-weight: 800; }
+
+@media (orientation: landscape) and (max-height: 400px) {
+  [data-scene=badnight-night] { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-gap: 0 12px; }
+  [data-scene=badnight-night] .time-bar { grid-column: 1 / 3; margin-bottom: 8px; }
+  [data-scene=badnight-night] .badnight-people { grid-column: 2; grid-row: 2; margin: 0 0 6px; }
+  [data-scene=badnight-night] .badnight-middle { grid-column: 2; grid-row: 3; }
+  [data-scene=badnight-night] .badnight-hold { grid-column: 1; grid-row: 2; height: 130px; align-self: center; }
+  [data-scene=badnight-night] .big { grid-column: 1; grid-row: 3; align-self: end; }
+  [data-scene=badnight-night] .badnight-middle .badnight-card { font-size: 7.5px; }
+  .badnight-hold.badnight-slim { height: 48px; }
+  .badnight-talk { flex-direction: row; }
+  .badnight-mine-side { flex: 0 0 46%; justify-content: center; margin-right: 12px; }
+  .badnight-picks { margin-top: 0; }
+  .badnight-all[data-count=some] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .badnight-all[data-count=many] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .badnight-result { flex-direction: row; }
+  .badnight-result .badnight-card { margin-right: 26px; }
+}

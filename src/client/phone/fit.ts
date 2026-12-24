@@ -10,16 +10,16 @@ function overflows(el: Element) {
 
 /**
  * Shrinks text and gaps (through --fit in phone.css) until none of the given parts is cut off. Returns a function that
- * does it again, for when the content changes.
+ * does it again, for when the content changes. With a `target`, only that part shrinks.
  */
-export function fitScreen(root: HTMLElement, parts: string) {
+export function fitScreen(root: HTMLElement, parts: string, target = root) {
   const fit = () => {
     if (!root.isConnected) {
       removeEventListener('resize', fit);
       return;
     }
     for (const size of SIZES) {
-      root.style.setProperty('--fit', String(size));
+      target.style.setProperty('--fit', String(size));
       if (![...root.querySelectorAll(parts)].some(overflows)) return;
     }
   };

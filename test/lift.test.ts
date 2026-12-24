@@ -79,6 +79,7 @@ test('nobody sees a choice before the reveal, and a player can only send their o
   assert.equal(data().rows[0].ready, false);
   game.action(players[0], 'send', 41);
   assert.equal(data().rows[0].ready, true);
-  assert.ok(!JSON.stringify([data(), game.playerView(players[1])]).includes('41'));
+  // `faces` only picks the drawings, and may be 41 by chance.
+  assert.doesNotMatch(JSON.stringify([{ ...data(), faces: 0 }, game.playerView(players[1]).data]), /\b41\b/);
   game.dispose();
 });

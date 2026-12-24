@@ -289,6 +289,34 @@ const effects: Record<Sfx, () => Track> = {
     }
     return t;
   },
+  howl: () => new Track(2.6).add({ len: 0.7, from: 270, to: 590, wave: 'tri', attack: 0.12, decay: 0.2, vibrato: 0.01, vol: 0.55 })
+    .add({ at: 0.66, len: 1.1, from: 590, to: 560, wave: 'tri', attack: 0.04, decay: 0.4, vibrato: 0.022, vol: 0.55 })
+    .add({ at: 1.72, len: 0.85, from: 545, to: 230, wave: 'tri', attack: 0.04, decay: 1.8, vibrato: 0.02, vol: 0.42 })
+    .add({ at: 0.3, len: 2.1, from: 1130, to: 1010, attack: 0.5, decay: 2, vibrato: 0.02, vol: 0.07 }),
+  church: () => {
+    const t = new Track(3.4);
+    for (const at of [0, 1.15]) {
+      for (const [ratio, vol, decay] of [[0.5, 0.35, 2.4], [1, 0.4, 3.2], [1.19, 0.25, 4], [1.5, 0.16, 5], [2, 0.24, 6], [2.74, 0.12, 8]]) t.add({ at, len: 2.2, from: 196 * ratio, decay, vol });
+      t.add({ at, len: 0.05, wave: 'noise', dull: 0.4, decay: 7, vol: 0.4 });
+    }
+    return t;
+  },
+  heartbeat: () => {
+    const t = new Track(2.7);
+    for (const at of [0, 0.9, 1.8]) t.add({ at, len: 0.2, from: 98, to: 44, wave: 'tri', decay: 4, vol: 1 }).add({ at: at + 0.24, len: 0.24, from: 82, to: 38, wave: 'tri', decay: 4, vol: 0.75 });
+    return t;
+  },
+  rooster: () => {
+    const t = new Track(1.9);
+    const cries: [number, number, number, number][] = [[0, 0.14, 520, 700], [0.18, 0.13, 680, 740], [0.35, 0.3, 760, 1010], [0.65, 1.05, 1010, 480]];
+    for (const [at, len, from, to] of cries) t.add({ at, len, from, to, wave: 'saw', dull: 0.45, attack: 0.02, decay: 0.7, vibrato: 0.05, vol: 0.6 }).add({ at, len, from: from * 2, to: to * 2, wave: 'square', dull: 0.6, attack: 0.02, decay: 1, vibrato: 0.05, vol: 0.2 });
+    return t;
+  },
+  siren: () => {
+    const t = new Track(2.4);
+    for (let i = 0; i < 4; i++) t.add({ at: i * 0.58, len: 0.57, from: i % 2 ? 494 : 660, wave: 'square', dull: 0.65, attack: 0.02, decay: 0.3, vol: 0.16 + (i < 2 ? i : 3 - i) * 0.2 });
+    return t;
+  },
 };
 
 interface Tune {
@@ -401,6 +429,18 @@ const tunes: Record<Exclude<Music, 'none'>, Tune> = {
     chords: [[60, 64, 67], [57, 60, 64], [65, 69, 72], [55, 59, 62], [60, 64, 67], [64, 67, 71], [65, 69, 72], [55, 59, 62]],
     lead: [72, _, 76, 79, _, 76, _, _, 81, _, 79, _, 76, _, _, _, 77, _, 81, _, 84, _, 81, _, 79, _, _, 74, _, _, _, _,
       72, _, 76, 79, _, 84, _, _, 83, _, 79, _, 76, _, _, _, 77, 79, 81, _, 77, _, 74, _, 71, _, 74, _, 72, _, _, _],
+  },
+  night: {
+    bpm: 66, hats: false, bass: [0, -1, 2, -1, 1, -1, 2, -1],
+    chords: [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59], [57, 60, 64], [58, 62, 65], [52, 56, 59], [57, 60, 64]],
+    lead: [81, _, _, 76, _, 72, _, _, 77, _, _, 72, _, 69, _, _, 74, _, 77, _, 81, _, _, _, 80, _, _, _, 76, _, _, _,
+      81, _, _, 84, _, 83, 81, _, 82, _, _, 77, _, 74, _, _, 80, _, 77, _, 74, _, 71, _, 69, _, _, _, _, _, _, _],
+  },
+  noir: {
+    bpm: 82, hats: true, bass: [0, -1, 1, -1, 2, -1, 3, -1],
+    chords: [[50, 53, 57, 60], [55, 58, 62, 65], [50, 53, 57, 60], [57, 61, 64, 67], [58, 62, 65, 69], [55, 58, 62, 65], [52, 55, 58, 62], [57, 61, 64, 67]],
+    lead: [_, _, 69, _, 74, _, _, 77, 76, _, 74, _, 70, _, _, _, _, _, 69, _, 72, _, 74, _, 73, _, _, _, _, _, 69, _,
+      77, _, _, 74, _, 72, 70, _, 74, _, 70, _, 67, _, _, _, _, 67, _, 70, _, 74, _, 76, 73, _, _, 70, 69, _, _, _],
   },
 };
 

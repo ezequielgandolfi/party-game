@@ -1,0 +1,156 @@
+.stage[data-game=badnight] { background: linear-gradient(#17153f 0, #2c2a5e 60%, #4a3a78 100%); }
+[data-game=badnight] .hills { display: none; }
+
+.badnight-sky { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+.badnight-sky i { display: block; }
+.badnight-stars svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.badnight-star { animation: badnight-twinkle 4s ease-in-out infinite; }
+@keyframes badnight-twinkle { 50% { opacity: .25; } }
+.badnight-skyline { position: absolute; left: 0; bottom: 0; width: 1920px; height: 420px; }
+.badnight-skyline svg { width: 100%; height: 100%; overflow: visible; }
+.badnight-light { animation: badnight-light 9s steps(1) infinite; }
+@keyframes badnight-light { 0%, 55% { opacity: 1; } 56%, 100% { opacity: .12; } }
+.badnight-dusk { background: linear-gradient(#262457, #4b3f86 55%, #8a5488); }
+.badnight-night { background: linear-gradient(#0f0e2e, #232152 55%, #3a3780); }
+.badnight-dawn { background: linear-gradient(#5b6bb8, #f0a07a 58%, #ffd58a); }
+.badnight-day { background: linear-gradient(#4f86b8, #a8cfd8 60%, #e8d9a6); }
+.badnight-dusk .badnight-skyline, .badnight-day .badnight-skyline { opacity: .4; }
+[data-scene=badnight-reveal] .badnight-skyline { opacity: .35; }
+
+.badnight-head { position: absolute; left: 96px; top: 44px; }
+.badnight-head h2 { color: var(--sun); font-size: 72px; }
+.badnight-head p { margin-top: 10px; font-size: 32px; }
+.badnight-readers { position: absolute; right: 270px; top: 56px; display: flex; }
+.badnight-reader { width: 76px; margin-left: 8px; opacity: .35; transition: opacity .3s, transform .3s; }
+.badnight-reader.badnight-ready { opacity: 1; transform: translateY(-8px); }
+
+.badnight-roles i { flex: none; display: block; border: 4px solid var(--ink); border-radius: 14px; overflow: hidden; }
+.badnight-roles i svg { display: block; width: 100%; height: 100%; }
+.badnight-role { display: flex; align-items: center; background: var(--paper); color: var(--ink); border-radius: 18px; }
+.badnight-role p { min-width: 0; line-height: 1.1; }
+.badnight-role b { display: block; font-weight: 800; }
+.badnight-role em { margin-left: 10px; padding: 3px 10px 0; border-radius: 8px; background: var(--ink); color: var(--paper); font-style: normal; font-size: .8em; }
+[data-scene=badnight-deal] .badnight-roles { position: absolute; left: 96px; top: 200px; width: 1728px; height: 676px; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(0, 300px); grid-gap: 18px 22px; align-content: center; }
+[data-scene=badnight-deal] .badnight-role { padding: 12px 18px 12px 14px; border-left: 14px solid var(--side); font-size: 30px; box-shadow: 0 8px 0 rgba(10, 8, 30, .35); animation: badnight-dealt .45s cubic-bezier(.3, 1.4, .5, 1) calc(var(--i) * .12s) both; }
+@keyframes badnight-dealt { from { transform: translateY(700px) rotate(12deg); } }
+[data-scene=badnight-deal] .badnight-role i { width: 206px; height: 206px; margin-right: 20px; }
+[data-scene=badnight-deal] .badnight-role b { margin-bottom: 8px; font-size: 42px; }
+[data-scene=badnight-deal] [data-size=medium] .badnight-role i { width: 164px; height: 164px; }
+[data-scene=badnight-deal] [data-size=medium] .badnight-role b { font-size: 37px; }
+[data-scene=badnight-deal] [data-size=medium] .badnight-role { font-size: 28px; }
+[data-scene=badnight-deal] [data-size=small] .badnight-role i { width: 128px; height: 128px; margin-right: 16px; }
+[data-scene=badnight-deal] [data-size=small] .badnight-role { padding: 6px 14px 6px 10px; font-size: 26px; }
+[data-scene=badnight-deal] [data-size=small] .badnight-role b { margin-bottom: 3px; font-size: 34px; }
+
+.badnight-moon { position: absolute; left: 0; top: 0; width: 410px; transition: transform 5s ease-in-out; }
+.badnight-show { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.badnight-hush { position: absolute; left: 0; right: 0; top: 560px; text-align: center; animation: pop-in .5s both; }
+.badnight-hush b { font-size: 140px; }
+.badnight-hush p { margin-top: 20px; font-size: 46px; }
+.badnight-actor { position: absolute; left: 330px; top: 270px; width: 600px; filter: drop-shadow(0 0 40px rgba(255, 233, 168, .45)); transform-origin: 50% 100%; animation: badnight-enter .7s cubic-bezier(.3, 1.4, .5, 1) both, badnight-creep 2.6s ease-in-out .7s infinite; }
+.badnight-actor svg { display: block; width: 100%; }
+@keyframes badnight-enter { from { transform: translateY(560px); opacity: 0; } }
+@keyframes badnight-creep { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg) translateY(-10px); } }
+.badnight-part { position: absolute; left: 990px; top: 410px; width: 800px; padding: 34px 40px 26px; border-left: 18px solid var(--side); border-radius: 20px; background: rgba(15, 14, 46, .82); animation: pop-in .4s .3s both; }
+.badnight-part b { display: block; color: var(--side); font-size: 88px; }
+.badnight-part p { margin-top: 18px; font-size: 44px; line-height: 1.15; }
+
+.badnight-sun { position: absolute; left: 1200px; top: 320px; width: 520px; height: 520px; border-radius: 50%; background: #ffe08a; box-shadow: 0 0 0 40px rgba(255, 224, 138, .35), 0 0 0 100px rgba(255, 224, 138, .2); animation: badnight-rise 6s ease-out both; }
+@keyframes badnight-rise { from { transform: translateY(520px); } }
+.badnight-poster { position: absolute; left: 150px; top: 90px; width: 560px; padding: 40px 30px 30px; background: #f6e6bd; color: var(--ink); text-align: center; box-shadow: 0 14px 0 rgba(20, 16, 40, .35); transform: rotate(-3deg); }
+.badnight-poster::before { content: ''; position: absolute; left: 50%; top: -14px; width: 34px; height: 34px; margin-left: -17px; border: 5px solid var(--ink); border-radius: 50%; background: var(--tomato); }
+.badnight-poster > b { color: #b3341f; font-size: 92px; }
+.badnight-poster i { display: block; width: 390px; margin: 20px auto 10px; }
+.badnight-poster strong { display: block; font-weight: 800; font-size: 64px; line-height: 1.05; }
+.badnight-poster p { margin-top: 10px; font-size: 32px; }
+.badnight-news { position: absolute; left: 800px; top: 110px; width: 1010px; min-height: 640px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 50px; border-radius: 30px; background: rgba(29, 26, 47, .86); text-align: center; }
+.badnight-news small { font-size: 32px; opacity: .85; }
+.badnight-news p { font-size: 38px; }
+.badnight-morning { color: var(--sun); font-size: 100px; }
+.badnight-remains { display: block; width: 560px; margin: 50px 0 30px; }
+.badnight-question { margin: 16px 0 26px; font-weight: 800; font-size: 62px; line-height: 1.1; }
+.badnight-named { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; min-height: 290px; }
+.badnight-named div { width: 230px; margin: 0 6px; animation: pop-in .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.badnight-named .avatar { width: 200px; margin: 0 auto; animation: none; }
+.badnight-named div b { display: block; margin-top: 8px; font-weight: 800; font-size: 34px; }
+.badnight-named[data-many] div { width: 160px; }
+.badnight-named[data-many] .avatar { width: 96px; }
+.badnight-named[data-many] div b { font-size: 25px; }
+.badnight-named span { color: var(--sun); font-size: 110px; }
+
+.badnight-title { position: absolute; left: 50px; top: 34px; width: 1190px; font-size: 62px; text-align: center; text-shadow: 0 5px 0 rgba(20, 16, 40, .4); }
+.badnight-street { position: absolute; left: 30px; top: 112px; width: 1230px; height: 780px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; font-size: var(--home); }
+.badnight-home { position: relative; width: 10em; height: 15.6em; margin: 0 .1em; }
+[data-count='5'] .badnight-home, [data-count='6'] .badnight-home { margin: 0 2em; }
+[data-count='7'] .badnight-home, [data-count='8'] .badnight-home { margin: 0 1em; }
+.badnight-house { position: absolute; left: 0; top: 0; width: 10em; }
+.badnight-house svg, .badnight-window svg { display: block; width: 100%; overflow: visible; }
+.badnight-window { position: absolute; left: 2.95em; top: 4.9em; width: 4.1em; height: 4.1em; }
+.badnight-window i { position: absolute; left: 0; top: 0; width: 100%; }
+.badnight-window .badnight-light { animation: none; }
+.badnight-window .avatar { position: absolute; left: .25em; bottom: -.05em; width: 3.6em; }
+.badnight-name { position: absolute; left: .6em; right: .6em; top: 9.35em; padding: .22em 0 .04em; border: .12em solid var(--ink); border-radius: .3em; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 1.1em; line-height: 1.1; text-align: center; white-space: nowrap; letter-spacing: -.02em; }
+.badnight-sign { position: absolute; left: .4em; right: .4em; top: 11.7em; height: 3.2em; display: flex; align-items: center; padding: .15em; border: .14em solid var(--ink); border-radius: .5em; background: var(--side, #6b6a86); color: var(--ink); }
+.badnight-sign[data-side=''] { justify-content: center; background: rgba(29, 26, 47, .72); color: var(--paper); }
+.badnight-sign i { flex: none; width: 2.55em; height: 2.55em; margin-right: .35em; border: .1em solid var(--ink); border-radius: .35em; overflow: hidden; }
+.badnight-sign i svg { display: block; width: 100%; }
+.badnight-sign span { min-width: 0; line-height: 1; }
+.badnight-sign small { display: block; font-size: 1em; }
+.badnight-sign b { font-weight: 800; font-size: 1.1em; letter-spacing: -.03em; }
+.badnight-sign em { font-style: normal; font-size: 1.05em; }
+.badnight-crowded .badnight-sign { border-color: #c0392b; box-shadow: 0 0 0 .18em #c0392b; }
+.badnight-crowded .badnight-sign::after { content: '?!'; position: absolute; right: -.3em; top: -.2em; padding: .1em .3em 0; border-radius: .3em; background: #c0392b; color: var(--paper); font: 1.2em Chango; }
+.badnight-tick { position: absolute; right: .3em; top: 4em; padding: .2em .45em .05em; border-radius: .4em; background: var(--mint); color: var(--ink); font-weight: 800; font-size: 1.05em; transform: rotate(8deg) scale(0); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.badnight-ready .badnight-tick { transform: rotate(8deg); }
+.badnight-side { position: absolute; left: 1286px; top: 192px; width: 600px; padding: 16px 16px 14px; border-radius: 22px; background: rgba(29, 26, 47, .82); }
+[data-scene=badnight-talk] .timer { font-size: 50px; }
+[data-scene=badnight-talk] .badnight-side h3 { margin: 0 6px 10px; font-size: 28px; }
+.badnight-side .badnight-role { min-height: calc(655px / var(--all) - 6px); margin-top: 6px; padding: 4px 10px 3px 6px; border-left: 9px solid var(--side); border-radius: 12px; font-size: 26px; }
+.badnight-side .badnight-role i { width: 96px; height: 96px; margin-right: 14px; border-width: 3px; }
+.badnight-side .badnight-role b { font-size: 32px; }
+.badnight-side [data-size=medium] .badnight-role i { width: 68px; height: 68px; }
+.badnight-side [data-size=medium] .badnight-role { font-size: 24px; line-height: 1.02; }
+.badnight-side [data-size=medium] .badnight-role b, .badnight-side [data-size=small] .badnight-role b { display: inline; margin-right: 8px; font-size: 26px; }
+.badnight-side [data-size=small] .badnight-role { margin-top: 4px; padding: 1px 8px 0 4px; font-size: 24px; }
+.badnight-side [data-size=small] .badnight-role p { line-height: 1; }
+.badnight-side [data-size=small] .badnight-role i { width: 54px; height: 54px; margin-right: 10px; border-radius: 9px; }
+
+[data-scene=badnight-vote] .scene-title { position: relative; font-size: 80px; }
+.badnight-rule { position: relative; margin-top: 6px; font-size: 32px; text-align: center; }
+.badnight-board { position: absolute; left: 40px; right: 40px; top: 230px; }
+.badnight-counting > .timer { visibility: hidden; }
+.badnight-said { align-items: stretch; margin-top: 8px; }
+.badnight-chip { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; width: calc(var(--face) * 1.35 - 8px); margin: 0 4px; padding: 6px 2px 4px; border-radius: 12px; background: var(--side, rgba(29, 26, 47, .6)); color: var(--ink); text-align: center; }
+.badnight-chip:not([data-side]) { justify-content: center; color: var(--paper); }
+.badnight-chip i { width: 72px; border: 3px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.badnight-chip svg { display: block; width: 100%; }
+.badnight-chip b { margin-top: 4px; font-weight: 800; font-size: 27px; line-height: 1; letter-spacing: -.5px; }
+[data-size=small] .badnight-chip b { font-size: 24px; }
+.badnight-none { visibility: hidden; }
+
+.badnight-caption { position: absolute; left: 60px; right: 60px; top: 20px; height: 158px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.badnight-caption b { color: var(--sun); font-size: 66px; }
+.badnight-caption p { margin-top: 8px; font-size: 38px; line-height: 1.1; }
+.badnight-caption .badnight-deed { max-width: 1500px; font-weight: 800; font-size: 50px; animation: pop-in .35s cubic-bezier(.3, 1.4, .5, 1) both; }
+.badnight-table { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.badnight-table .badnight-card { position: absolute; left: 0; top: 0; }
+.badnight-seen { z-index: 2; }
+.badnight-seen .badnight-face, .badnight-seen .badnight-back { box-shadow: 0 0 0 .22em var(--sun), 0 0 1em .5em rgba(255, 198, 58, .6); }
+.badnight-middle { position: absolute; font-size: 34px; text-align: right; opacity: .85; }
+.badnight-person { position: absolute; text-align: center; }
+.badnight-person .avatar { width: 116px; margin: 0 auto; transform-origin: 50% 100%; transition: transform .3s; }
+.badnight-person > b { display: block; margin-top: 3px; font-weight: 800; font-size: 32px; line-height: 1; white-space: nowrap; letter-spacing: -.5px; }
+.badnight-people[data-many] .badnight-person .avatar { width: 104px; }
+.badnight-people[data-many] .badnight-person > b { font-size: 25px; }
+.badnight-acts .avatar { transform: scale(1.18); }
+.badnight-acts > b { color: var(--sun); }
+.badnight-was { position: absolute; left: 50%; padding: 5px 14px 1px; border-radius: 10px; background: var(--side); color: var(--ink); font-weight: 800; font-size: 28px; white-space: nowrap; letter-spacing: -.5px; transform: translateX(-50%); transition: opacity .4s; }
+.badnight-was small { margin-right: 7px; font-weight: 600; font-size: 24px; }
+.badnight-people[data-many] .badnight-was { padding: 5px 8px 1px; font-size: 24px; letter-spacing: -1px; }
+.badnight-people[data-many] .badnight-was small { display: none; }
+[data-stage=dealt] .badnight-was { opacity: 0; }
+.badnight-mark { position: absolute; left: 50%; top: 4px; width: 0; }
+.badnight-mark span { position: absolute; right: 30px; top: 52px; padding: 6px 14px 1px; border: 4px solid var(--ink); border-radius: 10px; background: var(--tomato); color: var(--ink); font-weight: 800; font-size: 28px; transform: rotate(-10deg); }
+.badnight-mark em { position: absolute; left: 26px; top: -6px; padding: 4px 10px 0; border-radius: 10px; background: var(--sun); color: var(--ink); font-style: normal; font-size: 31px; animation: pop-in .4s .3s cubic-bezier(.3, 1.8, .5, 1) both; }
+.badnight-people[data-many] .badnight-mark em { font-size: 25px; left: 10px; }
+.badnight-won > b { color: var(--sun); }

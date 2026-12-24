@@ -49,6 +49,10 @@ import { heistScreens } from './heist.ts';
 import { telephoneScreens } from './telephone.ts';
 import { onelineScreens } from './oneline.ts';
 import { shirtsScreens } from './shirts.ts';
+import { impostorScreens } from './impostor.ts';
+import { badnightScreens } from './badnight.ts';
+import { villageScreens } from './village.ts';
+import { crimeScreens } from './crime.ts';
 import { knowsScreens } from './knows.ts';
 import { lobby, waiting } from './lobby.ts';
 import { lookPicker } from './looks.ts';
@@ -178,6 +182,10 @@ const SCREENS: Record<string, Screen> = {
   ...costumeScreens,
   ...fiveScreens,
   ...knowsScreens,
+  ...crimeScreens,
+  ...villageScreens,
+  ...badnightScreens,
+  ...impostorScreens,
   ...shirtsScreens,
   ...onelineScreens,
   ...telephoneScreens,

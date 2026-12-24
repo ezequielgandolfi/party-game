@@ -52,6 +52,10 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | **Doodle Telephone** | 3-10 | Draw a sentence, describe a drawing, and watch it all fall apart |
 | **One Line Each** | 4-10 | Everybody adds one line to the same drawing. One of you has no idea what it is |
 | **Shirt Factory** | 3-8 | Draw pictures, write slogans, and turn them into T-shirts that fight for votes |
+| **The Impostor** | 4-10 | Everybody answers the same question, except one of you. Find out who |
+| **One Bad Night** | 3-10 | Secret roles, a night full of swaps, one argument and one vote |
+| **The Village Committee** | 5-10 | A secret cult hides in the village council, and passes its laws |
+| **Crime Scene** | 3-10 | An expert knows who did it and with what, but may only give strange clues |
 
 Ideas for more games: [docs/game-ideas.md](docs/game-ideas.md).
 

@@ -1,0 +1,93 @@
+[data-game=village] { --secret: #5a4632; }
+.vil-desk { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.vil-head { flex: none; }
+.vil-head h2 { margin: calc(9px * var(--fit)) 0 calc(2px * var(--fit)); font-weight: 800; font-size: calc(24px * var(--fit)); line-height: 1.05; text-align: center; }
+.vil-head p { font-size: calc(17px * var(--fit)); line-height: 1.12; text-align: center; }
+.vil-head .secret-inside span { font-size: calc(14px * var(--fit)); line-height: 1; }
+.vil-head .secret-inside b { font-size: calc(17px * var(--fit)); }
+.vil-head .secret-inside i { width: calc(38px * var(--fit)); height: calc(38px * var(--fit)); }
+.vil-head .secret-card { height: 58px; }
+.vil-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding-top: calc(6px * var(--fit)); }
+.vil-body .big { flex: none; margin-top: calc(9px * var(--fit)); padding: calc(14px * var(--fit)) 12px calc(10px * var(--fit)); font-size: calc(20px * var(--fit)); }
+.vil-label { flex: none; margin: calc(5px * var(--fit)) 0; font-weight: 800; font-size: calc(16px * var(--fit)); line-height: 1.1; text-align: center; }
+
+.vil-faces { flex: 0 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 96px); grid-gap: calc(7px * var(--fit)); }
+.vil-faces[data-many] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vil-face { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 44px; padding: 3px 2px 1px; border-radius: 12px; background: var(--paper); color: var(--ink); line-height: 1.02; }
+.vil-face .avatar { flex: none; width: calc(40px * var(--fit)); }
+.vil-face b { max-width: 100%; font-weight: 800; font-size: calc(16px * var(--fit)); }
+.vil-faces[data-many] b { font-size: calc(14px * var(--fit)); letter-spacing: -.02em; }
+.vil-faces[data-many] .avatar { width: calc(33px * var(--fit)); }
+.vil-faces[data-many] .vil-face:not(:disabled) small { position: absolute; right: 7px; top: calc(12px * var(--fit)); }
+.vil-faces[data-many] [data-mark] .avatar { align-self: flex-start; margin-left: calc(10px * var(--fit)); }
+.vil-face small { font-size: calc(13px * var(--fit)); }
+.vil-face:disabled { opacity: .45; }
+.vil-face[data-mark] small { font-weight: 800; }
+.vil-face[data-mark=trust] { box-shadow: inset 0 0 0 4px #6f8f5a; }
+.vil-face[data-mark=doubt] { box-shadow: inset 0 0 0 4px #8a7a9a; }
+
+.vil-pair { flex: none; display: flex; justify-content: center; margin: calc(6px * var(--fit)) 0; }
+.vil-seat { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; margin: 0 4px; padding: calc(7px * var(--fit)) 6px calc(4px * var(--fit)); border-radius: 12px; background: rgba(0, 0, 0, .28); line-height: 1.05; }
+.vil-seat .avatar { flex: none; width: calc(44px * var(--fit)); margin-right: 8px; }
+.vil-seat > i { position: absolute; left: 0; top: -8px; width: 26px; }
+.vil-seat svg { display: block; width: 100%; }
+.vil-seat b { font-weight: 800; font-size: calc(16px * var(--fit)); letter-spacing: -.02em; }
+.vil-seat small { font-size: calc(14px * var(--fit)); }
+.vil-box { flex: 0 1 190px; min-height: 0; display: flex; align-items: stretch; justify-content: center; }
+.vil-box.vil-sent { flex-direction: column; align-items: center; }
+.vil-ballot { flex: 1; margin: 4px; min-height: 70px; padding: 6px 0 0; border-radius: 16px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(34px * var(--fit)); box-shadow: 0 6px 0 rgba(0, 0, 0, .28); }
+.vil-ballot i { display: block; width: calc(44px * var(--fit)); margin: 0 auto 4px; }
+.vil-in { display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: calc(22px * var(--fit)); }
+.vil-in i { width: calc(60px * var(--fit)); margin-right: 14px; }
+.vil-again { flex: none; align-self: center; min-height: 44px; margin-top: calc(8px * var(--fit)); padding: 4px 22px 0; border-radius: 12px; background: rgba(0, 0, 0, .32); font-weight: 800; font-size: calc(18px * var(--fit)); }
+
+.vil-hand { flex: 0 1 calc(var(--rows) * 112px); min-height: calc(var(--rows) * 55px); display: flex; flex-direction: column; }
+.vil-row { flex: 1 1 0; min-height: 48px; display: flex; align-items: stretch; margin-bottom: 7px; }
+.vil-card { flex: 1; min-width: 0; display: flex; }
+.vil-card .secret-card { flex: 1; min-width: 0; height: auto; }
+.vil-card .secret-inside { justify-content: flex-start; padding-left: 8px; text-align: left; }
+.vil-card .secret-inside span { font-weight: 800; font-size: calc(17px * var(--fit)); }
+.vil-card .secret-inside b { font-size: calc(15px * var(--fit)); }
+.vil-card .secret-inside i { width: calc(46px * var(--fit)); height: calc(46px * var(--fit)); }
+.vil-do { flex: none; width: 84px; margin-left: 8px; padding: 4px 4px 0; border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 17px; line-height: 1.05; }
+.vil-do:disabled { opacity: .4; }
+.vil-do.vil-sure { background: var(--sun); }
+.vil-haunts { flex: none; display: flex; }
+.vil-haunts .vil-do { flex: 1; min-width: 0; height: calc(58px * var(--fit)); min-height: 44px; margin: 0 3px; }
+
+.vil-tell { flex: none; display: grid; grid-template-columns: 1fr; grid-gap: calc(7px * var(--fit)); }
+.vil-tell button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: calc(48px * var(--fit)); padding: 4px 8px 0; border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(18px * var(--fit)); line-height: 1.05; }
+.vil-tell .vil-picked { background: var(--sun); }
+.vil-tell span { display: flex; margin: -4px 10px 0 0; }
+.vil-tell i { width: calc(27px * var(--fit)); margin-right: 3px; }
+.vil-tell svg { display: block; width: 100%; }
+.vil-numbers { grid-template-columns: repeat(4, 1fr); }
+.vil-numbers button { font-size: calc(26px * var(--fit)); }
+.vil-numbers button:last-child { grid-column: 1 / -1; font-size: calc(18px * var(--fit)); }
+
+.vil-still .time-bar { visibility: hidden; }
+
+.vil-end { margin-top: 5vh; text-align: center; font-size: 21px; line-height: 1.3; }
+.vil-end i { display: block; width: 110px; margin: 0 auto 12px; }
+.vil-end .display { margin-bottom: 8px; font-size: 46px; color: var(--sun); }
+.vil-end p:last-child { margin-top: 8px; font-weight: 800; color: var(--sun); }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .vil-desk { flex-direction: row; }
+  .vil-head { width: 38%; margin-right: 14px; display: flex; flex-direction: column; justify-content: center; }
+  .vil-head .secret-card { height: 84px; }
+  .vil-body { padding-top: 0; }
+  .vil-faces { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vil-claims, .vil-tell { grid-template-columns: 1fr 1fr; }
+  .vil-numbers { grid-template-columns: repeat(5, 1fr); }
+  .vil-numbers button:last-child { grid-column: auto; }
+  .vil-still .time-bar { visibility: hidden; }
+
+.vil-end { margin-top: 0; font-size: 18px; }
+  .vil-end i { width: 60px; margin-bottom: 4px; }
+  .vil-end .display { font-size: 34px; }
+}
+@media (max-width: 350px) {
+  .vil-seat .avatar { width: calc(34px * var(--fit)); margin-right: 5px; }
+  .vil-seat b { font-size: calc(14px * var(--fit)); }
+}

@@ -1,8 +1,13 @@
 import type { GameId } from '../../shared/protocol.ts';
+import { avatarSvg } from '../lib/avatar.ts';
+import { MOON, portrait, SHEEP_ART } from '../lib/badnight.ts';
+import { BADGE, CHALK, icon, portrait as suspect } from '../lib/crime.ts';
 import { CAP, GOODS_ART, suitcaseSvg } from '../lib/customs.ts';
 import { GREMLIN } from '../lib/gremlin.ts';
+import { LAMP, MOUSTACHES } from '../lib/impostor.ts';
 import { JURY, pencil } from '../lib/oneline.ts';
 import { teeArt } from '../lib/shirts.ts';
+import { HOOD, IDOL, SEAL } from '../lib/village.ts';
 import { SHIP } from './art.ts';
 import { INK, inset, MINT, PAPER, PINK, SKY, SUN, TOMATO } from './palette.ts';
 
@@ -198,6 +203,20 @@ const ART: Record<GameId, string> = {
     ${turned(5, 392, 40, `<g transform="scale(.48)">${teeArt('#ee9dbd')}</g><path d="M66 92q4-32 32-32t32 32l-8 10H74z" fill="${MINT}" stroke="${PAPER}" stroke-width="5"/><path d="M80 104v14M116 104v14" stroke="${PAPER}" stroke-width="8"/><path d="M80 104v14M116 104v14" stroke="${INK}" stroke-width="4"/>${eyes(98, 84, 9)}<path d="M84 102l5 8 5-8 5 8 5-8 5 8 5-8" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>${words(97, 156, 21, 'I BITE', INK)}`)}
     <g transform="translate(180 32) scale(.6)">${teeArt('#f3ecdc')}</g><g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="300" cy="124" rx="33" ry="42" fill="#a0622d"/><path d="M268 130l-18-14M332 130l18-14M288 164v14M312 164v14M290 142q10 9 20 0" fill="none"/></g>${eyes(300, 114, 10)}${words(300, 214, 26, 'SORRY', TOMATO)}${words(300, 236, 15, 'IN GENERAL')}
     <path d="M92 32v30M150 36v28M262 42v24M338 42v24M448 34v26M508 30v28" stroke="${SUN}" stroke-width="11" stroke-linecap="round"/>`,
+  impostor: `<path d="M0 0h600v270H0z" fill="#41639f"/><path d="M0 34h600M0 118h600M0 202h600" stroke="#c9d7ee" stroke-width="5"/><path d="M0 76h600M0 160h600" stroke="#6f8fc6" stroke-width="3"/>
+    <path d="M268 0h64l150 270H118z" fill="#fff0aa" opacity=".4"/>${inset(LAMP, 245, -18, 110, 60)}
+    ${[[1, 0, 24], [2, 2, 224], [7, 3, 424]].map(([look, hair, x]) => `${inset(avatarSvg(look).replace('<svg ', '<svg data-mood="idle" '), x + 13, 44, 126, 132)}${x === 224 ? '' : inset(MOUSTACHES[hair], x + 38, 118, 76, 34)}`).join('')}
+    ${turned(28, 368, 128, inset(MOUSTACHES[2], -38, -17, 76, 34))}
+    ${[[24, 'CHEESE'], [224, 'SOAP'], [424, 'CHEESE']].map(([x, text]) => `<rect x="${x}" y="170" width="152" height="76" rx="9" fill="#23264a" stroke="${INK}" stroke-width="6"/>${words((x as number) + 76, 217, 25, text as string, text === 'SOAP' ? SUN : PAPER)}`).join('')}`,
+  badnight: `<path d="M0 0h600v270H0z" fill="#17163c"/><g fill="${PAPER}">${[[40, 40], [96, 84], [168, 30], [430, 26], [500, 70], [566, 36], [540, 120], [26, 130]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>${inset(MOON, 170, -14, 260, 260)}
+    <path d="M0 270v-52q150-46 300-12t300 0v64z" fill="#2c2a5e" stroke="${INK}" stroke-width="5"/>${inset(portrait('sleepwalker', false), 8, 72, 200, 200)}${inset(portrait('wolf', false), 392, 72, 200, 200)}${inset(SHEEP_ART, 218, 130, 164, 134)}`,
+  village: `<path d="M0 0h600v270H0z" fill="#4b2a5e"/><path d="M300 100L-40-60h680z" fill="${SUN}" opacity=".16"/><path d="M196 270V110q0-104 104-104t104 104v160z" fill="#7a1f3a" stroke="#5a3822" stroke-width="12"/>${inset(IDOL, 204, 20, 192, 230)}
+    <path d="M0 214q300-34 600 0v56H0z" fill="#a67a4c" stroke="${INK}" stroke-width="5"/>${inset(HOOD.replace('0 0 200 210', '0 -20 200 234'), 28, 66, 142, 150)}${inset(HOOD.replace('0 0 200 210', '0 -20 200 234'), 430, 66, 142, 150)}${inset(SEAL.village, 92, 198, 66, 66)}${inset(SEAL.goose, 442, 196, 70, 70)}
+    ${[190, 410].map((x) => `<path d="M${x - 9} 226v-46h18v46z" fill="${PAPER}" stroke="${INK}" stroke-width="4"/><path d="M${x} 148q12 18 0 28-12-10 0-28z" fill="${SUN}" stroke="${TOMATO}" stroke-width="3"/>`).join('')}`,
+  crime: `<path d="M0 0h600v270H0z" fill="#a9784a"/><g fill="#8a5f38">${Array.from({ length: 40 }, (_, i) => `<circle cx="${(i * 97) % 600}" cy="${(i * 61) % 270}" r="3"/>`).join('')}</g><path d="M300-20L-40 270h680z" fill="${SUN}" opacity=".2"/>
+    ${[[-6, 22, 34, 31, false], [5, 440, 22, 8, true]].map(([deg, x, y, seed, female]) => turned(deg as number, x as number, y as number, `<path d="M0 0h140v172H0z" fill="${PAPER}" stroke="${INK}" stroke-width="4"/><path d="M10 10h120v126H10z" fill="#9aa5a0"/>${inset(suspect({ seed: seed as number, female: female as boolean }), 14, 10, 112, 126)}`)).join('')}
+    <path d="M190 26h220v218H190z" fill="#33324a" stroke="${INK}" stroke-width="5"/>${inset(CHALK, 196, 44, 208, 110)}${inset(icon('fish'), 212, 158, 76, 76)}${inset(icon('candle'), 312, 158, 76, 76)}
+    <path d="M94 38L300 30 506 34M94 38l206 206 206-210" fill="none" stroke="${TOMATO}" stroke-width="5"/>${[[94, 38], [300, 30], [506, 34], [300, 244]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="${TOMATO}" stroke="${INK}" stroke-width="4"/>`).join('')}${inset(BADGE, 396, 164, 92, 92)}`,
 };
 
 export const poster = (id: GameId) => `<svg viewBox="0 0 600 270" aria-hidden="true">${ART[id]}</svg>`;
