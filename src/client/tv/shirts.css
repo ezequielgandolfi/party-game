@@ -1,0 +1,150 @@
+.shirts-wall, .shirts-ring { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.shirts-wall svg, .shirts-ring svg, .shirts-belt svg, .shirts-tanks svg, .shirts-sewer svg, .shirts-press svg, .shirts-box svg, .shirts-page svg, .shirts-bell svg, .shirts-vote svg, .shirts-podium svg, .shirts-frame svg, .shirts-form svg, .shirts-ringer svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* The factory */
+.shirts-sign { position: absolute; left: 90px; top: 40px; width: 1560px; padding: 24px 40px 16px; border: 8px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 12px 0 rgba(0, 0, 0, .3); font-weight: 800; font-size: 37px; line-height: 1.15; }
+.shirts-sign .display { margin-bottom: 6px; color: #a8401c; font-size: 58px; white-space: nowrap; }
+.shirts-sign [data-long] { margin: 10px 0 14px; font-size: 38px; }
+.shirts-line { position: absolute; left: 0; top: 408px; width: 1920px; height: 170px; overflow: hidden; }
+.shirts-rider { position: absolute; left: -180px; top: 14px; width: 150px; height: 150px; animation: shirts-ride 24s linear infinite; }
+@keyframes shirts-ride { to { transform: translateX(2280px); } }
+.shirts-belt { position: absolute; left: 0; top: 560px; width: 1920px; height: 120px; }
+.shirts-roller { animation: shirts-turn 1.6s linear infinite; }
+@keyframes shirts-turn { to { transform: rotate(360deg); } }
+.shirts-tanks { position: absolute; left: 120px; top: 246px; width: 440px; height: 321px; }
+.shirts-bubble { animation: shirts-bubble 2.6s linear infinite; }
+@keyframes shirts-bubble { from { transform: none; opacity: .7; } to { transform: translateY(-110px); opacity: 0; } }
+.shirts-sewer { position: absolute; left: 690px; top: 222px; width: 510px; height: 345px; animation: shirts-shake .3s linear infinite; }
+@keyframes shirts-shake { 50% { transform: translateY(3px); } }
+.shirts-needle { animation: shirts-needle .3s linear infinite; }
+@keyframes shirts-needle { 50% { transform: translateY(18px); } }
+.shirts-wheel { transform-origin: 486px 240px; animation: shirts-turn 1.2s linear infinite; }
+.shirts-press { position: absolute; left: 1380px; top: 216px; width: 350px; height: 350px; }
+.shirts-stamp { animation: shirts-stamp 4s ease-in infinite; }
+@keyframes shirts-stamp { 0%, 60%, 100% { transform: none; } 70%, 78% { transform: translateY(118px); } }
+.shirts-parcel { width: 130px; height: 130px; }
+.shirts-page { width: 90px; height: 110px; }
+.shirts-boxes { position: absolute; left: 0; top: 440px; width: 1920px; height: 130px; overflow: hidden; }
+.shirts-box { position: absolute; left: 1180px; top: 0; width: 160px; height: 130px; animation: shirts-box 4s linear both; }
+@keyframes shirts-box { 0% { transform: translateY(-140px); } 8% { transform: none; } 11% { transform: translateY(-16px); } 14%, 20% { transform: none; } 100% { transform: translateX(800px); } }
+.shirts-desks { position: absolute; left: 60px; right: 60px; top: 640px; display: flex; justify-content: center; }
+.shirts-desk { width: 270px; margin: 0 12px; text-align: center; }
+[data-crowd] .shirts-desk { width: 208px; margin: 0 8px; }
+.shirts-desk .avatar { width: 128px; height: 128px; margin: 0 auto -10px; }
+.shirts-top { position: relative; height: 102px; padding: 14px 4px 0; border: 7px solid var(--ink); border-radius: 12px 12px 4px 4px; background: #d9a066; color: var(--ink); }
+.shirts-top b { display: block; font-weight: 800; font-size: 31px; line-height: 1; }
+[data-crowd] .shirts-top b { font-size: 27px; }
+.shirts-desk.done .shirts-top { background: var(--mint); }
+.shirts-pips { display: flex; justify-content: center; margin-top: 6px; }
+.shirts-pips i { width: 26px; height: 26px; margin: 0 4px; border: 5px solid var(--ink); border-radius: 7px; background: rgba(255, 246, 224, .5); }
+.shirts-pips i.on { background: var(--sun); animation: pop-in .3s cubic-bezier(.3, 1.8, .5, 1); }
+
+/* The special order */
+.shirts-ringer { position: absolute; left: 150px; top: 300px; width: 360px; height: 360px; }
+.shirts-horn { transform-origin: 210px 120px; animation: shirts-horn .9s linear infinite; }
+@keyframes shirts-horn { 0%, 50%, 100% { transform: none; } 8%, 24%, 40% { transform: translateY(-14px) rotate(-5deg); } 16%, 32% { transform: translateY(-14px) rotate(5deg); } }
+.shirts-order { position: absolute; left: 610px; top: 70px; width: 1060px; height: 754px; transform: rotate(-2deg); color: var(--ink); animation: shirts-print 1.6s steps(14) both; }
+@keyframes shirts-print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 -100px -20px -20px); } }
+.shirts-form { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.shirts-order-title { position: absolute; left: 82px; top: 68px; font-size: 80px; color: #a8401c; }
+.shirts-order-text { position: absolute; left: 82px; right: 82px; top: 204px; height: 290px; display: flex; align-items: center; font-weight: 800; font-size: 84px; line-height: 1.08; }
+.shirts-urgent { position: absolute; right: 70px; bottom: 100px; padding: 16px 26px 8px; border: 9px solid var(--tomato); border-radius: 14px; color: var(--tomato); font-size: 60px; transform: rotate(-9deg); animation: slam .28s cubic-bezier(.6, 0, 1, 1) 2s both; }
+.shirts-order-how { position: absolute; left: 610px; width: 1060px; top: 838px; font-weight: 800; font-size: 34px; text-align: center; text-shadow: 0 3px 0 rgba(0, 0, 0, .5); }
+
+/* The ring */
+[data-scene=shirts-ring]:not(.timed) > .timer { visibility: hidden; }
+.shirts-beam { position: absolute; top: -40px; width: 720px; height: 940px; opacity: .2; background: linear-gradient(#fff6e0, rgba(255, 246, 224, .1)); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+.shirts-beam.left { left: 110px; }
+.shirts-beam.right { right: 110px; }
+.shirts-beam.middle { left: 270px; }
+.waiting .shirts-beam { opacity: .08; }
+.shirts-corner { position: absolute; left: 0; top: 0; width: 960px; height: 1080px; }
+.shirts-corner.right { left: 960px; }
+.shirts-spot { position: absolute; left: 244px; top: 256px; width: 450px; height: 450px; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.right .shirts-spot { left: 266px; }
+.shirts-figure { position: absolute; left: 0; top: 0; width: 100%; height: 100%; animation: shirts-walk-left .9s cubic-bezier(.2, 1, .4, 1) both; }
+.right .shirts-figure { animation-name: shirts-walk-right; }
+@keyframes shirts-walk-left { from { transform: translateX(-900px) rotate(-6deg); } 40% { transform: translateX(-300px) rotate(5deg); } }
+@keyframes shirts-walk-right { from { transform: translateX(900px) rotate(6deg); } 40% { transform: translateX(300px) rotate(-5deg); } }
+.shirts-figure.gone { transform: translateY(900px) rotate(30deg); animation: none; transition: transform .55s ease-in; }
+.shirts-model { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.shirts-corner.won .shirts-spot { transform: translateY(-14px) scale(1.06); }
+.shirts-corner.lost .shirts-spot { transform: translateY(26px) rotate(-7deg) scale(.95); filter: brightness(.5); }
+.shirts-corner.right.lost .shirts-spot { transform: translateY(26px) rotate(7deg) scale(.95); }
+.shirts-votes { position: absolute; left: 40px; top: 380px; width: 200px; display: flex; flex-wrap: wrap; align-content: flex-start; }
+.right .shirts-votes { left: 730px; }
+.shirts-vote { width: 88px; height: 106px; margin: 0 6px 8px; animation: shirts-drop .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes shirts-drop { from { transform: scale(3); opacity: 0; } }
+.shirts-wins { position: absolute; left: 52px; top: 296px; padding: 13px 20px 7px; border: 6px solid var(--ink); border-radius: 12px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 32px; line-height: 1; visibility: hidden; }
+.right .shirts-wins { left: 744px; }
+.shirts-wins.on { visibility: visible; }
+.shirts-board { position: absolute; left: 700px; top: 34px; width: 520px; padding: 20px 16px 12px; border: 8px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 30px; line-height: 1.1; text-align: center; }
+.shirts-board .display { display: block; margin-bottom: 6px; color: #a8401c; font-size: 42px; white-space: nowrap; }
+.shirts-centre { position: absolute; left: 740px; top: 200px; width: 440px; height: 660px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.shirts-centre > * { animation: pop-in .35s cubic-bezier(.3, 1.6, .5, 1) both; }
+.shirts-centre.still > * { animation: none; }
+.shirts-vs { width: 210px; height: 210px; padding-top: 70px; border-radius: 50%; border: 10px solid var(--ink); background: var(--tomato); font-size: 80px; line-height: .8; }
+.shirts-call { font-size: 74px; color: var(--sun); text-shadow: 0 6px 0 var(--ink); }
+.shirts-note { margin-top: 16px; font-weight: 800; font-size: 38px; line-height: 1.12; text-shadow: 0 4px 0 var(--ink); }
+.shirts-ballots { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 26px; }
+.shirts-ballots i { width: 40px; height: 40px; margin: 6px; border: 7px solid var(--paper); border-radius: 50%; background: var(--ink); }
+.shirts-ballots i.on { background: var(--sun); border-color: var(--sun); }
+.shirts-arrow { width: 260px; height: 170px; margin-bottom: 26px; background: var(--sun); clip-path: polygon(0 50%, 45% 0, 45% 28%, 100% 28%, 100% 72%, 45% 72%, 45% 100%); }
+.shirts-centre .shirts-arrow { animation: shirts-point .6s ease-in-out infinite; }
+.shirts-centre .shirts-arrow.flip { animation-name: shirts-point-right; }
+@keyframes shirts-point { 50% { transform: translateX(-24px); } }
+@keyframes shirts-point-right { 0%, 100% { transform: scaleX(-1); } 50% { transform: translateX(24px) scaleX(-1); } }
+.shirts-sheet { position: relative; width: 410px; padding: 26px 20px 18px; border: 8px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink); }
+.shirts-sheet::before { content: ''; position: absolute; left: -48px; top: 90px; border: 24px solid transparent; border-right-color: var(--ink); }
+.shirts-sheet.flip::before { left: auto; right: -48px; border-color: transparent; border-left-color: var(--ink); }
+.shirts-sheet-title { margin-bottom: 14px; font-weight: 800; font-size: 34px; line-height: 1; }
+.shirts-credit { display: flex; align-items: center; margin-bottom: 12px; text-align: left; line-height: 1.05; }
+.shirts-credit .avatar, .shirts-nobody { flex: none; width: 104px; height: 104px; margin-right: 18px; }
+.shirts-nobody { padding-top: 32px; border: 7px dashed rgba(29, 26, 47, .35); border-radius: 20px; font-size: 48px; text-align: center; line-height: .8; }
+.shirts-credit.known .shirts-nobody { border: 7px solid var(--ink); background: #a3b6c9; }
+.shirts-credit small { font-size: 27px; font-weight: 600; }
+.shirts-credit b { display: block; font-weight: 800; font-size: 37px; }
+.shirts-paid { margin-top: 6px; padding: 12px 10px 5px; border-radius: 10px; background: var(--ink); color: var(--sun); font-weight: 800; font-size: 32px; line-height: 1; text-align: center; }
+.shirts-welcome { position: absolute; left: 360px; top: 210px; width: 1200px; display: none; text-align: center; }
+.waiting .shirts-welcome { display: block; }
+.waiting .shirts-board { visibility: hidden; }
+.shirts-welcome .display { font-size: 108px; white-space: nowrap; color: var(--sun); text-shadow: 0 9px 0 var(--ink); }
+.shirts-welcome p { margin-top: 24px; font-weight: 800; font-size: 48px; line-height: 1.15; text-shadow: 0 4px 0 var(--ink); }
+.shirts-bell { width: 240px; height: 240px; margin: 0 auto 16px; animation: shirts-horn 1.2s linear infinite; transform-origin: 50% 0; }
+
+/* The champion */
+.shirts-hero { position: absolute; left: 390px; top: 326px; width: 480px; height: 480px; }
+[data-scene=shirts-champion] .shirts-figure { animation-name: shirts-rise; }
+[data-scene=shirts-champion] .shirts-hero { transform: scale(.92); }
+@keyframes shirts-rise { from { transform: translateY(900px); } }
+.shirts-podium { position: absolute; left: 280px; top: 796px; width: 700px; height: 150px; }
+.shirts-hero-title { position: absolute; left: 60px; right: 60px; top: 34px; font-size: 76px; color: var(--sun); text-align: center; text-shadow: 0 7px 0 var(--ink); }
+.shirts-label { position: absolute; left: 1080px; top: 190px; width: 660px; padding: 38px 44px 30px; border: 9px solid var(--ink); border-radius: 22px; background: var(--paper); color: var(--ink); }
+.shirts-label .shirts-credit { margin-bottom: 24px; }
+.shirts-label .avatar, .shirts-label .shirts-nobody { width: 156px; height: 156px; margin-right: 30px; }
+.shirts-label .shirts-nobody { padding-top: 52px; font-size: 66px; }
+.shirts-label small { font-size: 36px; }
+.shirts-label .shirts-credit b { font-size: 58px; }
+.shirts-label .shirts-paid { font-size: 42px; }
+.shirts-label .fresh { animation: pop-in .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+
+/* The hall of fame */
+.shirts-framed { position: absolute; left: 330px; top: 50px; width: 760px; height: 760px; }
+.shirts-frame { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.shirts-hung { position: absolute; left: 115px; top: 115px; width: 530px; height: 530px; animation: drop-in .8s cubic-bezier(.3, 1.3, .5, 1) .4s both; }
+.shirts-plaque { position: absolute; left: 1170px; top: 100px; width: 610px; padding: 34px 40px 22px; border: 9px solid var(--ink); border-radius: 18px; background: #f7dc8a; color: var(--ink); }
+.shirts-plaque-title { font-size: 58px; white-space: nowrap; color: #a8401c; }
+.shirts-plaque p { margin: 8px 0 22px; font-weight: 800; font-size: 40px; }
+.shirts-plaque .avatar, .shirts-plaque .shirts-nobody { width: 118px; height: 118px; }
+.shirts-plaque .shirts-nobody { padding-top: 38px; }
+.shirts-plaque .shirts-credit b { font-size: 46px; }
+.shirts-plaque .shirts-credit small { font-size: 31px; }
+.shirts-visitors { position: absolute; right: 80px; bottom: 96px; display: flex; justify-content: flex-end; }
+.shirts-visitors .avatar { flex: none; width: 116px; height: 116px; margin-left: -20px; }
+.shirts-visitors .avatar:first-child { margin-left: 0; }
+
+/* The ropes would run through these words. */
+.shirts-call, .shirts-note, .shirts-welcome { background: rgba(43, 26, 51, .92); }
+.shirts-call { padding: 22px 20px 8px; border-radius: 18px; }
+.shirts-note { margin-top: 0; padding: 12px 22px 10px; border-radius: 0 0 18px 18px; }
+.shirts-welcome { top: 130px; padding: 30px 40px 34px; border-radius: 30px; }

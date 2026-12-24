@@ -49,6 +49,9 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | **The Board of Directors** | 3-6 | Bargain, bribe and break promises to approve your deals in a terrible company |
 | **Fake Masterpiece** | 3-5 | Sell awful paintings to each other. Only the seller knows which ones are forged |
 | **The Heist** | 4-10 | Everybody aims at somebody, and some of the guns are loaded. Whoever is left shares the loot |
+| **Doodle Telephone** | 3-10 | Draw a sentence, describe a drawing, and watch it all fall apart |
+| **One Line Each** | 4-10 | Everybody adds one line to the same drawing. One of you has no idea what it is |
+| **Shirt Factory** | 3-8 | Draw pictures, write slogans, and turn them into T-shirts that fight for votes |
 
 Ideas for more games: [docs/game-ideas.md](docs/game-ideas.md).
 

@@ -55,6 +55,9 @@
   --directors: #37406e;
   --fake: #8c3b52;
   --heist: #5b3a2e;
+  --telephone: #1f8a83;
+  --oneline: #4b5aa8;
+  --shirts: #b8552f;
 }
 /* The colour of each game, used by both screens */
 [data-game=bluff], [data-id=bluff] { --game: var(--bluff); }
@@ -102,6 +105,9 @@
 [data-game=directors], [data-id=directors] { --game: var(--directors); }
 [data-game=fake], [data-id=fake] { --game: var(--fake); }
 [data-game=heist], [data-id=heist] { --game: var(--heist); }
+[data-game=telephone], [data-id=telephone] { --game: var(--telephone); }
+[data-game=oneline], [data-id=oneline] { --game: var(--oneline); }
+[data-game=shirts], [data-id=shirts] { --game: var(--shirts); }
 * { box-sizing: border-box; margin: 0; }
 body { font-family: Grandstander, sans-serif; font-weight: 600; color: var(--ink); }
 .display { font-family: Chango, sans-serif; font-weight: 400; line-height: 1.02; }

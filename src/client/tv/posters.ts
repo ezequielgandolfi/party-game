@@ -1,6 +1,8 @@
 import type { GameId } from '../../shared/protocol.ts';
 import { CAP, GOODS_ART, suitcaseSvg } from '../lib/customs.ts';
 import { GREMLIN } from '../lib/gremlin.ts';
+import { JURY, pencil } from '../lib/oneline.ts';
+import { teeArt } from '../lib/shirts.ts';
 import { SHIP } from './art.ts';
 import { INK, inset, MINT, PAPER, PINK, SKY, SUN, TOMATO } from './palette.ts';
 
@@ -182,6 +184,20 @@ const ART: Record<GameId, string> = {
     <path d="M56 134q0-46 20-50 16 8 32 0 20 4 20 50z" fill="#3a3350"/><path d="M34 134h116l-10 14H46z" fill="#4d4569"/>
     <path d="M118 176h52l6-8h30v24h-30l-6 8h-24l-6 22h-20z" fill="${PINK}"/><path d="M206 176l9-13 9 26 9-26 9 26 9-26 9 26 9-26 9 26 9-26 9 13" fill="none" stroke-width="12"/><path d="M206 176l9-13 9 26 9-26 9 26 9-26 9 26 9-26 9 26 9-26 9 13" fill="none" stroke="${PAPER}"/><path d="M296 166q2-22 28-20 28 4 28 32t-28 32h-14q-16 0-14-18z" fill="${TOMATO}"/>
     <path d="M486 176h-38q-22-2-40-18v46q18-16 40-18h14l4 28h20z" fill="#ffcf55"/></g>${eyes(92, 170, 13)}${eyes(512, 162, 14)}<path d="M76 206h32M496 208q16-14 32 0" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`,
+  telephone: `<path d="M112 128q95 92 190 46t186-34" fill="none" stroke="${PAPER}" stroke-width="8" stroke-linecap="round"/>
+    ${turned(-16, 92, 118, `<path d="M-52-62H52v116q-52 22-104 0z" fill="#b8c4cc"/><path d="M-52-26H52v50H-52z" fill="${TOMATO}"/><ellipse cy="-62" rx="52" ry="16" fill="#5d7186"/>${eyes(0, 4, 17)}`)}
+    ${turned(16, 508, 124, `<path d="M-52-62H52v116q-52 22-104 0z" fill="#b8c4cc"/><path d="M-52-26H52v50H-52z" fill="${SUN}"/><ellipse cy="-62" rx="52" ry="16" fill="#5d7186"/>${eyes(0, 4, 17)}`)}
+    ${turned(-6, 236, 134, `<path d="M-66-80H66V74H-66z" fill="${PAPER}"/><path d="M-44 40V-4q0-24 24-24h34V-64h20v104H14V8h-34v32z" fill="${SUN}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><circle cx="24" cy="-48" r="4" fill="${INK}"/>`)}
+    ${turned(7, 372, 136, `<path d="M-66-80H66V74H-66z" fill="${PAPER}"/><path d="M-40 44q-14-60 20-62 20-60 44-22 34 0 14 34 6 48-20 50t-22-26q-10 34-36 26z" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><circle cx="8" cy="-26" r="5" fill="${INK}"/><path d="M-6-58l8 14M22-60l-2 16" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`)}`,
+  oneline: `<path d="M0 0h600v270H0z" fill="#3c4890"/><g fill="#4b5aa8">${Array.from({ length: 8 }, (_, i) => `<path d="M${i * 80} 0h40v226h-40z"/>`).join('')}</g><path d="M0 226h600v44H0z" fill="#5b3f28"/><path d="M0 220h600v9H0z" fill="#8a6138"/>
+    ${inset(JURY[0], 26, 32, 128, 160)}${inset(JURY[2], 448, 32, 128, 160)}<path d="M176 14h248v240H176z" fill="#e2a93b" stroke="#8a5a14" stroke-width="5"/><path d="M196 34h208v200H196z" fill="${PAPER}"/>
+    <g fill="none" stroke-width="8" stroke-linecap="round"><path d="M262 214c-46-60-20-150 38-150s84 90 38 150" stroke="${INK}"/><path d="M272 200c-14-40 0-84 28-84s42 44 28 84" stroke="#2f7fd6"/><path d="M286 96l14 16 16-16" stroke="#f0a800"/><path d="M254 146c-24 14-32 30-30 46" stroke="#e0402a"/><path d="M346 146c24-8 26-40 44-26s-24 30-10 48 24-6 12-14" stroke="#2f9e63"/></g>
+    <circle cx="284" cy="84" r="5" fill="${INK}"/><circle cx="316" cy="84" r="5" fill="${INK}"/>${inset(pencil('#2f9e63'), 392, 74, 56, 84)}`,
+  shirts: `<path d="M-10 26Q300 70 610 26" fill="none" stroke="${INK}" stroke-width="7"/>
+    ${turned(-6, 26, 56, `<g transform="scale(.48)">${teeArt('#30365e')}</g><path d="M66 84l12-20 10 18h20l10-18 12 20v34q-32 24-64 0z" fill="${SUN}" stroke="${PAPER}" stroke-width="5" stroke-linejoin="round"/><path d="M84 96v6M110 96v6M90 112q8 6 16 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>${words(97, 158, 23, 'NOPE', PAPER)}`)}
+    ${turned(5, 392, 40, `<g transform="scale(.48)">${teeArt('#ee9dbd')}</g><path d="M66 92q4-32 32-32t32 32l-8 10H74z" fill="${MINT}" stroke="${PAPER}" stroke-width="5"/><path d="M80 104v14M116 104v14" stroke="${PAPER}" stroke-width="8"/><path d="M80 104v14M116 104v14" stroke="${INK}" stroke-width="4"/>${eyes(98, 84, 9)}<path d="M84 102l5 8 5-8 5 8 5-8 5 8 5-8" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>${words(97, 156, 21, 'I BITE', INK)}`)}
+    <g transform="translate(180 32) scale(.6)">${teeArt('#f3ecdc')}</g><g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="300" cy="124" rx="33" ry="42" fill="#a0622d"/><path d="M268 130l-18-14M332 130l18-14M288 164v14M312 164v14M290 142q10 9 20 0" fill="none"/></g>${eyes(300, 114, 10)}${words(300, 214, 26, 'SORRY', TOMATO)}${words(300, 236, 15, 'IN GENERAL')}
+    <path d="M92 32v30M150 36v28M262 42v24M338 42v24M448 34v26M508 30v28" stroke="${SUN}" stroke-width="11" stroke-linecap="round"/>`,
 };
 
 export const poster = (id: GameId) => `<svg viewBox="0 0 600 270" aria-hidden="true">${ART[id]}</svg>`;

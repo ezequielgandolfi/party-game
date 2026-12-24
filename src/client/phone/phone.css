@@ -206,6 +206,7 @@ input:not([type=checkbox]), textarea { width: 100%; padding: 16px 16px 12px; bor
 .draw-this b { font-size: 21px; font-weight: 800; }
 .tools { display: flex; align-items: center; margin-top: 8px; }
 .swatch, .tool { flex: 1; min-width: 0; height: 40px; margin: 0 2px; padding: 3px 0 0; border: 3px solid transparent; border-radius: 9px; }
+.swatch[style*='#ffffff'] { box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .25); }
 .swatch.on { border-color: var(--paper); transform: scale(1.12); }
 .tool { flex: 1.7; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 13px; }
 .brush { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0; }

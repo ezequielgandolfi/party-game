@@ -1,4 +1,4 @@
-import { COLORS, PAPER, WIDTHS, type Stroke } from '../../shared/drawing.ts';
+import { COLORS, PAPER, WIDTHS, type Ink, type Stroke } from '../../shared/drawing.ts';
 import { h } from './dom.ts';
 
 const DRAW_MS = 2200;
@@ -44,4 +44,49 @@ export function picture(strokes: Stroke[], size: number, animate = false) {
   };
   requestAnimationFrame(frame);
   return canvas;
+}
+
+/** A drawing that others add to, with the line that is being drawn right now. */
+export function livePicture(size: number, strokes: Stroke[] = []) {
+  const el = h('canvas.picture', { width: size, height: size }) as HTMLCanvasElement;
+  let done = strokes;
+  let line: Stroke | undefined;
+  let shown = 0;
+  let moving = false;
+
+  const draw = () => paint(el, line && shown ? [...done, { ...line, p: line.p.slice(0, shown * 2) }] : done);
+  // Points arrive in groups, so catching up gradually looks like a moving pen.
+  const follow = () => {
+    const missing = line ? line.p.length / 2 - shown : 0;
+    moving = missing > 0 && el.isConnected;
+    if (!moving) return;
+    shown += Math.ceil(missing / 6);
+    draw();
+    requestAnimationFrame(follow);
+  };
+  draw();
+
+  return {
+    el,
+    /** The finished lines. */
+    set(next: Stroke[]) {
+      if (next.length === done.length) return;
+      done = next;
+      line = undefined;
+      shown = 0;
+      draw();
+    },
+    ink({ from, c, w, p }: Ink) {
+      if (from === 0) {
+        line = p.length ? { c, w, p: [] } : undefined;
+        shown = 0;
+        draw();
+      }
+      if (!line || from !== line.p.length / 2) return;
+      line.p.push(...p);
+      if (!moving) follow();
+    },
+    /** Where the pen is, in paper units. */
+    pen: () => (line && shown ? [line.p[shown * 2 - 2], line.p[shown * 2 - 1]] : undefined),
+  };
 }

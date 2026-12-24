@@ -1,0 +1,168 @@
+.stage[data-game=telephone] .scene { z-index: 0; }
+.tel-studio { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: -1; }
+.tel-studio svg { display: block; }
+.tel-bulb { animation: tel-glow 3.5s ease-in-out infinite; }
+@keyframes tel-glow { 50% { opacity: .45; } }
+.scene[data-scene=telephone-intro] .step-title { color: #1f8a83; font-size: 60px; }
+.tel-title { max-width: 1200px; font-size: 68px; }
+.tel-sub { margin-top: 12px; font-size: 36px; }
+
+/* Everybody at work */
+.tel-steps { position: absolute; right: 270px; top: 72px; display: flex; }
+.tel-step { width: 74px; height: 74px; margin-left: 12px; padding: 12px; border-radius: 50%; background: rgba(0, 0, 0, .28); }
+.tel-step svg { display: block; opacity: .55; }
+.tel-step.past { background: var(--mint); }
+.tel-step.past svg { opacity: .8; }
+.tel-step.now { background: var(--tomato); transform: scale(1.22); box-shadow: 0 0 0 6px var(--paper); }
+.tel-step.now svg { opacity: 1; animation: tel-wag .9s ease-in-out infinite; }
+@keyframes tel-wag { 50% { transform: rotate(-14deg); } }
+.tel-room { position: absolute; left: 96px; top: 250px; width: 1728px; height: 610px; display: flex; flex-direction: column; justify-content: center; }
+.tel-room.two { justify-content: space-between; }
+.tel-row { position: relative; }
+.tel-strings { position: absolute; left: 0; top: 0; width: 1728px; height: 100%; }
+.tel-strings svg { overflow: visible; }
+.tel-pulse { stroke-dasharray: 26 2000; animation: tel-pulse 3s linear infinite; }
+@keyframes tel-pulse { from { stroke-dashoffset: 30; } to { stroke-dashoffset: -700; } }
+.tel-desk { position: absolute; top: 0; width: 10em; height: 8.6em; }
+.tel-desk > .avatar { position: absolute; left: 2.6em; top: -.2em; width: 4.8em; }
+.tel-table { position: absolute; left: 0; top: 0; width: 100%; }
+.tel-table svg { display: block; }
+.tel-plate { position: absolute; left: .4em; right: .4em; top: 6.58em; overflow: hidden; font-size: .97em; font-weight: 800; line-height: 1.35; text-align: center; white-space: nowrap; }
+.tel-mark { opacity: 0; transition: opacity .3s; }
+.tel-mark.on { opacity: 1; }
+.tel-plane { opacity: 0; }
+.tel-pen { animation: tel-scribble 1.1s ease-in-out var(--delay) infinite; }
+@keyframes tel-scribble { 0%, 100% { transform: translate(-34px, 0); } 25% { transform: translate(-6px, 9px); } 50% { transform: translate(26px, -3px); } 75% { transform: translate(6px, 8px); } }
+[data-kind=write] .tel-desk:not(.done) .tel-mark { opacity: 1; stroke-dasharray: 60; animation: tel-ink 4s linear var(--delay) infinite; }
+@keyframes tel-ink { from { stroke-dashoffset: 60; } 60%, 100% { stroke-dashoffset: 0; } }
+.tel-desk.done .tel-pen, .tel-desk.done .tel-paper { opacity: 0; }
+.tel-desk.done .tel-plane { opacity: 1; animation: tel-fold .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes tel-fold { from { transform: translateY(-60px); opacity: 0; } }
+.tel-desk.done .tel-plate { color: var(--sun); }
+.tel-desk.away { opacity: .4; }
+.tel-ball { width: 70px; animation: tel-spin .7s linear; }
+@keyframes tel-spin { to { transform: rotate(540deg); } }
+.tel-hit { animation: tel-hit .45s; }
+@keyframes tel-hit { 30% { transform: translate(8px, 14px) rotate(9deg); } 70% { transform: translate(-6px, 0) rotate(-6deg); } }
+
+/* Reactions */
+.tel-sky { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 5; pointer-events: none; overflow: hidden; }
+.tel-up { position: absolute; top: 1080px; width: 118px; animation: tel-up 2.5s ease-out both; }
+.tel-up .avatar { position: absolute; right: -34px; bottom: -22px; width: 66px; }
+@keyframes tel-up { 0% { transform: scale(.4); } 25% { transform: translateY(-420px) rotate(var(--turn)) scale(1.15); } 80% { opacity: 1; } 100% { transform: translateY(-900px); opacity: 0; } }
+
+/* The books */
+.tel-head { font-size: 32px; }
+.tel-head b { display: block; font-size: 46px; font-weight: 800; line-height: 1.1; }
+.scene[data-scene=telephone-book] { padding-top: 34px; }
+.scene[data-scene=telephone-book] .tel-lights { display: none; }
+.tel-turner { position: absolute; right: 96px; top: 24px; display: flex; align-items: center; font-size: 36px; }
+.tel-turner .avatar { width: 96px; margin-left: 20px; }
+.tel-book { position: absolute; left: 236px; top: 136px; width: 1448px; height: 742px; padding: 14px; border-radius: 22px; background: var(--cover); box-shadow: 0 18px 0 rgba(0, 0, 0, .3); perspective: 2600px; transition: transform .5s cubic-bezier(.3, 1.3, .5, 1), opacity .3s; }
+.tel-shut .tel-book { transform: scale(.6); opacity: 0; }
+.tel-page, .tel-flip { position: absolute; top: 14px; width: 706px; height: 714px; color: var(--ink); background: var(--paper); background-image: radial-gradient(rgba(29, 26, 47, .13) 2px, transparent 3px); background-size: 34px 34px; }
+.tel-left { left: 14px; border-radius: 12px 0 0 12px; box-shadow: inset -30px 0 40px -20px rgba(0, 0, 0, .3); }
+.tel-right { left: 728px; border-radius: 0 12px 12px 0; box-shadow: inset 30px 0 40px -20px rgba(0, 0, 0, .3); }
+.tel-flip { left: 728px; background: #f1e3c0; transform-origin: 0 50%; visibility: hidden; }
+.tel-flip.turning { animation: tel-turn .75s ease-in both; }
+@keyframes tel-turn { from { visibility: visible; transform: none; } 99% { visibility: visible; } to { visibility: hidden; transform: rotateY(-178deg); } }
+.tel-rings { position: absolute; left: 697px; top: 50px; height: 642px; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; }
+.tel-rings i { width: 54px; height: 18px; border: 6px solid #5d7186; border-radius: 10px; background: #dfe6ea; }
+.tel-credit { display: flex; align-items: center; height: 104px; padding: 12px 34px 0; font-size: 38px; line-height: 1.05; }
+.tel-credit .avatar { flex: none; width: 88px; margin-right: 18px; }
+.tel-credit b { font-weight: 800; }
+.tel-credit small { display: block; font-size: 26px; opacity: .75; }
+.tel-drawing { position: absolute; left: 63px; top: 116px; width: 580px; height: 580px; background: #fff; border-radius: 6px; box-shadow: 3px 5px 0 rgba(0, 0, 0, .16); }
+.tel-text { position: absolute; left: 50px; right: 50px; top: 110px; height: 500px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 800; font-size: 84px; line-height: 1.1; overflow-wrap: anywhere; }
+.tel-text[data-size=medium] { font-size: 70px; }
+.tel-text[data-size=long] { font-size: 58px; }
+.tel-word { display: inline-block; max-width: 100%; }
+.tel-letter { animation: tel-letter .01s both; }
+@keyframes tel-letter { from { opacity: 0; } }
+.tel-number { position: absolute; right: 24px; top: 20px; min-width: 50px; padding: 8px 10px 2px; border-radius: 10px; background: rgba(29, 26, 47, .12); text-align: center; font-weight: 800; font-size: 30px; }
+.tel-hearts { position: absolute; right: 26px; bottom: 24px; z-index: 1; display: flex; align-items: center; padding: 8px 20px 4px 10px; border-radius: 40px; background: var(--ink); color: var(--paper); font-size: 44px; }
+.tel-hearts i { display: block; width: 56px; margin-right: 10px; }
+.tel-hearts.none { visibility: hidden; }
+.tel-left .tel-hearts { opacity: .8; }
+.tel-beat { animation: tel-beat .3s; }
+@keyframes tel-beat { 50% { transform: scale(1.35) rotate(-6deg); } }
+.tel-suspense { height: 100%; padding: 90px 60px 0; text-align: center; font-size: 50px; line-height: 1.15; }
+.tel-suspense .avatar { width: 300px; margin: 0 auto; }
+.tel-suspense p { margin-top: 34px; }
+.tel-suspense b { font-weight: 800; }
+.tel-tool { width: 200px; margin: 60px auto 0; }
+.tel-tool.busy { position: absolute; right: 120px; top: 60px; width: 130px; margin: 0; animation: tel-wag .5s ease-in-out infinite; }
+.tel-closed { position: absolute; left: 660px; top: 128px; width: 600px; height: 740px; transition: transform .5s, opacity .3s; animation: tel-fall .6s cubic-bezier(.3, 1.5, .5, 1) .25s both; }
+.scene:not(.tel-shut) > .tel-closed { transform: translateX(300px) scaleX(.1); opacity: 0; animation: none; }
+@keyframes tel-fall { from { transform: translateY(-900px) rotate(-16deg); } }
+.tel-cover { position: relative; height: 100%; padding: 50px 40px 0 76px; border-radius: 10px 26px 26px 10px; background: var(--cover); box-shadow: inset 36px 0 0 rgba(0, 0, 0, .22), 14px 18px 0 rgba(0, 0, 0, .3); }
+.tel-label { padding: 34px 20px 24px; background: var(--paper); color: var(--ink); text-align: center; transform: rotate(-2deg); border-radius: 6px; }
+.tel-label b { display: block; font-size: 56px; }
+.tel-label b[data-size=long] { font-size: 42px; }
+.tel-label span { display: block; margin-top: 14px; font-size: 27px; }
+.tel-cover > div > svg { width: 100%; margin-top: 30px; }
+.tel-face { width: 270px; height: 270px; margin: -34px auto 0; padding: 24px; border-radius: 50%; background: var(--paper); }
+
+/* First and last */
+.scene[data-scene=telephone-verdict] { padding-top: 48px; }
+.scene[data-scene=telephone-verdict] .timer { top: 18px; }
+.tel-ends { position: relative; display: flex; justify-content: space-between; margin-top: 52px; }
+.tel-card { position: relative; width: 830px; min-height: 210px; padding: 22px 36px 18px; background: var(--paper); color: var(--ink); border-radius: 8px 14px 10px 12px; box-shadow: 8px 10px 0 rgba(0, 0, 0, .25); }
+.tel-card small { display: block; font-size: 28px; font-weight: 800; color: #146b65; }
+.tel-card p { margin-top: 8px; font-weight: 800; font-size: 60px; line-height: 1.08; overflow-wrap: anywhere; }
+.tel-card[data-size=medium] p { font-size: 50px; }
+.tel-card[data-size=long] p { font-size: 42px; }
+.tel-card.end { background: var(--sun); color: var(--ink); }
+.tel-card.end small { color: #6b4300; }
+.tel-ends .tel-card { transform: rotate(-.8deg); }
+.tel-ends .tel-card.end { transform: rotate(.8deg); animation: tel-card .5s cubic-bezier(.3, 1.4, .5, 1) .9s both; }
+@keyframes tel-card { from { transform: translateX(1200px) rotate(12deg); } }
+.tel-stamp-spot { position: absolute; left: 0; right: 0; top: 196px; z-index: 3; display: flex; justify-content: center; }
+.tel-stamp { padding: 16px 34px 12px; border: 10px solid; border-radius: 16px; background: var(--paper); color: #c23a24; font-size: 62px; transform: rotate(-3deg); animation: slam .28s cubic-bezier(.6, 0, 1, 1) both; }
+.tel-stamp[data-kind=through] { color: #12694f; }
+.tel-stamp[data-kind=crackle] { color: #96640a; }
+.tel-line { position: absolute; left: 210px; top: 500px; width: 1500px; opacity: 0; transition: opacity .3s; }
+.tel-line svg { overflow: visible; }
+[data-stage=compare] .tel-line { opacity: 1; }
+.tel-signal { stroke-dasharray: 60 3000; animation: tel-signal 1s linear infinite; }
+@keyframes tel-signal { from { stroke-dashoffset: 60; } to { stroke-dashoffset: -1250; } }
+.tel-wall { display: flex; justify-content: center; margin-top: 116px; transition: transform .5s cubic-bezier(.3, 1.2, .5, 1); }
+[data-stage=compare] .tel-wall { transform: translateY(700px); opacity: 0; }
+.tel-tile { position: relative; width: 262px; margin: 0 13px; padding: 13px 13px 0; background: #fff; color: var(--ink); border-radius: 6px; box-shadow: 6px 8px 0 rgba(0, 0, 0, .25); transform: rotate(var(--turn)); transition: opacity .3s, transform .4s; }
+.tel-wall[data-count='4'] .tel-tile { margin: 0 34px; }
+.tel-scrap { width: 236px; height: 236px; overflow: hidden; }
+.tel-scrap p { display: flex; align-items: center; justify-content: center; height: 100%; padding: 34px 8px 0; background: var(--paper); text-align: center; font-weight: 800; font-size: 34px; line-height: 1.05; overflow-wrap: anywhere; }
+.tel-scrap p[data-size=medium] { font-size: 30px; }
+.tel-scrap p[data-size=long] { font-size: 25px; }
+.tel-by { display: flex; align-items: center; justify-content: center; height: 66px; font-size: 27px; }
+.tel-by .avatar { flex: none; width: 50px; margin-right: 10px; }
+.tel-by b { overflow: hidden; font-weight: 800; white-space: nowrap; }
+.tel-tile .tel-number { right: auto; left: -12px; top: -14px; background: var(--ink); color: var(--paper); }
+.tel-tile.lost { opacity: .45; }
+.tel-tile.won { z-index: 2; transform: scale(1.12); box-shadow: 0 0 0 10px var(--sun); }
+.tel-ribbon { position: absolute; right: -30px; bottom: -58px; display: flex; align-items: center; padding: 8px 20px 4px 12px; border-radius: 40px; background: var(--ink); color: var(--sun); font-size: 46px; animation: pop-in .4s cubic-bezier(.3, 1.8, .5, 1) both; }
+.tel-ribbon i { display: block; width: 54px; margin-right: 8px; }
+.scene[data-scene=telephone-verdict] .vote-count { position: absolute; right: 96px; bottom: 104px; margin: 0; }
+
+/* Awards */
+.tel-envelope { padding-top: 90px; text-align: center; }
+.tel-envelope small { display: block; font-size: 44px; }
+.tel-envelope b { display: block; margin: 10px 0 60px; font-size: 104px; font-weight: 400; }
+.tel-envelope svg { width: 560px; animation: tel-shake .5s ease-in-out infinite; }
+@keyframes tel-shake { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg) scale(1.03); } }
+.tel-frame { position: absolute; left: 110px; top: 84px; width: 720px; height: 720px; border: 34px solid #d9930f; border-top-color: #f0b63a; border-left-color: #f0b63a; border-right-color: #b97908; background: #fff; box-shadow: 0 0 0 6px var(--ink), 14px 20px 0 rgba(0, 0, 0, .3); transform: rotate(-1.2deg); animation: tel-hang .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+.tel-frame .picture { margin: 6px; }
+.tel-frame.bare { border: 0; padding: 50px; background: rgba(0, 0, 0, .18); border-radius: 40px; box-shadow: none; }
+@keyframes tel-hang { from { transform: translateY(-900px) rotate(-14deg); } }
+.tel-prize { position: absolute; left: 900px; right: 96px; top: 70px; }
+.tel-prize h2 { font-size: 70px; }
+.tel-why { margin-top: 12px; font-size: 34px; }
+.tel-winner { display: flex; align-items: center; margin: 24px 0 26px; }
+.tel-winner > .avatar { flex: none; width: 176px; margin-right: 26px; }
+.tel-winner b { display: block; font-weight: 800; font-size: 58px; line-height: 1.05; }
+.tel-winner span { font-size: 32px; }
+.tel-winner .tel-hearts { position: static; margin-left: auto; }
+.tel-prize .tel-card { width: auto; min-height: 0; margin-bottom: 20px; padding: 18px 30px 12px; }
+.tel-prize .tel-card p { font-size: 48px; }
+.tel-prize .tel-card[data-size=medium] p { font-size: 42px; }
+.tel-prize .tel-card[data-size=long] p { font-size: 36px; }

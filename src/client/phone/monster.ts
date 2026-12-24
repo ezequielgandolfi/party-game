@@ -121,7 +121,7 @@ const moustache: Screen = (root, first, ctx) => {
       }
     };
   }
-  const drawing = easel(ctx, game<MoustachePhone>(first).strokes, MONSTER);
+  const drawing = easel(ctx, game<MoustachePhone>(first).strokes, { background: MONSTER });
   const finish = h('button.big', { onclick: () => ctx.act('finish') }, 'Done') as HTMLButtonElement;
   const studio = h('div.studio', {}, drawing.spot, h('div.studio-side', {}, drawing.tools, finish));
   root.append(studio);

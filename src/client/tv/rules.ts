@@ -697,4 +697,68 @@ export const RULES: Record<GameId, Rules> = {
       'There are 7 rounds with 4 or 5 players, 6 with 6 or 7, and 5 with more.',
     ],
   },
+  telephone: {
+    goal: 'Pass a sentence around the room, as drawings and words, and make the pages that people love most.',
+    play: [
+      'Everybody starts a book: choose 1 of 3 sentences, or write your own, and draw it.',
+      'Then the books change hands. Write what you see in the drawing you get. The next person draws your words.',
+      'You only ever see the page before yours. No letters and no numbers in the drawings.',
+      'At the end, the books open on the TV. Whoever started a book turns its pages with the phone.',
+    ],
+    win: [
+      'Send a laugh, a heart or a shock to the pages of the others. Each of the three is worth 1 heart, once per page.',
+      'After each book, choose your favourite page. Its author gets 3 more hearts for every vote.',
+      'The most hearts win. There are also prizes for the best drawing, the best description, and the most lost book.',
+    ],
+    know: [
+      'You have 80 seconds to draw, and 40 to describe. A half finished drawing counts.',
+      'Norbert fills the pages that stay empty.',
+      'If you are done, you can throw paper at the people who are not.',
+      'There are 2 rounds with 3 or 4 players, and 1 with more. A book has 5 pages, or 7 with 5 or 6 players.',
+    ],
+  },
+  oneline: {
+    goal: 'Make one drawing together, and find the fraud who does not know what it is.',
+    play: [
+      'The TV shows a subject, such as an animal. Hold the card on your phone to read what exactly to draw. One of you is the fraud, and only knows the subject.',
+      'Take turns to add one line to the same drawing, without lifting your finger. With 4 players everybody draws 3 lines, otherwise 2.',
+      'Show the others that you know what it is, but do not make it so clear that the fraud finds out.',
+      'While you wait, tap in secret on whoever looks lost.',
+      'Argue about the lines, and then vote in secret for the fraud. Whoever has the most votes is caught.',
+      'A fraud who is caught gets one guess: which of 8 things did you draw?',
+    ],
+    win: [
+      'Nobody catches the fraud: the fraud gets 1000 points.',
+      'The fraud is caught, but guesses the drawing: 750 points for the fraud.',
+      'The fraud is caught and does not know it: 500 points for everybody else.',
+      'You voted for the fraud: 250 points. You suspected the fraud before the argument: 100 points.',
+      'There are 4 drawings, or 3 with 7 players or more. The most points win.',
+    ],
+    know: [
+      'In a tie, everybody with the most votes is caught. If the fraud is one of them, that counts.',
+      'The fraud draws first less often than the others, but it can happen.',
+      'If the time is up, the line stays as it is. A turn takes 20 seconds, 16 with 7 players or more, and 5 more for children.',
+      'Never say the word out loud during the argument. The fraud is listening.',
+    ],
+  },
+  shirts: {
+    goal: 'Make the shirt that wins the tournament, or draw and write what somebody else wins with.',
+    play: [
+      'Everybody draws pictures for shirts, whatever they like, and then writes slogans that could go with any picture.',
+      'Your phone shows you 3 pictures and 4 slogans by the others. Choose one of each, a colour and a lettering, and sew the shirt.',
+      'The shirts fight in pairs. First every shirt fights once. Then the winners meet, and whoever wins stays in the ring.',
+      'Everybody votes in secret. After each fight you find out who made the loser. The winner stays a mystery.',
+      'The second tournament has a theme, with one new drawing and a few new slogans each. Then both champions meet in the final.',
+    ],
+    win: [
+      'Every shirt has three jobs: the picture, the words, and the design. Each of them gets the same points.',
+      'Each vote: 50 points. Winning a fight: 100. Winning a tournament: 300. Winning the final: 500.',
+    ],
+    know: [
+      'With 3 or 4 players, everybody sews 2 shirts per tournament and may vote for any shirt. With more, it is 1 shirt, and its designer cannot vote when it fights.',
+      'When the votes are equal, Norbert decides.',
+      'No ideas? Your phone has some, for pictures and for slogans.',
+      'If something is missing, Norbert draws or writes it himself. Nobody gets points for his work.',
+    ],
+  },
 };

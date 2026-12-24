@@ -268,6 +268,27 @@ const effects: Record<Sfx, () => Track> = {
   bang: () => new Track(1.1).add({ len: 0.07, wave: 'noise', dull: 0.1, decay: 4, vol: 1.2 }).add({ len: 0.45, from: 330, to: 48, wave: 'square', dull: 0.5, decay: 6, vol: 1 })
     .add({ at: 0.02, len: 0.9, wave: 'noise', dull: 0.86, decay: 5, vol: 2 }),
   click: () => new Track(0.35).add({ len: 0.04, from: 1700, to: 700, wave: 'square', dull: 0.35, decay: 6, vol: 0.7 }).add({ at: 0.09, len: 0.06, from: 900, to: 380, wave: 'square', dull: 0.45, decay: 7, vol: 0.6 }),
+  pencil: () => {
+    const t = new Track(1);
+    [0, 0.17, 0.31, 0.5, 0.64].forEach((at, i) => t.add({ at, len: 0.13 + (i % 2) * 0.05, wave: 'noise', dull: 0.35 + (i % 2) * 0.2, attack: 0.03, decay: 1.6, vol: 0.6 })
+      .add({ at, len: 0.13, from: 1900 + (i % 2) * 500, to: 2500 - (i % 2) * 500, wave: 'tri', attack: 0.03, decay: 2, vibrato: 0.2, vol: 0.09 }));
+    return t;
+  },
+  crumple: () => {
+    const t = new Track(1.2);
+    for (let i = 0; i < 26; i++) {
+      const at = (i / 26) ** 1.3 * 0.95;
+      t.add({ at, len: 0.03 + (i % 4) * 0.018, wave: 'noise', dull: 0.1 + (i % 5) * 0.13, decay: 5, vol: 0.5 + ((i * 7) % 5) * 0.12 });
+    }
+    return t.add({ len: 1, wave: 'noise', dull: 0.7, attack: 0.1, decay: 1.5, vol: 0.5 });
+  },
+  sewing: () => {
+    const t = new Track(1.7).add({ len: 1.5, from: 92, to: 128, wave: 'saw', dull: 0.8, attack: 0.12, decay: 0.5, vibrato: 0.04, vol: 0.5 });
+    for (let i = 0, at = 0; at < 1.45; i++, at += 0.115 - Math.min(i, 8) * 0.007) {
+      t.add({ at, len: 0.035, from: 1500, to: 520, wave: 'square', dull: 0.45, decay: 6, vol: 0.5 }).add({ at, len: 0.04, wave: 'noise', dull: 0.4, decay: 7, vol: 0.6 });
+    }
+    return t;
+  },
 };
 
 interface Tune {
@@ -374,6 +395,12 @@ const tunes: Record<Exclude<Music, 'none'>, Tune> = {
     chords: [[60, 64, 67, 71], [57, 60, 64, 67], [62, 65, 69, 72], [55, 59, 62, 65], [64, 67, 71, 74], [57, 61, 64, 67], [62, 65, 69, 72], [55, 59, 62, 65]],
     lead: [79, _, _, 76, _, 74, _, _, 72, _, _, _, 76, _, _, _, 77, _, _, 74, _, 72, _, _, 71, _, _, _, _, _, _, _,
       79, _, _, 83, _, 79, _, _, 76, _, _, 73, _, _, 76, _, 77, _, 81, _, _, 77, 74, _, 71, _, 74, _, 67, _, _, _],
+  },
+  studio: {
+    bpm: 108, hats: true, bass: [0, -1, 2, -1, 1, -1, 2, -1],
+    chords: [[60, 64, 67], [57, 60, 64], [65, 69, 72], [55, 59, 62], [60, 64, 67], [64, 67, 71], [65, 69, 72], [55, 59, 62]],
+    lead: [72, _, 76, 79, _, 76, _, _, 81, _, 79, _, 76, _, _, _, 77, _, 81, _, 84, _, 81, _, 79, _, _, 74, _, _, _, _,
+      72, _, 76, 79, _, 84, _, _, 83, _, 79, _, 76, _, _, _, 77, 79, 81, _, 77, _, 74, _, 71, _, 74, _, 72, _, _, _],
   },
 };
 

@@ -10,7 +10,8 @@ High Places** (3-6), **Regifting** (3-6), **Full Lift** (2-10), **A Lovely Funer
 (3-10), **Snail Derby** (3-8), **The Worst Train Robbery** (3-6), **Robot Waiters** (2-6), **Norbert's Board Game**
 (2-8), **Monster Rent** (2-6), **Gremlin on the Night Shift** (3-10), **It Can Smell You** (3-7), **Where Is Grandma?**
 (3-6), **Nobody Saw Anything** (3-8), **Nobody Gets Off This Island** (3-10), **Nothing to Declare** (3-6), **The Board
-of Directors** (3-6), **Fake Masterpiece** (3-5) and **The Heist** (4-10).
+of Directors** (3-6), **Fake Masterpiece** (3-5), **The Heist** (4-10), **Doodle Telephone** (3-10), **One Line Each**
+(4-10) and **Shirt Factory** (3-8).
 
 We usually play with 3 people, sometimes 6, and rarely 10, so each idea says how it feels at those sizes.
 Themes stay free of sexual content. What players type is up to them.
@@ -18,43 +19,19 @@ Themes stay free of sexual content. What players type is up to them.
 | Game | Players | At 3 | At 6 | At 10 | Good with a 9-year-old | Effort |
 |---|---|---|---|---|---|---|
 | The Impostor | 4-10 | No | Great | Great | Yes | Medium |
-| Shirt Factory | 4-8 | No | Great | Long | Yes | High |
-| Doodle Telephone | 4-10 | Weak | Great | Great | Yes | Medium |
-| One Line Each | 5-10 | No | Great | Great | Yes | Medium |
 | Crime Scene | 3-10 | Co-op | Great | Great | No, murder theme | Medium |
 | One Bad Night | 3-10 | OK | Great | Good | No, fast lying | Medium |
 | The Village Committee | 5-10 | No | Great | Great | No, long arguments | Medium |
 
 ## Groups to build
 
-The 7 games in 2 groups that share parts. Each group is playable before the next one starts. Groups that are good with
-3 players come first, and nothing needs a part from a later group.
+The last 4 games share parts, so they come together.
 
 | Group | Games | Shared parts to build | Reuses | New sounds |
 |---|---|---|---|---|
-| 6. Drawing | Doodle Telephone, One Line Each, Shirt Factory | One canvas shared by all phones, playback of a chain, tournament | Easel from Doodle Bluff, accusation vote from group 4, votes from group 2 | Pencil, crumpled paper, sewing machine |
 | 7. Secret roles | The Impostor, One Bad Night, The Village Committee, Crime Scene | A role that shows only while you hold the screen, secret actions at night, a long argument with a clock | Accusation vote from group 4, cards from group 1 | Wolf, church bell, gavel, heartbeat |
 
 The extras for games that already exist, listed further down, come after these.
-
-## Drawing
-
-### Doodle Telephone
-*In the style of Telestrations.* You write a sentence, the next person draws it, the next describes the drawing, and
-so on. The TV plays back how each sentence fell apart. There is no score, the playback is the fun. Chains are too short
-with 3 players.
-- **Needs:** chain order, playback scene.
-
-### Shirt Factory
-*In the style of Tee K.O.* Draw pictures, write slogans, then combine other people's drawings and slogans into T-shirts
-that fight for votes.
-- **Needs:** shirt builder, tournament bracket.
-
-### One Line Each
-*In the style of A Fake Artist Goes to New York.* Everyone adds one line at a time to the same drawing on the TV. One
-player doesn't know what it is and has to blend in. Then all vote for the fake, who can still win by naming the drawing.
-- **Needs:** 200 things to draw with their categories, one drawing shared by all phones.
-- **Reuses:** the drawing canvas from Doodle Bluff.
 
 ## Words
 
@@ -106,6 +83,42 @@ players may have changed sides without knowing. One argument of five minutes, th
 mayor and the clerk pick each law in secret, then blame the cards.
 - **Needs:** silly laws for both sides, and powers that unlock as the cult gets closer.
 
+## Next games
+
+Solo entertainment, to build after the groups above. The TV shows the world and the phone holds the player's tools. Others
+on the sofa can shout advice. Puzzles are generated, so they don't run out, and each game saves a best score per player
+name.
+
+| Game | Players | Effort |
+|---|---|---|
+| The Front Desk | 1 | Medium |
+| Who Ate the Cake? | 1 | Medium to high |
+| The Long Stairs | 1 | High |
+| Potion Shop | 1 | Low to medium |
+
+### The Front Desk
+*In the style of Papers, Please.* Guests arrive at Norbert's monster hotel. Check their papers against the rules on your
+phone, then stamp them in or out. The rules pile up each night, and Norbert complains about your mistakes.
+- **Needs:** guests and papers generated from random parts, and rules that get harder without contradicting each other.
+
+### Who Ate the Cake?
+*In the style of logic grid puzzles.* Question the suspects, note the clues on your phone and name the culprit.
+- **Needs:** a case generator where every case has exactly one solution.
+
+### The Long Stairs
+*In the style of Slay the Spire, much simpler.* Climb a tower, fight with a small hand of cards, and pick a new card
+after each floor.
+- **Needs:** cards, enemies, and balance over a whole climb.
+- **Reuses:** cards from `src/client/lib/cards.ts`.
+
+### Potion Shop
+*In the style of Potion Craft and Mastermind.* Customers want cures. Mix ingredients and work out what each one does,
+which changes every game.
+- **Needs:** ingredients, cures, and clues from a failed mix.
+
+### Solo Five Seconds
+Let one player play **Five Seconds**: endless challenges that get faster, with a saved record.
+
 ## Replaying
 
 Every game should be fun to play again and again with as few repeated questions as possible.
@@ -121,7 +134,7 @@ Every game should be fun to play again and again with as few repeated questions 
 Shared parts: `src/server/timed.ts` (timed phases), `turns.ts` (one player at a time decides), `scoreboard.ts`,
 `podium.ts` (an ending without points), `lies.ts` (write a lie, then vote), `ballot.ts` and
 `src/client/phone/ballot.ts` (vote for the best texts), `text.ts`, the `common.ts` files for TV and phone screens,
-`src/client/phone/easel.ts` for drawing, `src/client/lib/cards.ts` and `src/client/phone/hand.ts` for cards,
+`src/client/phone/easel.ts` for drawing, also one line each on a shared drawing that `livePicture` shows on the TV, `src/client/lib/cards.ts` and `src/client/phone/hand.ts` for cards,
 `src/client/tv/fly.ts` to move something across the TV, `src/client/tv/pieces.ts` for pieces that walk on a board,
 `src/client/lib/tumble.ts` for rolling dice, `src/client/phone/plan.ts` to plan moves in order, `playChallenge` in
 `src/client/phone/five.ts` for tiny challenges, `src/server/accusation.ts` with the `accuse.ts` files for TV and phone to

@@ -1,0 +1,90 @@
+.tel-lead { font-size: calc(22px * var(--fit, 1)); line-height: 1.2; text-align: center; }
+
+/* Choosing: a sentence, or the favourite page */
+.tel-choose { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.tel-choose > h2 { text-align: center; }
+.tel-option { flex: 1 1 auto; min-height: 44px; max-height: 120px; margin-bottom: calc(9px * var(--fit)); padding: calc(10px * var(--fit)) 14px calc(6px * var(--fit)); border-radius: 6px 12px 8px 10px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(22px * var(--fit)); line-height: 1.12; box-shadow: 0 4px 0 rgba(0, 0, 0, .25); }
+.tel-option:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+.tel-choose > .quiet { flex: none; margin-top: 2px; padding: calc(13px * var(--fit)) 12px calc(9px * var(--fit)); font-weight: 800; }
+.tel-write + .quiet { margin-top: 14px !important; }
+.tel-pick { display: flex; align-items: center; font-size: calc(18px * var(--fit)); font-weight: 600; text-align: left; }
+.tel-pick i { flex: none; width: 1.6em; font-style: normal; font-weight: 800; opacity: .6; }
+.tel-pick .avatar { flex: none; width: calc(42px * var(--fit)); margin-right: 10px; }
+.tel-pick span { min-width: 0; overflow-wrap: anywhere; }
+
+/* Drawing */
+.tel-order { display: flex; align-items: center; flex: none; margin-bottom: 8px; }
+.tel-order p { flex: 1; min-width: 0; font-weight: 800; font-size: 20px; line-height: 1.1; overflow-wrap: anywhere; }
+.tel-order p[data-size=long] { font-size: 17px; }
+.studio .tel-order .big { flex: none; width: auto; margin: 0 0 4px 12px; padding: 12px 18px 8px; box-shadow: 0 4px 0 rgba(0, 0, 0, .28); }
+.tel-desk-top .tools { margin-top: 6px; }
+.tel-desk-top .swatch, .tel-desk-top .tool { height: 36px; }
+.tel-hint { position: absolute; left: 10%; right: 10%; top: 42%; color: rgba(29, 26, 47, .45); font-size: 20px; line-height: 1.2; text-align: center; pointer-events: none; }
+
+/* Describing */
+.tel-describe { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.tel-look { position: relative; flex: 1; min-height: 0; }
+.tel-look .picture { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+.tel-look .picture { background: var(--paper); border-radius: 8px; }
+.tel-form { flex: none; }
+.tel-ask { margin: 8px 0 6px; font-weight: 800; font-size: 18px; line-height: 1.12; text-align: center; }
+.tel-write textarea { padding: 10px 12px 6px; font-size: 20px; }
+.tel-write .big { margin-top: 8px; padding: 12px 16px 8px; font-size: 20px; }
+
+/* Waiting */
+.tel-wait { text-align: center; }
+.tel-mine { padding: 18px 16px 12px; border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 22px; line-height: 1.15; overflow-wrap: anywhere; }
+.tel-mine.drawn { width: 170px; height: 170px; margin: 0 auto; padding: 0; transform: rotate(-2deg); }
+.tel-mine .picture { width: 100%; height: 100%; }
+.tel-wait .tel-lead { margin: 16px 0 10px; font-size: 19px; }
+.tel-busy { display: flex; flex-wrap: wrap; justify-content: center; }
+.tel-face { width: 98px; margin: 0 4px 8px; padding: 6px 4px 4px; border-radius: 12px; background: rgba(0, 0, 0, .25); }
+.tel-face .avatar { width: 58px; margin: 0 auto; }
+.tel-face b { display: block; font-size: 13px; white-space: nowrap; }
+
+/* Watching */
+.tel-watch { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.tel-watch > .tel-lead { display: flex; align-items: center; justify-content: center; min-height: 58px; }
+.tel-reacts { flex: 1; min-height: 0; max-height: 270px; display: flex; margin-top: 10px; }
+.tel-react + .tel-react { margin-left: 9px; }
+.tel-react { flex: 1; min-width: 0; padding: 8px 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px solid transparent; border-radius: 18px; background: rgba(0, 0, 0, .25); touch-action: manipulation; }
+.tel-react i { flex: 1; min-height: 0; width: 100%; max-height: 110px; }
+.tel-react svg { display: block; width: 100%; height: 100%; }
+.tel-react b { flex: none; padding-top: 6px; font-size: 18px; }
+.tel-react.given { border-color: var(--sun); }
+.tel-tap { animation: tap .2s; }
+.tel-next { flex: none; padding: 24px 16px 18px; font-size: 28px; }
+.tel-next[hidden] { display: none; }
+
+/* Every pixel goes to the paper. */
+@media (max-height: 500px) {
+  [data-game=telephone].full header { min-height: 34px; margin-bottom: 4px; }
+  [data-game=telephone].full header b { display: none; }
+  [data-game=telephone].full header .avatar { width: 28px; }
+  .tel-order p { font-size: 17px; }
+  .tel-order p[data-size=long] { font-size: 15px; }
+  .studio .tel-order .big { padding: 9px 14px 5px; font-size: 18px; }
+}
+@media (max-height: 340px) {
+  .tel-describe { flex-direction: row; }
+  .tel-look { flex: 1; max-width: 45%; margin-right: 12px; }
+  .tel-form { flex: 1; min-width: 0; align-self: center; }
+  .tel-ask { margin-top: 0; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .tel-votes { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-content: flex-start; }
+  .tel-votes h2 { width: 100%; }
+  .tel-votes .tel-option { flex: 0 0 49%; }
+  .tel-desk-top { position: relative; }
+  .tel-order { position: absolute; right: 0; top: 0; width: 46%; z-index: 1; margin: 0; padding-left: 14px; }
+  .tel-desk-top .paper-spot { width: calc(54% - 14px); flex: none; }
+  .tel-desk-top .studio-side { justify-content: flex-end; }
+  .tel-wait { display: flex; align-items: flex-start; }
+  .tel-mine { flex: none; width: 38%; margin-right: 16px; }
+  .tel-mine.drawn { margin: 0 16px 0 0; }
+  .tel-wait > div:last-child { flex: 1; }
+  .tel-watch { flex-direction: row; flex-wrap: wrap; align-content: center; }
+  .tel-watch > .tel-lead { width: 100%; min-height: 40px; }
+  .tel-reacts { height: 130px; }
+  .tel-next { width: 32%; margin: 10px 0 0 14px; }
+}
