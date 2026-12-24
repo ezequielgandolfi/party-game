@@ -1,9 +1,24 @@
 import { IDEA } from '../../lib/idea-art.ts';
 import { INK, PAPER, SKY, SUN, TOMATO } from '../../tv/palette.ts';
 import { balance, spins } from './moves.ts';
-import { band, between, box, H, words, type Minigame, type Point } from './stage.ts';
+import { band, between, box, H, words, type Minigame, type Play, type Point } from './stage.ts';
 
-const mines: Minigame = ({ turn, w, ms, end, each, touch, draw, person, random }) => {
+/** A finger that holds moves it one way, and without it, it goes back. 1 is down and -1 is up. */
+export function lift({ touch }: Play, way: 1 | -1) {
+  let held = false;
+  let y = 200;
+  let speed = 0;
+  touch({ down: () => (held = true), up: () => (held = false) });
+  return (dt: number) => {
+    speed += between((held ? 0.36 : -0.36) * way - speed, -dt * 0.0022, dt * 0.0022);
+    y = between(y + speed * dt, 60, 340);
+    if (y === 60 || y === 340) speed = 0;
+    return { y, speed };
+  };
+}
+
+const mines: Minigame = (play) => {
+  const { turn, w, ms, end, each, draw, person, random } = play;
   draw(band(w, 0, H, '#2f86c9') + band(w, 0, 26, '#9edcff') + band(w, 372, 30, '#e2c98a'));
   const bubbles = draw(Array.from({ length: Math.ceil(w / 70) + 2 }, (_, i) => `<circle cx="${i * 70}" cy="${60 + ((i * 97) % 290)}" r="${5 + (i % 3) * 3}" fill="#8fd4ff" opacity=".6"/>`).join(''));
   const x = w * 0.26;
@@ -15,14 +30,9 @@ const mines: Minigame = ({ turn, w, ms, end, each, touch, draw, person, random }
     const low = first === (i % 2 === 0);
     return { at: ms * (0.3 + (0.72 * i) / turn.n), low, passed: false, all: [0, 1].map((k) => ({ y: low ? 336 - k * 68 : 64 + k * 68, el: draw(IDEA.mine, -2000, 0, 0.85) })) };
   });
-  let held = false;
-  let y = 200;
-  let speed = 0;
-  touch({ down: () => (held = true), up: () => (held = false) });
+  const sail = lift(play, 1);
   each((at, dt) => {
-    speed += between((held ? 0.36 : -0.36) - speed, -dt * 0.0022, dt * 0.0022);
-    y = between(y + speed * dt, 60, 340);
-    if (y === 60 || y === 340) speed = 0;
+    const { y, speed } = sail(dt);
     boat.to(x, y, speed * 40);
     me.to(x, y);
     bubbles.to(-(at / 9) % 70, 0);

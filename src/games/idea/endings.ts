@@ -251,4 +251,116 @@ export const ENDINGS: Record<MinigameId, Endings> = {
     saved: ['Table four sends a tip', 'Not even a spoon fell', 'The chef has opened his eyes'],
     accidents: [['covered', 'Soup of the day'], ['squashed', 'That was all of the plates'], ['slip', 'Dinner is on the floor']],
   },
+  says: {
+    saved: ['Finally, somebody listens', 'Norbert is almost touched', 'Obedient. He will remember that'],
+    accidents: [['zapped', 'Norbert did not say that'], ['frozen', 'You are switched off now'], ['shrunk', 'Smaller people listen better']],
+  },
+  letters: {
+    saved: ['The dictionary is proud', 'You can read. That helps', 'Ten points for spelling. Well, some'],
+    accidents: [['squashed', 'Hit by a very large word'], ['covered', 'Alphabet soup'], ['tied', 'Lost for words']],
+  },
+  switches: {
+    saved: ['The house can breathe again', 'The electric company is sad', 'The ice cream says thank you'],
+    accidents: [['burnt', 'The iron was still on'], ['covered', 'The ice cream has left the fridge'], ['boom', 'The oven was on since Tuesday']],
+  },
+  chop: {
+    saved: ['Salad for the whole street', 'The chef has stopped shouting', 'Five a day, in five seconds'],
+    accidents: [['zapped', 'The toaster was plugged in'], ['covered', 'It is all in your hair'], ['slip', 'Beaten by a carrot']],
+  },
+  pipes: {
+    saved: ['Not a drop on the floor', 'The plumber is worried about his job', 'The fish found its way home'],
+    accidents: [['sink', 'The kitchen is a pool now'], ['away', 'That was a lot of pressure'], ['covered', 'That was not the water pipe']],
+  },
+  cable: {
+    saved: ['It will be tangled again tomorrow', 'Music. At last', 'Now find the other earphone'],
+    accidents: [['tied', 'The cable won'], ['zapped', 'That was the lamp'], ['tied', 'You are the knot']],
+  },
+  traffic: {
+    saved: ['Why did you cross? Nobody knows', 'The chicken would like a word', 'The other side is just the same'],
+    accidents: [['squashed', 'You looked left. It came from the right'], ['away', 'The bus took you along'], ['slip', 'Tripped on the pavement']],
+  },
+  belt: {
+    saved: ['Three courses, no plate', 'The cook pretends not to see', 'Better than the school canteen'],
+    accidents: [['swollen', 'That was the old shoe'], ['away', 'You were on the menu belt'], ['covered', 'The soup came last']],
+  },
+  melons: {
+    saved: ['Fruit salad for the front row', 'The melons surrender', 'A new sport. A sticky one'],
+    accidents: [['covered', 'Right in the face'], ['squashed', 'The melon had a big brother'], ['slip', 'Swing, miss, floor']],
+  },
+  vault: {
+    saved: ['Over it. In every way', 'The pole did most of the work', 'Even the pigeons looked up'],
+    accidents: [['slip', 'The bar was very clear about it'], ['stuck', 'The pole jumped. You did not'], ['away', 'Too much pole']],
+  },
+  engine: {
+    saved: ['The train is on time. A miracle', 'Choo choo, as they say', 'The engine burped politely'],
+    accidents: [['boom', 'One shovel too many'], ['covered', 'So much coal'], ['frozen', 'The fire went out. So did you']],
+  },
+  sleigh: {
+    saved: ['Christmas is saved. You are welcome', 'The reindeer look worried', 'It only leans a little'],
+    accidents: [['squashed', 'A heavy present, for you'], ['tied', 'You have been gift-wrapped'], ['frozen', 'Left outside until spring']],
+  },
+  sink: {
+    saved: ['Dry toast. As it should be', 'The radio plays a happy song', 'Who built this kitchen?'],
+    accidents: [['zapped', 'The bath was warm, and electric'], ['burnt', 'The toaster went for a swim'], ['zapped', 'The radio plays you now']],
+  },
+  bones: {
+    saved: ['He can dance again. Oh no', 'One bone left. Do not mention it', 'He thanks you from the bottom of his ribs'],
+    accidents: [['slip', 'You are the one in pieces'], ['eaten', 'The bear smelled a bone'], ['hugged', 'The bear collects bones']],
+  },
+  ladder: {
+    saved: ['You climbed. The bear reads the manual', 'Every step counts. You counted', 'Up here, nobody asks questions'],
+    accidents: [['eaten', 'One step too few'], ['squashed', 'The ladder came along'], ['away', 'The ladder was a catapult']],
+  },
+  biscuits: {
+    saved: ['The perfect dip. Science agrees', 'Grandma nods slowly', 'Not one of them drowned'],
+    accidents: [['sink', 'The biscuit pulled you in'], ['covered', 'The milk hit back'], ['slip', 'Crumbs are slippery']],
+  },
+  umbrella: {
+    saved: ['Dry, except for one sock', 'The cloud has given up', 'The umbrella wants a day off'],
+    accidents: [['covered', 'Wet, wetter, you'], ['zapped', 'The umbrella was made of metal'], ['away', 'A strong wind, and a strong umbrella']],
+  },
+  rescue: {
+    saved: ['They want to do it again', 'It was only burnt toast', 'A soft landing for the whole floor'],
+    accidents: [['squashed', 'You were the trampoline'], ['away', 'The bounce was a bit strong'], ['burnt', 'You forgot about the fire']],
+  },
+  lanes: {
+    saved: ['The police only had one question', 'They all waved. With one hand', 'The satnav says sorry'],
+    accidents: [['squashed', 'The truck was right'], ['slip', 'Your car is now a triangle'], ['away', 'Took the exit. Upwards']],
+  },
+  hoops: {
+    saved: ['The crowd throws fish', 'Ten out of ten, says a seagull', 'Graceful. For somebody your shape'],
+    accidents: [['burnt', 'The last hoop was on fire'], ['slip', 'Through the net. Not the hoop'], ['sink', 'The ground was made of water']],
+  },
+  penguin: {
+    saved: ['It thinks that it did that alone', 'The penguin is telling everybody', 'It now wants a pilot hat'],
+    accidents: [['squashed', 'Penguins are heavier than they look'], ['sink', 'The ice was thin'], ['frozen', 'You live with the penguins now']],
+  },
+  tightrope: {
+    saved: ['There was a bridge next to it', 'The birds want to do it again', 'You may open your eyes'],
+    accidents: [['away', 'The rope was a spring'], ['slip', 'It is a short way down. And fast'], ['tied', 'Now the rope is on you']],
+  },
+  straw: {
+    saved: ['Worth every bend', 'Brain freeze, but happy', 'You can hear the bottom of the glass'],
+    accidents: [['frozen', 'Drank it too fast'], ['covered', 'It came out of the wrong end'], ['floating', 'Mostly bubbles']],
+  },
+  pedal: {
+    saved: ['Yellow shirt. Red face', 'The goose blames its tyres', 'No hands. One finger'],
+    accidents: [['slip', 'The front wheel left first'], ['away', 'The hill was a jump'], ['tied', 'Laces in the chain']],
+  },
+  bigfish: {
+    saved: ['It was this big. Really', 'The fish asks for a rematch', 'Dinner for eleven'],
+    accidents: [['eaten', 'The fish caught you'], ['sink', 'It pulled harder'], ['tied', 'The line, the hook and you']],
+  },
+  snowballs: {
+    saved: ['Dry gloves. A true winner', 'The snowmen are on your side', 'They want peace. And cocoa'],
+    accidents: [['covered', 'Seven to nothing'], ['frozen', 'A snowball down the neck'], ['swollen', 'There was a stone in it']],
+  },
+  candles: {
+    saved: ['Now somebody else may blow', 'A very small fire. On purpose', 'How old? The cake is not telling'],
+    accidents: [['burnt', 'Too many candles'], ['boom', 'That one was a firework'], ['covered', 'The cake was a surprise']],
+  },
+  roll: {
+    saved: ['You are rich now', 'Three layers of victory', 'Share it. Or do not'],
+    accidents: [['covered', 'Wrapped up in it'], ['away', 'Hold on to the roll'], ['slip', 'Beaten to the last sheet']],
+  },
 };

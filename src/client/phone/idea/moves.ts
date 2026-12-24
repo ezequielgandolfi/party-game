@@ -285,7 +285,7 @@ const piano: Minigame = ({ turn, w, ms, end, each, touch, draw, person }) => {
 
 const FALL = 58;
 /** Something that leans more and more, and has to be pulled back by holding the other side. Leaning is in degrees. */
-export function balance({ turn, w, ms, end, each, touch, draw, random }: Play, y: number, show: (lean: number, at: number) => void) {
+export function balance({ turn, w, ms, end, each, touch, draw, random }: Play, y: number, show: (lean: number, at: number) => void, push?: (at: number) => number) {
   const x = w / 2;
   const arrows = [-1, 1].map((side) => draw(`<path d="M${side * 34} 0L${side * -18}-34v68z" fill="${PAPER}"/>`, x + side * (Math.min(w, 420) / 2 - 40), y));
   let lean = (random(1) < 0.5 ? -1 : 1) * 7;
@@ -297,7 +297,7 @@ export function balance({ turn, w, ms, end, each, touch, draw, random }: Play, y
   each((at, dt) => {
     const t = dt / 1000;
     const wave = Math.sin((at / ms) * 11 + random(2) * 6) * 55;
-    speed += (lean * 5.5 * hard + wave * hard + pull * 330 * hard - speed * 1.4) * t;
+    speed += (lean * 5.5 * hard + (push ? push(at) : wave) * hard + pull * 330 * hard - speed * 1.4) * t;
     lean += speed * t;
     show(lean, at);
     arrows.forEach((a, i) => (a.alpha = Math.abs(lean) > 12 && (lean > 0) === (i === 0) ? 1 : 0.25));

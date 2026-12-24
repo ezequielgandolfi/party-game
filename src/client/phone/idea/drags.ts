@@ -86,15 +86,9 @@ const mustard: Minigame = (play) => {
   trace(play, path, { art: IDEA.mustard, size: 1, turned: 180, dy: -66, color: SUN, width: 22 });
 };
 
-const toast: Minigame = ({ turn, w, end, each, touch, draw, random }) => {
-  const half = 54 - turn.level * 3;
-  const bend = Math.min(w / 2 - half - 14, 110) * (random(1) < 0.5 ? 1 : -1);
-  const lane = [[0, 420], [0, 330], [bend, 270], [bend, 210], [-bend, 150], [-bend, 100], [0, 50], [0, -20]].map(([x, y]) => ({ x: w / 2 + x, y }));
-  const d = `M${lane.map((p) => `${p.x} ${p.y}`).join('L')}`;
-  draw(band(w, 0, H, '#5b2a1c') + Array.from({ length: 11 }, (_, i) => `<path d="M0 ${i * 40 + 8}${Array.from({ length: Math.ceil(w / 30) + 1 }, (_, k) => `L${k * 30} ${i * 40 + (k % 2 ? 22 : 4)}`).join('')}" fill="none" stroke="#ff6a2e" stroke-width="6"/>`).join(''));
-  draw(`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${half * 2 + 12}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#e8edf0" stroke-width="${half * 2}" stroke-linejoin="round"/>`);
-  draw(`<path d="M-34 22L0-16l34 38h-20v30h-28V22z" fill="${MINT}"/>`, w / 2, 34, 0.8);
-  const slice = draw(IDEA.toast, w / 2, 350, 0.8);
+/** Something to lead up through a narrow lane, without touching the sides. */
+export function tunnel({ w, end, each, touch, draw }: Play, lane: Point[], half: number, art: string, size = 0.8) {
+  const el = draw(art, w / 2, 350, size);
   const toLane = (p: Point) => Math.min(...lane.slice(1).map((b, i) => {
     const a = lane[i];
     const t = between(((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / ((b.x - a.x) ** 2 + (b.y - a.y) ** 2), 0, 1);
@@ -102,18 +96,30 @@ const toast: Minigame = ({ turn, w, end, each, touch, draw, random }) => {
   }));
   let held: Point | undefined;
   touch({
-    // The toast keeps its distance from the finger, so the finger doesn't cover it.
-    down: (p) => (held = { x: slice.x - p.x, y: slice.y - p.y }),
+    // It keeps its distance from the finger, so the finger doesn't cover it.
+    down: (p) => (held = { x: el.x - p.x, y: el.y - p.y }),
     move(p) {
       if (!held) return;
       const to = { x: p.x + held.x, y: Math.min(370, p.y + held.y) };
-      slice.to(to.x, to.y);
+      el.to(to.x, to.y);
       if (toLane(to) > half - 14) end('fail');
       else if (to.y < 40) end('win');
     },
     up: () => (held = undefined),
   });
-  each((at) => slice.to(slice.x, slice.y, Math.sin(at / 150) * 4));
+  each((at) => el.to(el.x, el.y, Math.sin(at / 150) * 4));
+}
+
+const toast: Minigame = (play) => {
+  const { turn, w, draw, random } = play;
+  const half = 54 - turn.level * 3;
+  const bend = Math.min(w / 2 - half - 14, 110) * (random(1) < 0.5 ? 1 : -1);
+  const lane = [[0, 420], [0, 330], [bend, 270], [bend, 210], [-bend, 150], [-bend, 100], [0, 50], [0, -20]].map(([x, y]) => ({ x: w / 2 + x, y }));
+  const d = `M${lane.map((p) => `${p.x} ${p.y}`).join('L')}`;
+  draw(band(w, 0, H, '#5b2a1c') + Array.from({ length: 11 }, (_, i) => `<path d="M0 ${i * 40 + 8}${Array.from({ length: Math.ceil(w / 30) + 1 }, (_, k) => `L${k * 30} ${i * 40 + (k % 2 ? 22 : 4)}`).join('')}" fill="none" stroke="#ff6a2e" stroke-width="6"/>`).join(''));
+  draw(`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${half * 2 + 12}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#e8edf0" stroke-width="${half * 2}" stroke-linejoin="round"/>`);
+  draw(`<path d="M-34 22L0-16l34 38h-20v30h-28V22z" fill="${MINT}"/>`, w / 2, 34, 0.8);
+  tunnel(play, lane, half, IDEA.toast);
 };
 
 const edge: Minigame = ({ turn, w, ms, end, each, touch, draw, person, look, random }) => {

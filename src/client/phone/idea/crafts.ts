@@ -148,7 +148,7 @@ const laser: Minigame = ({ turn, w, end, each, touch, draw, person, random }) =>
   });
 };
 
-interface Piece {
+export interface Piece {
   el: Sprite;
   home: Point;
   /** Where it belongs, when it's dropped or dragged close enough. */
@@ -159,7 +159,7 @@ interface Piece {
 }
 
 /** Pieces that a finger carries to their place. A piece that is dropped elsewhere goes back. */
-function carry({ end, touch }: Play, all: Piece[], put?: (piece: Piece) => void) {
+export function carry({ end, touch }: Play, all: Piece[], put?: (piece: Piece) => void) {
   touch({
     down(p, id) {
       const hit = all.filter((o) => !o.done && o.held === undefined && o.el.near(p, 58)).sort((a, b) => Math.hypot(a.el.x - p.x, a.el.y - p.y) - Math.hypot(b.el.x - p.x, b.el.y - p.y))[0];
@@ -188,7 +188,7 @@ function carry({ end, touch }: Play, all: Piece[], put?: (piece: Piece) => void)
   });
 }
 
-const within = (place: Point, reach: number) => (p: Point) => (Math.hypot(p.x - place.x, p.y - place.y) < reach ? place : undefined);
+export const within = (place: Point, reach: number) => (p: Point) => (Math.hypot(p.x - place.x, p.y - place.y) < reach ? place : undefined);
 
 const snowman: Minigame = (play) => {
   const { turn, w, draw, each } = play;

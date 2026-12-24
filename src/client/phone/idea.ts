@@ -14,11 +14,15 @@ import { FLOATS } from './idea/floats.ts';
 import { MOMENTS } from './idea/moments.ts';
 import { MOVES } from './idea/moves.ts';
 import { PICKS } from './idea/picks.ts';
+import { PUZZLES } from './idea/puzzles.ts';
 import { openStage, type Minigame } from './idea/stage.ts';
 import { TAPS } from './idea/taps.ts';
+import { TASKS } from './idea/tasks.ts';
+import { TIMING } from './idea/timing.ts';
+import { TRAVEL } from './idea/travel.ts';
 import './idea.css';
 
-const MINIGAMES: Record<MinigameId, Minigame> = { ...TAPS, ...DRAGS, ...MOVES, ...MOMENTS, ...PICKS, ...CRAFTS, ...FLOATS };
+const MINIGAMES: Record<MinigameId, Minigame> = { ...TAPS, ...DRAGS, ...MOVES, ...MOMENTS, ...PICKS, ...CRAFTS, ...FLOATS, ...PUZZLES, ...TIMING, ...TASKS, ...TRAVEL };
 
 const HINTS: Record<MinigameId, string> = {
   bear: 'Tap anywhere, as fast as you can',
@@ -81,6 +85,34 @@ const HINTS: Record<MinigameId, string> = {
   sweets: 'Drag the basket. Miss the green bottles',
   plane: 'Tap to go up. Stay between clouds and ground',
   waiter: 'Hold the side you want to lean to',
+  says: 'Tap only when Norbert himself says so',
+  letters: 'Tap the missing letters, in order',
+  switches: 'Tap everything that is on. Not the fridge',
+  pipes: 'Tap a pipe to turn it',
+  cable: 'Drag the round parts until nothing crosses',
+  chop: 'Swipe across the vegetables. Not the toaster',
+  traffic: 'Each tap crosses one lane',
+  belt: 'Tap when there is food in front of you',
+  melons: 'Tap to swing, just before each melon',
+  vault: 'Swipe up when the mark is on yellow',
+  engine: 'Tap to add coal. Stay in the green part',
+  sleigh: 'Tap to drop each present on the pile',
+  sink: 'Drag them back, again and again',
+  bones: 'Drag each bone to its shadow',
+  ladder: 'Drag a step into every gap',
+  biscuits: 'Dip each one for a moment, then to the plate',
+  candles: 'Hold the match on each candle until it burns',
+  roll: 'Flick everybody away from the paper',
+  snowballs: 'Tap everybody who looks out. Not the goose',
+  bigfish: 'Draw circles. Stop when the fish pulls',
+  pedal: 'Draw circles, as fast as you can',
+  umbrella: 'Drag the umbrella and stay under it',
+  rescue: 'Drag the trampoline. Everybody jumps three times',
+  lanes: 'Touch the free lane',
+  hoops: 'Hold to go up, let go to go down',
+  penguin: 'Tap the penguin before it lands',
+  tightrope: 'Hold the side you want to lean to',
+  straw: 'Drag it up the straw. Do not touch the sides',
 };
 
 const data = (s: PhoneState) => s.view.data as IdeaPhone;

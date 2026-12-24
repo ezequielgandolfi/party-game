@@ -15,7 +15,7 @@ of Directors** (3-6), **Fake Masterpiece** (3-5), **The Heist** (4-10), **Doodle
 **Crime Scene** (3-10) and **It Seemed Like a Good Idea** (1-10).
 
 We usually play with 3 people, sometimes 6, and rarely 10. Themes stay free of sexual content. What players type is up to
-them. Everything planned as a new game for a group is built. What is left are extras for those games, 56 more mini-games for
+them. Everything planned as a new game for a group is built. What is left are extras for those games, 28 more mini-games for
 It Seemed Like a Good Idea, and games that also work with 1 player.
 
 ## Words
@@ -38,7 +38,7 @@ It Seemed Like a Good Idea, and games that also work with 1 player.
 
 ## More mini-games for It Seemed Like a Good Idea
 
-60 of the 116 mini-games are built, marked with ✅. The other 56 can arrive a few at a time. All 17 gestures exist, so new
+88 of the 116 mini-games are built, marked with ✅. The other 28 can arrive a few at a time. All 17 gestures exist, so new
 ones only need a scene, a happy ending and an accident.
 
 To add one:
@@ -47,7 +47,7 @@ To add one:
 3. Where it happens, in `PLACES` in `src/client/lib/idea.ts`, and its drawing, in `src/client/lib/idea-art.ts`.
 4. In `src/client/phone/idea/`: the mini-game itself, next to the ones with a similar gesture. Scenes are always 400 high,
    and their width depends on the phone. Many can share a helper, such as `jumps`, `leftRight`, `trace`, `flicks`, `carry`,
-   `spins` and `balance`. Add its hint in `src/client/phone/idea.ts`.
+   `spins`, `tunnel`, `lift` and `balance`. Add its hint in `src/client/phone/idea.ts`.
 
 A new gesture also needs its moving hand in `src/client/phone/idea.css`. Check that each one can be won at the last speed.
 
@@ -84,12 +84,12 @@ drawings.
 | ✅ Electric hurdles | Jump each fence | 2, 4 |
 | ✅ Mind the gap | Step onto the train, not under it | 1 |
 | ✅ Human cannon | Fire when the ship is in the right place | 1 |
-| Cross the road | Go when there is a gap in the traffic | 1, 4 |
+| ✅ Cross the road | Go when there is a gap in the traffic | 1, 4 |
 | ✅ Brake! | Stop after the sign and before the cliff | 1 |
-| Pole vault | Swipe up when the bar is on yellow | 2 |
+| ✅ Pole vault | Swipe up when the bar is on yellow | 2 |
 | ✅ Moose photo | Take the picture when it looks out | 4 |
-| Conveyor lunch | Grab the food, not the old shoe | 1 |
-| Melon cricket | Hit each melon before it hits you | 4 |
+| ✅ Conveyor lunch | Grab the food, not the old shoe | 1 |
+| ✅ Melon cricket | Hit each melon before it hits you | 4 |
 
 **Tap calmly**
 
@@ -97,7 +97,7 @@ drawings.
 |---|---|---|
 | ✅ Walk, do not run | Tap slowly by the pool, since hurrying makes you slip | 2 |
 | Tiptoe | Pass the sleeping bear in a steady rhythm | 1 |
-| Feed the engine | Shovel coal, but keep the needle in the middle | 1 |
+| ✅ Feed the engine | Shovel coal, but keep the needle in the middle | 1 |
 | ✅ Goose, do not look | Move only while the goose looks away | Own |
 
 **Tap the right ones** (base: `bees`, `chicks` and `pick` in Five Seconds)
@@ -110,13 +110,13 @@ drawings.
 | ✅ Meteors | Break them before they arrive | 1 |
 | ✅ Fresh eggs | Take the good ones, not the rotten ones | 1 |
 | Calm porcupines | Stroke only the calm ones | 1 |
-| Kitchen chaos | Chop the vegetables, not the toaster | 3 |
+| ✅ Kitchen chaos | Chop the vegetables, not the toaster | 3 |
 | Ghosts | Tap them all away | 4 |
-| Everything is on | Turn off the oven, the iron and the tap | 1 |
+| ✅ Everything is on | Turn off the oven, the iron and the tap | 1 |
 | ✅ The right key | Find the one in the colour of the door | 1 |
-| Be patient | Tap the missing letters, in order | 1 |
+| ✅ Be patient | Tap the missing letters, in order | 1 |
 | ✅ Volcano corks | Push back each cork that pops up | Own |
-| Norbert says | Do it only if he says "Norbert says" | Own |
+| ✅ Norbert says | Do it only if he says "Norbert says" | Own |
 
 **Look and remember** (base: `memory` in Five Seconds, and new)
 
@@ -157,7 +157,7 @@ drawings.
 |---|---|---|
 | ✅ Rescue the toast | Pull the fork out without touching the toaster | 1 |
 | ✅ Laser museum | Reach the painting between the lasers | 1 |
-| The long straw | Lead the milkshake up a bent straw | 4 |
+| ✅ The long straw | Lead the milkshake up a bent straw | 4 |
 
 **Drag to the right place**
 
@@ -168,13 +168,13 @@ drawings.
 | ✅ Hold the balloon | Lead each string to the hand | 1, 4 |
 | ✅ Wires | Connect the same colours | 1, 4 |
 | Bicycle day | Put on the helmet, the pads and the gloves | 4 |
-| Loose bones | Put the skeleton back together | 4 |
+| ✅ Loose bones | Put the skeleton back together | 4 |
 | ✅ Snowman | Carrot, arms and hat, in the right place | 4 |
-| Overloaded sleigh | Stack the presents so they don't fall | 1, 4 |
-| Near the sink | Keep the toaster and the radio out of the water | 1 |
-| Biscuits and milk | Dip each one, and put it on the plate | 1, 4 |
-| Fix the ladder | Put in the missing steps before climbing | 4 |
-| Headphones | Untangle the cable | Own |
+| ✅ Overloaded sleigh | Stack the presents so they don't fall | 1, 4 |
+| ✅ Near the sink | Keep the toaster and the radio out of the water | 1 |
+| ✅ Biscuits and milk | Dip each one, and put it on the plate | 1, 4 |
+| ✅ Fix the ladder | Put in the missing steps before climbing | 4 |
+| ✅ Headphones | Untangle the cable | Own |
 | ✅ Nothing happened | Hide the broken vase under the rug | Own |
 
 **Flick**
@@ -182,11 +182,11 @@ drawings.
 | Mini-game | What to do | From |
 |---|---|---|
 | ✅ Hungry fish | Flick them off your toes | 1, 4 |
-| Toilet paper | Flick everybody away from the last roll | 1 |
+| ✅ Toilet paper | Flick everybody away from the last roll | 1 |
 | ✅ Feed the bear | Flick the steak into its mouth, not into its eye | 1, 4 |
 | Flower petals | Pluck them all | 1 |
 | Find the hare | Flick away the leaves | 1 |
-| Snowball fight | Hit them before they hit you | 4 |
+| ✅ Snowball fight | Hit them before they hit you | 4 |
 | ✅ Out of date | Throw away the food that has grown hair | 4 |
 
 **Hold** (base: `hold` in Five Seconds, and `valve` in Gremlin)
@@ -196,7 +196,7 @@ drawings.
 | ✅ Plug the leaks | A finger on every hole at the same time | 1 |
 | ✅ High dive | Hold, and let go at the right strength | 2 |
 | ✅ Toast the marshmallow | Keep the heat in the good zone | 2, 4 |
-| Candles | Hold the match on each one until it burns | 1 |
+| ✅ Candles | Hold the match on each one until it burns | 1 |
 | Fence repair | Hold the drill on each screw, before the bear comes | 4 |
 | ✅ Under the mines | Hold to dive, let go to rise | 4 |
 | ✅ Do not sneeze | Hold your nose until the bear has gone | Own |
@@ -213,10 +213,10 @@ drawings.
 |---|---|---|
 | ✅ Throw the hammer | Spin it in circles | 2 |
 | ✅ Stop the dryer | Turn it the other way, since somebody is inside | 1 |
-| Big fish | Reel it in before it reels you in | 4 |
+| ✅ Big fish | Reel it in before it reels you in | 4 |
 | Glue cap | Screw it on tight | 1 |
-| Bicycle race | Pedal in circles | 1 |
-| Burst pipes | Turn the pieces until the water flows | 1 |
+| ✅ Bicycle race | Pedal in circles | 1 |
+| ✅ Burst pipes | Turn the pieces until the water flows | 1 |
 | Christmas lights | Screw in every bulb | 1 |
 
 **Move to catch or avoid** (base: `catch` and `steer` in Five Seconds)
@@ -226,9 +226,9 @@ drawings.
 | ✅ Catch the salmon | Move the basket | 2 |
 | ✅ Downhill | Steer between the trees | 2, 4 |
 | ✅ Falling piano | Leave the growing shadow | 2 |
-| Umbrella | Keep it above your head while the storm moves | 4 |
-| Fire rescue | Move the trampoline under whoever jumps | 1 |
-| Wrong way | Run between the cars in three lanes | 4 |
+| ✅ Umbrella | Keep it above your head while the storm moves | 4 |
+| ✅ Fire rescue | Move the trampoline under whoever jumps | 1 |
+| ✅ Wrong way | Run between the cars in three lanes | 4 |
 | Raging bulls | Move away from the red one | 1 |
 | ✅ Sweets from strangers | Catch the sweets, not the poison | 1, 4 |
 | Canoe | Steer around the rocks | 3, 4 |
@@ -239,16 +239,16 @@ drawings.
 | Mini-game | What to do | From |
 |---|---|---|
 | ✅ Paper plane | Tap to stay between the ground and the clouds | 1 |
-| Penguins can fly | Tap it back up before it lands on you | 4 |
+| ✅ Penguins can fly | Tap it back up before it lands on you | 4 |
 | Hang glider | Pass between the birds | 1, 4 |
-| Hoops | Hold to rise, and fly through each one | 3 |
+| ✅ Hoops | Hold to rise, and fly through each one | 3 |
 
 **Balance** (with a finger instead of tilting)
 
 | Mini-game | What to do | From |
 |---|---|---|
 | ✅ Ride the dolphin | Stay on | 2 |
-| Tightrope | Reach the other side | 4 |
+| ✅ Tightrope | Reach the other side | 4 |
 | Egg and spoon | Do not drop it | 1 |
 | Surfing | Stay up, since there is a shark | 1 |
 | Clean and jerk | Keep the weights level | 2 |
