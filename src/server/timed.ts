@@ -24,7 +24,7 @@ export abstract class TimedGame {
       this.ctx.sfx('timeup');
       this.finish();
     });
-    if (hurry) this.hurry.after(ms - HURRY_MS, () => this.nag());
+    if (hurry && ms > 1.5 * HURRY_MS) this.hurry.after(ms - HURRY_MS, () => this.nag());
     this.ctx.push();
   }
 

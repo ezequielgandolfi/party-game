@@ -745,7 +745,8 @@ export const rent: GameDefinition = {
   tagline: 'Big city. Bigger tenants.',
   min: 2,
   max: 6,
-  tags: ['board'],
+  minutes: 20,
+  tags: ['kids', 'board', 'dice'],
   intro: 'rentIntro',
   create: (ctx) => new RentGame(ctx),
 };

@@ -1,6 +1,23 @@
 import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
 import { mock } from 'node:test';
 import type { GameContext, GameDefinition, Player } from '../src/server/game.ts';
+
+/** A TV or a phone that keeps what a `Room` sent to it. */
+export class Screen extends EventEmitter {
+  OPEN = 1;
+  readyState = 1;
+  got: any[] = [];
+  send = (raw: string) => void this.got.push(JSON.parse(raw));
+  close = () => void this.emit('close');
+  act = (a: string, v?: unknown) => void this.emit('message', JSON.stringify({ t: 'act', a, v }));
+  get state() {
+    return this.got.filter((m) => m.t === 'state').pop();
+  }
+  get scrolled() {
+    return this.got.filter((m) => m.t === 'stream').map((m) => m.data);
+  }
+}
 
 export function crew(count: number): Player[] {
   return Array.from({ length: count }, (_, i) => ({

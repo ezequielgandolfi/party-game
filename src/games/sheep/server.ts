@@ -396,7 +396,8 @@ export const sheep: GameDefinition = {
   tagline: 'Hide among the sheep, and find the fake ones.',
   min: 3,
   max: 8,
-  tags: ['quick', 'lies'],
+  minutes: 10,
+  tags: ['kids', 'hide', 'quick'],
   intro: 'sheepIntro',
   create: (ctx) => new SheepGame(ctx),
 };

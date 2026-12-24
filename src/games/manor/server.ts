@@ -657,7 +657,8 @@ export const manor: GameDefinition = {
   tagline: 'The count is very old. And very lucky.',
   min: 3,
   max: 8,
-  tags: ['board', 'dark'],
+  minutes: 15,
+  tags: ['dark', 'board'],
   intro: 'manorIntro',
   create: (ctx) => new ManorGame(ctx),
 };

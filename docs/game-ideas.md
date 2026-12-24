@@ -9,7 +9,8 @@ High Places** (3-6), **Regifting** (3-6), **Full Lift** (2-10), **A Lovely Funer
 **After You** (2-4), **Quip Battle** (3-10), **What Happened Next** (3-10), **Percent Panic** (2-10), **Wrong Track**
 (3-10), **Snail Derby** (3-8), **The Worst Train Robbery** (3-6), **Robot Waiters** (2-6), **Norbert's Board Game**
 (2-8), **Monster Rent** (2-6), **Gremlin on the Night Shift** (3-10), **It Can Smell You** (3-7), **Where Is Grandma?**
-(3-6), **Nobody Saw Anything** (3-8) and **Nobody Gets Off This Island** (3-10).
+(3-6), **Nobody Saw Anything** (3-8), **Nobody Gets Off This Island** (3-10), **Nothing to Declare** (3-6), **The Board
+of Directors** (3-6), **Fake Masterpiece** (3-5) and **The Heist** (4-10).
 
 We usually play with 3 people, sometimes 6, and rarely 10, so each idea says how it feels at those sizes.
 Themes stay free of sexual content. What players type is up to them.
@@ -21,21 +22,16 @@ Themes stay free of sexual content. What players type is up to them.
 | Doodle Telephone | 4-10 | Weak | Great | Great | Yes | Medium |
 | One Line Each | 5-10 | No | Great | Great | Yes | Medium |
 | Crime Scene | 3-10 | Co-op | Great | Great | No, murder theme | Medium |
-| Nothing to Declare | 3-6 | Weak | Great | No | OK | Medium |
-| The Heist | 4-10 | No | Great | Good | No, players aim guns | Medium |
 | One Bad Night | 3-10 | OK | Great | Good | No, fast lying | Medium |
-| The Board of Directors | 3-6 | Good | Great | No | No, bribes and broken promises | Medium |
-| Fake Masterpiece | 3-5 | Good | No | No | OK, but hard to value | Medium |
 | The Village Committee | 5-10 | No | Great | Great | No, long arguments | Medium |
 
 ## Groups to build
 
-The 11 games in 3 groups that share parts. Each group is playable before the next one starts. Groups that are good with
+The 7 games in 2 groups that share parts. Each group is playable before the next one starts. Groups that are good with
 3 players come first, and nothing needs a part from a later group.
 
 | Group | Games | Shared parts to build | Reuses | New sounds |
 |---|---|---|---|---|
-| 5. Money and deals | Nothing to Declare, The Board of Directors, Fake Masterpiece, The Heist | Private offers between two phones, wallets, auctions, a reveal of all choices at once | Cards from group 1 | Cash register, auction hammer, suitcase, shot |
 | 6. Drawing | Doodle Telephone, One Line Each, Shirt Factory | One canvas shared by all phones, playback of a chain, tournament | Easel from Doodle Bluff, accusation vote from group 4, votes from group 2 | Pencil, crumpled paper, sewing machine |
 | 7. Secret roles | The Impostor, One Bad Night, The Village Committee, Crime Scene | A role that shows only while you hold the screen, secret actions at night, a long argument with a clock | Accusation vote from group 4, cards from group 1 | Wolf, church bell, gavel, heartbeat |
 
@@ -100,29 +96,10 @@ murderer secretly picks one of each. A forensic expert knows the answer, but can
 - **At 3:** co-op. The game picks the solution, and two detectives work with one expert.
 - **Needs:** 100 weapons, 200 pieces of evidence and 30 clue tiles.
 
-### Nothing to Declare
-*In the style of Sheriff of Nottingham.* Pack a suitcase and tell the customs officer what's inside. The officer can
-open it, let it through or take a bribe. The officer changes each round. Best with 4 or 5.
-- **Needs:** goods with prices and fines, and private bribe offers. It needs no list of questions.
-
-### The Heist
-*In the style of Cash 'n Guns.* After a robbery, everyone secretly loads a real or empty shot, then all aim at once.
-Players can back out before the shots. Those left standing split the loot.
-- **Needs:** loot art, and an aiming screen on the phone. It needs no list of questions.
-
 ### One Bad Night
 *In the style of One Night Ultimate Werewolf.* Each phone gives a secret role, and some roles swap during the night, so
 players may have changed sides without knowing. One argument of five minutes, then one vote.
 - **Needs:** about 12 roles, and a good set of them for each number of players.
-
-### The Board of Directors
-*In the style of Intrigue and I'm the Boss!* Everyone runs part of a terrible company and needs the others to approve
-their deals. Offers are made out loud, bribes go through the phone, and no promise is binding.
-- **Needs:** 60 deals and private bribes. **Shares with Nothing to Declare:** the bribes.
-
-### Fake Masterpiece
-*In the style of Modern Art.* Auction awful paintings, some of them forged. Only the seller knows which.
-- **Needs:** paintings generated from random parts, and several kinds of auction.
 
 ### The Village Committee
 *In the style of Secret Hitler, without its theme.* A secret cult tries to pass its laws in a village council. The
@@ -148,11 +125,13 @@ Shared parts: `src/server/timed.ts` (timed phases), `turns.ts` (one player at a 
 `src/client/tv/fly.ts` to move something across the TV, `src/client/tv/pieces.ts` for pieces that walk on a board,
 `src/client/lib/tumble.ts` for rolling dice, `src/client/phone/plan.ts` to plan moves in order, `playChallenge` in
 `src/client/phone/five.ts` for tiny challenges, `src/server/accusation.ts` with the `accuse.ts` files for TV and phone to
-vote for a suspect, `src/client/phone/map.ts` to pick a place on a map, `ctx.stream` for real-time movement (see Sneaky Sheep), and `upload`
+vote for a suspect, `src/client/phone/map.ts` to pick a place on a map, `src/server/deals.ts` for money and private
+offers, `src/client/phone/cash.ts` to choose an amount, `ctx.stream` for real-time movement (see Sneaky Sheep), and `upload`
 and `photo` in a `Game` for photos from the phones (see Silly Tasks).
 
 1. Create `src/games/<id>/server.ts` that exports a `GameDefinition`, and add its id to `GameId` in
-   `src/shared/protocol.ts`. Its `tags` are the filters where the lead player finds it.
+   `src/shared/protocol.ts`. The lobby shows its `tags` and `minutes`, how long it
+   usually takes, and the lead player can filter by them. Use `kids` or `dark` only if it's clearly one or the other.
 2. Add it to `games` in `src/server/index.ts`. With `draft: true` in its definition, the lobby hides it until it's finished.
 3. Add its TV screens in `src/client/tv/<id>.ts` and phone screens in `src/client/phone/<id>.ts`, using `<id>:<scene>` as
    the key, with their styles in a CSS file next to each. Styles reach every game, so start their names with

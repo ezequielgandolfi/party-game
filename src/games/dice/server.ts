@@ -371,7 +371,8 @@ export const dice: GameDefinition = {
   tagline: 'Hidden dice, big claims, and one liar.',
   min: 2,
   max: 8,
-  tags: ['board', 'lies'],
+  minutes: 15,
+  tags: ['lies', 'dice'],
   intro: 'diceIntro',
   create: (ctx) => new DiceGame(ctx),
 };

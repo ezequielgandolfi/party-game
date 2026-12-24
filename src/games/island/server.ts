@@ -1149,6 +1149,7 @@ export const island: GameDefinition = {
   tagline: 'Not enough water. Too many friends.',
   min: 3,
   max: 10,
+  minutes: 15,
   tags: ['talk', 'people', 'dark'],
   intro: 'islandIntro',
   create: (ctx) => new IslandGame(ctx),

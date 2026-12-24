@@ -500,6 +500,7 @@ export const percent: GameDefinition<Content> = {
   tagline: 'Most people are wrong about most people.',
   min: 2,
   max: 10,
+  minutes: 10,
   tags: ['quiz', 'people'],
   intro: 'percentIntro',
   lines: [...WORLD, ...ROOM].map((q) => q.text),

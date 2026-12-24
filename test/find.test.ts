@@ -4,9 +4,9 @@ import { findGames, type Filter } from '../src/client/lib/find.ts';
 import type { GameInfo } from '../src/shared/protocol.ts';
 
 const games: GameInfo[] = [
-  { id: 'dice', name: "Liar's Dice", tagline: 'Hidden dice, big claims.', min: 2, max: 8, tags: ['board', 'lies'] },
-  { id: 'ship', name: 'Ship Happens', tagline: 'Save the spaceship.', min: 2, max: 4, tags: ['team', 'quick'] },
-  { id: 'doodle', name: 'Doodle Bluff', tagline: 'Draw something odd.', min: 3, max: 8, tags: ['draw', 'lies'] },
+  { id: 'dice', name: "Liar's Dice", tagline: 'Hidden dice, big claims.', min: 2, max: 8, minutes: 10, tags: ['board', 'lies'] },
+  { id: 'ship', name: 'Ship Happens', tagline: 'Save the spaceship.', min: 2, max: 4, minutes: 15, tags: ['team', 'quick'] },
+  { id: 'doodle', name: 'Doodle Bluff', tagline: 'Draw something odd.', min: 3, max: 8, minutes: 25, tags: ['draw', 'lies'] },
 ];
 const ids = (filter: Partial<Filter>) => findGames(games, { text: '', ...filter }).map((g) => g.id);
 

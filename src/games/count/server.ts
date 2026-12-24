@@ -353,7 +353,8 @@ export const count: GameDefinition = {
   tagline: 'Play your numbers in order. No talking.',
   min: 2,
   max: 6,
-  tags: ['team', 'board'],
+  minutes: 10,
+  tags: ['kids', 'team', 'cards'],
   intro: 'countIntro',
   create: (ctx) => new CountGame(ctx),
 };

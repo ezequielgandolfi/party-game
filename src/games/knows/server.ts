@@ -272,7 +272,8 @@ export const knows: GameDefinition<Question[]> = {
   tagline: 'Guess what the others said about themselves.',
   min: 3,
   max: 10,
-  tags: ['people'],
+  minutes: 10,
+  tags: ['kids', 'people'],
   intro: 'knowsIntro',
   lines: QUESTIONS.map((q) => q.text),
   prepare() {

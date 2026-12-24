@@ -1,6 +1,7 @@
-import type { GameInfo, PhoneState } from '../../shared/protocol.ts';
+import type { PhoneState } from '../../shared/protocol.ts';
 import { avatar } from '../lib/avatar.ts';
 import { h, replace } from '../lib/dom.ts';
+import { sizeOf, styleOf } from '../lib/find.ts';
 import { finder } from './finder.ts';
 import { lookPicker } from './looks.ts';
 import { store, type PhoneContext, type Screen } from './main.ts';
@@ -13,10 +14,36 @@ const SWIPE_PX = 40;
 
 const online = (state: PhoneState) => state.players.filter((p) => p.connected).length;
 
-/** Why a game can't start now, if it can't. */
-function problem(g: GameInfo, players: number) {
-  if (players < g.min) return `Needs ${g.min - players} more ${g.min - players === 1 ? 'player' : 'players'}`;
-  return players > g.max ? `${g.max} players at most` : '';
+/** Changes the player's name. The server answers with the new one, or says why not. */
+function renamer(ctx: PhoneContext) {
+  const input = h('input', { maxlength: 12, autocomplete: 'off', 'aria-label': 'Your new name', enterkeyhint: 'done' }) as HTMLInputElement;
+  const form = h('form.rename', { hidden: true, onsubmit: (e: Event) => {
+    e.preventDefault();
+    ctx.act('room:name', input.value);
+    input.blur();
+  } }, input, h('button.chip', {}, 'Save')) as HTMLFormElement;
+  const open = h('button.chip.rename-open', { type: 'button', onclick: () => show(Boolean(form.hidden)) });
+  let name = '';
+  function show(on: boolean) {
+    form.hidden = !on;
+    open.textContent = on ? 'Keep my name' : 'Change my name';
+    if (!on) return;
+    input.value = name;
+    input.focus();
+    input.select();
+  }
+  show(false);
+  return {
+    form,
+    open,
+    update(now: string) {
+      if (name && name !== now) {
+        store.set('name', now);
+        show(false);
+      }
+      name = now;
+    },
+  };
 }
 
 /** Moves the carousel on the TV and starts the game in its centre. */
@@ -63,12 +90,13 @@ function remote(ctx: PhoneContext) {
     update(state: PhoneState) {
       const at = state.games.findIndex((g) => g.id === state.pick);
       const g = state.games[at];
-      const why = problem(g, online(state));
+      const people = online(state);
+      const fits = people >= g.min && people <= g.max;
       id = g.id;
       all.update(state);
       card.dataset.id = g.id;
       replace(card, h('small', {}, `${at + 1} of ${state.games.length}`), h('b.display', {}, g.name), h('span', {}, g.tagline),
-        h('small', {}, why || `${g.min}-${g.max} players`));
+        h('div.tags', {}, h('b', {}, sizeOf(g)), ...styleOf(g).map((label) => h('i', {}, label))));
       open = state.rules;
       el.classList.toggle('reading', open);
       back.textContent = open ? '▲' : '‹';
@@ -76,8 +104,8 @@ function remote(ctx: PhoneContext) {
       back.setAttribute('aria-label', open ? 'Scroll the rules up' : 'Previous game');
       next.setAttribute('aria-label', open ? 'Scroll the rules down' : 'Next game');
       rules.textContent = open ? 'Close the rules' : 'Show the rules on the TV';
-      play.disabled = Boolean(why);
-      play.textContent = !why ? 'Play' : online(state) < g.min ? 'Not yet' : 'Too many';
+      play.disabled = !fits;
+      play.textContent = fits ? 'Play' : people < g.min ? 'Not yet' : 'Too many';
     },
   };
 }
@@ -91,10 +119,11 @@ export const lobby: Screen = (root, _first, ctx) => {
     ctx.act('room:look', look);
   });
   const looksBox = h('div.looks-box', {}, h('h2', {}, 'Change your avatar'), looks.el);
+  const rename = renamer(ctx);
   const control = remote(ctx);
   const status = h('p.lead');
   const people = h('div.people');
-  root.append(h('div.hero', {}, face, names), looksBox, status, control.el,
+  root.append(h('div.hero', {}, face, h('div', {}, names, rename.open)), rename.form, looksBox, status, control.el,
     h('label.junior', {}, junior, h('span', {}, h('b', {}, 'Junior mode'), h('small', {}, 'Easier questions, words and controls, and more time'))), people);
 
   let shown = '';
@@ -109,6 +138,8 @@ export const lobby: Screen = (root, _first, ctx) => {
     replace(names, h('p', {}, `${me.name}, Norbert calls you`), h('h1.display', {}, me.nick));
     looks.el.classList.toggle('strip', me.vip);
     looks.update(me.look, others.map((p) => p.look));
+    rename.update(me.name);
+    rename.open.hidden = Boolean(starting);
     looksBox.hidden = Boolean(starting);
     control.el.hidden = !me.vip || Boolean(starting);
     status.hidden = me.vip && !starting;

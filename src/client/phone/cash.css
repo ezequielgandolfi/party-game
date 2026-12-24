@@ -1,0 +1,16 @@
+.cashp { flex: none; width: 100%; }
+.cashp-row { display: flex; align-items: center; }
+.cashp-step { flex: none; width: 50px; height: calc(54px * var(--fit, 1)); min-height: 44px; margin-right: 6px; padding: 3px 0 0; border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 22px; }
+.cashp-step:last-child { margin-right: 0; }
+.cashp-step:disabled { opacity: .35; }
+.cashp-value { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; margin-right: 6px; font-size: calc(34px * var(--fit, 1)); }
+.cashp-value i { flex: none; width: .8em; height: .8em; margin-right: 6px; }
+.cashp-value b { padding-top: 3px; }
+.cashp-send { width: 100%; min-height: 44px; margin-top: calc(10px * var(--fit, 1)); padding: calc(15px * var(--fit, 1)) 10px calc(10px * var(--fit, 1)); border-radius: 12px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 20px; line-height: 1.1; }
+.cashp-send:disabled { opacity: .5; }
+/* Three digits next to four buttons on the narrowest phones */
+@media (max-width: 350px) {
+  .cashp-step { width: 44px; margin-right: 4px; }
+  .cashp-value { margin-right: 4px; font-size: calc(27px * var(--fit, 1)); }
+  .cashp-value i { margin-right: 4px; }
+}

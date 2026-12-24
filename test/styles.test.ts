@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const SHARED = ['shared', 'tv', 'phone', 'cards', 'hand', 'plan', 'tumble', 'ballot', 'rules', 'carousel', 'accuse', 'map'];
+const SHARED = ['shared', 'tv', 'phone', 'cards', 'hand', 'plan', 'tumble', 'ballot', 'rules', 'carousel', 'accuse', 'map', 'cash'];
 /** Drawings that other games may show as well. */
 const ART = ['gift', 'friend', 'disc', 'die', 'figure', 'portrait', 'pax', 'snail'];
 

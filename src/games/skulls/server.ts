@@ -407,7 +407,8 @@ export const skulls: GameDefinition = {
   tagline: 'Flowers, skulls, and very straight faces.',
   min: 3,
   max: 6,
-  tags: ['board', 'lies'],
+  minutes: 10,
+  tags: ['lies', 'risk', 'cards'],
   intro: 'skullsIntro',
   create: (ctx) => new SkullsGame(ctx),
 };

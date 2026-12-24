@@ -22,12 +22,16 @@
 .poster[data-at='1'] { z-index: 2; opacity: .75; transform: translateX(440px) scale(.72); }
 .poster[data-at='-2'] { z-index: 1; opacity: 0; transform: translateX(-800px) scale(.5); }
 .poster[data-at='2'] { z-index: 1; opacity: 0; transform: translateX(800px) scale(.5); }
-.poster svg { display: block; width: 540px; height: 243px; margin: 0 auto; }
+.poster svg { display: block; width: 480px; height: 216px; margin: 0 auto; }
 .poster-name { margin-top: 12px; font-size: 48px; white-space: nowrap; }
 .poster-name[data-size=long] { font-size: 34px; line-height: 1.4; }
 .poster-name[data-size=huge] { font-size: 30px; line-height: 1.6; }
 .poster-line { margin-top: 8px; font-size: 28px; line-height: 1.15; }
-.poster-size { display: inline-block; margin-top: 12px; padding: 7px 20px 2px; border-radius: 10px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 28px; }
+.poster-tags { display: flex; flex-wrap: wrap; justify-content: center; margin: 10px -14px 0; }
+.poster-tags > * { margin: 0 4px 8px; padding: 6px 14px 1px; border-radius: 10px; background: rgba(0, 0, 0, .3); font-weight: 800; font-size: 24px; line-height: 1.25; white-space: nowrap; }
+.poster-tags b { background: var(--sun); color: var(--ink); }
 .poster.unfit svg { filter: grayscale(1); opacity: .5; }
-.poster.unfit .poster-size { background: var(--ink); color: var(--paper); }
+.poster.unfit .poster-tags { display: flex; flex-wrap: wrap; justify-content: center; margin: 10px -14px 0; }
+.poster-tags > * { margin: 0 4px 8px; padding: 6px 14px 1px; border-radius: 10px; background: rgba(0, 0, 0, .3); font-weight: 800; font-size: 24px; line-height: 1.25; white-space: nowrap; }
+.poster-tags b { background: var(--sun); color: var(--ink); }
 .carousel-place { position: absolute; left: 0; right: 0; top: 528px; text-align: center; font-size: 22px; opacity: .8; }

@@ -30,6 +30,11 @@ input:not([type=checkbox]), textarea { width: 100%; padding: 16px 16px 12px; bor
 .hero-face { flex: none; width: 92px; margin-right: 14px; }
 .hero h1 { font-size: 27px; color: var(--sun); overflow-wrap: anywhere; }
 
+.rename-open { margin-top: 6px; }
+.rename { display: flex; align-items: stretch; margin-top: 10px; }
+.rename input { flex: 1; min-width: 0; margin-right: 8px; }
+.rename .chip { background: var(--sun); color: var(--ink); font-weight: 800; font-size: 20px; }
+
 /* Avatars: a grid, or a strip that scrolls sideways when the remote needs the room */
 .looks { display: grid; grid-template-columns: repeat(6, 1fr); grid-gap: 6px; }
 .look { position: relative; min-width: 0; padding: 5px 4px 1px; border: 3px solid transparent; border-radius: 12px; background: rgba(0, 0, 0, .2); }
@@ -55,6 +60,9 @@ input:not([type=checkbox]), textarea { width: 100%; padding: 16px 16px 12px; bor
 .found-game.unfit .found-size { background: var(--ink); color: var(--paper); }
 .remote-card { min-height: 142px; padding: 14px 18px 10px; border-radius: 12px; background: var(--game); line-height: 1.25; touch-action: pan-y; }
 .remote-card b { display: block; margin: 4px 0; font-size: 25px; }
+.remote-card .tags { display: flex; flex-wrap: wrap; margin: 8px -6px 0 0; }
+.tags > * { margin: 0 6px 6px 0; padding: 5px 10px 1px; border-radius: 8px; background: rgba(0, 0, 0, .3); font-style: normal; font-weight: 800; font-size: 15px; white-space: nowrap; }
+.remote-card .tags b { display: block; margin: 0 6px 6px 0; background: var(--sun); color: var(--ink); font-size: 15px; }
 .remote-keys { display: flex; margin-top: 12px; padding-bottom: 6px; }
 .remote-key, .remote-play { flex: 1; min-width: 0; height: 74px; padding: 6px 0 0; border-radius: 16px; background: var(--paper); color: var(--ink); font-weight: 800; box-shadow: 0 6px 0 rgba(0, 0, 0, .28); }
 .remote-key { font-size: 52px; line-height: .8; }

@@ -1,0 +1,3 @@
+.cash { display: inline-flex; align-items: center; white-space: nowrap; }
+.cash i { flex: none; width: 1.05em; height: 1.05em; margin-right: .22em; }
+.cash svg { display: block; width: 100%; height: 100%; }

@@ -346,7 +346,8 @@ export const lift: GameDefinition = {
   tagline: 'Going up. Unless you get in.',
   min: 2,
   max: 10,
-  tags: ['board'],
+  minutes: 10,
+  tags: ['kids', 'cards', 'risk'],
   intro: 'liftIntro',
   create: (ctx) => new LiftGame(ctx),
 };

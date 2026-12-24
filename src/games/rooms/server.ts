@@ -302,7 +302,8 @@ export const rooms: GameDefinition = {
   tagline: 'Take the treasure and run, or open one more door.',
   min: 3,
   max: 10,
-  tags: ['board'],
+  minutes: 10,
+  tags: ['kids', 'cards', 'risk'],
   intro: 'roomsIntro',
   create: (ctx) => new RoomsGame(ctx),
 };

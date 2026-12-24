@@ -1,0 +1,7 @@
+.customs-good { display: inline-block; flex: none; width: 1em; height: 1em; }
+.customs-good svg, .customs-case svg, .customs-cap svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.customs-case { display: inline-block; flex: none; width: 1.2em; height: 1em; }
+.customs-lid { transform-origin: 120px 112px; }
+.customs-case .customs-inside, .customs-case .customs-lining { opacity: 0; }
+.customs-case.open .customs-inside, .customs-case.open .customs-lining { opacity: 1; }
+.customs-case.open .customs-lid { transform: scale(1.03, 1.16); }

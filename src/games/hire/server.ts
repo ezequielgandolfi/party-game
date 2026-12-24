@@ -337,7 +337,8 @@ export const hire: GameDefinition<Content> = {
   tagline: 'Get the job. You are not qualified.',
   min: 3,
   max: 10,
-  tags: ['talk'],
+  minutes: 15,
+  tags: ['talk', 'cards'],
   intro: 'hireIntro',
   lines: JOBS.map((j) => `${j.text}.`),
   prepare() {

@@ -248,6 +248,26 @@ const effects: Record<Sfx, () => Track> = {
     .add({ len: 1.2, from: 1290, to: 2350, wave: 'tri', attack: 0.05, decay: 1.2, vibrato: 0.05, vol: 0.4 }),
   lock: () => new Track(0.7).add({ len: 0.08, from: 900, to: 420, wave: 'square', dull: 0.5, decay: 5, vol: 0.6 }).add({ at: 0.16, len: 0.3, from: 180, to: 70, decay: 5, vol: 1 })
     .add({ at: 0.16, len: 0.14, wave: 'noise', dull: 0.6, decay: 6, vol: 1.1 }),
+  till: () => {
+    const t = new Track(1.5).add({ len: 0.09, wave: 'noise', dull: 0.4, decay: 6, vol: 0.9 }).add({ at: 0.1, len: 0.12, from: 210, to: 120, wave: 'square', dull: 0.6, decay: 5, vol: 0.7 });
+    for (const n of [88, 95, 100]) t.add({ at: 0.2, len: 1.1, from: hz(n), decay: 5, vol: 0.34 });
+    [0.34, 0.43, 0.5, 0.6].forEach((at, i) => t.add({ at, len: 0.12, from: 2300 + (i % 2) * 700, wave: 'tri', decay: 7, vol: 0.3 }));
+    return t;
+  },
+  hammer: () => {
+    const t = new Track(1.1);
+    [0, 0.3].forEach((at, i) => t.add({ at, len: 0.22, from: 520, to: 190, wave: 'tri', decay: 8, vol: 0.9 + i * 0.3 }).add({ at, len: 0.07, wave: 'noise', dull: 0.45, decay: 8, vol: 0.8 })
+      .add({ at, len: 0.4, from: 130, to: 80, decay: 7, vol: 0.7 }));
+    return t;
+  },
+  latch: () => {
+    const t = new Track(0.9);
+    [0, 0.17].forEach((at) => t.add({ at, len: 0.05, from: 2600, to: 1500, wave: 'square', dull: 0.4, decay: 7, vol: 0.5 }).add({ at, len: 0.05, wave: 'noise', dull: 0.3, decay: 7, vol: 0.7 }));
+    return t.add({ at: 0.34, len: 0.4, from: 260, to: 430, wave: 'saw', dull: 0.75, attack: 0.08, decay: 2, vibrato: 0.05, vol: 0.4 });
+  },
+  bang: () => new Track(1.1).add({ len: 0.07, wave: 'noise', dull: 0.1, decay: 4, vol: 1.2 }).add({ len: 0.45, from: 330, to: 48, wave: 'square', dull: 0.5, decay: 6, vol: 1 })
+    .add({ at: 0.02, len: 0.9, wave: 'noise', dull: 0.86, decay: 5, vol: 2 }),
+  click: () => new Track(0.35).add({ len: 0.04, from: 1700, to: 700, wave: 'square', dull: 0.35, decay: 6, vol: 0.7 }).add({ at: 0.09, len: 0.06, from: 900, to: 380, wave: 'square', dull: 0.45, decay: 7, vol: 0.6 }),
 };
 
 interface Tune {
@@ -342,6 +362,18 @@ const tunes: Record<Exclude<Music, 'none'>, Tune> = {
     chords: [[60, 64, 67], [65, 69, 72], [60, 64, 67], [55, 59, 62], [57, 60, 64], [65, 69, 72], [55, 59, 62], [60, 64, 67]],
     lead: [76, _, 79, _, _, 76, 72, _, 77, _, 81, _, _, 77, _, _, 79, _, 76, _, _, 72, 76, _, 74, _, _, 71, 67, _, _, _,
       72, _, 76, _, _, 72, 69, _, 77, _, 76, _, _, 74, 72, _, 71, _, 74, _, _, 79, 77, _, 76, _, _, 72, _, _, _, _],
+  },
+  swing: {
+    bpm: 122, hats: true, bass: [0, -1, 1, -1, 2, -1, 1, -1],
+    chords: [[55, 58, 62, 65], [60, 64, 67, 70], [53, 57, 60, 64], [58, 62, 65, 69], [52, 55, 58, 62], [57, 61, 64, 67], [50, 53, 57, 60], [50, 54, 57, 60]],
+    lead: [_, 74, _, 77, 74, _, 70, _, _, 72, _, 76, _, 79, _, _, _, 76, _, 72, 69, _, 72, _, 74, _, _, 70, _, _, _, _,
+      _, 70, _, 74, 76, _, 74, _, 73, _, 76, _, 79, _, _, 76, 77, _, 74, _, 69, _, 72, _, 72, _, 69, _, 66, _, _, _],
+  },
+  lounge: {
+    bpm: 88, hats: true, bass: [0, -1, -1, 2, -1, -1, 1, -1],
+    chords: [[60, 64, 67, 71], [57, 60, 64, 67], [62, 65, 69, 72], [55, 59, 62, 65], [64, 67, 71, 74], [57, 61, 64, 67], [62, 65, 69, 72], [55, 59, 62, 65]],
+    lead: [79, _, _, 76, _, 74, _, _, 72, _, _, _, 76, _, _, _, 77, _, _, 74, _, 72, _, _, 71, _, _, _, _, _, _, _,
+      79, _, _, 83, _, 79, _, _, 76, _, _, 73, _, _, 76, _, 77, _, 81, _, _, 77, 74, _, 71, _, 74, _, 67, _, _, _],
   },
 };
 

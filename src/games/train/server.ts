@@ -639,7 +639,8 @@ export const train: GameDefinition = {
   tagline: 'A perfect plan. Several, in fact.',
   min: 3,
   max: 6,
-  tags: ['board'],
+  minutes: 15,
+  tags: ['kids', 'board', 'cards'],
   intro: 'trainIntro',
   create: (ctx) => new TrainGame(ctx),
 };

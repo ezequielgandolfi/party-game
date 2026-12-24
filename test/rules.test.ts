@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { EventEmitter } from 'node:events';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7,24 +6,10 @@ import { test } from 'node:test';
 import type { WebSocket } from 'ws';
 import type { GameDefinition } from '../src/server/game.ts';
 import type { Narrator } from '../src/server/narrator.ts';
+import { Screen } from './helpers.ts';
 
 process.env.DATA_DIR = mkdtempSync(join(tmpdir(), 'party-'));
 const { Room } = await import('../src/server/room.ts');
-
-class Screen extends EventEmitter {
-  OPEN = 1;
-  readyState = 1;
-  got: any[] = [];
-  send = (raw: string) => void this.got.push(JSON.parse(raw));
-  close = () => void this.emit('close');
-  act = (a: string, v?: unknown) => void this.emit('message', JSON.stringify({ t: 'act', a, v }));
-  get state() {
-    return this.got.filter((m) => m.t === 'state').pop();
-  }
-  get scrolled() {
-    return this.got.filter((m) => m.t === 'stream').map((m) => m.data);
-  }
-}
 
 function lobby() {
   const narrator = { clips: () => [], whenReady: () => new Promise(() => {}), studio: { wake() {} } } as unknown as Narrator;

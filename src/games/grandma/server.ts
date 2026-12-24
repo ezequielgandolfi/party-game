@@ -643,7 +643,8 @@ export const grandma: GameDefinition<Reason[]> = {
   tagline: 'She has a bus pass and no regrets.',
   min: 3,
   max: 6,
-  tags: ['board', 'team'],
+  minutes: 15,
+  tags: ['kids', 'hide', 'board', 'team'],
   intro: 'grandmaIntro',
   lines: REASONS.map((r) => r.line),
   prepare: () => {

@@ -286,7 +286,8 @@ export const dial: GameDefinition = {
   tagline: 'One clue, one dial, and a lot of arguing.',
   min: 3,
   max: 10,
-  tags: ['words', 'people'],
+  minutes: 10,
+  tags: ['words', 'people', 'talk'],
   intro: 'dialIntro',
   create: (ctx) => new DialGame(ctx),
 };

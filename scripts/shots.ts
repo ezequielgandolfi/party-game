@@ -271,8 +271,9 @@ async function drawAll(moments: Moment[], onTv: boolean) {
       for (const [width, height] of onTv ? [[1920, 1080]] : [...PHONES, ...(typing ? [TYPING] : [])]) {
         await page.size(width, height);
         await pause(onTv ? 60 : 160);
-        for (const p of await page.run(`(${audit})(${onTv})`)) problems.add(onTv ? p : `${width}x${height} ${p}`);
+        // The picture goes first: it makes the page draw the new size before it is measured.
         images.push({ data: await page.shoot(), width });
+        for (const p of await page.run(`(${audit})(${onTv})`)) problems.add(onTv ? p : `${width}x${height} ${p}`);
       }
       shots[i] = { label: `${i + 1}. ${m.name}`, images, problems: [...problems] };
     }

@@ -482,7 +482,8 @@ export const funeral: GameDefinition<Content> = {
   tagline: 'The saddest family wins.',
   min: 3,
   max: 5,
-  tags: ['board', 'dark'],
+  minutes: 20,
+  tags: ['dark', 'cards'],
   intro: 'funeralIntro',
   lines: [...Object.values(FAMILIES).flatMap((f) => f.members.map(nameLine)), ...linesFor([...SAD, ...HAPPY, ...ENDINGS])],
   prepare() {

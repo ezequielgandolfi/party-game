@@ -311,7 +311,8 @@ export const gifts: GameDefinition = {
   tagline: 'A present for you. It is lovely. Honestly.',
   min: 3,
   max: 6,
-  tags: ['board', 'lies'],
+  minutes: 20,
+  tags: ['lies', 'cards'],
   intro: 'giftsIntro',
   create: (ctx) => new GiftsGame(ctx),
 };

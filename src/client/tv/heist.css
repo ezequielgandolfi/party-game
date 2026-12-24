@@ -1,0 +1,112 @@
+.stage[data-game=heist] .hills { display: none; }
+.scene[data-scene^=heist] { z-index: 0; }
+[data-scene=heist-table] > .timer { top: 18px; right: 60px; width: 118px; height: 118px; font-size: 52px; z-index: 9; }
+[data-scene=heist-table]:not(.timed) > .timer { visibility: hidden; }
+[data-scene^=heist] [hidden] { display: none; }
+
+.heist-back, .heist-lines, .heist-show, .heist-ring { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.heist-back { z-index: -1; }
+.heist-back svg, .heist-lines svg { display: block; width: 1920px; height: 1080px; }
+.heist-ring { z-index: 2; }
+.heist-lines { z-index: 1; }
+.heist-show { z-index: 5; }
+
+.heist-top { position: absolute; left: 0; top: 0; width: 1920px; height: 152px; background: rgba(18, 15, 32, .84); }
+.heist-title { position: absolute; left: 60px; top: 24px; width: 1400px; font-size: 58px; line-height: 64px; white-space: nowrap; transform-origin: 0 50%; }
+.heist-title.long { font-size: 44px; }
+.heist-note { position: absolute; left: 60px; top: 94px; width: 1500px; font-size: 32px; line-height: 40px; color: var(--sun); white-space: nowrap; }
+.heist-round { position: absolute; right: 204px; top: 40px; font-size: 32px; white-space: nowrap; }
+.heist-lamp { position: absolute; left: 810px; top: 0; width: 300px; height: 260px; transform-origin: 150px 0; animation: heist-swing 7s ease-in-out infinite; }
+.heist-lamp svg { display: block; width: 100%; height: 100%; }
+@keyframes heist-swing { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+.heist-prices { position: absolute; right: 50px; bottom: 76px; padding: 8px 14px 4px 10px; border-radius: 14px; background: rgba(18, 15, 32, .84); font-size: 24px; font-weight: 800; }
+.heist-prices div { display: flex; align-items: center; height: 34px; }
+.heist-prices div:first-child { height: 28px; color: var(--sun); }
+.heist-prices i { width: 32px; height: 32px; }
+.heist-prices span { width: 80px; text-align: right; white-space: nowrap; letter-spacing: -.3px; }
+
+/* The table with the loot */
+.heist-table { position: absolute; left: 540px; top: 362px; width: 840px; height: 286px; border: 7px solid var(--ink); border-radius: 60px; background: repeating-linear-gradient(0deg, #a3693a 0 52px, #8d5830 52px 58px); box-shadow: 0 26px 0 #4d2f1f, 0 40px 30px 8px rgba(0, 0, 0, .4); }
+.heist-loot { position: absolute; left: 556px; top: 378px; width: 808px; height: 254px; display: grid; grid-template-columns: repeat(var(--columns), var(--each)); align-content: center; justify-content: center; transition: opacity .4s; }
+.heist-loot.dim { opacity: .3; }
+.heist-piece { width: calc(var(--each) - 6px); height: calc(var(--each) * .8); margin: 5px 3px; animation: pop-in .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.heist-piece svg { display: block; width: 100%; height: 100%; }
+.heist-piece.gone { visibility: hidden; }
+
+/* The gang */
+.heist-crook { position: absolute; }
+.heist-body { position: relative; width: 100%; height: 100%; transition: transform .25s cubic-bezier(.4, 1.4, .5, 1); }
+.heist-extras div, .heist-hat { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.heist-extras svg, .heist-hat svg, .heist-crate svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.heist-star { transform-origin: 50% 50%; animation: flicker 2s steps(2) infinite; }
+.heist-crate { position: absolute; left: -4%; top: 40%; width: 108%; height: 66%; opacity: 0; transform: translateY(30px); transition: transform .2s, opacity .1s; }
+.ducked .heist-crate { opacity: 1; transform: none; }
+.ducked .heist-body { transform: translateY(42%) scale(.86); }
+.heist-crook.out .heist-body { animation: haunt 4s ease-in-out infinite; }
+.heist-crook.out .avatar { filter: grayscale(.8) brightness(1.2); }
+.heist-crook.loser .heist-body { filter: grayscale(.8) brightness(.6); }
+.heist-crook.now::before { content: ''; position: absolute; left: -10%; top: -8%; width: 120%; height: 116%; border-radius: 50%; background: rgba(255, 198, 58, .5); box-shadow: 0 0 0 8px var(--sun); }
+.heist-crook.struck .heist-body { animation: heist-hit .7s .2s cubic-bezier(.2, .8, .4, 1); }
+@keyframes heist-hit { 25% { transform: translateY(-34px) rotate(-26deg) scale(1.1); } 60% { transform: rotate(14deg) scale(1.1, .86); } }
+.heist-wounds { position: absolute; left: -10px; right: -10px; bottom: -24px; display: flex; justify-content: center; }
+.heist-wounds i { width: 42px; height: 42px; margin: 0 -2px; }
+.ducked .heist-wounds { z-index: 1; }
+[data-scene^=heist] i.off { opacity: .28; filter: grayscale(1); }
+.heist-third i.off { opacity: .34; }
+[data-scene^=heist] i > svg { display: block; width: 100%; height: 100%; }
+.heist-sign { position: absolute; left: 50%; top: -22px; width: 200px; margin-left: -100px; text-align: center; font-weight: 800; font-size: 0; }
+.heist-sign:not(:empty) { font-size: 28px; line-height: 34px; color: var(--paper); text-shadow: 0 0 6px var(--ink), 0 3px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 -3px 0 var(--ink); }
+.heist-sign.low { top: 6px; color: var(--sun); }
+
+.heist-plate { position: absolute; width: 210px; height: 112px; padding: 9px 8px 0 12px; border: 5px solid; border-radius: 14px; background: rgba(24, 20, 42, .92); white-space: nowrap; transition: transform .2s; }
+/* Guns of those at the top point down, over the end of their plate. */
+.heist-plate.high { display: flex; flex-direction: column; }
+.high .heist-third { order: -1; }
+.heist-plate.now { background: var(--paper); color: var(--ink); transform: scale(1.07); }
+.heist-plate.loser { filter: grayscale(.8) brightness(.7); }
+.heist-plate > b { display: block; font-size: 28px; line-height: 30px; }
+.heist-plate > b[data-long] { font-size: 25px; letter-spacing: -.5px; }
+.heist-pile, .heist-third { display: flex; align-items: center; height: 32px; font-size: 26px; line-height: 32px; font-weight: 800; }
+.heist-pile b { color: var(--sun); }
+.now .heist-pile b { color: #8a5a00; }
+.heist-pile i { width: 28px; height: 28px; margin: -3px 2px 0 9px; }
+.heist-third i { width: 27px; height: 27px; margin: -2px 3px 0 0; }
+.heist-at { padding: 2px 9px 0; border-radius: 8px; color: var(--ink); font-size: 25px; line-height: 28px; }
+.heist-at[data-long] { font-size: 24px; letter-spacing: -.7px; padding: 2px 5px 0; }
+
+.heist-arm { position: absolute; width: 0; height: 0; opacity: 0; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), opacity .1s; }
+.heist-arm.on { opacity: 1; }
+.heist-gun { position: absolute; left: 0; top: 0; width: 112px; height: 65px; transform-origin: 0 26px; }
+.heist-gun svg, .heist-glove svg, .heist-coil svg, .heist-flag svg, .heist-pow svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.heist-dash { animation: heist-march .7s linear infinite; }
+@keyframes heist-march { to { stroke-dashoffset: -31; } }
+
+/* What comes out of the guns */
+.heist-spring { position: absolute; height: 0; transform-origin: 0 0; }
+.heist-coil { position: absolute; left: 0; top: -15px; width: 100%; height: 30px; transform-origin: 0 50%; animation: heist-boing .55s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes heist-boing { from { transform: scaleX(.02); } }
+.heist-glove { position: absolute; left: 0; top: -44px; width: 100%; height: 88px; animation: heist-punch .55s cubic-bezier(.2, 1.5, .4, 1) both; }
+.heist-glove svg { position: absolute; right: -30px; width: 94px; height: 88px; }
+@keyframes heist-punch { from { transform: translateX(-100%); } }
+.heist-pow { position: absolute; width: 250px; height: 250px; margin: -125px; opacity: .9; z-index: -1; animation: slam .3s .18s cubic-bezier(.6, 0, 1, 1) both; }
+.heist-flag { position: absolute; width: 187px; height: 132px; margin: -128px 0 0 -16px; transform-origin: 16px 128px; animation: heist-unroll .45s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes heist-unroll { from { transform: rotate(70deg) scale(0); } }
+.heist-gain { position: absolute; width: 300px; margin: -20px 0 0 -150px; text-align: center; font-size: 46px; color: var(--sun); text-shadow: 0 5px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 -3px 0 var(--ink); animation: heist-rise .6s .25s cubic-bezier(.3, 1.5, .5, 1) both; }
+.heist-gain.bad { color: #ff8a75; }
+@keyframes heist-rise { from { transform: translateY(70px) scale(0); } }
+.heist-count { position: absolute; left: 660px; top: 340px; width: 600px; text-align: center; font-size: 330px; line-height: 330px; color: var(--sun); text-shadow: 0 16px 0 var(--ink), 8px 0 0 var(--ink), -8px 0 0 var(--ink), 0 -8px 0 var(--ink); animation: slam .3s cubic-bezier(.6, 0, 1, 1) both; }
+
+/* The accounts */
+.heist-books { position: absolute; left: 96px; right: 96px; top: 172px; height: 690px; display: grid; grid-template-rows: repeat(var(--rows), minmax(0, 118px)); align-content: center; }
+.heist-row { display: grid; grid-template-columns: 84px 270px 290px 1fr 200px; grid-gap: 18px; align-items: center; margin: 3px 0; padding: 0 22px; border-radius: 16px; background: rgba(18, 15, 32, .74); }
+.heist-row .avatar { width: 58px; }
+.heist-row > b { display: flex; align-items: center; font-size: 33px; white-space: nowrap; }
+.heist-row i { flex: none; width: 36px; height: 36px; margin: 0 6px; }
+.heist-change { font-size: 32px; font-weight: 800; }
+.heist-change span { display: inline-flex; align-items: center; }
+.heist-change b { margin-left: 14px; color: var(--sun); }
+.heist-bar { height: 34px; border-radius: 8px; background: rgba(255, 246, 224, .14); overflow: hidden; }
+.heist-bar i { display: block; width: 100%; height: 100%; margin: 0; border-radius: 8px; transform: scaleX(.01); transform-origin: 0 0; transition: transform 1.3s cubic-bezier(.3, 1.1, .5, 1); }
+.heist-sum { font-size: 42px; text-align: right; white-space: nowrap; }
+[data-scene=heist-final] .podium-line { position: relative; }
+[data-scene=heist-table][data-phase=count] .heist-loot { opacity: 0; }

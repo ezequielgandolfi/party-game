@@ -13,7 +13,13 @@ export const MAX_PLAYERS = 10;
 /** The longest wait for recordings. After it, lines that aren't ready show as subtitles. */
 const START_WAIT_MS = 15_000;
 const NAME_WAIT_MS = 8000;
+/** Nobody touches anything in the lobby: a joke after this long, and then more, further and further apart. */
+const FIRST_JOKE_MS = 40_000;
+const LAST_JOKE_MS = 180_000;
+const MOST_JOKES = 15;
 const VIRTUAL_NAMES = ['Ana', 'Ben', 'Cleo', 'Dan', 'Eva', 'Finn', 'Gus', 'Hana', 'Ivo', 'Jo'].map((n) => `${n} (bot)`);
+
+const tidy = (name: string) => name.trim().replace(/\s+/g, ' ').slice(0, 12).trim();
 
 interface RoomOptions {
   code: string;
@@ -41,6 +47,8 @@ export class Room {
   private gameCount = 0;
   private browsed = 0;
   private rules = false;
+  private boredom?: NodeJS.Timeout;
+  private jokes = 0;
   private autoplay?: NodeJS.Timeout;
 
   constructor(private options: RoomOptions) {
@@ -59,7 +67,7 @@ export class Room {
     return [
       ...games.filter((g) => g.name === this.starting).flatMap((g) => this.opening(g)),
       ...this.players.map(nameOf),
-      ...(this.game ? [...this.game.lines, ...linesOf(this.game.def.id)].map(text) : games.flatMap((g) => [g.intro, ...(this.prepared.get(g)?.lines ?? []).map(text)])),
+      ...(this.game ? [...this.game.lines, ...linesOf(this.game.def.id)].map(text) : games.flatMap((g) => [g.intro, ...(this.prepared.get(g)?.lines ?? []).map(text)]).concat('lobbyJoke')),
     ];
   }
 
@@ -89,11 +97,12 @@ export class Room {
     this.send(ws, this.tvState(dev));
     if (this.game) return;
     this.send(ws, { t: 'music', name: 'lobby' });
+    this.wakeUp();
     if (this.players.length === 0) this.interrupt('hello');
   }
 
   join(ws: WebSocket, name: string | undefined, token: string | undefined, look?: unknown): boolean {
-    const cleanName = (name ?? '').trim().replace(/\s+/g, ' ').slice(0, 12);
+    const cleanName = tidy(name ?? '');
     const returning =
       this.players.find((p) => token && p.token === token) ??
       this.players.find((p) => !p.connected && cleanName && p.name.toLowerCase() === cleanName.toLowerCase());
@@ -106,7 +115,7 @@ export class Room {
       this.fail(ws, 'bad-name', 'Type a name first.');
       return false;
     }
-    if (this.players.some((p) => p.name.toLowerCase() === cleanName.toLowerCase())) {
+    if (this.nameIsTaken(cleanName)) {
       this.fail(ws, 'bad-name', 'Someone already has that name.');
       return false;
     }
@@ -144,10 +153,14 @@ export class Room {
     return player;
   }
 
+  private nameIsTaken = (name: string, by?: Player) =>
+    this.players.some((p) => p !== by && p.name.toLowerCase() === name.toLowerCase());
+
   private lookIsFree = (look: number) => !this.players.some((p) => p.look === look);
 
   private welcome(player: Player) {
     if (this.playing) return;
+    this.wakeUp();
     this.sfx('join');
     this.newcomers.push(player);
     if (!this.greeting) void this.greet();
@@ -163,6 +176,46 @@ export class Room {
       await new Promise((resolve) => setTimeout(resolve, spoken));
     }
     this.greeting = false;
+  }
+
+  private rename(player: Player, value: unknown) {
+    const name = tidy(typeof value === 'string' ? value : '');
+    const problem = !name ? 'Type a name first.' : this.nameIsTaken(name, player) ? 'Someone already has that name.' : '';
+    if (problem) return this.toPhone(player, { t: 'error', code: 'rejected', message: problem });
+    if (name === player.name) return;
+    player.name = name;
+    this.sfx('pop');
+    this.push();
+    if (!this.newcomers.includes(player)) void this.tease(player);
+  }
+
+  /** One remark about the new name, unless he is busy or the player has changed it again. */
+  private async tease(player: Player) {
+    const { name } = player;
+    await this.options.narrator.whenReady([nameOf(player)], NAME_WAIT_MS);
+    if (this.playing || this.greeting || this.talking() || player.name !== name || !this.players.includes(player)) return;
+    this.say('renamed', nameOf(player));
+  }
+
+  /** Somebody did something, so he waits longer before the next joke. */
+  private wakeUp() {
+    this.jokes = 0;
+    this.waitForJoke(FIRST_JOKE_MS);
+  }
+
+  private waitForJoke(ms: number) {
+    clearTimeout(this.boredom);
+    if (this.playing || this.jokes >= MOST_JOKES) return;
+    this.boredom = setTimeout(() => this.joke(), ms);
+    this.boredom.unref();
+  }
+
+  private joke() {
+    if (this.playing) return;
+    const audience = this.tvs.size > 0 && this.players.some((p) => p.connected);
+    if (!audience || this.showRules || this.talking()) return this.waitForJoke(FIRST_JOKE_MS);
+    this.jokes++;
+    this.waitForJoke(this.say('lobbyJoke') + Math.min(LAST_JOKE_MS, FIRST_JOKE_MS + 10_000 * this.jokes));
   }
 
   private devActions(): DevAction[] {
@@ -232,6 +285,7 @@ export class Room {
 
   private act(player: Player, action: string, value: unknown) {
     this.lastActive = Date.now();
+    if (!this.playing) this.wakeUp();
     const vip = this.vip() === player;
     switch (action) {
       case 'room:start':
@@ -269,6 +323,9 @@ export class Room {
         player.look = value as number;
         this.sfx('pop');
         this.push();
+        return;
+      case 'room:name':
+        if (!this.playing) this.rename(player, value);
         return;
       case 'room:junior':
         if (this.playing) return;
@@ -361,6 +418,7 @@ export class Room {
     this.game = undefined;
     this.toTvs({ t: 'music', name: 'lobby' });
     this.interrupt('backToLobby');
+    this.wakeUp();
     this.push();
     this.options.narrator.studio.wake();
   }
@@ -374,6 +432,7 @@ export class Room {
 
   dispose() {
     clearInterval(this.autoplay);
+    clearTimeout(this.boredom);
     this.game?.run.dispose();
   }
 
@@ -397,7 +456,7 @@ export class Room {
   });
 
   private gameInfo() {
-    return this.options.games.map(({ id, name, tagline, min, max, tags }) => ({ id, name, tagline, min, max, tags }));
+    return this.options.games.map(({ id, name, tagline, min, max, minutes, tags }) => ({ id, name, tagline, min, max, minutes, tags }));
   }
 
   private scoped(view: SceneView): SceneView {

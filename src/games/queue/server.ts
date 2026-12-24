@@ -441,7 +441,8 @@ export const queue: GameDefinition<Deck> = {
   tagline: 'The queue nobody wants to win.',
   min: 2,
   max: 5,
-  tags: ['board', 'dark'],
+  minutes: 10,
+  tags: ['dark', 'cards'],
   intro: 'queueIntro',
   lines: ALL_NOBLES.flatMap((n) => n.lines),
   prepare() {

@@ -84,3 +84,19 @@ export interface AccusationTv {
   /** Before this, `by` is empty. */
   shown: boolean;
 }
+
+export interface OfferView {
+  id: number;
+  /** The other person: who gets it, or who sent it. */
+  who: string;
+  amount: number;
+  note?: string;
+  state: 'open' | 'taken' | 'refused';
+}
+
+export interface OffersPhone {
+  sent: OfferView[];
+  received: OfferView[];
+  /** Money that isn't in an open offer. */
+  free: number;
+}

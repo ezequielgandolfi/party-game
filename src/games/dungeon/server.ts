@@ -550,7 +550,8 @@ export const dungeon: GameDefinition = {
   tagline: 'You go first. I insist.',
   min: 2,
   max: 4,
-  tags: ['board', 'lies'],
+  minutes: 15,
+  tags: ['cards', 'risk', 'lies'],
   intro: 'dungeonIntro',
   create: (ctx) => new DungeonGame(ctx),
 };

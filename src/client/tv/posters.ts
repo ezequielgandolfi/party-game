@@ -1,4 +1,5 @@
 import type { GameId } from '../../shared/protocol.ts';
+import { CAP, GOODS_ART, suitcaseSvg } from '../lib/customs.ts';
 import { GREMLIN } from '../lib/gremlin.ts';
 import { SHIP } from './art.ts';
 import { INK, inset, MINT, PAPER, PINK, SKY, SUN, TOMATO } from './palette.ts';
@@ -16,6 +17,8 @@ const die = (size: number, value: number, fill = PAPER) =>
   DOTS[value].map(([x, y]) => `<circle cx="${x * size * 0.26}" cy="${y * size * 0.26}" r="${size * 0.09}" fill="${INK}"/>`).join('');
 const sheep = (face: string) => `<path d="M-66 10c-20-30 6-60 34-50 10-30 60-30 70 0 30-12 56 20 34 50 12 34-30 50-50 36-16 20-44 18-56 0-22 12-50-4-32-36z" fill="${PAPER}"/>
   <path d="M-34 50v34M34 50v34" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="30" ry="36" fill="${INK}"/>${face}`;
+
+const CUSTOMS_CASE = suitcaseSvg(0);
 
 /** The picture of each game on its card in the lobby, for a 600x270 box. */
 const ART: Record<GameId, string> = {
@@ -157,6 +160,28 @@ const ART: Record<GameId, string> = {
     <path d="M154 214l42-14" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M150 215l46-15" stroke="${TOMATO}" stroke-width="12" stroke-linecap="round"/>
     <g transform="rotate(-6 508 226)">${[0, 1, 2].map((i) => `<rect x="428" y="${206 + i * 17}" width="160" height="18" rx="9" fill="${i % 2 ? '#a8683a' : '#c98a4b'}" stroke="${INK}" stroke-width="5"/>`).join('')}<path d="M506 208V92" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M512 96q56 30 50 92h-50z" fill="${PAPER}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${words(533, 170, 40, '1')}</g>
     <path d="M430 56a24 24 0 0 1 4-46 34 30 0 0 1 60-6 28 28 0 0 1 10 52z" fill="#4b5272"/><path d="M470 54l-16 28h14l-8 24 28-36h-16l10-16z" fill="${SUN}"/>`,
+  customs: `<path d="M0 0h600v270H0z" fill="#2f6f8f"/><rect x="36" y="22" width="250" height="104" rx="16" fill="#16394b"/><rect x="44" y="30" width="234" height="88" rx="10" fill="#8fd0ee"/><path d="M70 82q50-16 130-12l18-24h14l-6 28q4 8-8 10-80 10-140 4-20-2-8-6z" fill="${PAPER}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M130 84l-26 24h16l42-24z" fill="${TOMATO}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M0 226h600v44H0z" fill="#4b5272"/><path d="M0 222h600v9H0z" fill="${INK}"/>${[30, 120, 210, 300, 390, 480, 570].map((x) => `<circle cx="${x}" cy="252" r="10" fill="${INK}"/>`).join('')}
+    ${inset(CUSTOMS_CASE, 150, 56, 216, 180)}<g transform="translate(196 28) rotate(-8) scale(.92)">${GOODS_ART.penguin}</g>${turned(-24, 104, 104, `<g transform="scale(.72)">${GOODS_ART.cheese}</g>`)}${turned(18, 330, 62, `<g transform="scale(.66)">${GOODS_ART.moustache}</g>`)}
+    <path d="M428 232c-2-60 12-104 66-104s70 44 68 104z" fill="#28406b" stroke="${INK}" stroke-width="5"/><ellipse cx="494" cy="110" rx="54" ry="52" fill="#f2b48c" stroke="${INK}" stroke-width="5"/>${eyes(494, 108, 13)}<path d="M474 138q20-10 40 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M468 90l20 6M520 90l-20 6" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>${inset(CAP, 424, 20, 140, 79)}
+    <circle cx="526" cy="190" r="13" fill="${SUN}" stroke="${INK}" stroke-width="4"/>`,
+  directors: `<path d="M0 0h600v200H0z" fill="#4f2c33"/><path d="M0 60h600v8H0z" fill="${SUN}"/>${[70, 530].map((x) => `<rect x="${x - 38}" y="6" width="76" height="46" fill="${SUN}"/><rect x="${x - 30}" y="13" width="60" height="32" fill="#22314a"/><path d="M${x - 24} 20l14 6 10-4 24 18" fill="none" stroke="${TOMATO}" stroke-width="6" stroke-linecap="round"/>`).join('')}
+    <path d="M232 210V52q0-22 20-26 14-20 48-20t48 20q20 4 20 26v158z" fill="${SUN}"/><path d="M248 210V58q0-14 14-16 12-20 38-20t38 20q14 2 14 16v152z" fill="#a3283a"/>
+    ${[[130, MINT], [300, TOMATO], [470, SKY]].map(([x, fill]) => `<path d="M${Number(x) - 50} 190v-70a50 56 0 0 1 100 0v70z" fill="${fill}"/>${eyes(Number(x), 112, 16)}<path d="M${Number(x) - 26} 164l26 14 26-14v22l-26-8-26 8z" fill="${PAPER}"/><path d="M${Number(x) - 7} 174h14l6 26h-26z" fill="${INK}"/>`).join('')}
+    <path d="M0 192h600v78H0z" fill="#b26a3a"/><path d="M0 192h600v14H0z" fill="#d08a50"/>${turned(-6, 300, 232, `<rect x="-64" y="-24" width="128" height="56" fill="${PAPER}"/><path d="M-52-10H20M-52 4H4" stroke="${INK}" stroke-width="5" opacity=".35"/><path d="M-6 22q12-26 16-6t12-8 12 10 18-10" fill="none" stroke="#2c3f8f" stroke-width="5" stroke-linecap="round"/>`)}
+    ${turned(10, 440, 236, `<path d="M-46-22h92v48h-92z" fill="#d9b27c"/><path d="M-46-22L0 8l46-30" fill="none" stroke="${INK}" stroke-width="5"/>`)}<path d="M96 222h88v36H96z" fill="#2f8f69"/><circle cx="140" cy="240" r="11" fill="${PAPER}"/>`,
+  fake: `<path d="M0 0h600v270H0z" fill="#7c334a"/><g fill="#8c3f57">${Array.from({ length: 8 }, (_, i) => `<path d="M${i * 80} 0h38v230h-38z"/>`).join('')}</g><path d="M0 226h600v44H0z" fill="#8a5230"/><path d="M0 220h600v9H0z" fill="#c4841c"/><path d="M210 0h180l70 270H140z" fill="#ffe9a8" opacity=".16"/>
+    <g stroke="${INK}" stroke-width="5" stroke-linejoin="round"><path d="M232 200l-24 66h16l28-66zM368 200l24 66h-16l-28-66z" fill="#a8683a"/><path d="M188 10h224v186H188z" fill="#d9992a"/><path d="M206 28h188v150H206z" fill="#8fb0bd"/><path d="M206 146q90-14 188 0v32H206z" fill="#5d7f8c"/><path d="M252 106c-10-42 28-68 62-60s52 38 42 78-48 44-78 40-24-36-26-58z" fill="#cf9a55"/></g><path d="M188 10h224l-10 10H198v166l-10 10z" fill="#ffe08a"/>
+    <path d="M226 44l-6 18M382 58l-6 18M228 104l-6 18M380 118l-6 18" stroke="#cfeaff" stroke-width="5" stroke-linecap="round"/>${eyes(304, 92, 15)}<path d="M276 72l16-7M334 72l-16-7M292 132q13-15 26 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M340 108q12 18 0 22-12-4 0-22z" fill="${SKY}" stroke="${INK}" stroke-width="3"/>
+    ${turned(-13, 300, 172, `<path d="M-84-25H84v50H-84z" fill="${PAPER}" stroke="#d1303f" stroke-width="7"/>${words(0, 13, 35, 'FORGED?', '#d1303f')}`)}
+    ${([[70, 128, TOMATO, '20'], [148, 168, MINT, '30'], [528, 146, SUN, '5']] as const).map(([x, y, c, n]) => `<path d="M${x - 8} ${y + 30}h16v80h-16z" fill="#8a4f2c" stroke="${INK}" stroke-width="5"/><circle cx="${x}" cy="${y}" r="38" fill="${PAPER}" stroke="${INK}" stroke-width="5"/><circle cx="${x}" cy="${y}" r="30" fill="${c}"/>${words(x, y + 11, 30, n)}`).join('')}
+    <g transform="translate(436 44) rotate(24)" stroke="${INK}" stroke-width="5"><path d="M28 22h84v14H28z" fill="#c98a4b"/><path d="M0 0h36v58H0z" fill="#8a4f2c"/><path d="M0 12h36M0 46h36" stroke="${SUN}" stroke-width="6"/></g>`,
+  heist: `<path d="M300-10L40 280h520z" fill="${SUN}" opacity=".22"/><path d="M300 0v22" stroke="${INK}" stroke-width="6"/><path d="M252 52q8-32 48-32t48 32z" fill="${MINT}" stroke="${INK}" stroke-width="5"/>
+    <g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M160 214h280v18H160zM190 232h20v40h-20zM390 232h20v40h-20z" fill="#a3693a"/><path d="M196 192h54v22h-54z" fill="#7fd6a6"/><path d="M364 186h34l13 13-30 17-30-17z" fill="#7fe3ff" transform="translate(-2 -3)"/>
+    <path d="M44 262v-84q0-52 48-52t48 52v84z" fill="${TOMATO}"/><path d="M560 262v-84q0-52-48-52t-48 52v84z" fill="${SKY}"/>
+    <path d="M56 134q0-46 20-50 16 8 32 0 20 4 20 50z" fill="#3a3350"/><path d="M34 134h116l-10 14H46z" fill="#4d4569"/>
+    <path d="M118 176h52l6-8h30v24h-30l-6 8h-24l-6 22h-20z" fill="${PINK}"/><path d="M206 176l9-13 9 26 9-26 9 26 9-26 9 26 9-26 9 26 9-26 9 13" fill="none" stroke-width="12"/><path d="M206 176l9-13 9 26 9-26 9 26 9-26 9 26 9-26 9 26 9-26 9 13" fill="none" stroke="${PAPER}"/><path d="M296 166q2-22 28-20 28 4 28 32t-28 32h-14q-16 0-14-18z" fill="${TOMATO}"/>
+    <path d="M486 176h-38q-22-2-40-18v46q18-16 40-18h14l4 28h20z" fill="#ffcf55"/></g>${eyes(92, 170, 13)}${eyes(512, 162, 14)}<path d="M76 206h32M496 208q16-14 32 0" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`,
 };
 
 export const poster = (id: GameId) => `<svg viewBox="0 0 600 270" aria-hidden="true">${ART[id]}</svg>`;

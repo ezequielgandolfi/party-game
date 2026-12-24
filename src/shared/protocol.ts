@@ -1,20 +1,27 @@
 export type GameId =
   | 'bluff' | 'ship' | 'brain' | 'doodle' | 'agents' | 'monster'
   | 'dial' | 'rooms' | 'count' | 'dice' | 'clues' | 'tasks' | 'defuse' | 'sheep'
-  | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends' | 'gifts' | 'funeral' | 'queue' | 'dungeon' | 'lift' | 'quip' | 'story' | 'percent' | 'trolley' | 'snails' | 'train' | 'waiters' | 'board' | 'rent' | 'gremlin' | 'smell' | 'grandma' | 'manor' | 'island';
+  | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends' | 'gifts' | 'funeral' | 'queue' | 'dungeon' | 'lift' | 'quip' | 'story' | 'percent' | 'trolley' | 'snails' | 'train' | 'waiters' | 'board' | 'rent' | 'gremlin' | 'smell' | 'grandma' | 'manor' | 'island' | 'customs' | 'directors' | 'fake' | 'heist';
 
 /** What the lead player can filter the games by, in the order of the buttons. */
 export const TAGS = {
-  board: 'Board games',
+  kids: 'Good with kids',
+  dark: 'Adults',
+  team: 'Teamwork',
   lies: 'Bluffing',
+  roles: 'Secret roles',
+  hide: 'Hide and seek',
+  cards: 'Cards',
+  dice: 'Dice',
+  board: 'Board games',
+  money: 'Money',
+  risk: 'Push your luck',
   words: 'Words',
   quiz: 'Trivia',
   people: 'About us',
   talk: 'Arguing',
   draw: 'Creative',
   quick: 'Fast hands',
-  team: 'Teamwork',
-  dark: 'Adults',
 };
 export type Tag = keyof typeof TAGS;
 
@@ -43,6 +50,8 @@ export interface GameInfo {
   tagline: string;
   min: number;
   max: number;
+  /** How long a game usually takes. */
+  minutes: number;
   tags: Tag[];
 }
 
@@ -121,9 +130,10 @@ export type Sfx =
   | 'paper' | 'lift' | 'overload' | 'organ' | 'chop' | 'clang' | 'trombone'
   | 'applause' | 'boo' | 'tram' | 'crash'
   | 'slime' | 'whistle' | 'punch' | 'robot' | 'dice' | 'stomp' | 'splash'
-  | 'creak' | 'sniff' | 'leak' | 'storm' | 'scream' | 'lock';
+  | 'creak' | 'sniff' | 'leak' | 'storm' | 'scream' | 'lock'
+  | 'till' | 'hammer' | 'latch' | 'bang' | 'click';
 
-export type Music = 'lobby' | 'think' | 'ship' | 'spooky' | 'calm' | 'tense' | 'farm' | 'race' | 'west' | 'sneak' | 'island' | 'none';
+export type Music = 'lobby' | 'think' | 'ship' | 'spooky' | 'calm' | 'tense' | 'farm' | 'race' | 'west' | 'sneak' | 'island' | 'swing' | 'lounge' | 'none';
 
 export type ToTv =
   | TvState

@@ -1,0 +1,3 @@
+.fake-framed svg, .fake-bare svg, .fake-mark svg, .fake-kind svg { display: block; width: 100%; height: 100%; }
+.fake-framed { filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .4)); }
+.fake-mark, .fake-kind { display: inline-block; flex: none; width: 1em; height: 1em; }

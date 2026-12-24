@@ -812,7 +812,8 @@ export const smell: GameDefinition = {
   tagline: 'Hide. Wash first.',
   min: 3,
   max: 7,
-  tags: ['board', 'dark'],
+  minutes: 15,
+  tags: ['dark', 'hide'],
   intro: 'smellIntro',
   create: (ctx) => new SmellGame(ctx),
 };

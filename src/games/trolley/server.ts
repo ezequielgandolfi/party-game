@@ -655,7 +655,8 @@ export const trolley: GameDefinition<Content> = {
   tagline: 'Somebody has to go. Discuss.',
   min: 3,
   max: 10,
-  tags: ['talk', 'dark'],
+  minutes: 20,
+  tags: ['dark', 'talk'],
   intro: 'trolleyIntro',
   lines: [...TEAM_LINES, ...read(GOOD), ...read(TERRIBLE)],
   prepare() {

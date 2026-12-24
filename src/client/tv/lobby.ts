@@ -1,5 +1,6 @@
 import type { GameInfo, TvState } from '../../shared/protocol.ts';
 import { h, replace } from '../lib/dom.ts';
+import { sizeOf, styleOf } from '../lib/find.ts';
 import { poster } from './posters.ts';
 import { crewMember, logo, type Scene } from './scenes.ts';
 import { rulesWindow } from './rules-window.ts';
@@ -7,25 +8,24 @@ import './carousel.css';
 
 function carousel(games: GameInfo[]) {
   const cards = games.map((g) => {
-    const size = h('div.poster-size');
     const el = h('div.poster', { 'data-id': g.id }, h('div', { html: poster(g.id) }),
-      h('div.poster-name.display', { 'data-size': g.name.length > 22 ? 'huge' : g.name.length > 18 ? 'long' : 'short' }, g.name), h('div.poster-line', {}, g.tagline), size);
-    return { el, size };
+      h('div.poster-name.display', { 'data-size': g.name.length > 22 ? 'huge' : g.name.length > 18 ? 'long' : 'short' }, g.name), h('div.poster-line', {}, g.tagline),
+      h('div.poster-tags', {}, h('b', {}, sizeOf(g)), ...styleOf(g).map((label) => h('span', {}, label))));
+    return el;
   });
   const place = h('div.carousel-place');
   return {
-    el: h('div.carousel', {}, ...cards.map((c) => c.el), place),
+    el: h('div.carousel', {}, ...cards, place),
     update(pick: string, players: number) {
       const at = games.findIndex((g) => g.id === pick);
       place.textContent = `${at + 1} of ${games.length}`;
-      cards.forEach(({ el, size }, i) => {
+      cards.forEach((el, i) => {
         // The shortest way around, so the last game is next to the first one.
         const away = ((i - at + games.length * 1.5) % games.length) - games.length / 2;
         if (Math.abs(away) <= 2) el.dataset.at = String(away);
         else delete el.dataset.at;
         const { min, max } = games[i];
         el.classList.toggle('unfit', players < min || players > max);
-        size.textContent = players < min ? `Needs ${min - players} more` : players > max ? `${max} players at most` : `${min}-${max} players`;
       });
     },
   };
@@ -50,7 +50,7 @@ export const lobby: Scene = (root, first) => {
   );
   let shown = '';
   return (state: TvState) => {
-    const key = state.players.map((p) => `${p.id}${p.connected}${p.look}`).join();
+    const key = state.players.map((p) => `${p.id}${p.connected}${p.look}${p.name}`).join();
     if (key !== shown) {
       const known = new Set([...crowd.children].map((c) => (c as HTMLElement).dataset.id));
       replace(crowd, ...state.players.map((p) => {

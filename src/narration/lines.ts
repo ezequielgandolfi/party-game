@@ -1,3 +1,4 @@
+import { lobbyLines } from './lobby.ts';
 import { cluesLines } from './games/clues.ts';
 import { countLines } from './games/count.ts';
 import { defuseLines } from './games/defuse.ts';
@@ -23,6 +24,10 @@ import { smellLines } from './games/smell.ts';
 import { grandmaLines } from './games/grandma.ts';
 import { manorLines } from './games/manor.ts';
 import { islandLines } from './games/island.ts';
+import { customsLines } from './games/customs.ts';
+import { directorsLines } from './games/directors.ts';
+import { fakeLines } from './games/fake.ts';
+import { heistLines } from './games/heist.ts';
 import { knowsLines } from './games/knows.ts';
 import { fiveLines } from './games/five.ts';
 import { costumeLines } from './games/costume.ts';
@@ -99,6 +104,8 @@ export const LINES = {
     'Back to the waiting room of life. Pick a game.',
     'I have already forgotten who won. It is one of my best features.',
   ],
+
+  ...lobbyLines,
 
   bluffIntro: [
     'This is Bluff Facts. I will show you a strange fact with a piece missing. Invent a fake answer that sounds real. ' +
@@ -1465,6 +1472,10 @@ export const LINES = {
   ...costumeLines,
   ...fiveLines,
   ...knowsLines,
+  ...heistLines,
+  ...fakeLines,
+  ...directorsLines,
+  ...customsLines,
   ...islandLines,
   ...manorLines,
   ...grandmaLines,
@@ -1490,7 +1501,7 @@ export type LineKey = keyof typeof LINES;
 
 /** The first ones of these come recorded with the game, so a new installation can speak from the first minute. */
 export const BUNDLED: LineKey[] = [
-  'hello', 'welcome', 'backToLobby', 'bluffIntro', 'shipIntro', 'brainIntro', 'doodleIntro',
+  'hello', 'welcome', 'backToLobby', 'renamed', 'lobbyJoke', 'bluffIntro', 'shipIntro', 'brainIntro', 'doodleIntro',
   'agentsIntro', 'agentsCoopIntro', 'monsterIntro', 'dialIntro', 'roomsIntro', 'countIntro', 'diceIntro',
   'cluesIntro', 'tasksIntro', 'defuseIntro', 'sheepIntro',
   'friendsIntro',
@@ -1501,6 +1512,10 @@ export const BUNDLED: LineKey[] = [
   'costumeIntro',
   'fiveIntro',
   'knowsIntro',
+  'heistIntro',
+  'fakeIntro',
+  'directorsIntro',
+  'customsIntro',
   'islandIntro',
   'manorIntro',
   'grandmaIntro',

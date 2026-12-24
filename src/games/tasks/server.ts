@@ -364,7 +364,8 @@ export const tasks: GameDefinition<Content> = {
   tagline: 'Photograph something ridiculous. Win medals.',
   min: 3,
   max: 10,
-  tags: ['draw'],
+  minutes: 15,
+  tags: ['kids', 'draw', 'quick'],
   intro: 'tasksIntro',
   lines: TASKS.map((t) => t.id),
   prepare: () => {

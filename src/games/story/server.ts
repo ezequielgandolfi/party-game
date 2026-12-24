@@ -573,7 +573,8 @@ export const story: GameDefinition<Template[]> = {
   tagline: 'A story by nobody in particular.',
   min: 3,
   max: 10,
-  tags: ['words'],
+  minutes: 15,
+  tags: ['kids', 'words'],
   intro: 'storyIntro',
   lines: linesOf(TEMPLATES),
   prepare() {

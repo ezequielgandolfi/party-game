@@ -51,6 +51,10 @@
   --grandma: #b3486b;
   --manor: #4b2f57;
   --island: #1c7d8f;
+  --customs: #2f6f8f;
+  --directors: #37406e;
+  --fake: #8c3b52;
+  --heist: #5b3a2e;
 }
 /* The colour of each game, used by both screens */
 [data-game=bluff], [data-id=bluff] { --game: var(--bluff); }
@@ -94,6 +98,10 @@
 [data-game=grandma], [data-id=grandma] { --game: var(--grandma); }
 [data-game=manor], [data-id=manor] { --game: var(--manor); }
 [data-game=island], [data-id=island] { --game: var(--island); }
+[data-game=customs], [data-id=customs] { --game: var(--customs); }
+[data-game=directors], [data-id=directors] { --game: var(--directors); }
+[data-game=fake], [data-id=fake] { --game: var(--fake); }
+[data-game=heist], [data-id=heist] { --game: var(--heist); }
 * { box-sizing: border-box; margin: 0; }
 body { font-family: Grandstander, sans-serif; font-weight: 600; color: var(--ink); }
 .display { font-family: Chango, sans-serif; font-weight: 400; line-height: 1.02; }

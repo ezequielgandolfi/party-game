@@ -45,6 +45,10 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | **Where Is Grandma?** | 3-6 | Grandma escapes through the town in secret, and the others hunt her together |
 | **Nobody Saw Anything** | 3-8 | Everybody wants to get rid of the same rich count, but only when nobody is watching |
 | **Nobody Gets Off This Island** | 3-10 | Find food, water and wood for a raft. When there is too little, vote somebody out |
+| **Nothing to Declare** | 3-6 | Pack a suitcase, lie about it, and bribe the customs officer |
+| **The Board of Directors** | 3-6 | Bargain, bribe and break promises to approve your deals in a terrible company |
+| **Fake Masterpiece** | 3-5 | Sell awful paintings to each other. Only the seller knows which ones are forged |
+| **The Heist** | 4-10 | Everybody aims at somebody, and some of the guns are loaded. Whoever is left shares the loot |
 
 Ideas for more games: [docs/game-ideas.md](docs/game-ideas.md).
 

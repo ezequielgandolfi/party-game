@@ -460,6 +460,7 @@ export const quip: GameDefinition<Content> = {
   tagline: 'Be funny. Or be quick.',
   min: 3,
   max: 10,
+  minutes: 15,
   tags: ['words'],
   intro: 'quipIntro',
   lines: [...PROMPTS, ...FINALS].map((p) => p.id),
