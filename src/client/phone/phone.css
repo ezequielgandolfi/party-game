@@ -59,7 +59,20 @@ input:not([type=checkbox]), textarea { width: 100%; padding: 16px 16px 12px; bor
 .found-size { position: absolute; right: 10px; top: 10px; padding: 4px 9px 1px; border-radius: 8px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 15px; }
 .found-game.unfit .found-size { background: var(--ink); color: var(--paper); }
 .remote-card { min-height: 142px; padding: 14px 18px 10px; border-radius: 12px; background: var(--game); line-height: 1.25; touch-action: pan-y; }
+.filter-heart svg { width: 20px; margin: 0 7px -3px 0; fill: currentColor; }
+.remote > .filters { flex-wrap: wrap; margin: 0 0 10px; padding: 0; }
+.remote-box { position: relative; }
+.remote-heart { position: absolute; right: 6px; top: 4px; }
+.heart { flex: none; width: 52px; height: 52px; padding: 11px 12px; background: none; }
+.heart svg { display: block; width: 28px; fill: rgba(0, 0, 0, .25); stroke: var(--paper); stroke-width: 2.5; overflow: visible; }
+.heart.on svg { fill: #ff4d6d; }
+.heart:active { transform: scale(1.25); }
+.found-row { display: flex; align-items: center; margin-bottom: 8px; }
+.found-row .found-game { flex: 1; min-width: 0; margin-bottom: 0; }
+.found-row .heart { margin-right: -10px; }
+.remote-key:disabled { opacity: .5; }
 .remote-card b { display: block; margin: 4px 0; font-size: 25px; }
+.remote-card > small, .remote-card > b { padding-right: 38px; }
 .remote-card .tags { display: flex; flex-wrap: wrap; margin: 8px -6px 0 0; }
 .tags > * { margin: 0 6px 6px 0; padding: 5px 10px 1px; border-radius: 8px; background: rgba(0, 0, 0, .3); font-style: normal; font-weight: 800; font-size: 15px; white-space: nowrap; }
 .remote-card .tags b { display: block; margin: 0 6px 6px 0; background: var(--sun); color: var(--ink); font-size: 15px; }

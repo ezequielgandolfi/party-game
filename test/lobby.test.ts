@@ -26,7 +26,8 @@ async function lobby() {
     return parts.length ? [{ text: 'x', ms: 3000 }] : [];
   };
   const narrator = { clips, whenReady: async () => {}, studio: { wake() {} } } as unknown as Narrator;
-  const games = [{ id: 'dice', name: 'dice', tagline: '', min: 2, max: 8, minutes: 10, tags: [] }] as unknown as GameDefinition[];
+  const games = [['dice', 2, 8], ['ship', 2, 4], ['fake', 5, 10], ['heist', 1, 5]]
+    .map(([id, min, max]) => ({ id, name: id, tagline: '', min, max, minutes: 10, tags: [] })) as unknown as GameDefinition[];
   const room = new Room({ code: 'ABCD', joinUrl: '', qr: '', games, narrator, version: '1', update: () => undefined });
   const [tv, ana, ben] = [new Screen(), new Screen(), new Screen()];
   room.addTv(tv as unknown as WebSocket, false);
@@ -63,6 +64,32 @@ test('players change their name, and Norbert makes a remark instead of welcoming
   assert.equal(errors(ben).length, 2);
 });
 
+test('the remote goes only through favorites and games for this many players', async () => {
+  const { tv, ana, ben } = await lobby();
+  const shown = () => tv.state.shown.join(' ');
+  assert.equal(shown(), 'dice ship fake heist');
+  ana.act('room:only', 'playable');
+  assert.equal(shown(), 'dice ship heist');
+  ana.act('room:browse', -1);
+  assert.equal(tv.state.pick, 'heist');
+  ana.act('room:browse', 1);
+  assert.equal(tv.state.pick, 'dice');
+  ben.act('room:favorite', 'dice');
+  assert.deepEqual(tv.state.favorites, [], 'only the lead player chooses favorites');
+  ana.act('room:only', 'favorites');
+  assert.equal(shown(), '');
+  ana.act('room:browse', 1);
+  ana.act('room:only', 'favorites');
+  ana.act('room:favorite', 'ship');
+  ana.act('room:favorite', 'fake');
+  ana.act('room:only', 'favorites');
+  assert.equal(shown(), 'ship');
+  assert.equal(tv.state.pick, 'ship', 'the next one that matches');
+  ana.act('room:only', 'playable');
+  assert.equal(shown(), 'ship fake');
+  assert.deepEqual((await lobby()).tv.state.favorites, ['ship', 'fake'], 'they are still there in another room');
+});
+
 test('Norbert tells jokes only while nobody does anything, and then gives up', async () => {
   const { tv, ana, said } = await lobby();
   const jokes = () => said.filter((part) => part === 'lobbyJoke').length;
@@ -80,5 +107,5 @@ test('Norbert tells jokes only while nobody does anything, and then gives up', a
   for (let i = 0; i < 7200; i++) mock.timers.tick(1000);
   assert.equal(jokes(), 16);
   assert.equal(tv.state.game, 'lobby');
-  assert.ok(LINES.lobbyJoke.length >= 50);
+  assert.ok(LINES.lobbyJoke.length >= 150);
 });

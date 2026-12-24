@@ -2,7 +2,8 @@ import type { ScorePhone, ScoresTv } from '../common/view.ts';
 import type { MinigameId } from './minigames.ts';
 
 export type Gesture =
-  | 'fast' | 'nothing' | 'moment' | 'calm' | 'right' | 'rub' | 'trace' | 'careful' | 'place' | 'flick' | 'hold' | 'spin' | 'move' | 'balance';
+  | 'fast' | 'nothing' | 'moment' | 'calm' | 'right' | 'rub' | 'trace' | 'careful' | 'place' | 'flick' | 'hold' | 'spin' | 'move' | 'balance'
+  | 'remember' | 'pump' | 'air';
 
 /** `wrong` is for touching what nobody may touch. */
 export type Result = 'win' | 'fail' | 'wrong';

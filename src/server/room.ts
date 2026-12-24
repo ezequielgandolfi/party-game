@@ -1,9 +1,10 @@
 import { randomBytes } from 'node:crypto';
 import type { WebSocket } from 'ws';
-import { NICKNAMES } from '../narration/lines.ts';
+import { NICKNAMES, type LineKey } from '../narration/lines.ts';
 import {
-  LOOK_COUNT, type DevAction, type FromClient, type PublicPlayer, type SceneView, type Sfx, type ToPhone, type ToTv, type UpdateView,
+  LOOK_COUNT, type Browse, type DevAction, type FromClient, type PublicPlayer, type SceneView, type Sfx, type ToPhone, type ToTv, type UpdateView,
 } from '../shared/protocol.ts';
+import { readFavorites, saveFavorite } from './favorites.ts';
 import type { Game, GameContext, GameDefinition, Player, Prepared } from './game.ts';
 import { linesOf, nameOf, nickname, type Narrator, type Part } from './narrator.ts';
 import { pick } from './random.ts';
@@ -17,6 +18,8 @@ const NAME_WAIT_MS = 8000;
 const FIRST_JOKE_MS = 40_000;
 const LAST_JOKE_MS = 180_000;
 const MOST_JOKES = 15;
+/** What he says in the lobby, recorded before the content of the games. */
+const LOBBY_KINDS: LineKey[] = ['hello', 'lobbyJoke', 'welcome', 'backToLobby', 'renamed'];
 const VIRTUAL_NAMES = ['Ana', 'Ben', 'Cleo', 'Dan', 'Eva', 'Finn', 'Gus', 'Hana', 'Ivo', 'Jo'].map((n) => `${n} (bot)`);
 
 const tidy = (name: string) => name.trim().replace(/\s+/g, ' ').slice(0, 12).trim();
@@ -47,6 +50,8 @@ export class Room {
   private gameCount = 0;
   private browsed = 0;
   private rules = false;
+  private onlyFavorites = false;
+  private onlyPlayable = false;
   private boredom?: NodeJS.Timeout;
   private jokes = 0;
   private autoplay?: NodeJS.Timeout;
@@ -67,7 +72,8 @@ export class Room {
     return [
       ...games.filter((g) => g.name === this.starting).flatMap((g) => this.opening(g)),
       ...this.players.map(nameOf),
-      ...(this.game ? [...this.game.lines, ...linesOf(this.game.def.id)].map(text) : games.flatMap((g) => [g.intro, ...(this.prepared.get(g)?.lines ?? []).map(text)]).concat('lobbyJoke')),
+      ...(this.game ? [...this.game.lines, ...linesOf(this.game.def.id)].map(text)
+        : [...games.map((g) => g.intro), ...LOBBY_KINDS, ...games.flatMap((g) => this.prepared.get(g)?.lines ?? []).map(text)]),
     ];
   }
 
@@ -299,15 +305,33 @@ export class Room {
         return;
       case 'room:browse': {
         if (!vip || this.playing || (value !== 1 && value !== -1)) return;
-        const { length } = this.options.games;
-        this.show((this.browsed + value + length) % length);
+        const { pick: now, shown } = this.browse();
+        if (shown.length) this.show(shown[(shown.indexOf(now) + value + shown.length) % shown.length]);
         return;
       }
       case 'room:pick': {
-        const at = this.options.games.findIndex((g) => g.id === value);
-        if (vip && !this.playing && at >= 0) this.show(at);
+        const def = this.options.games.find((g) => g.id === value);
+        if (vip && !this.playing && def) this.show(def.id);
         return;
       }
+      case 'room:favorite': {
+        const def = this.options.games.find((g) => g.id === value);
+        if (!vip || this.playing || !def) return;
+        const on = !readFavorites().includes(def.id);
+        saveFavorite(def.id, on);
+        this.sfx(on ? 'ding' : 'pop');
+        this.push();
+        return;
+      }
+      case 'room:only':
+        if (!vip || this.playing) return;
+        if (value === 'favorites') this.onlyFavorites = !this.onlyFavorites;
+        else if (value === 'playable') this.onlyPlayable = !this.onlyPlayable;
+        else return;
+        this.rules = false;
+        this.sfx('card');
+        this.push();
+        return;
       case 'room:rules':
         if (!vip || this.playing) return;
         this.rules = Boolean(value);
@@ -346,8 +370,8 @@ export class Room {
     }
   }
 
-  private show(at: number) {
-    this.browsed = at;
+  private show(id: string) {
+    this.browsed = this.options.games.findIndex((g) => g.id === id);
     this.rules = false;
     this.sfx('card');
     this.push();
@@ -459,6 +483,23 @@ export class Room {
     return this.options.games.map(({ id, name, tagline, min, max, minutes, tags }) => ({ id, name, tagline, min, max, minutes, tags }));
   }
 
+  /** The filters and what they leave. If the last game is filtered out, the next one after it is chosen instead. */
+  private browse(): Browse {
+    const { games } = this.options;
+    const favorites = readFavorites();
+    const count = this.players.filter((p) => p.connected).length;
+    const matches = (g: GameDefinition) =>
+      (!this.onlyFavorites || favorites.includes(g.id)) && (!this.onlyPlayable || (count >= g.min && count <= g.max));
+    const fromLast = [...games.slice(this.browsed), ...games.slice(0, this.browsed)];
+    return {
+      pick: (fromLast.find(matches) ?? fromLast[0]).id,
+      shown: games.filter(matches).map((g) => g.id),
+      favorites: games.filter((g) => favorites.includes(g.id)).map((g) => g.id),
+      onlyFavorites: this.onlyFavorites,
+      onlyPlayable: this.onlyPlayable,
+    };
+  }
+
   private scoped(view: SceneView): SceneView {
     return { ...view, scene: `${this.gameCount}:${view.scene}` };
   }
@@ -475,7 +516,7 @@ export class Room {
       game: this.game?.def.id ?? 'lobby',
       players: (this.game?.players ?? this.players).map(this.publicPlayer),
       games: this.gameInfo(),
-      pick: this.options.games[this.browsed].id,
+      ...this.browse(),
       rules: this.showRules,
       starting: this.starting,
       view: this.game ? this.scoped(this.game.run.tvView()) : { scene: 'lobby', data: {} },
@@ -492,7 +533,7 @@ export class Room {
       me: this.publicPlayer(player),
       players: this.players.map(this.publicPlayer),
       games: this.gameInfo(),
-      pick: this.options.games[this.browsed].id,
+      ...this.browse(),
       rules: this.showRules,
       starting: this.starting,
       canSkip: this.vip() === player && Boolean(this.game?.run.canSkip()),

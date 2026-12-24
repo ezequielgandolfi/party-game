@@ -45,6 +45,12 @@ export class Sprite {
     if (face && face.dataset.mood !== mood) face.dataset.mood = mood;
   }
 
+  /** Draws it just before another one, so that one covers it. */
+  under(other: Sprite) {
+    other.el.before(this.el);
+    return this;
+  }
+
   front() {
     this.el.parentNode!.append(this.el);
   }

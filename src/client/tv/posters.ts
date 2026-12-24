@@ -4,7 +4,7 @@ import { MOON, portrait, SHEEP_ART } from '../lib/badnight.ts';
 import { BADGE, CHALK, icon, portrait as suspect } from '../lib/crime.ts';
 import { CAP, GOODS_ART, suitcaseSvg } from '../lib/customs.ts';
 import { GREMLIN } from '../lib/gremlin.ts';
-import { IDEA } from '../lib/idea.ts';
+import { IDEA } from '../lib/idea-art.ts';
 import { LAMP, MOUSTACHES } from '../lib/impostor.ts';
 import { JURY, pencil } from '../lib/oneline.ts';
 import { teeArt } from '../lib/shirts.ts';

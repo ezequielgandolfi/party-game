@@ -1,6 +1,8 @@
-import type { GameInfo, TvState } from '../../shared/protocol.ts';
+import type { Browse, GameInfo, TvState } from '../../shared/protocol.ts';
 import { h, replace } from '../lib/dom.ts';
 import { sizeOf, styleOf } from '../lib/find.ts';
+import { HEART } from '../lib/heart.ts';
+import { fitTitle } from './fit-title.ts';
 import { poster } from './posters.ts';
 import { crewMember, logo, type Scene } from './scenes.ts';
 import { rulesWindow } from './rules-window.ts';
@@ -8,23 +10,31 @@ import './carousel.css';
 
 function carousel(games: GameInfo[]) {
   const cards = games.map((g) => {
-    const el = h('div.poster', { 'data-id': g.id }, h('div', { html: poster(g.id) }),
-      h('div.poster-name.display', { 'data-size': g.name.length > 22 ? 'huge' : g.name.length > 18 ? 'long' : 'short' }, g.name), h('div.poster-line', {}, g.tagline),
+    const el = h('div.poster', { 'data-id': g.id }, h('div', { html: poster(g.id) }), h('div.poster-heart', { html: HEART }),
+      fitTitle(h('div.poster-name.display', {}, g.name), 572), h('div.poster-line', {}, g.tagline),
       h('div.poster-tags', {}, h('b', {}, sizeOf(g)), ...styleOf(g).map((label) => h('span', {}, label))));
     return el;
   });
   const place = h('div.carousel-place');
+  const nothing = h('div.carousel-nothing');
   return {
-    el: h('div.carousel', {}, ...cards, place),
-    update(pick: string, players: number) {
-      const at = games.findIndex((g) => g.id === pick);
-      place.textContent = `${at + 1} of ${games.length}`;
+    el: h('div.carousel', {}, ...cards, place, nothing),
+    update({ pick, shown, favorites, onlyFavorites, onlyPlayable }: Browse, players: number) {
+      const at = shown.indexOf(pick);
+      const crowd = `for ${players} ${players === 1 ? 'player' : 'players'}`;
+      place.textContent = `${at + 1} of ${shown.length}${onlyFavorites ? ' favorites' : onlyPlayable ? ' games' : ''}${onlyPlayable ? ` ${crowd}` : ''}`;
+      place.hidden = !shown.length;
+      nothing.hidden = Boolean(shown.length);
+      nothing.textContent = onlyFavorites && !favorites.length ? 'No favorites yet. Give a game a heart on the phone' : `No ${onlyFavorites ? 'favorites' : 'games'} ${crowd}`;
       cards.forEach((el, i) => {
         // The shortest way around, so the last game is next to the first one.
-        const away = ((i - at + games.length * 1.5) % games.length) - games.length / 2;
-        if (Math.abs(away) <= 2) el.dataset.at = String(away);
+        const { length } = shown;
+        const index = shown.indexOf(games[i].id);
+        const away = ((index - at + length * 1.5) % length) - length / 2;
+        if (index >= 0 && Math.abs(away) <= 2) el.dataset.at = String(away);
         else delete el.dataset.at;
         const { min, max } = games[i];
+        el.classList.toggle('favorite', favorites.includes(games[i].id));
         el.classList.toggle('unfit', players < min || players > max);
       });
     },
@@ -62,7 +72,7 @@ export const lobby: Scene = (root, first) => {
       shown = key;
     }
     root.classList.toggle('browsing', state.players.length > 0);
-    choice.update(state.pick, state.players.filter((p) => p.connected).length);
+    choice.update(state, state.players.filter((p) => p.connected).length);
     const vip = state.players.find((p) => p.vip);
     if (state.starting) replace(hint, `Norbert is rehearsing for ${state.starting}`);
     else if (vip) replace(hint, h('b', {}, vip.name), ' has the remote. Pick a game on the phone');

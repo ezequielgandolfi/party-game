@@ -1,6 +1,6 @@
-import { IDEA } from '../../lib/idea.ts';
+import { IDEA } from '../../lib/idea-art.ts';
 import { INK, MINT, PAPER, SKY, SUN, TOMATO } from '../../tv/palette.ts';
-import { band, between, box, H, type Minigame, type Point } from './stage.ts';
+import { band, between, box, H, type Minigame, type Play, type Point, type Sprite } from './stage.ts';
 
 const BLOBS = 13;
 const sick: Minigame = ({ w, end, touch, draw, random }) => {
@@ -35,9 +35,47 @@ const sick: Minigame = ({ w, end, touch, draw, random }) => {
   });
 };
 
+const REACH = 37;
+
+interface Tool {
+  /** What the finger moves along the line, and where it is compared to the point. */
+  art: string;
+  size: number;
+  turned: number;
+  dy: number;
+  /** The line that stays behind it. */
+  color: string;
+  width: number;
+}
+
+/** A dotted line to follow with a finger, from the start of the path to its end. */
+export function trace({ end, touch, draw }: Play, path: Point[], tool: Tool) {
+  const d = (points: Point[]) => `M${points.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}`;
+  const last = path.length - 1;
+  draw(`<path d="${d(path)}" fill="none" stroke="${PAPER}" stroke-width="9" stroke-dasharray="2 17" stroke-linecap="round"/>`);
+  const done = draw('');
+  draw(`<circle r="17" fill="none" stroke="${PAPER}" stroke-width="7"/>`, path[last].x, path[last].y);
+  const el = draw(tool.art, 0, 0, tool.size).to(path[0].x, path[0].y + tool.dy, tool.turned);
+  let at = 0;
+  const follow = (p: Point) => {
+    if (Math.hypot(p.x - path[at].x, p.y - path[at].y) >= 90) return;
+    // A quick finger skips points, but cutting a corner leaves the line.
+    for (let ahead = Math.min(last, at + 9); ahead > at; ahead--) {
+      if (Math.hypot(path[ahead].x - p.x, path[ahead].y - p.y) < REACH) {
+        at = ahead;
+        break;
+      }
+    }
+    el.to(path[at].x, path[at].y + tool.dy, tool.turned);
+    done.html = `<path d="${d(path.slice(0, at + 1))}" fill="none" stroke="${tool.color}" stroke-width="${tool.width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (at >= last) end('win');
+  };
+  touch({ down: follow, move: follow });
+}
+
 const POINTS = 60;
-const REACH = 46;
-const mustard: Minigame = ({ turn, w, end, touch, draw }) => {
+const mustard: Minigame = (play) => {
+  const { turn, w, draw } = play;
   draw(band(w, 0, H, '#d94f3a') + Array.from({ length: 8 }, (_, i) => box((i % 4) * 200 + (i > 3 ? 100 : 0), i > 3 ? 200 : 0, 100, 200, '#e8705c')).join(''));
   const size = (w - 24) / 260;
   draw(`<g transform="scale(${size} ${Math.max(size * 2.2, 4.4)})">${IDEA.sausage}</g>`, w / 2, H / 2);
@@ -45,31 +83,7 @@ const mustard: Minigame = ({ turn, w, end, touch, draw }) => {
   const path = Array.from({ length: POINTS }, (_, i) => ({
     x: from + ((w - 2 * from) * i) / (POINTS - 1), y: H / 2 + Math.sin((i / (POINTS - 1)) * Math.PI * 2 * turn.n) * 56,
   }));
-  const d = (points: Point[]) => `M${points.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}`;
-  draw(`<path d="${d(path)}" fill="none" stroke="${PAPER}" stroke-width="9" stroke-dasharray="2 17" stroke-linecap="round"/>`);
-  const done = draw('');
-  const goal = path[POINTS - 1];
-  draw(`<circle r="17" fill="none" stroke="${PAPER}" stroke-width="7"/>`, goal.x, goal.y);
-  const bottle = draw(IDEA.mustard, path[0].x, path[0].y - 66, 1).to(path[0].x, path[0].y - 66, 180);
-  let at = 0;
-  const follow = (p: Point) => {
-    // A quick finger skips points, but cutting a corner leaves the line.
-    for (let ahead = Math.min(POINTS - 1, at + 9); ahead > at; ahead--) {
-      if (Math.hypot(path[ahead].x - p.x, path[ahead].y - p.y) < REACH * 0.8) {
-        at = ahead;
-        break;
-      }
-    }
-    const here = path[at];
-    bottle.to(here.x, here.y - 66, 180);
-    done.html = `<path d="${d(path.slice(0, at + 1))}" fill="none" stroke="${SUN}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`;
-    bottle.front();
-    if (at >= POINTS - 1) end('win');
-  };
-  touch({
-    down: (p) => Math.hypot(p.x - path[at].x, p.y - path[at].y) < 90 && follow(p),
-    move: (p) => Math.hypot(p.x - path[at].x, p.y - path[at].y) < 90 && follow(p),
-  });
+  trace(play, path, { art: IDEA.mustard, size: 1, turned: 180, dy: -66, color: SUN, width: 22 });
 };
 
 const toast: Minigame = ({ turn, w, end, each, touch, draw, random }) => {
@@ -231,16 +245,17 @@ const balloons: Minigame = ({ turn, w, ms, end, each, touch, draw, person, rando
   });
 };
 
-const fish: Minigame = ({ turn, w, end, each, touch, draw, random }) => {
-  draw(band(w, 0, H, '#c5efe6') + band(w, 60, 340, '#4aa8c9'));
-  const foot = `<path d="M-46-190h84v150q44 6 66 44 8 26-20 28h-110q-26 0-26-30 0-24 10-50z" fill="#f3b98f"/><g fill="#fff6e0"><circle cx="92" cy="14" r="9"/><circle cx="74" cy="20" r="7"/><circle cx="58" cy="22" r="6"/></g>`;
-  draw(foot, w * 0.36, 236, 1.15);
-  const all = Array.from({ length: turn.n }, (_, i) => {
-    const angle = -0.9 + (i / Math.max(1, turn.n - 1)) * 3.3;
-    const x = between(w * 0.42 + Math.cos(angle) * w * 0.32, 46, w - 46);
-    const y = between(236 + Math.sin(angle) * 110, 110, 356);
-    return { home: { x, y }, away: undefined as Point | undefined, from: undefined as (Point & { at: number }) | undefined, id: -1, el: draw(IDEA.piranha, x, y, 1.05) };
-  });
+export interface Flicked {
+  el: Sprite;
+  home: Point;
+  away?: Point;
+  from?: Point & { at: number };
+  id: number;
+}
+export const flickable = (el: Sprite): Flicked => ({ el, home: { x: el.x, y: el.y }, id: -1 });
+
+/** Things that fly away after a quick flick. A slow pull only moves them a little. */
+export function flicks({ each, touch }: Play, all: Flicked[], gone: (o: Flicked) => void, rest: (o: Flicked, at: number, i: number) => void) {
   touch({
     down(p, id) {
       const hit = all.filter((o) => !o.away && !o.from && o.el.near(p, 66)).sort((a, b) => Math.hypot(a.el.x - p.x, a.el.y - p.y) - Math.hypot(b.el.x - p.x, b.el.y - p.y))[0];
@@ -253,12 +268,12 @@ const fish: Minigame = ({ turn, w, end, each, touch, draw, random }) => {
       const y = p.y - o.from.y;
       const far = Math.hypot(x, y);
       o.el.to(o.home.x + x * 0.6, o.home.y + y * 0.6);
-      // A slow pull starts again from here, because fish only let go of a quick flick.
+      // A slow pull starts again from here, because only a quick flick counts.
       if (performance.now() - o.from.at > 260) o.from = { ...p, at: performance.now() };
       else if (far > 58) {
         o.away = { x: x / far, y: y / far };
         o.from = undefined;
-        if (all.every((one) => one.away)) end('win');
+        gone(o);
       }
     },
     up(id) {
@@ -268,9 +283,22 @@ const fish: Minigame = ({ turn, w, end, each, touch, draw, random }) => {
   each((at, dt) => {
     for (const [i, o] of all.entries()) {
       if (o.away) o.el.to(o.el.x + o.away.x * dt * 1.4, o.el.y + o.away.y * dt * 1.4, o.el.turned + dt);
-      else if (!o.from) o.el.to(o.home.x + Math.sin(at / 60 + i) * 5, o.home.y + random(i) * 4, Math.sin(at / 80 + i * 2) * 12);
+      else if (!o.from) rest(o, at, i);
     }
   });
+}
+
+const fish: Minigame = (play) => {
+  const { turn, w, end, draw, random } = play;
+  draw(band(w, 0, H, '#c5efe6') + band(w, 60, 340, '#4aa8c9'));
+  const foot = `<path d="M-46-190h84v150q44 6 66 44 8 26-20 28h-110q-26 0-26-30 0-24 10-50z" fill="#f3b98f"/><g fill="#fff6e0"><circle cx="92" cy="14" r="9"/><circle cx="74" cy="20" r="7"/><circle cx="58" cy="22" r="6"/></g>`;
+  draw(foot, w * 0.36, 236, 1.15);
+  const all = Array.from({ length: turn.n }, (_, i) => {
+    const angle = -0.9 + (i / Math.max(1, turn.n - 1)) * 3.3;
+    return flickable(draw(IDEA.piranha, between(w * 0.42 + Math.cos(angle) * w * 0.32, 46, w - 46), between(236 + Math.sin(angle) * 110, 110, 356), 1.05));
+  });
+  flicks(play, all, () => all.every((o) => o.away) && end('win'),
+    (o, at, i) => o.el.to(o.home.x + Math.sin(at / 60 + i) * 5, o.home.y + random(i) * 4, Math.sin(at / 80 + i * 2) * 12));
 };
 
 export const DRAGS = { sick, mustard, toast, edge, dynamite, balloons, fish };

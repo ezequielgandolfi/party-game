@@ -1,6 +1,6 @@
-import { IDEA } from '../../lib/idea.ts';
+import { IDEA } from '../../lib/idea-art.ts';
 import { INK, MINT, PAPER, SKY, SUN, TOMATO } from '../../tv/palette.ts';
-import { band, between, box, H, words, type Minigame, type Point } from './stage.ts';
+import { band, between, box, H, words, type Minigame, type Play, type Point } from './stage.ts';
 
 const leaks: Minigame = ({ turn, w, ms, end, each, touch, draw, random }) => {
   draw(band(w, 0, H, '#a0672f') + Array.from({ length: 6 }, (_, i) => band(w, i * 70 + 30, 5, '#7a4a1c')).join(''));
@@ -113,7 +113,25 @@ const marshmallow: Minigame = ({ turn, w, ms, end, each, touch, draw }) => {
   });
 };
 
-const hammer: Minigame = ({ turn, w, end, each, touch, draw, person }) => {
+/** Calls `turned` with how far the finger went around the middle, in radians. Clockwise is positive. */
+export function spins({ touch }: Play, c: Point, turned: (by: number, angle: number) => void) {
+  const angleOf = (p: Point) => Math.atan2(p.y - c.y, p.x - c.x);
+  let last: number | undefined;
+  touch({
+    down: (p) => (last = angleOf(p)),
+    move(p) {
+      if (last === undefined || Math.hypot(p.x - c.x, p.y - c.y) < 24) return;
+      const now = angleOf(p);
+      const by = now - last;
+      last = now;
+      turned(by > Math.PI ? by - 2 * Math.PI : by < -Math.PI ? by + 2 * Math.PI : by, now);
+    },
+    up: () => (last = undefined),
+  });
+}
+
+const hammer: Minigame = (play) => {
+  const { turn, w, end, each, draw, person } = play;
   const c = { x: w / 2, y: 210 };
   const arm = Math.min(w / 2 - 40, 130);
   draw(band(w, 0, H, '#6cb04a') + `<circle cx="${c.x}" cy="${c.y}" r="${arm + 24}" fill="#5a9a3c"/><circle cx="${c.x}" cy="${c.y}" r="${arm}" fill="none" stroke="${PAPER}" stroke-width="5" stroke-dasharray="10 14"/>`);
@@ -121,26 +139,14 @@ const hammer: Minigame = ({ turn, w, end, each, touch, draw, person }) => {
   const me = person(96, c.x, c.y);
   const ball = draw(IDEA.ball, c.x + arm, c.y);
   const count = draw('', c.x, 40);
-  let last: number | undefined;
   let total = 0;
   let angle = 0;
-  const angleOf = (p: Point) => Math.atan2(p.y - c.y, p.x - c.x);
   let shown = -1;
-  touch({
-    down: (p) => (last = angleOf(p)),
-    move(p) {
-      const now = angleOf(p);
-      if (last === undefined || Math.hypot(p.x - c.x, p.y - c.y) < 24) return;
-      let turned = now - last;
-      if (turned > Math.PI) turned -= 2 * Math.PI;
-      if (turned < -Math.PI) turned += 2 * Math.PI;
-      last = now;
-      // Going back undoes the swing.
-      total += turned;
-      angle = now;
-      if (Math.abs(total) >= turn.n * 2 * Math.PI) end('win');
-    },
-    up: () => (last = undefined),
+  // Going back undoes the swing.
+  spins(play, c, (by, now) => {
+    total += by;
+    angle = now;
+    if (Math.abs(total) >= turn.n * 2 * Math.PI) end('win');
   });
   each(() => {
     const x = c.x + Math.cos(angle) * arm;
@@ -278,15 +284,10 @@ const piano: Minigame = ({ turn, w, ms, end, each, touch, draw, person }) => {
 };
 
 const FALL = 58;
-const dolphin: Minigame = ({ turn, w, ms, end, each, touch, draw, person, random }) => {
-  const sea = 290;
-  draw(band(w, 0, H, '#9edcff'));
+/** Something that leans more and more, and has to be pulled back by holding the other side. Leaning is in degrees. */
+export function balance({ turn, w, ms, end, each, touch, draw, random }: Play, y: number, show: (lean: number, at: number) => void) {
   const x = w / 2;
-  const animal = draw(IDEA.dolphin, x, sea - 4, 1.8);
-  const me = person(110, 0, 0);
-  draw(band(w, sea + 40, H, '#2f86c9'));
-  const arrows = [-1, 1].map((side) => draw(`<path d="M${side * 34} 0L${side * -18}-34v68z" fill="${PAPER}"/>`, x + side * (Math.min(w, 420) / 2 - 40), 130));
-  // In degrees and seconds.
+  const arrows = [-1, 1].map((side) => draw(`<path d="M${side * 34} 0L${side * -18}-34v68z" fill="${PAPER}"/>`, x + side * (Math.min(w, 420) / 2 - 40), y));
   let lean = (random(1) < 0.5 ? -1 : 1) * 7;
   let speed = 0;
   let pull = 0;
@@ -298,12 +299,25 @@ const dolphin: Minigame = ({ turn, w, ms, end, each, touch, draw, person, random
     const wave = Math.sin((at / ms) * 11 + random(2) * 6) * 55;
     speed += (lean * 5.5 * hard + wave * hard + pull * 330 * hard - speed * 1.4) * t;
     lean += speed * t;
+    show(lean, at);
+    arrows.forEach((a, i) => (a.alpha = Math.abs(lean) > 12 && (lean > 0) === (i === 0) ? 1 : 0.25));
+    if (Math.abs(lean) > FALL) end('fail');
+  });
+}
+
+const dolphin: Minigame = (play) => {
+  const { w, draw, person } = play;
+  const sea = 290;
+  const x = w / 2;
+  draw(band(w, 0, H, '#9edcff'));
+  const animal = draw(IDEA.dolphin, x, sea - 4, 1.8);
+  const me = person(110, 0, 0);
+  draw(band(w, sea + 40, H, '#2f86c9'));
+  balance(play, 130, (lean, at) => {
     const tip = (lean * Math.PI) / 180;
     animal.to(x, sea - 4 + Math.sin(at / 200) * 8, Math.sin(at / 200) * 5);
     me.to(x + Math.sin(tip) * 74, sea - 44 - Math.cos(tip) * 60 + Math.sin(at / 200) * 8, lean);
     me.mood = Math.abs(lean) > 26 ? 'panic' : 'idle';
-    arrows.forEach((a, i) => (a.alpha = Math.abs(lean) > 12 && (lean > 0) === (i === 0) ? 1 : 0.25));
-    if (Math.abs(lean) > FALL) end('fail');
   });
 };
 

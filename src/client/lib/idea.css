@@ -76,3 +76,12 @@
 
 .idea-jet { animation: idea-jet .2s linear infinite alternate; }
 @keyframes idea-jet { to { transform: scale(1.1, 1.04); } }
+[data-act=shrunk] .idea-hero { animation: idea-shrink .7s .1s cubic-bezier(.5, 0, .7, 1) both; }
+@keyframes idea-shrink { 40% { transform: scale(1.2); } 60% { transform: scale(.6); } 75% { transform: scale(.75); } 100% { transform: scale(.26); } }
+[data-act=shrunk] .idea-over { animation: idea-in .3s .7s cubic-bezier(.3, 1.8, .5, 1) both; }
+[data-act=floating] .idea-hero { animation: idea-inflate .6s cubic-bezier(.3, 1.6, .5, 1) both, idea-bob 1.2s .6s ease-in-out infinite alternate; }
+@keyframes idea-inflate { to { transform: translateY(-4.6em) scale(1.55, 1.35); } }
+@keyframes idea-bob { from { transform: translateY(-4.6em) scale(1.55, 1.35) rotate(-10deg); } to { transform: translateY(-2.6em) scale(1.55, 1.35) rotate(10deg); } }
+[data-act=tied] .idea-hero { animation: idea-shiver .1s linear infinite alternate; }
+[data-act=tied] .idea-over { animation: idea-cover .4s cubic-bezier(.3, 1.4, .5, 1) both; }
+[data-kind=plane] .idea-prop, [data-kind=meteors] .idea-prop { top: 3em; }

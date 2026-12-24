@@ -2,56 +2,10 @@ import type { Act } from '../../games/idea/endings.ts';
 import { ENDINGS } from '../../games/idea/endings.ts';
 import type { MinigameId } from '../../games/idea/minigames.ts';
 import type { Result } from '../../games/idea/view.ts';
-import { INK, MINT, PAPER, PINK, SKY, SUN, TOMATO } from '../tv/palette.ts';
+import { INK, MINT, PAPER, PINK, SUN, TOMATO } from '../tv/palette.ts';
 import { avatarSvg, type Mood } from './avatar.ts';
 import { h } from './dom.ts';
-
-const eye = (x: number, y: number, r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r * 0.5}" fill="${INK}"/>`;
-const line = (d: string, width = 4, color = INK) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const dot = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${INK}"/>`;
-
-/** Drawings around the middle (0, 0), about 100 wide, to put inside a scene. */
-export const IDEA = {
-  bear: `<path d="M-34 52q-14-46 0-64h68q14 18 0 64z" fill="#7a4a24"/><ellipse cy="24" rx="20" ry="24" fill="#a9713e"/><circle cx="-26" cy="-46" r="12" fill="#5e3718"/><circle cx="26" cy="-46" r="12" fill="#5e3718"/>
-    <circle cy="-24" r="33" fill="#7a4a24"/><ellipse cy="-12" rx="17" ry="13" fill="#d9ac74"/><ellipse cy="-19" rx="7" ry="5" fill="${INK}"/>${eye(-13, -32)}${eye(13, -32)}${line('M-8-7q8 7 16 0', 3.5)}
-    <path class="idea-paw" d="M-34-4q-22 4-20 26 12 10 24-4zM34-4q22 4 20 26-12 10-24-4z" fill="#5e3718"/>`,
-  goose: `<path d="M-44 20q4-24 34-22 22 0 26-14V-40q0-14 16-14t16 14v30Q48 40-4 42-44 42-44 20z" fill="${PAPER}"/><path d="M-30 18q22-12 40 2-16 18-40-2z" fill="#d9cdb4"/><path d="M46-46l22 8-22 6z" fill="#ff9a2e"/>
-    ${dot(35, -42)}${line('M26-50l13 4', 4)}${line('M-10 42v14M8 42v14M-16 57h10M2 57h10', 4, '#ff9a2e')}`,
-  shark: `<path d="M-60 6Q-20-30 46-8L64-30v60L46 14Q-10 40-60 6z" fill="#6d8296"/><path d="M-52 9Q-10 34 46 13-10 24-52 9z" fill="#dfe8ee"/><path d="M-10-14L6-46 20-12z" fill="#566a7d"/>${eye(-34, -4)}
-    <path d="M-50 9l7 7 5-8 6 10 6-9 6 9 5-8" fill="#fff" stroke="${INK}" stroke-width="2"/>`,
-  fin: `<path d="M-34 30Q-20-34 24-40 6-8 34 30z" fill="#566a7d"/><path d="M-34 30Q-24-6-6-20-14 6-14 30z" fill="#6d8296"/>`,
-  wasp: `<ellipse cx="-10" cy="-26" rx="13" ry="24" transform="rotate(-18 -10 -26)" fill="#dff1ff" opacity=".9"/><ellipse cx="12" cy="-26" rx="13" ry="24" transform="rotate(18 12 -26)" fill="#dff1ff" opacity=".9"/><path d="M34 4l20 6-20 6z" fill="${INK}"/>
-    <ellipse cx="4" cy="8" rx="36" ry="20" fill="${SUN}"/><path d="M-4-12h11v40H-4zM16-10h10v36H16z" fill="${INK}"/><circle cx="-24" cy="6" r="16" fill="${INK}"/>${eye(-30, 3, 6)}${eye(-18, 3, 6)}${line('M-36-8l9 5M-12-8l-8 5', 4, SUN)}`,
-  toast: `<path d="M-30 32V-6q-14-4-10-18 5-14 40-14t40 14q4 14-10 18v38z" fill="#b8712c"/><path d="M-23 25v-34q-12-4-9-12 4-9 32-9t32 9q3 8-9 12v34z" fill="#f0c27a"/>${dot(-9, -2)}${dot(9, -2)}${line('M-6 10q6 6 12 0', 3.5)}`,
-  toaster: `<rect x="-52" y="-28" width="104" height="66" rx="18" fill="#c9d3da"/><path d="M-34-34h68v10h-68z" fill="${INK}"/><rect x="-44" y="38" width="16" height="8" fill="${INK}"/><rect x="28" y="38" width="16" height="8" fill="${INK}"/><path d="M52-10h12v14H52z" fill="${TOMATO}"/>${line('M-20 6q20 12 40 0', 4)}${dot(-18, -8)}${dot(18, -8)}`,
-  dynamite: `<g fill="${TOMATO}" stroke="#a92c1c" stroke-width="3"><rect x="-32" y="-26" width="20" height="66" rx="5"/><rect x="-10" y="-30" width="20" height="70" rx="5"/><rect x="12" y="-26" width="20" height="66" rx="5"/></g><path d="M-36-2h72v14h-72z" fill="${INK}"/>
-    ${line('M0-30q0-14 12-14t12-10', 4, '#8a6a3a')}<g class="idea-spark"><path d="M24-68l4 9 9-3-4 9 8 5-10 2 1 10-8-6-7 7 0-10-10-1 8-6-5-8 9 2z" fill="${SUN}"/></g>`,
-  balloon: `<path d="M0-52c26 0 38 18 38 38C38 10 14 26 0 32c-14-6-38-22-38-46 0-20 12-38 38-38z"/><path d="M-8 32H8L0 24z"/><path d="M-20-30q6-10 16-10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>`,
-  piranha: `<path d="M34 0l24-22v44z" fill="#2f7d56"/><path d="M-6-28L8-46 22-26z" fill="#2f7d56"/><ellipse rx="40" ry="28" fill="#4bb37a"/><path d="M-38-2l16 2-14 14Q-40 6-38-2z" fill="${INK}"/><path d="M-37 0l5 6 4-6 5 6 2-6M-34 12l3-5 4 4 3-5" fill="#fff" stroke="#fff" stroke-width="2"/>${eye(-15, -10, 8)}${line('M-26-20l16 3', 4)}`,
-  salmon: `<path d="M40 0l22-18v36z" fill="#d9694a"/><ellipse rx="46" ry="18" fill="#f08a68"/><path d="M-44 3Q0 22 44 3 0 12-44 3z" fill="#ffd0b8"/>${eye(-28, -4, 6)}${line('M-10-10q6 10 0 18M6-11q6 10 0 18M22-9q5 8 0 14', 3, '#d9694a')}`,
-  tree: `<path d="M-7 30H7v24H-7z" fill="#6b4524"/><path d="M0-56L24-20H13L34 12H20L40 38H-40L-20 12H-34L-13-20H-24z" fill="#2c7a4b"/><path d="M0-56L12-38q-10 8-22 2zM-22-6q20 10 44 0l6 9q-26 10-56 0z" fill="#fff"/>`,
-  dolphin: `<path d="M-64 8Q-40-30 10-24 44-20 62 12l20 4-14 8 2 18-16-16Q20 26-20 18-44 16-64 8z" fill="#5a9bd6"/><path d="M-56 8Q-30 20 20 18-20 26-56 8z" fill="#dff0ff"/><path d="M0-23L16-46 24-18z" fill="#3f7fb8"/>${eye(-34, -4, 5)}${line('M-58 6q10 6 18 2', 3)}`,
-  marshmallow: `<path d="M-4 20H4v70h-8z" fill="#8a5a2c"/><rect x="-26" y="-26" width="52" height="48" rx="14" fill="#fffaf0"/><path d="M-26-8q26 10 52 0v-4q0-14-14-14h-24q-14 0-14 14z" fill="#fff"/>${dot(-9, -2)}${dot(9, -2)}${line('M-6 9q6 5 12 0', 3.5)}`,
-  fire: `<g class="idea-flame"><path d="M0-52q30 34 34 62T0 44t-34-34q0-14 14-24-2 16 8 18Q-20-20 0-52z" fill="#ff7a2e"/><path d="M0-10q18 18 17 34T0 42t-17-18q0-12 17-34z" fill="${SUN}"/></g><path d="M-44 44l80-14 4 12-80 14zM44 44l-80-14-4 12 80 14z" fill="#6b4524"/>`,
-  ball: `<circle r="28" fill="#4a5160"/><path d="M-18-10q8-12 20-10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>`,
-  scissors: `<path d="M-6 0L34-46q10 6 6 16L6 8zM6 0l-40-46q-10 6-6 16L-6 8z" fill="#c9d3da" stroke="#8d9aa5" stroke-width="2"/><circle cy="0" r="4" fill="${INK}"/><g fill="none" stroke="${TOMATO}" stroke-width="10"><circle cx="-18" cy="30" r="14"/><circle cx="18" cy="30" r="14"/></g>`,
-  button: `<rect x="-52" y="18" width="104" height="26" rx="8" fill="#4a5160"/><path d="M-52 22h104v8H-52z" fill="${SUN}"/><path d="M-36 18V0q0-22 36-22T36 0v18z" fill="#e23b26"/><path d="M-26-2q4-12 22-13" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>`,
-  pole: `<rect x="-11" y="-120" width="22" height="180" rx="6" fill="#9fc3dc"/><path d="M-11-60h22v14h-22zM-11-14h22V0h-22z" fill="#cfe6f5"/><path d="M-26 60h52v8h-52z" fill="#6f8ea6"/><g fill="#eafaff"><path d="M-11-30l-8 20h8zM11-80l8 22h-8zM11 20l7 18h-7z"/></g>`,
-  house: `<path d="M-60-10L0-58 60-10z" fill="#a33b2a"/><rect x="-48" y="-12" width="96" height="66" fill="#e2b36a"/><rect x="-12" y="14" width="24" height="40" fill="#6b4524"/><rect x="-40" y="2" width="20" height="20" fill="${SKY}"/><rect x="20" y="2" width="20" height="20" fill="${SKY}"/><path d="M-64-8L0-60 64-8q-10 8-18-2-8 10-18 0-10 8-18-2-8 10-18 0-10 6-18-2-10 10-18 6-4 8-14 2z" fill="#fff"/>`,
-  sick: `<path d="M-52 22q-4-16 18-18 4-20 28-14 22-14 36 6 24-2 24 18 4 22-26 22-14 10-34 4-44 4-46-18z" fill="#a8c93a"/><g fill="#ff9a2e"><circle cx="-18" cy="18" r="5"/><circle cx="14" cy="10" r="5"/><circle cx="28" cy="24" r="4"/></g><path d="M-6 24h12v6H-6z" fill="#d9603a"/>`,
-  mustard: `<path d="M-22-14Q-20-30-8-32l4-22h8l4 22q12 2 14 18v58q0 8-22 8t-22-8z" fill="${SUN}"/><path d="M-22 0h44v28h-44z" fill="${PAPER}"/><path d="M-12 14q6-10 12 0t12 0" fill="none" stroke="#d99a00" stroke-width="5" stroke-linecap="round"/>`,
-  sausage: `<path d="M-120 14Q-132-24-96-24H96q36 0 24 38-8 20-40 20H-80q-32 0-40-20z" fill="#f0c27a"/><path d="M-128-6q0-26 30-26H98q30 0 30 26T98 20H-98q-30 0-30-26z" fill="#c4532c"/><path d="M-104-22H96" fill="none" stroke="#e57a50" stroke-width="7" stroke-linecap="round"/>`,
-  tap: `<path d="M-20-20h30q22 0 22 22v14H16V4q0-8-8-8h-28z" fill="#8d9aa5"/>`,
-  piano: `<path d="M-52-30q0-14 14-14h42q14 0 16 14t16 14q16 0 16 14v18h-104z" fill="${INK}"/><path d="M-52 10h104v14h-104z" fill="#fff"/><path d="M-42 10h6v8h-6zM-28 10h6v8h-6zM-8 10h6v8h-6zM6 10h6v8H6zM20 10h6v8h-6zM36 10h6v8h-6z" fill="${INK}"/><path d="M-46 24h8v24h-8zM38 24h8v24h-8z" fill="#3a3550"/>`,
-  hand: `<path d="M-16 46V14l-14-12q-6-8 2-12 6-2 14 6V-40q0-9 8-9t8 9v26q0-7 8-7t8 7v5q0-6 7-6t7 7v5q0-5 6-5t6 6v18q0 28-18 32v9z" fill="${PAPER}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`,
-  basket: `<path d="M-48-14h96l-12 46q-36 10-72 0z" fill="#b8712c"/><path d="M-52-20h104v12h-104z" fill="#8a5a2c"/>${line('M-38 4h76M-34 18h68', 4, '#8a5a2c')}`,
-  board: `<path d="M-40-6h16v44h-16zM-46-10H60q8 0 8 6t-8 6H-46z" fill="#e9eef2"/><path d="M-46 2H60v5H-46z" fill="${SKY}"/>`,
-  cliff: `<path d="M-60 60V-10h84l14 12-6 14 14 12-8 16 8 16z" fill="#8a6a4a"/><path d="M-60-20h86l12 14H-60z" fill="#5aa04a"/>${line('M-6-6l8 16-8 12 6 14M18 2l-6 18', 3.5)}`,
-  leak: `<path d="M-60-50H60v100H-60z" fill="#a0672f"/>${line('M-60-18H60M-60 16H60', 4, '#7a4a1c')}<circle r="13" fill="${INK}"/><path class="idea-jet" d="M-11 0Q-10-13 0-13T11 0L20 60H-20z" fill="${SKY}"/>`,
-  bat: `<path d="M-6 40h12l9-78q0-14-15-14t-15 14z" fill="#d9a05a"/><path d="M-7 24H7v18H-7z" fill="${TOMATO}"/>`,
-  star: `<path d="M0-22l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" fill="${SUN}"/>`,
-};
-export type IdeaArt = keyof typeof IDEA;
+import { IDEA, line, type IdeaArt } from './idea-art.ts';
 
 export const heroArt = (look: number, size: number, mood: Mood = 'idle') =>
   avatarSvg(look).replace('<svg ', `<svg data-mood="${mood}" x="${-size / 2}" y="${-size / 2}" width="${size}" height="${size * 1.05}" `);
@@ -98,6 +52,42 @@ export const PLACES: Record<MinigameId, Place> = {
   downhill: { sky: '#bfe0f5', ground: '#fff', back: '<path d="M0 172L80 90l60 82zM170 172l70-96 60 96z" fill="#dbeaf3"/>', prop: 'tree', goo: '#fff' },
   piano: { sky: '#c9c3e6', ground: '#6b6780', back: '<path d="M16 172V60h60v112zM224 172V40h60v132z" fill="#a39ccb"/><path d="M30 76h12v14H30zM52 76h12v14H52zM30 106h12v14H30zM52 106h12v14H52zM240 58h12v14h-12zM260 58h12v14h-12zM240 90h12v14h-12zM260 90h12v14h-12z" fill="#ffc63a"/>', prop: 'piano' },
   dolphin: { ...SEA, prop: 'dolphin', eater: 'shark' },
+  hair: { sky: '#cdeff5', ground: '#8a5a3a', back: '<path d="M196 40h70v80h-70z" fill="#fff"/><path d="M204 48h54v64h-54z" fill="#9edcff"/>', prop: 'bucket', goo: '#ff8fb8' },
+  tower: { sky: '#a7dcff', ground: '#6cb04a', back: '<g fill="#fff" opacity=".9"><ellipse cx="70" cy="36" rx="34" ry="12"/><ellipse cx="240" cy="52" rx="30" ry="11"/></g>', prop: 'tower' },
+  coin: { sky: '#e8d3b0', ground: '#8a5a3a', back: '<path d="M0 150h300v22H0z" fill="#fff6e0"/><path d="M226 150v-34q0-18 20-18t20 18v34z" fill="#1d1a2f"/>', prop: 'trap' },
+  popups: { sky: '#3b3fb6', ground: '#2a2d7d', back: '<path d="M20 20h30v26H20zM20 64h30v26H20z" fill="#8fd4ff"/><path d="M0 200h300v22H0z" fill="#1d1a2f"/>', prop: 'popup', goo: '#8fd4ff' },
+  hurdles: { sky: '#bfe3c0', ground: '#5aa04a', back: pines('#3c8a4c'), prop: 'fence' },
+  train: { sky: '#e9e2d0', ground: '#6b6780', back: '<path d="M0 60h300v16H0z" fill="#f2553d"/><path d="M0 172h300v8H0z" fill="#ffc63a"/>', prop: 'train' },
+  cannon: { ...SEA, prop: 'cannon', eater: 'shark' },
+  brake: { sky: '#9fd3f2', ground: '#8a6a4a', back: '<path d="M0 164h300v14H0z" fill="#5aa04a"/><path d="M40 164v-50h6v50z" fill="#8d9aa5"/><circle cx="43" cy="100" r="20" fill="#f2553d"/>', prop: 'car' },
+  photo: { sky: '#bfe3c0', ground: '#4b8b3f', back: pines('#2f6b3c'), prop: 'moose' },
+  goose: { sky: '#a7dcff', ground: '#6cb04a', back: '<path d="M0 172q20-40 50-20 10-30 40-14 30-10 34 34z" fill="#4c8a4a"/>', prop: 'goose', goo: '#fff6e0' },
+  burgers: { sky: '#a7dcff', ground: '#6cb04a', back: '<path d="M190 172l14-40h80l14 40z" fill="#4a5160"/>', prop: 'burger', goo: '#f2553d', eater: 'bear' },
+  meteors: { sky: '#26305a', ground: '#4a4472', back: '<path d="M0 172v-40h34v-24h30v44h30v-34h28v54zM230 172v-50h30v20h40v30z" fill="#1d1a2f"/><g fill="#ffc63a"><path d="M10 142h8v8h-8zM44 118h8v8h-8zM104 128h8v8h-8zM240 132h8v8h-8z"/></g>', prop: 'meteor' },
+  eggs: { sky: '#ffe9ad', ground: '#d9a05a', back: '<path d="M0 60h300v10H0zM0 120h300v10H0z" fill="#a9713e"/>', prop: 'rotten', goo: '#9db24a' },
+  key: { sky: '#e2b36a', ground: '#8a5a3a', back: '<path d="M196 172V50h76v122z" fill="#6b4524"/><circle cx="210" cy="116" r="6" fill="#ffc63a"/>', prop: 'key', eater: 'bear' },
+  corks: { sky: '#ffcf8f', ground: '#7a4a3a', back: '<path d="M0 172l70-60 60 60z" fill="#a4622f"/>', prop: 'volcano' },
+  doors: { sky: '#c9c3e6', ground: '#6b4524', back: '<path d="M10 172V60h60v112zM230 172V60h60v112z" fill="#a33b2a"/>', prop: 'panda', eater: 'bear' },
+  chests: { sky: '#a7dcff', ground: '#e9d09a', back: '<path d="M0 150h300v24H0z" fill="#3fb4e0"/><path d="M40 172q-6-60 10-100" fill="none" stroke="#8a5a2c" stroke-width="9"/><path d="M50 72q-40-20-50 10 30-14 50-10 10-30 44-14-30 0-44 14z" fill="#5aa04a"/>', prop: 'chest', goo: '#e23b6a', eater: 'piranha' },
+  potions: { sky: '#4a4472', ground: '#2f2a4a', back: '<path d="M0 60h300v8H0z" fill="#8a5a2c"/><g><path d="M30 60V36h16v24z" fill="#6bbf59"/><path d="M70 60V30h16v30z" fill="#ff8fb8"/><path d="M250 60V34h16v26z" fill="#ffc63a"/></g>', prop: 'potion', goo: '#a05ad6' },
+  torch: { sky: '#1d1a2f', ground: '#2f2a4a', back: '<g fill="#fff"><circle cx="40" cy="60" r="6"/><circle cx="58" cy="60" r="6"/><circle cx="250" cy="40" r="5"/><circle cx="264" cy="40" r="5"/></g>', prop: 'torch', eater: 'bear' },
+  lawn: { sky: '#a7dcff', ground: '#6cb04a', back: '<path d="M0 172v-46h16v46zM30 172v-46h16v46zM60 172v-46h16v46zM230 172v-46h16v46zM262 172v-46h16v46zM0 140h300v8H0z" fill="#fff"/>', prop: 'mower', goo: '#5aa04a' },
+  campfire: { sky: '#26305a', ground: '#dfeaf2', back: `${pines('#1d3327')}<g fill="#fff"><circle cx="40" cy="30" r="4"/><circle cx="130" cy="54" r="4"/><circle cx="220" cy="26" r="4"/></g>`, prop: 'fire' },
+  laces: { sky: '#ffd9a0', ground: '#c9603a', back: '<path d="M0 184h300M0 204h300" stroke="#fff6e0" stroke-width="4"/>', prop: 'shoe' },
+  heart: { sky: '#f7d3dc', ground: '#b98a63', back: '<path d="M20 30h60v50H20zM220 24h50v60h-50z" fill="#fff"/>', prop: 'heart', goo: '#fff6e0' },
+  laser: { sky: '#2f3648', ground: '#1d1a2f', back: '<path d="M0 50L300 120M0 140L300 40" stroke="#ff4d6d" stroke-width="4"/>', prop: 'painting' },
+  wires: { sky: '#46506a', ground: '#2f3648', back: '<path d="M190 20h90v130h-90z" fill="#8d9aa5"/><path d="M200 30h70v110h-70z" fill="#5b6786"/>', prop: 'plug' },
+  snowman: { sky: '#cfe8f7', ground: '#fff', back: '<path d="M0 172L70 96l60 76z" fill="#dbeaf3"/><g fill="#fff"><circle cx="40" cy="40" r="5"/><circle cx="150" cy="26" r="5"/><circle cx="240" cy="54" r="4"/></g>', prop: 'snowman', goo: '#fff' },
+  vase: { sky: '#ffe3c2', ground: '#8a5a3a', back: '<path d="M20 172V50h50v122zM226 34h50v60h-50z" fill="#b98a63"/><path d="M233 41h36v46h-36z" fill="#9edcff"/>', prop: 'vase' },
+  steak: { sky: '#bfe3c0', ground: '#4b8b3f', back: pines('#2f6b3c'), prop: 'steak', eater: 'bear' },
+  stale: { sky: '#dfe8ee', ground: '#8d9aa5', back: '<path d="M176 14h112v158H176z" fill="#fff"/><path d="M186 24h92v138h-92z" fill="#cfe6f5"/><path d="M186 70h92v5h-92zM186 116h92v5h-92z" fill="#8d9aa5"/>', prop: 'cheese', goo: '#6bbf59', eater: 'piranha' },
+  mines: { ...SEA, sky: '#2f86c9', prop: 'mine' },
+  sneeze: { sky: '#5b5770', ground: '#3a3550', back: '<path d="M0 172V70Q150-60 300 70v102z" fill="#46425c"/>', prop: 'bear', eater: 'bear' },
+  pump: { sky: '#a7dcff', ground: '#6cb04a', back: '<g fill="#fff" opacity=".9"><ellipse cx="60" cy="40" rx="34" ry="12"/><ellipse cx="160" cy="24" rx="30" ry="10"/></g>', prop: 'pumper', eater: 'bear' },
+  dryer: { sky: '#d9c9ee', ground: '#8a7aa8', back: '<path d="M0 60h300" stroke="#fff" stroke-width="4"/><path d="M30 60h26v34H30zM80 60h20v44H80z" fill="#f2553d"/>', prop: 'dryer' },
+  sweets: { sky: '#ffd6e4', ground: '#c98ab0', back: '<g fill="#fff" opacity=".8"><ellipse cx="70" cy="40" rx="36" ry="13"/><ellipse cx="220" cy="30" rx="40" ry="13"/></g>', prop: 'poison' },
+  plane: { sky: '#a7dcff', ground: '#6cb04a', back: '<path d="M0 0h300v20q-20 18-44 4-20 20-48 2-24 20-52 0-26 18-52-2-28 18-52 0-26 14-52-4z" fill="#6d7686"/>', prop: 'plane', goo: '#ff9a2e' },
+  waiter: { sky: '#e2b36a', ground: '#a33b2a', back: '<path d="M0 0h40q10 90-40 120zM300 0h-40q-10 90 40 120z" fill="#a92c1c"/><path d="M130 0h4v30h-4z" fill="#1d1a2f"/><path d="M112 46l20-18 20 18z" fill="#ffc63a"/>', prop: 'plates', goo: '#ff9a2e' },
 };
 
 const SMOKE = '<g fill="#8b8794"><circle cx="-20" cy="0" r="14"/><circle cx="4" cy="-12" r="18"/><circle cx="24" cy="2" r="13"/></g>';
@@ -113,7 +103,8 @@ const TONGUE = `<path d="M-58-7H46q10 0 10 7t-10 7H-58z" fill="${PINK}"/>`;
 
 /** What appears on top of the hero in each accident. */
 const OVER: Partial<Record<Act, string>> = {
-  burnt: SMOKE, boom: BLAST, frozen: ICE, slip: DAZED, zapped: BOLTS, swollen: STINGS, hugged: HEARTS, sink: SPLASH, stuck: TONGUE,
+  burnt: SMOKE, boom: BLAST, frozen: ICE, slip: DAZED, zapped: BOLTS, swollen: STINGS, hugged: HEARTS, sink: SPLASH, stuck: TONGUE, tied: IDEA.rope,
+  shrunk: `<g transform="translate(-34 -10) scale(.6)">${IDEA.star}</g><g transform="translate(30 -26) scale(.8)">${IDEA.star}</g>`,
   away: IDEA.star, eaten: `<path d="M-44-26h88v44H8L-8 36V18h-36z" fill="${PAPER}"/><text y="6" font-family="Chango" font-size="24" fill="${INK}" text-anchor="middle">BURP</text>`,
 };
 

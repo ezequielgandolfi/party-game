@@ -81,7 +81,19 @@ export interface DevView {
   shouts: string[];
 }
 
-export interface TvState {
+/** What the lead player's remote points at, and which games it goes through. */
+export interface Browse {
+  /** The chosen game. While nothing matches the filters, it's the last one. */
+  pick: GameId;
+  /** The games that match the filters, in order. */
+  shown: GameId[];
+  favorites: GameId[];
+  onlyFavorites: boolean;
+  /** Only games for the number of players in the lobby. */
+  onlyPlayable: boolean;
+}
+
+export interface TvState extends Browse {
   t: 'state';
   version: string;
   update?: UpdateView;
@@ -92,8 +104,6 @@ export interface TvState {
   game: GameId | 'lobby';
   players: PublicPlayer[];
   games: GameInfo[];
-  /** The game that the lead player's remote points at. */
-  pick: GameId;
   /** Whether the rules of that game are open. Scrolling them comes through `stream`, as 1 or -1. */
   rules: boolean;
   /** Name of a game that waits a moment for its first recordings. */
@@ -101,7 +111,7 @@ export interface TvState {
   view: SceneView;
 }
 
-export interface PhoneState {
+export interface PhoneState extends Browse {
   t: 'state';
   version: string;
   room: string;
@@ -109,7 +119,6 @@ export interface PhoneState {
   me: PublicPlayer;
   players: PublicPlayer[];
   games: GameInfo[];
-  pick: GameId;
   rules: boolean;
   starting?: string;
   canSkip: boolean;

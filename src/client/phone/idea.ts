@@ -2,18 +2,23 @@ import { minigame, type MinigameId } from '../../games/idea/minigames.ts';
 import { ROUNDS, type Gesture, type IdeaFinalPhone, type IdeaPhone, type Result } from '../../games/idea/view.ts';
 import type { PhoneState } from '../../shared/protocol.ts';
 import { h } from '../lib/dom.ts';
-import { endingText, IDEA, ideaPanel } from '../lib/idea.ts';
+import { IDEA } from '../lib/idea-art.ts';
+import { endingText, ideaPanel } from '../lib/idea.ts';
 import '../lib/idea.css';
 import { introScreen, scoresScreen, toLobby } from './common.ts';
 import { fitScreen } from './fit.ts';
 import type { Screen } from './main.ts';
+import { CRAFTS } from './idea/crafts.ts';
 import { DRAGS } from './idea/drags.ts';
+import { FLOATS } from './idea/floats.ts';
+import { MOMENTS } from './idea/moments.ts';
 import { MOVES } from './idea/moves.ts';
+import { PICKS } from './idea/picks.ts';
 import { openStage, type Minigame } from './idea/stage.ts';
 import { TAPS } from './idea/taps.ts';
 import './idea.css';
 
-const MINIGAMES: Record<MinigameId, Minigame> = { ...TAPS, ...DRAGS, ...MOVES };
+const MINIGAMES: Record<MinigameId, Minigame> = { ...TAPS, ...DRAGS, ...MOVES, ...MOMENTS, ...PICKS, ...CRAFTS, ...FLOATS };
 
 const HINTS: Record<MinigameId, string> = {
   bear: 'Tap anywhere, as fast as you can',
@@ -40,6 +45,42 @@ const HINTS: Record<MinigameId, string> = {
   downhill: 'Drag left and right, between the trees',
   piano: 'Drag yourself out of the shadow',
   dolphin: 'Hold the side you want to lean to',
+  hair: 'Tap anywhere, as fast as you can',
+  tower: 'Tap left and right in turn',
+  coin: 'Hands off until the time is over',
+  popups: 'Hands off until the time is over',
+  hurdles: 'Tap just before each fence',
+  train: 'Tap when a door is in front of you',
+  cannon: 'Tap when the ship is over the target',
+  brake: 'Tap when the car is in the green part',
+  photo: 'Tap when the moose looks out. Nobody else',
+  goose: 'Tap to walk. Stop when the goose turns around',
+  burgers: 'Tap each burger that smokes',
+  meteors: 'Tap each meteor before it lands',
+  eggs: 'Tap the white eggs, never the green ones',
+  key: 'Tap the key with the shape on the door',
+  corks: 'Tap each cork that moves',
+  doors: 'See where the panda is, then tap that door',
+  chests: 'Watch where the coin goes, then tap that chest',
+  potions: 'Watch which ones light up, then tap them in order',
+  torch: 'Move the light until you find your friend',
+  lawn: 'Move over all of the grass. Not the flowers',
+  campfire: 'Rub left and right, as fast as you can',
+  laces: 'Drag along the dotted line',
+  heart: 'Drag along the dotted line',
+  laser: 'Drag yourself up, through the gaps',
+  wires: 'Drag from the left to the same colour',
+  snowman: 'Drag each part to its circle',
+  vase: 'Drag every piece to the rug',
+  steak: 'Flick the steak into the open mouth',
+  stale: 'Flick away the food with green hair',
+  mines: 'Hold to go down, let go to go up',
+  sneeze: 'Hold while the feather is there, then breathe',
+  pump: 'Drag the handle up and down',
+  dryer: 'Draw circles the other way, like the arrow',
+  sweets: 'Drag the basket. Miss the green bottles',
+  plane: 'Tap to go up. Stay between clouds and ground',
+  waiter: 'Hold the side you want to lean to',
 };
 
 const data = (s: PhoneState) => s.view.data as IdeaPhone;

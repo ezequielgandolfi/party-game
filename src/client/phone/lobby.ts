@@ -2,7 +2,9 @@ import type { PhoneState } from '../../shared/protocol.ts';
 import { avatar } from '../lib/avatar.ts';
 import { h, replace } from '../lib/dom.ts';
 import { sizeOf, styleOf } from '../lib/find.ts';
+import { HEART } from '../lib/heart.ts';
 import { finder } from './finder.ts';
+import { heart, press } from './heart.ts';
 import { lookPicker } from './looks.ts';
 import { store, type PhoneContext, type Screen } from './main.ts';
 
@@ -59,16 +61,20 @@ function remote(ctx: PhoneContext) {
   next.addEventListener('click', () => (open ? ctx.act('room:scroll', 1) : browse(1)()));
   const rules = h('button.remote-rules', { onclick: () => ctx.act('room:rules', !open) });
   const keys = h('div.remote-keys', {}, back, play, next);
-  const all = finder((chosen) => {
+  const all = finder(ctx, (chosen) => {
     ctx.act('room:pick', chosen);
     showList(false);
   });
   const toggle = h('button.chip', { onclick: () => showList(Boolean(all.el.hidden)) });
   const title = h('h2');
-  const el = h('div.remote', {}, h('div.remote-top', {}, title, toggle), all.el, card, keys, rules);
+  const favorites = h('button.filter.filter-heart', { onclick: () => ctx.act('room:only', 'favorites') }, h('i', { html: HEART }), 'Favorites');
+  const playable = h('button.filter', { onclick: () => ctx.act('room:only', 'playable') });
+  const favorite = h('div.remote-heart');
+  const box = h('div.remote-box', {}, card, favorite);
+  const el = h('div.remote', {}, h('div.remote-top', {}, title, toggle), h('div.filters', {}, favorites, playable), all.el, box, keys, rules);
   function showList(on: boolean) {
     all.el.hidden = !on;
-    for (const part of [card, keys, rules]) part.hidden = on;
+    for (const part of [box, keys, rules]) part.hidden = on;
     title.textContent = on ? 'All games' : 'Your TV remote';
     toggle.textContent = on ? 'Back' : 'Find a game';
     if (on) el.scrollIntoView();
@@ -88,14 +94,22 @@ function remote(ctx: PhoneContext) {
   return {
     el,
     update(state: PhoneState) {
-      const at = state.games.findIndex((g) => g.id === state.pick);
-      const g = state.games[at];
+      const { shown, onlyFavorites } = state;
+      const g = state.games.find((one) => one.id === state.pick)!;
       const people = online(state);
+      const none = !shown.length;
       const fits = people >= g.min && people <= g.max;
       id = g.id;
       all.update(state);
       card.dataset.id = g.id;
-      replace(card, h('small', {}, `${at + 1} of ${state.games.length}`), h('b.display', {}, g.name), h('span', {}, g.tagline),
+      press(favorites, onlyFavorites);
+      press(playable, state.onlyPlayable);
+      const crowd = `${people} ${people === 1 ? 'player' : 'players'}`;
+      playable.textContent = `For ${crowd}`;
+      replace(favorite, !none && heart(ctx, g, state.favorites.includes(g.id)));
+      if (none) replace(card, h('b.display', {}, 'Nothing here'), h('span', {}, onlyFavorites && !state.favorites.length
+        ? 'You have no favorites yet. Turn this off, and tap the heart of a game that you like.' : `No ${onlyFavorites ? 'favorite' : 'game'} is for ${crowd}.`));
+      else replace(card, h('small', {}, `${shown.indexOf(g.id) + 1} of ${shown.length}`), h('b.display', {}, g.name), h('span', {}, g.tagline),
         h('div.tags', {}, h('b', {}, sizeOf(g)), ...styleOf(g).map((label) => h('i', {}, label))));
       open = state.rules;
       el.classList.toggle('reading', open);
@@ -104,8 +118,10 @@ function remote(ctx: PhoneContext) {
       back.setAttribute('aria-label', open ? 'Scroll the rules up' : 'Previous game');
       next.setAttribute('aria-label', open ? 'Scroll the rules down' : 'Next game');
       rules.textContent = open ? 'Close the rules' : 'Show the rules on the TV';
-      play.disabled = !fits;
-      play.textContent = fits ? 'Play' : people < g.min ? 'Not yet' : 'Too many';
+      back.disabled = next.disabled = none;
+      rules.hidden = none || Boolean(box.hidden);
+      play.disabled = !fits || none;
+      play.textContent = none || fits ? 'Play' : people < g.min ? 'Not yet' : 'Too many';
     },
   };
 }
@@ -129,7 +145,7 @@ export const lobby: Screen = (root, _first, ctx) => {
   let shown = '';
   return (state) => {
     junior.checked = state.me.junior;
-    const key = JSON.stringify([state.players, state.starting, state.pick, state.rules]);
+    const key = JSON.stringify([state.players, state.starting, state.pick, state.rules, state.shown, state.favorites, state.onlyFavorites, state.onlyPlayable]);
     if (key === shown) return;
     shown = key;
     const { me, starting } = state;
