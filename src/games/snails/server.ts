@@ -472,6 +472,7 @@ export const snails: GameDefinition<undefined> = {
   id: 'snails',
   name: 'Snail Derby',
   tagline: 'The slowest way to lose money.',
+  inspiredBy: 'Camel Up',
   min: 3,
   max: 8,
   minutes: 20,

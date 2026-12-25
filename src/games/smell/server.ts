@@ -811,6 +811,7 @@ export const smell: GameDefinition = {
   id: 'smell',
   name: 'It Can Smell You',
   tagline: 'Hide. Wash first.',
+  inspiredBy: 'Not Alone',
   min: 3,
   max: 7,
   minutes: 15,

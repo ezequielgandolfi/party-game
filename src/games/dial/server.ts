@@ -285,6 +285,7 @@ export const dial: GameDefinition = {
   id: 'dial',
   name: 'Hot or Not Quite',
   tagline: 'One clue, one dial, and a lot of arguing.',
+  inspiredBy: 'Wavelength',
   min: 3,
   max: 10,
   minutes: 10,

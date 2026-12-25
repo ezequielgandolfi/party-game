@@ -336,6 +336,7 @@ export const hire: GameDefinition<Content> = {
   id: 'hire',
   name: 'Terrible Hire',
   tagline: 'Get the job. You are not qualified.',
+  inspiredBy: 'Funemployed and Snake Oil',
   min: 3,
   max: 10,
   minutes: 15,

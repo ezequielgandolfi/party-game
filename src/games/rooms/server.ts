@@ -301,6 +301,7 @@ export const rooms: GameDefinition = {
   id: 'rooms',
   name: 'One More Room',
   tagline: 'Take the treasure and run, or open one more door.',
+  inspiredBy: 'Incan Gold and Flip 7',
   min: 3,
   max: 10,
   minutes: 10,

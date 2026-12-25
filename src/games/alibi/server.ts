@@ -332,6 +332,7 @@ export const alibi: GameDefinition<Content> = {
   id: 'alibi',
   name: 'Get Your Story Straight',
   tagline: 'One crime, two suspects, two stories.',
+  inspiredBy: 'Alibi',
   min: 3,
   max: 8,
   minutes: 15,

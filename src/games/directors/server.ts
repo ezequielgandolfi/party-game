@@ -763,6 +763,7 @@ export const directors: GameDefinition<Deal[]> = {
   id: 'directors',
   name: 'The Board of Directors',
   tagline: 'A terrible company needs terrible people.',
+  inspiredBy: 'Intrigue and I\'m the Boss!',
   min: 3,
   max: 6,
   minutes: 15,

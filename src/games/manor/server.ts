@@ -656,6 +656,7 @@ export const manor: GameDefinition = {
   id: 'manor',
   name: 'Nobody Saw Anything',
   tagline: 'The count is very old. And very lucky.',
+  inspiredBy: 'Kill Doctor Lucky',
   min: 3,
   max: 8,
   minutes: 15,

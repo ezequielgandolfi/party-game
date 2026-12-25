@@ -1,0 +1,26 @@
+.bath-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.bath-water { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.bath-sheet { touch-action: none; -webkit-user-select: none; user-select: none; }
+.bath-held { opacity: .8; }
+.bath-wrong { opacity: .35; }
+.bath-aim { fill: none; stroke: var(--ink); stroke-width: 5; }
+.bath-aim circle { fill: rgba(255, 198, 58, .75); }
+.bath-wide { opacity: .55; }
+.bath-cross { fill: none; stroke: var(--sun); stroke-width: 4; opacity: .9; }
+.bath-side { flex: none; }
+.full .bath-title { margin: calc(6px * var(--fit)) 0; text-align: center; line-height: 1.1; font-size: calc(21px * var(--fit)); }
+.full .bath-title.bath-live { color: var(--sun); }
+.bath-tabs { display: flex; margin-bottom: calc(8px * var(--fit)); }
+.bath-tabs button { flex: 1; min-width: 0; height: calc(42px * var(--fit)); min-height: 34px; margin: 0 2px; padding: 3px 2px 0; border: 3px solid transparent; border-radius: 12px; background: rgba(0, 0, 0, .28); font-weight: 800; font-size: calc(17px * var(--fit)); }
+.bath-tabs .avatar { height: 100%; max-width: 34px; margin: 0 auto; }
+.bath-tabs .bath-on { border-color: var(--sun); }
+.bath-tabs .bath-gone { opacity: .35; }
+.bath-buttons { display: flex; }
+.bath-buttons button { flex: 1; min-width: 0; height: calc(52px * var(--fit)); padding: 4px 4px 0; border: 3px solid transparent; border-radius: 14px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: calc(21px * var(--fit)); }
+.bath-buttons .bath-second { margin-right: 8px; background: rgba(0, 0, 0, .28); color: var(--paper); font-size: calc(18px * var(--fit)); }
+.bath-buttons .bath-on { border-color: var(--sun); color: var(--sun); }
+.bath-buttons button:disabled { opacity: .4; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .bath-body { flex-direction: row; }
+  .bath-side { width: 300px; margin-left: 14px; display: flex; flex-direction: column; justify-content: center; }
+}

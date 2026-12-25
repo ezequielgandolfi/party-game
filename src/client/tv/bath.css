@@ -1,0 +1,44 @@
+.scene[data-scene=bath-intro] .game-title { font-size: 136px; }
+.bath-lead { margin-top: 18px; font-size: 42px; text-align: center; }
+.bath-toys { display: flex; flex-wrap: wrap; justify-content: center; width: 1300px; margin: 44px auto 50px; }
+.bath-toys > div { width: 50%; margin-bottom: 30px; text-align: center; font-size: 32px; }
+.bath-toys i { display: block; margin: 0 auto 10px; }
+.bath-toys svg, .bath-left svg { display: block; width: 100%; }
+.bath-note { position: absolute; left: 96px; top: 30px; font-size: 38px; line-height: 1.1; }
+.bath-note b { color: var(--sun); }
+.scene[data-scene=bath-sea] .timer { right: 40px; top: 8px; width: 78px; height: 78px; font-size: 36px; }
+.bath-tubs { position: absolute; left: 40px; right: 40px; top: 90px; bottom: 200px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; }
+.bath-tub { position: relative; border-radius: 24px; }
+.bath-who { position: relative; display: flex; align-items: center; }
+.bath-who .avatar { flex: none; }
+.bath-who .nick { flex: 1; min-width: 0; margin: 0 10px; text-align: left; }
+.bath-who > .display { flex: none; padding-top: 5px; color: var(--sun); }
+.bath-left { flex: none; display: flex; align-items: center; margin-right: 14px; }
+.bath-left i { margin-left: 5px; }
+.bath-left .bath-gone { opacity: .22; filter: grayscale(1); }
+.bath-sheet { position: relative; }
+.bath-sheet > svg { display: block; width: 100%; }
+.bath-splash { position: absolute; width: 22%; margin: -13% 0 0 -11%; animation: bath-splash .85s ease-out both; }
+.bath-splash svg { display: block; width: 100%; }
+@keyframes bath-splash { 0% { transform: translateY(20%) scale(.1); } 35% { transform: scale(1.15); } 70% { transform: none; opacity: 1; } 100% { transform: translateY(12%) scale(1, .5); opacity: 0; } }
+.bath-empty .bath-sheet > svg { filter: grayscale(.8) brightness(.7); }
+.bath-shoots { box-shadow: 0 0 0 5px var(--sun); }
+.bath-ready .avatar { box-shadow: 0 0 0 5px var(--mint); border-radius: 50%; }
+.bath-of-2 .bath-tub { width: 690px; margin: 0 60px; padding: 10px 14px; }
+.bath-of-2 .bath-who .avatar { width: 88px; }
+.bath-of-2 .bath-who .nick { font-size: 34px; }
+.bath-of-2 .bath-who > .display { font-size: 52px; }
+.bath-of-3 .bath-tub { width: 596px; margin: 0 7px; padding: 10px 12px; }
+.bath-of-3 .bath-who .avatar { width: 84px; }
+.bath-of-3 .bath-who > .display { font-size: 44px; }
+.bath-of-3 .bath-left, .bath-of-2 .bath-left { width: 150px; flex-wrap: wrap; }
+.bath-of-3 .bath-left i, .bath-of-2 .bath-left i { margin-bottom: 5px; }
+.bath-of-4 .bath-tub, .bath-of-5 .bath-tub, .bath-of-6 .bath-tub { display: flex; width: 596px; height: 386px; margin: 0 6px 6px; padding: 5px 8px; }
+.bath-of-4 .bath-tub { width: 700px; }
+.bath-of-4 .bath-who, .bath-of-5 .bath-who, .bath-of-6 .bath-who { flex: 1; flex-direction: column; justify-content: center; min-width: 0; padding-right: 8px; }
+.bath-of-4 .bath-sheet, .bath-of-5 .bath-sheet, .bath-of-6 .bath-sheet { flex: none; width: 376px; }
+.bath-of-4 .bath-who .avatar, .bath-of-5 .bath-who .avatar, .bath-of-6 .bath-who .avatar { width: 96px; }
+.bath-of-4 .bath-who .nick, .bath-of-5 .bath-who .nick, .bath-of-6 .bath-who .nick { flex: none; margin: 8px 0; text-align: center; }
+.bath-of-4 .bath-left, .bath-of-5 .bath-left, .bath-of-6 .bath-left { flex-wrap: wrap; justify-content: center; width: 170px; margin: 0 0 10px; }
+.bath-of-4 .bath-left i, .bath-of-5 .bath-left i, .bath-of-6 .bath-left i { margin: 0 3px 6px; }
+.bath-of-4 .bath-who > .display, .bath-of-5 .bath-who > .display, .bath-of-6 .bath-who > .display { font-size: 44px; }

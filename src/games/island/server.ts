@@ -1148,6 +1148,7 @@ export const island: GameDefinition = {
   id: 'island',
   name: 'Nobody Gets Off This Island',
   tagline: 'Not enough water. Too many friends.',
+  inspiredBy: 'Hellapagos',
   min: 3,
   max: 10,
   minutes: 15,

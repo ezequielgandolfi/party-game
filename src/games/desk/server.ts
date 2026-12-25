@@ -201,6 +201,7 @@ export const desk: GameDefinition<Rule[]> = {
   id: 'desk',
   name: 'The Front Desk',
   tagline: 'Check the papers of monsters. Not all of them may sleep here.',
+  inspiredBy: 'Papers, Please',
   min: 1,
   max: 1,
   minutes: 10,

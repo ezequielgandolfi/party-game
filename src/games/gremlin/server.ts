@@ -681,6 +681,7 @@ export const gremlin: GameDefinition<Template[]> = {
   id: 'gremlin',
   name: 'Gremlin on the Night Shift',
   tagline: 'The hotel is fine. Somebody is not.',
+  inspiredBy: 'Among Us',
   min: 3,
   max: 10,
   minutes: 15,

@@ -1,0 +1,21 @@
+.full .offer-title { margin: calc(4px * var(--fit)) 0 calc(10px * var(--fit)); text-align: center; font-size: calc(23px * var(--fit)); line-height: 1.1; }
+.offer-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.offer-grid { flex: 0 1 560px; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); grid-gap: calc(8px * var(--fit)); }
+.offer-pick { position: relative; min-width: 0; min-height: 0; padding: 4px; border: 3px solid transparent; border-radius: 14px; background: rgba(0, 0, 0, .25); overflow: hidden; }
+.offer-pick i { position: absolute; left: 4px; right: 4px; top: 4px; bottom: 4px; }
+.offer-pick i svg, .offer-own svg { display: block; width: 100%; height: 100%; }
+.offer-pick b { font-size: calc(19px * var(--fit)); }
+.offer-pick:disabled { opacity: .5; }
+.offer-pick.offer-chosen { border-color: var(--sun); opacity: 1; }
+.offer-pick .avatar { position: absolute; right: 1px; top: 1px; width: 32px; }
+.offer-ask { flex: 0 1 auto; min-height: 0; text-align: center; font-size: calc(21px * var(--fit)); line-height: 1.2; }
+.offer-sum { margin: calc(8px * var(--fit)) 0; font-size: calc(76px * var(--fit)); color: var(--sun); }
+.offer-own { display: block; width: calc(190px * var(--fit)); height: calc(154px * var(--fit)); margin: 0 auto calc(14px * var(--fit)); }
+.offer-buttons { flex: none; display: flex; margin-top: calc(22px * var(--fit)); }
+.offer-buttons button { flex: 1; min-width: 0; height: calc(96px * var(--fit)); margin: 0 5px; padding: 6px 8px 0; border-radius: 16px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(23px * var(--fit)); line-height: 1.1; }
+.offer-buttons .offer-yes { background: var(--sun); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .offer-grid { flex-basis: 260px; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .offer-buttons { margin-top: calc(12px * var(--fit)); }
+  .offer-buttons button { height: calc(62px * var(--fit)); }
+}

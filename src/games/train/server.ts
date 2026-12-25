@@ -638,6 +638,7 @@ export const train: GameDefinition = {
   id: 'train',
   name: 'The Worst Train Robbery',
   tagline: 'A perfect plan. Several, in fact.',
+  inspiredBy: 'Colt Express',
   min: 3,
   max: 6,
   minutes: 15,

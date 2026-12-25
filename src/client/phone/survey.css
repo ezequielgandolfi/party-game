@@ -1,0 +1,33 @@
+.survey-body [hidden] { display: none; }
+.survey-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* Centred like this, too much content only runs out at the bottom, where fitScreen notices it. */
+.survey-body::before, .survey-body::after { content: ''; flex: 1 1 0; }
+.full .survey-ask { flex: none; margin: 0; text-align: center; font-weight: 800; font-size: calc(21px * var(--fit)); line-height: 1.12; }
+.full .survey-title { flex: none; margin: calc(9px * var(--fit)) 0; text-align: center; font-size: calc(18px * var(--fit)); line-height: 1.1; color: var(--sun); overflow-wrap: break-word; }
+.full .survey-hint { flex: none; margin: 0 0 calc(9px * var(--fit)); text-align: center; font-size: calc(18px * var(--fit)); line-height: 1.1; letter-spacing: 2px; }
+.survey-form { flex: none; display: flex; }
+.survey-form input { flex: 1; min-width: 0; padding: calc(13px * var(--fit)) 14px calc(9px * var(--fit)); }
+.survey-form button { flex: none; margin-left: 8px; padding: 4px 18px 0; border-radius: 12px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 20px; }
+.survey-answer { flex: none; margin-bottom: calc(9px * var(--fit)); padding: calc(9px * var(--fit)) 12px calc(5px * var(--fit)); border-radius: 12px; background: var(--paper); color: var(--ink); text-align: center; font-weight: 800; font-size: calc(25px * var(--fit)); line-height: 1.1; overflow-wrap: break-word; }
+.survey-options { flex: none; display: grid; grid-template-columns: 1fr 1fr; grid-gap: calc(7px * var(--fit)); }
+.survey-options button { min-width: 0; min-height: calc(46px * var(--fit)); padding: 5px 6px 1px; border: 3px solid transparent; border-radius: 10px; background: rgba(0, 0, 0, .3); font-weight: 800; font-size: calc(17px * var(--fit)); line-height: 1.05; }
+.survey-options .survey-none { grid-column: 1 / -1; background: rgba(0, 0, 0, .5); }
+.survey-options .survey-likely { border-color: var(--sun); }
+.survey-options button:disabled { opacity: .55; }
+.survey-reveal { flex: none; align-self: center; margin-top: calc(10px * var(--fit)); min-height: 38px; padding: 6px 26px 2px; border-radius: 10px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: calc(19px * var(--fit)); }
+.survey-reveal:disabled { opacity: .35; }
+.survey-f0 { --side: #ff9a8a; }
+.survey-f1 { --side: #6fd6a8; }
+.full .survey-mine { flex: none; align-self: center; margin: 0 0 calc(10px * var(--fit)); padding: calc(6px * var(--fit)) 16px calc(2px * var(--fit)); border-radius: 10px; background: var(--side); color: var(--ink); font-weight: 800; font-size: calc(17px * var(--fit)); line-height: 1.1; }
+.survey-press { flex: none; align-self: center; width: calc(210px * var(--fit)); height: calc(210px * var(--fit)); margin: calc(4px * var(--fit)) 0 calc(16px * var(--fit)); border: 6px solid var(--ink); border-radius: 50%; background: #f0322b; box-shadow: 0 calc(10px * var(--fit)) 0 #8d1511; touch-action: none; }
+.survey-press:active { transform: translateY(6px); box-shadow: 0 3px 0 #8d1511; }
+.survey-press:disabled { background: #8f8a99; box-shadow: 0 calc(10px * var(--fit)) 0 #55505f; }
+.survey-choice { flex: none; display: flex; justify-content: center; }
+.survey-choice button { width: 44%; margin: 0 6px; padding: calc(18px * var(--fit)) 6px calc(12px * var(--fit)); border-radius: 14px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: calc(26px * var(--fit)); line-height: 1.1; }
+.survey-choice button + button { background: var(--paper); }
+.survey-choice small { display: block; font-size: calc(15px * var(--fit)); }
+@media (orientation: landscape) and (max-height: 420px) {
+  .survey-options { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .survey-options button { min-height: 34px; }
+  .survey-press { width: calc(140px * var(--fit)); height: calc(140px * var(--fit)); }
+}

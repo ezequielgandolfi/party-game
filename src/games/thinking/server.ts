@@ -271,6 +271,7 @@ export const thinking: GameDefinition<Thing[]> = {
   id: 'thinking',
   name: 'Norbert Is Thinking of Something',
   tagline: 'Ask him yes or no. He would rather say neither.',
+  inspiredBy: '20 Questions',
   min: 1,
   max: 10,
   minutes: 12,

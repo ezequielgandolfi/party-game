@@ -205,6 +205,7 @@ export const potions: GameDefinition<undefined> = {
   id: 'potions',
   name: 'Potion Shop',
   tagline: 'Nobody knows what the ingredients do. The customers will find out.',
+  inspiredBy: 'Potion Craft and Mastermind',
   min: 1,
   max: 1,
   minutes: 10,

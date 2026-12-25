@@ -473,6 +473,7 @@ export const agents: GameDefinition = {
   id: 'agents',
   name: 'Secret Agents',
   tagline: 'One clue, many words, one trap.',
+  inspiredBy: 'Codenames',
   min: 3,
   max: 10,
   minutes: 15,

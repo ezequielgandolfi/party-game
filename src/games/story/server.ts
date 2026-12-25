@@ -572,6 +572,7 @@ export const story: GameDefinition<Template[]> = {
   id: 'story',
   name: 'What Happened Next',
   tagline: 'A story by nobody in particular.',
+  inspiredBy: 'Consequences',
   min: 3,
   max: 10,
   minutes: 15,

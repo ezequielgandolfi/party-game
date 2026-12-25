@@ -517,6 +517,7 @@ export const oneline: GameDefinition<Thing[]> = {
   id: 'oneline',
   name: 'One Line Each',
   tagline: 'One drawing, many artists, one fraud.',
+  inspiredBy: 'A Fake Artist Goes to New York',
   min: 4,
   max: 10,
   minutes: 15,

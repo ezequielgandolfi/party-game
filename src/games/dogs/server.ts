@@ -277,6 +277,7 @@ export const dogs: GameDefinition<Level[]> = {
   id: 'dogs',
   name: 'Good Dog, Bad Sheep',
   tagline: 'You are the dogs. The sheep have other plans.',
+  inspiredBy: 'sheepdog trials',
   min: 1,
   max: 6,
   minutes: 8,

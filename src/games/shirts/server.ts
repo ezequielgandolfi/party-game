@@ -718,6 +718,7 @@ export const shirts: GameDefinition<Content> = {
   id: 'shirts',
   name: 'Shirt Factory',
   tagline: 'Fashion for people without mirrors.',
+  inspiredBy: 'Tee K.O.',
   min: 3,
   max: 8,
   minutes: 15,

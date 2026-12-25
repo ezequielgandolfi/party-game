@@ -363,6 +363,7 @@ export const tasks: GameDefinition<Content> = {
   id: 'tasks',
   name: 'Silly Tasks',
   tagline: 'Photograph something ridiculous. Win medals.',
+  inspiredBy: 'Taskmaster',
   min: 3,
   max: 10,
   minutes: 15,

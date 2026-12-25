@@ -642,6 +642,7 @@ export const grandma: GameDefinition<Reason[]> = {
   id: 'grandma',
   name: 'Where Is Grandma?',
   tagline: 'She has a bus pass and no regrets.',
+  inspiredBy: 'Scotland Yard',
   min: 3,
   max: 6,
   minutes: 15,

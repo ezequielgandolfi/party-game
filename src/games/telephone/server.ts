@@ -609,6 +609,7 @@ export const telephone: GameDefinition<Sentence[]> = {
   id: 'telephone',
   name: 'Doodle Telephone',
   tagline: 'It made sense when it started.',
+  inspiredBy: 'Telestrations',
   min: 3,
   max: MAX_PLAYERS,
   minutes: 15,

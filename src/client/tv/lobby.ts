@@ -11,7 +11,7 @@ import './carousel.css';
 function carousel(games: GameInfo[]) {
   const cards = games.map((g) => {
     const el = h('div.poster', { 'data-id': g.id }, h('div', { html: poster(g.id) }), h('div.poster-heart', { html: HEART }),
-      fitTitle(h('div.poster-name.display', {}, g.name), 572), h('div.poster-line', {}, g.tagline),
+      fitTitle(h('div.poster-name.display', {}, g.name), 572), h('div.poster-line', {}, g.tagline), h('div.poster-origin', {}, `Inspired by ${g.inspiredBy}`),
       h('div.poster-tags', {}, h('b', {}, sizeOf(g)), h('em', {}, PARTIES[g.party]), ...styleOf(g).map((label) => h('span', {}, label))));
     return el;
   });

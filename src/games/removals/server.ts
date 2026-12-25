@@ -286,6 +286,7 @@ export const removals: GameDefinition<PieceId[][]> = {
   id: 'removals',
   name: 'Wobbly Removals',
   tagline: 'Stack the furniture. Hope that nobody breathes.',
+  inspiredBy: 'Tricky Towers',
   min: 1,
   max: 8,
   minutes: 8,

@@ -45,7 +45,7 @@ export function finder(ctx: PhoneContext, choose: (id: string) => void) {
     const found = findGames(games, filter);
     replace(list, ...found.map((g) => h('div.found-row', {}, h(`button.found-game${players < g.min || players > g.max ? '.unfit' : ''}`,
       { 'data-id': g.id, 'aria-current': g.id === pick && 'true', onclick: () => choose(g.id) },
-      h('b', {}, g.name), h('span.found-size', {}, rangeOf(g)), h('small', {}, h('em', {}, PARTIES[g.party]), `${g.minutes} min. ${g.tagline}`)),
+      h('b', {}, g.name), h('span.found-size', {}, rangeOf(g)), h('small', {}, h('em', {}, PARTIES[g.party]), `${g.minutes} min. ${g.tagline}`), h('small.origin', {}, `Inspired by ${g.inspiredBy}`)),
       heart(ctx, g, favorites.includes(g.id)))),
       !found.length && h('p.lead', {}, 'No game like that. Norbert is relieved.'));
   }

@@ -266,6 +266,7 @@ export const five: GameDefinition<undefined> = {
   id: 'five',
   name: 'Five Seconds',
   tagline: 'Tiny challenges. Less and less time.',
+  inspiredBy: 'WarioWare',
   min: 2,
   max: 10,
   minutes: 5,

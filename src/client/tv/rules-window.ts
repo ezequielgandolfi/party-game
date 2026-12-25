@@ -12,11 +12,12 @@ const section = (title: string, lines: string[] = []) =>
 /** The rules of a game, on top of the lobby or its introduction. The lead player's phone scrolls and closes it. */
 export function rulesWindow() {
   const name = h('h2.display');
+  const origin = h('p.rules-origin');
   const text = h('div.rules-text');
   const view = h('div.rules-view', {}, text);
   const thumb = h('div.rules-thumb');
   const help = h('p.rules-help');
-  const sheet = h('div.rules-sheet', {}, name, view, h('div.rules-bar', {}, thumb), help);
+  const sheet = h('div.rules-sheet', {}, name, origin, view, h('div.rules-bar', {}, thumb), help);
   const el = h('div.rulebook', {}, sheet);
   let shown = '';
   let at = 0;
@@ -49,7 +50,9 @@ export function rulesWindow() {
       shown = id;
       const { goal, play, win, know } = RULES[id];
       sheet.dataset.id = id;
-      replace(name, state.games.find((g) => g.id === id)!.name);
+      const game = state.games.find((g) => g.id === id)!;
+      replace(name, game.name);
+      replace(origin, `Inspired by ${game.inspiredBy}`);
       replace(text, h('p.rules-goal', {}, goal), section('How to play', play), section('Points and winning', win), section('Good to know', know));
       scroll(0);
     },

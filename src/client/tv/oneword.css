@@ -1,0 +1,30 @@
+.scene[data-scene=oneword-intro] .game-title { font-size: 170px; }
+.one-note { position: absolute; left: 60px; top: 38px; font-size: 44px; line-height: 1.1; }
+.one-note b { color: var(--sun); }
+.scene[data-scene=oneword-word] .timer { right: 40px; top: 16px; width: 110px; height: 110px; font-size: 48px; }
+.one-rows { position: absolute; left: 60px; top: 126px; width: 1240px; }
+.one-row { display: flex; align-items: center; height: 138px; margin-bottom: 12px; padding: 0 20px 0 0; border: 5px solid transparent; border-radius: 22px; background: rgba(0, 0, 0, .28); overflow: hidden; transition: opacity .3s; }
+.one-later { opacity: .45; }
+.one-now { border-color: var(--sun); }
+.one-value { flex: none; width: 146px; padding-top: 6px; text-align: center; font-size: 44px; color: var(--sun); }
+.one-clue { flex: none; width: 530px; font-weight: 800; font-size: 54px; line-height: 1; overflow-wrap: break-word; }
+.one-clue.one-none { font-size: 38px; opacity: .6; }
+.one-said { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; }
+.one-said span { margin: 3px 14px 3px 0; font-size: 26px; line-height: 1; text-decoration: line-through; opacity: .9; }
+.one-said .one-right { opacity: 1; margin-right: 6px; }
+.one-right .avatar { width: 52px; }
+.one-secret { position: absolute; left: 60px; top: 14px; visibility: hidden; }
+.one-secret.one-up { visibility: visible; animation: pop-in .45s cubic-bezier(.3, 1.7, .5, 1) both; }
+.one-secret > div { padding: 18px 40px 6px; border: 6px solid var(--ink); border-radius: 22px; background: var(--paper); color: var(--ink); font-size: 62px; line-height: 1; text-transform: uppercase; box-shadow: 0 8px 0 rgba(0, 0, 0, .3); }
+.one-seats { position: absolute; left: 1330px; top: 140px; width: 550px; }
+.one-seat { display: flex; align-items: center; height: 82px; margin-bottom: 9px; padding: 0 20px 0 12px; border-radius: 18px; background: rgba(0, 0, 0, .28); }
+.one-seat .avatar { flex: none; width: 62px; margin-right: 14px; }
+.one-who { flex: 1; min-width: 0; }
+.one-who .nick { font-size: 28px; text-align: left; white-space: nowrap; }
+.one-doing { margin-top: 4px; font-size: 23px; line-height: 1; }
+.one-seat > b { flex: none; padding-top: 5px; font-size: 38px; color: var(--sun); }
+.one-many .one-seat { height: 66px; }
+.one-many .avatar { width: 50px; }
+.one-gives { background: var(--sun); color: var(--ink); }
+.one-gives > b { color: var(--ink); }
+.one-solved { background: rgba(63, 199, 160, .5); }

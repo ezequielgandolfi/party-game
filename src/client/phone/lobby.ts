@@ -112,7 +112,7 @@ function remote(ctx: PhoneContext) {
       replace(favorite, !none && heart(ctx, g, state.favorites.includes(g.id)));
       if (none) replace(card, h('b.display', {}, 'Nothing here'), h('span', {}, onlyFavorites && !state.favorites.length
         ? 'You have no favorites yet. Turn this off, and tap the heart of a game that you like.' : `No ${onlyFavorites ? 'favorite' : 'game'} is for ${crowd}.`));
-      else replace(card, h('small', {}, `${shown.indexOf(g.id) + 1} of ${shown.length}`), h('b.display', {}, g.name), h('span', {}, g.tagline),
+      else replace(card, h('small', {}, `${shown.indexOf(g.id) + 1} of ${shown.length}`), h('b.display', {}, g.name), h('span', {}, g.tagline), h('small.origin', {}, `Inspired by ${g.inspiredBy}`),
         h('div.tags', {}, h('b', {}, sizeOf(g)), h('em', {}, PARTIES[g.party]), ...styleOf(g).map((label) => h('i', {}, label))));
       open = state.rules;
       el.classList.toggle('reading', open);

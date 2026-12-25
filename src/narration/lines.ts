@@ -60,6 +60,10 @@ import { nonsenseLines } from './games/nonsense.ts';
 import { dogsLines } from './games/dogs.ts';
 import { disappointLines } from './games/disappoint.ts';
 import { lockedinLines } from './games/lockedin.ts';
+import { bathLines } from './games/bath.ts';
+import { offerLines } from './games/offer.ts';
+import { onewordLines } from './games/oneword.ts';
+import { surveyLines } from './games/survey.ts';
 import { sliceLines } from './games/slice.ts';
 import { tunnelLines } from './games/tunnel.ts';
 import { ideaLines } from './games/idea.ts';
@@ -1742,6 +1746,10 @@ export const LINES = {
   ...knowsLines,
   ...ideaLines,
   ...tunnelLines,
+  ...bathLines,
+  ...offerLines,
+  ...onewordLines,
+  ...surveyLines,
   ...sliceLines,
   ...lockedinLines,
   ...disappointLines,
@@ -1817,6 +1825,10 @@ export const BUNDLED: LineKey[] = [
   'knowsIntro',
   'ideaIntro',
   'tunnelIntro',
+  'bathIntro',
+  'offerIntro',
+  'onewordIntro',
+  'surveyIntro',
   'sliceIntro',
   'lockedinIntro',
   'disappointIntro',

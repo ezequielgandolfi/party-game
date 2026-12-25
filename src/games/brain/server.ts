@@ -307,6 +307,7 @@ export const brain: GameDefinition<Question[]> = {
   id: 'brain',
   name: 'Same Brain',
   tagline: 'Think what everybody else is thinking.',
+  inspiredBy: 'Herd Mentality and Just One',
   min: 3,
   max: 10,
   minutes: 10,

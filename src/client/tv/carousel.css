@@ -15,14 +15,14 @@
 .browsing .crowd .real { font-size: 20px; }
 .scene:not(.browsing) .carousel { display: none; }
 .carousel { position: absolute; left: 0; top: 110px; width: 1430px; height: 562px; overflow: hidden; }
-.poster { position: absolute; left: 395px; top: 6px; width: 640px; height: 506px; padding: 14px 26px 0; border: 8px solid var(--paper); border-radius: 26px; background: var(--game); text-align: center; box-shadow: 0 14px 0 rgba(0, 0, 0, .25); visibility: hidden; opacity: 0; transform: translateX(0) scale(.4); transition: transform .38s cubic-bezier(.3, 1.2, .5, 1), opacity .3s; }
+.poster { position: absolute; left: 395px; top: 6px; width: 640px; height: 506px; padding: 10px 26px 0; border: 8px solid var(--paper); border-radius: 26px; background: var(--game); text-align: center; box-shadow: 0 14px 0 rgba(0, 0, 0, .25); visibility: hidden; opacity: 0; transform: translateX(0) scale(.4); transition: transform .38s cubic-bezier(.3, 1.2, .5, 1), opacity .3s; }
 .poster[data-at] { visibility: visible; opacity: 1; }
 .poster[data-at='0'] { z-index: 3; transform: none; }
 .poster[data-at='-1'] { z-index: 2; opacity: .75; transform: translateX(-440px) scale(.72); }
 .poster[data-at='1'] { z-index: 2; opacity: .75; transform: translateX(440px) scale(.72); }
 .poster[data-at='-2'] { z-index: 1; opacity: 0; transform: translateX(-800px) scale(.5); }
 .poster[data-at='2'] { z-index: 1; opacity: 0; transform: translateX(800px) scale(.5); }
-.poster svg { display: block; width: 480px; height: 196px; margin: 0 auto; }
+.poster svg { display: block; width: 480px; height: 174px; margin: 0 auto; }
 .poster-name { height: 66px; margin-top: 8px; font-size: 48px; line-height: 70px; white-space: nowrap; }
 .poster-name[data-lines='2'] { height: 88px; line-height: 44px; }
 .poster-name[data-lines='2'] { margin-top: -4px; }
@@ -31,6 +31,7 @@
 .poster[data-at].favorite .poster-heart { visibility: visible; }
 .carousel-nothing { position: absolute; left: 200px; right: 200px; top: 200px; text-align: center; font-weight: 800; font-size: 44px; line-height: 1.2; }
 .poster-line { margin-top: 8px; font-size: 28px; line-height: 1.15; }
+.poster-origin { margin-top: 4px; font-size: 22px; line-height: 1.2; white-space: nowrap; opacity: .85; }
 .poster-tags { display: flex; flex-wrap: wrap; justify-content: center; margin: 10px -14px 0; }
 .poster-tags > * { margin: 0 3px 6px; padding: 5px 12px 1px; border-radius: 10px; background: rgba(0, 0, 0, .3); font-weight: 800; font-size: 22px; line-height: 1.25; white-space: nowrap; }
 .poster-tags b { background: var(--sun); color: var(--ink); }

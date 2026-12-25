@@ -253,6 +253,7 @@ export const roll: GameDefinition<undefined> = {
   id: 'roll',
   name: 'One More Roll',
   tagline: 'Climb with dice, and stop before you fall. You will not.',
+  inspiredBy: 'Can\'t Stop',
   min: 1,
   max: 6,
   minutes: 10,

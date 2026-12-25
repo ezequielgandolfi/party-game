@@ -1342,6 +1342,84 @@ export const RULES: Record<GameId, Rules> = {
     win: ['Finding something is worth 5 points, and opening a lock 20.', 'Leaving a room gives everybody 100 points, and 10 more for each full minute that is left.', 'Each wrong code takes 10 from that prize, and each hint 20.'],
     know: ['The TV shows which locks need a code (blue) and which need a thing (yellow).', 'After a wrong code, that phone has to wait 4 seconds.', 'Alone there is no clock.', 'If somebody leaves, another player gets their furniture and notes.'],
   },
+  bath: {
+    goal: 'Sink the toys in all the other bathtubs before they sink yours.',
+    play: [
+      'Hide a crocodile (4 squares), a boat and a submarine (3 each) and a rubber duck (2) in your tub. Drag them, and tap one to turn it.',
+      'Then everybody aims in secret, and all the shots land one after another.',
+      'Your shot hits the same square in all the other tubs. The TV shows what was there.',
+      'Once per game, use the big splash: your first shot also hits the four squares next to it.',
+    ],
+    win: [
+      'Each hit: 10 points, in every tub that it hits. Whoever hits the last square of a toy gets 30 more.',
+      'The war ends when only one tub, or none, has toys left. Each toy that still floats gives its owner 20.',
+      'The most points win.',
+    ],
+    know: [
+      'In every round, 2 players have 3 shots each, 3 players have 2, and more players have 1.',
+      'If two of you hit the same square in a round, only the first one gets the points. Somebody else goes first every round.',
+      'Without toys you keep shooting, and can still win.',
+      'Too slow? Norbert aims for you.',
+    ],
+  },
+  offer: {
+    goal: 'Get the most out of three shows full of closed boxes.',
+    play: [
+      'There are 20 boxes, worth 0 to 1000. Everybody keeps one, without knowing what is inside.',
+      'Then all of you choose other boxes to open. Their values are gone from the list, so you know what is left.',
+      'Norbert makes an offer for every box that somebody still keeps. Decide in secret: take the money, or keep the box.',
+      'If you take it, your box is opened at once, and everybody sees if that was clever.',
+      'There are 5 offers in each show. After the last one, whoever still has a box opens it.',
+    ],
+    win: ['You get the money that you took, or the value of your own box.', 'The most points after 3 shows win.'],
+    know: [
+      'The offer depends on what is left in the closed boxes. The first offers are bad, and the later ones are better.',
+      'After you sold your box, you still help to open the others.',
+      'Juniors see what a closed box is worth on average.',
+    ],
+  },
+  survey: {
+    goal: 'About 100 people answered a question. Find what most of them said, before the other family does.',
+    play: [
+      'You are two families. With 3 or more players, one of you can also be the host.',
+      'One player of each family stands at a red button. When the question shows, whoever presses first may answer.',
+      'The most popular answer wins the button at once. If it was another one, or a wrong one, the other player answers too, and the better answer wins.',
+      'Whoever wins the button chooses: the own family plays, or it passes the question to the others.',
+      'The family that plays answers one after another. It wants to find the whole list.',
+      'After 3 wrong answers the other family gets one try. Talk together. If the answer is on the list, it steals the points.',
+    ],
+    win: [
+      'Each answer that you find adds as many points as people who said it. One family gets them all: the one that played, or the one that stole.',
+      'Rounds 1 and 2 count once, round 3 counts double, and round 4 triple. The first family with 300 points wins.',
+      'Nobody has 300 after that? Then comes sudden death: one question for triple points, and only the top answer counts.',
+    ],
+    know: [
+      'With a host you can say the answer out loud. The host taps it on the list, and never sees how many people said it.',
+      'Without a host you type, and the game compares. Small spelling mistakes and similar words are fine.',
+      'No answer in time counts as a wrong one.',
+      'The questions and answers come from real surveys. The numbers change a little each time.',
+      'Juniors get more time, and see the first letter of a hidden answer.',
+    ],
+  },
+  oneword: {
+    goal: 'Find secret words with clues of only one word.',
+    play: [
+      'One of you sees a secret word on the phone, and writes a clue: one word, not a part of the secret.',
+      'Everybody else guesses once. Wrong answers appear on the TV, and may help.',
+      'Whoever knows it waits. For the others comes the next clue, up to 5.',
+      'Then somebody else gets a new word.',
+    ],
+    win: [
+      'The right word is worth 100 points after the first clue, then 80, 60, 40 and 20.',
+      'Whoever gives the clues gets half the points of everybody who finds the word.',
+    ],
+    know: [
+      'You do not like your word? You can swap it once, before the first clue.',
+      'With 3 or 4 players everybody gives clues twice. With 6 or more, two of you know the word and give clues in turn.',
+      'Small spelling mistakes are fine.',
+      'With a junior in the game, all the words are easy ones.',
+    ],
+  },
   slice: {
     goal: 'Get the pieces of cake with the toppings that you like.',
     play: [

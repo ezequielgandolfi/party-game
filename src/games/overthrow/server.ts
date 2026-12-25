@@ -220,6 +220,7 @@ export const overthrow: GameDefinition<undefined> = {
   id: 'overthrow',
   name: 'Overthrow',
   tagline: 'Nine royals, one throne, and a crowd with number cards.',
+  inspiredBy: 'Regicide',
   min: 1,
   max: 4,
   minutes: 12,

@@ -1,0 +1,34 @@
+.scene[data-scene=offer-intro] .game-title { font-size: 132px; }
+.offer-note { position: absolute; left: 60px; top: 34px; font-size: 44px; line-height: 1.1; }
+.offer-note b { color: var(--sun); }
+.scene[data-scene=offer-show] .timer { right: 40px; top: 16px; width: 110px; height: 110px; font-size: 48px; }
+.offer-ladder { position: absolute; left: 60px; top: 126px; width: 270px; height: 740px; display: grid; grid-template-rows: repeat(10, 1fr); grid-auto-flow: column; grid-gap: 8px; }
+.offer-ladder > div { display: flex; align-items: center; justify-content: center; padding-top: 5px; border-radius: 12px; background: rgba(0, 0, 0, .3); font-weight: 800; font-size: 34px; transition: opacity .5s; }
+.offer-ladder .offer-much { background: var(--sun); color: var(--ink); }
+.offer-ladder .offer-gone { opacity: .18; }
+.offer-boxes { position: absolute; left: 360px; top: 126px; width: 960px; height: 740px; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 1fr); grid-gap: 8px; }
+.offer-box { position: relative; min-width: 0; text-align: center; }
+.offer-box i { display: block; }
+.offer-box i svg { display: block; width: 184px; height: 160px; margin: 6px auto 0; }
+.offer-box .avatar { position: absolute; right: 2px; top: -4px; width: 84px; }
+.offer-open i { opacity: .35; }
+.offer-open i svg { height: 170px; }
+.offer-open b { position: absolute; left: 0; right: 0; top: 16px; font-size: 44px; }
+.offer-open p { position: absolute; left: 6px; right: 6px; top: 74px; font-size: 23px; line-height: 1.08; }
+.offer-open.offer-much b { color: var(--sun); }
+.offer-open .avatar { right: 66px; top: 126px; width: 52px; }
+.offer-card { position: absolute; left: 440px; top: 268px; width: 800px; min-height: 400px; padding: 44px 40px 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 8px solid var(--ink); border-radius: 32px; background: var(--paper); color: var(--ink); text-align: center; box-shadow: 0 16px 0 rgba(0, 0, 0, .3); visibility: hidden; }
+.offer-card.offer-up { visibility: visible; animation: pop-in .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.offer-card p { font-size: 36px; line-height: 1.15; }
+.offer-what { margin: 14px 0; font-weight: 800; font-size: 56px; line-height: 1.05; }
+.offer-sum { margin: 18px 0; font-size: 150px; color: #1d7f63; }
+.offer-thing .offer-sum { font-size: 110px; color: var(--tomato); }
+.offer-seats { position: absolute; left: 1350px; top: 140px; width: 530px; }
+.offer-seat { display: flex; align-items: center; height: 82px; margin-bottom: 9px; padding: 0 20px 0 12px; border: 4px solid transparent; border-radius: 18px; background: rgba(0, 0, 0, .28); }
+.offer-seat .avatar { flex: none; width: 62px; margin-right: 14px; }
+.offer-who { flex: 1; min-width: 0; }
+.offer-who .nick { font-size: 28px; white-space: nowrap; text-align: left; }
+.offer-doing { margin-top: 4px; font-size: 23px; line-height: 1; }
+.offer-seat > b { flex: none; padding-top: 5px; font-size: 38px; color: var(--sun); }
+.offer-done { border-color: var(--mint); }
+.offer-sold { background: rgba(63, 199, 160, .45); }

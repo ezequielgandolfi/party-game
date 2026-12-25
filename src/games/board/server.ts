@@ -1019,6 +1019,7 @@ export const board: GameDefinition<Board> = {
   id: 'board',
   name: "Norbert's Board Game",
   tagline: 'Roll, move, regret.',
+  inspiredBy: 'Mario Party',
   min: 2,
   max: 8,
   minutes: 20,

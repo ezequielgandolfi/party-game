@@ -345,6 +345,7 @@ export const lift: GameDefinition = {
   id: 'lift',
   name: 'Full Lift',
   tagline: 'Going up. Unless you get in.',
+  inspiredBy: '6 nimmt!',
   min: 2,
   max: 10,
   minutes: 10,

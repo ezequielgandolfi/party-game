@@ -278,6 +278,7 @@ export const disappoint: GameDefinition<Question[][]> = {
   id: 'disappoint',
   name: 'Who Wants to Disappoint Norbert?',
   tagline: 'Climb with easy questions, fall with hard ones. Help is available. It does not help.',
+  inspiredBy: 'Who Wants to Be a Millionaire?',
   min: 1,
   max: 10,
   minutes: 10,

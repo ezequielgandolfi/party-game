@@ -220,6 +220,7 @@ export const adventure: GameDefinition<Content> = {
   id: 'adventure',
   name: 'Norbert\'s Terrible Adventure',
   tagline: 'He tells the story. You make the mistakes.',
+  inspiredBy: 'choose-your-path books',
   min: 1,
   max: 10,
   minutes: 8,

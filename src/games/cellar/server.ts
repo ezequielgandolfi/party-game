@@ -214,6 +214,7 @@ export const cellar: GameDefinition<undefined> = {
   id: 'cellar',
   name: 'The Cellar',
   tagline: 'Fight, eat or run, one room at a time. It is damp.',
+  inspiredBy: 'Scoundrel',
   min: 1,
   max: 6,
   minutes: 8,

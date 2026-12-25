@@ -440,6 +440,7 @@ export const queue: GameDefinition<Deck> = {
   id: 'queue',
   name: 'Next, Please',
   tagline: 'The queue nobody wants to win.',
+  inspiredBy: 'Guillotine',
   min: 2,
   max: 5,
   minutes: 10,

@@ -444,6 +444,7 @@ export const monster: GameDefinition<Content> = {
   id: 'monster',
   name: 'Monster Trivia',
   tagline: 'Wrong answers feed the monster.',
+  inspiredBy: 'Trivia Murder Party',
   min: 2,
   max: 10,
   minutes: 10,

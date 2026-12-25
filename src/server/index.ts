@@ -83,6 +83,10 @@ import { nonsense } from '../games/nonsense/server.ts';
 import { dogs } from '../games/dogs/server.ts';
 import { disappoint } from '../games/disappoint/server.ts';
 import { lockedin } from '../games/lockedin/server.ts';
+import { bath } from '../games/bath/server.ts';
+import { offer } from '../games/offer/server.ts';
+import { oneword } from '../games/oneword/server.ts';
+import { survey } from '../games/survey/server.ts';
 import { slice } from '../games/slice/server.ts';
 import { tunnel } from '../games/tunnel/server.ts';
 import { idea } from '../games/idea/server.ts';
@@ -118,7 +122,7 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
 };
 
-const games = [bluff, knows, five, idea, tunnel, slice, lockedin, disappoint, dogs, nonsense, thinking, stairs, potions, afterdark, desk, overthrow, removals, cake, vending, solitaire, house, adventure, letters, roll, geese, peaks, spot, golf, town, brakes, cellar, doodle, brain, dial, costume, alibi, clues, closest, hire, agents, monster, haunted, dice, skulls, friends, tasks, sheep, count, defuse, ship, gifts, funeral, queue, dungeon, lift, quip, story, percent, trolley, snails, train, waiters, board, rent, gremlin, smell, grandma, manor, island, customs, directors, fake, heist, telephone, oneline, shirts, impostor, badnight, village, crime].filter((game: GameDefinition) => !game.draft);
+const games = [bath, offer, oneword, survey, bluff, knows, five, idea, tunnel, slice, lockedin, disappoint, dogs, nonsense, thinking, stairs, potions, afterdark, desk, overthrow, removals, cake, vending, solitaire, house, adventure, letters, roll, geese, peaks, spot, golf, town, brakes, cellar, doodle, brain, dial, costume, alibi, clues, closest, hire, agents, monster, haunted, dice, skulls, friends, tasks, sheep, count, defuse, ship, gifts, funeral, queue, dungeon, lift, quip, story, percent, trolley, snails, train, waiters, board, rent, gremlin, smell, grandma, manor, island, customs, directors, fake, heist, telephone, oneline, shirts, impostor, badnight, village, crime].filter((game: GameDefinition) => !game.draft);
 const rooms = new Map<string, Room>();
 const studio = new VoiceStudio({
   data: VOICE_DATA,

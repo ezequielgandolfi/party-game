@@ -1,0 +1,73 @@
+.scene[data-scene=survey-intro] .game-title { font-size: 170px; }
+.scene[data-scene=survey-setup], .scene[data-scene=survey-play] { --crumbs: #ff9a8a; --pickles: #6fd6a8; }
+.survey-f0 { --side: var(--crumbs); }
+.survey-f1 { --side: var(--pickles); }
+.survey-fhost { --side: var(--paper); }
+.scene[data-scene=survey-setup] .scene-title { width: 1560px; margin-left: auto; margin-right: auto; }
+.scene[data-scene=survey-setup] .timer { right: 40px; top: 16px; width: 110px; height: 110px; font-size: 48px; }
+.survey-sides { position: absolute; left: 100px; top: 210px; width: 1720px; display: flex; justify-content: space-between; }
+.survey-side { width: 556px; height: 530px; padding: 34px 20px 20px; border-top: 14px solid var(--side); border-radius: 26px; background: rgba(0, 0, 0, .28); text-align: center; }
+.survey-side > .display { font-size: 54px; line-height: 1; color: var(--side); }
+.survey-side > p { margin: 8px 0 16px; font-size: 30px; }
+.survey-faces { display: flex; flex-wrap: wrap; justify-content: center; }
+.survey-faces > div { width: 126px; margin: 0 1px 6px; text-align: center; }
+.survey-faces .avatar { width: 76px; margin: 0 auto; }
+.survey-faces .nick { font-size: 21px; line-height: 1.05; }
+.survey-choose { position: absolute; left: 0; top: 770px; width: 1920px; text-align: center; font-size: 34px; }
+
+.scene[data-scene=survey-play] .timer { left: 1418px; right: auto; top: 22px; width: 110px; height: 110px; font-size: 48px; }
+.survey-note { position: absolute; left: 392px; top: 20px; width: 1000px; display: flex; align-items: center; font-size: 32px; line-height: 1.1; white-space: nowrap; }
+.survey-note b { color: var(--sun); }
+.survey-note em { margin-left: 22px; padding: 7px 16px 2px; border-radius: 12px; background: var(--tomato); font-style: normal; font-weight: 800; }
+.survey-note span { margin-left: 26px; }
+.survey-question { position: absolute; left: 392px; top: 66px; width: 1010px; height: 116px; display: flex; align-items: center; font-weight: 800; font-size: 46px; line-height: 1.1; }
+.survey-soon { opacity: .6; }
+.survey-sheet { --row: calc(526px / var(--rows)); position: absolute; left: 390px; top: 206px; width: 1140px; height: 566px; padding: 28px 24px 0 16px; border: 6px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 10px 0 rgba(0, 0, 0, .3); }
+.survey-clip { position: absolute; left: 464px; top: -20px; width: 200px; height: 38px; border: 6px solid var(--ink); border-radius: 12px; background: #c3cad8; }
+.survey-row { position: relative; display: flex; align-items: center; height: var(--row); }
+.survey-row + .survey-row { border-top: 3px solid rgba(27, 20, 48, .14); }
+.survey-rank { flex: none; width: 70px; padding-top: 6px; text-align: center; font-size: 36px; opacity: .45; }
+.survey-bar { position: relative; flex: 1; min-width: 0; height: calc(100% - 12px); display: flex; align-items: center; }
+.survey-bar::after { content: ''; position: absolute; left: 14px; right: 40px; top: 60%; border-top: 5px dashed rgba(27, 20, 48, .25); }
+.survey-open .survey-bar::after { content: none; }
+.survey-bar i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 0 10px 10px 0; background: var(--sun); transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2, .9, .3, 1); }
+.survey-missed i { opacity: .35; }
+.survey-text { position: relative; padding: 6px 0 0 18px; font-weight: 800; font-size: 40px; line-height: 1; white-space: nowrap; }
+.survey-by .avatar { width: 54px; margin-left: 12px; }
+.survey-count { flex: none; width: 92px; padding-top: 6px; text-align: right; font-size: 46px; }
+
+.survey-duel { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-around; border-radius: 12px; background: var(--paper); }
+.survey-duel[hidden] { display: none; }
+.survey-stand { width: 320px; text-align: center; }
+.survey-stand .avatar { width: 170px; margin: 0 auto; }
+.survey-stand .nick { margin: 12px 0 18px; font-size: 34px; line-height: 1.05; }
+.survey-button { display: block; width: 210px; height: 78px; margin: 0 auto; border: 6px solid var(--ink); border-radius: 105px 105px 14px 14px; background: #8f8a99; box-shadow: 0 16px 0 var(--side), 0 22px 0 var(--ink); }
+.survey-live .survey-button { background: #f0322b; animation: survey-throb .5s ease-in-out infinite alternate; }
+.survey-wait { width: 300px; text-align: center; font-size: 62px; line-height: 1; }
+.survey-live .survey-wait { color: #d6281f; }
+@keyframes survey-throb { to { transform: scale(1.08); } }
+.survey-cross { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 330px; line-height: 1; color: #e02a22; letter-spacing: 20px; opacity: 0; pointer-events: none; text-shadow: 0 0 30px var(--paper), 0 0 30px var(--paper); }
+.survey-bam { opacity: .94; animation: pop-in .3s cubic-bezier(.3, 1.7, .5, 1) both; }
+
+.survey-strip { position: absolute; left: 390px; top: 790px; width: 1140px; height: 64px; display: flex; align-items: center; }
+.survey-strikes { flex: none; display: flex; width: 190px; }
+.survey-strikes i { width: 52px; height: 56px; margin-right: 8px; padding-top: 6px; border-radius: 10px; background: rgba(0, 0, 0, .3); color: rgba(255, 255, 255, .15); font-style: normal; font-size: 38px; line-height: 50px; text-align: center; }
+.survey-strikes .survey-lit { background: #e02a22; color: #fff; }
+.survey-status { flex: 1; min-width: 0; height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 800; font-size: 29px; line-height: 1.05; }
+.survey-status .avatar { flex: none; width: 52px; margin-right: 14px; }
+.survey-status q { padding: 11px 24px 5px; border-radius: 16px; background: var(--paper); color: var(--ink); font-size: 34px; line-height: 1.1; quotes: none; }
+.survey-bank { flex: none; width: 250px; white-space: nowrap; display: flex; align-items: center; justify-content: flex-end; font-size: 26px; }
+.survey-bank b { min-width: 90px; margin-left: 12px; padding-top: 4px; text-align: right; font-size: 46px; color: var(--sun); }
+
+.survey-family { position: absolute; top: 30px; width: 326px; padding: 24px 14px 12px; border: 5px solid transparent; border-top: 14px solid var(--side); border-radius: 24px; background: rgba(0, 0, 0, .28); text-align: center; }
+.survey-family.survey-f0 { left: 36px; }
+.survey-family.survey-f1 { right: 36px; }
+.survey-plays { border-color: var(--side); background: rgba(0, 0, 0, .5); }
+.survey-name { height: 72px; font-size: 36px; line-height: 1; color: var(--side); }
+.survey-score { margin: 4px 0 14px; font-size: 100px; line-height: 1; }
+.survey-member { display: flex; align-items: center; height: 84px; margin-top: 6px; padding: 0 10px; border-radius: 16px; }
+.survey-member .avatar { flex: none; width: 62px; margin-right: 12px; }
+.survey-member .nick { font-size: 27px; line-height: 1.05; text-align: left; }
+.survey-speaks { background: var(--side); color: var(--ink); }
+.survey-crowd .finalist .nick { font-size: 20px; }
+.survey-crowd .finalist .real, .survey-crowd .finalist .place-note { font-size: 20px; }

@@ -19,7 +19,7 @@ export const styleOf = (g: GameInfo) => [`${g.minutes} min`, ...g.tags.map((t) =
 const plain = (text: string) =>
   text.normalize('NFD').toLowerCase().replace(/['\u2019\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
-/** Every word has to be in the name, the tagline or a tag, in any order. */
+/** Every word has to be in the name, the tagline, the game that inspired it or a tag, in any order. */
 export function findGames(games: GameInfo[], { text, tag, party, players, minutes }: Filter) {
   const words = plain(text).split(' ');
   return games.filter((g) => {
@@ -27,7 +27,7 @@ export function findGames(games: GameInfo[], { text, tag, party, players, minute
     if (party && g.party !== party) return false;
     if (players !== undefined && (players < g.min || players > g.max)) return false;
     if (minutes !== undefined && g.minutes > minutes) return false;
-    const all = plain([g.name, g.tagline, PARTIES[g.party], ...g.tags.map((t) => TAGS[t])].join(' '));
+    const all = plain([g.name, g.tagline, g.inspiredBy, PARTIES[g.party], ...g.tags.map((t) => TAGS[t])].join(' '));
     return words.every((w) => all.includes(w));
   });
 }

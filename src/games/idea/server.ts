@@ -241,6 +241,7 @@ export const idea: GameDefinition<undefined> = {
   id: 'idea',
   name: 'It Seemed Like a Good Idea',
   tagline: 'Tiny disasters. Save yourself, quickly.',
+  inspiredBy: 'Dumb Ways to Die',
   min: 1,
   max: 10,
   minutes: 5,

@@ -333,6 +333,7 @@ export const lockedin: GameDefinition<undefined> = {
   id: 'lockedin',
   name: 'Locked In With Norbert',
   tagline: 'Three rooms, too many locks, and one robot who hid the keys.',
+  inspiredBy: 'escape rooms',
   min: 1,
   max: 6,
   minutes: 20,

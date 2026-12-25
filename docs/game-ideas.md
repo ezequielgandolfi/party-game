@@ -18,11 +18,12 @@ Geese** (1-6), **One More Roll** (1-6), **One Letter Off** (1-10), **Norbert's T
 Solitaire** (1-6), **Overthrow** (1-4), **The House Always Wins** (1-8), **Museum After Dark** (1-4), **The Nonsense
 Epidemic** (1-4), **Norbert Is Thinking of Something** (1-10), **Locked In With Norbert** (1-6), **The Vending Machine**
 (1-4), **Who Wants to Disappoint Norbert?** (1-10), **The Front Desk** (1), **Who Ate the Cake?** (1), **The Long
-Stairs** (1), **Potion Shop** (1), **Wobbly Removals** (1-8), **Good Dog, Bad Sheep** (1-6), **The Wrong Tunnel** (3-10)
-and **The Last Slice** (2-8).
+Stairs** (1), **Potion Shop** (1), **Wobbly Removals** (1-8), **Good Dog, Bad Sheep** (1-6), **The Wrong Tunnel** (3-10),
+**The Last Slice** (2-8), **War in the Bathtub** (2-6), **Norbert's Best Offer** (1-8), **In One Word** (3-10)
+and **Ask Anybody** (2-10).
 
 We usually play with 3 people, sometimes 6, and rarely 10. Themes stay free of sexual content. What players type is up
-to them. Every planned game is built. What is left are extras for those games.
+to them. What is left are extras for those games, and the ideas in [Next games](#next-games).
 
 ## Words
 
@@ -280,6 +281,45 @@ podium, and `collectCalmly` of `TimedGame` leaves out the clock. Norbert reacts 
 these games have many small moves. Avoid anything that needs split-second timing between the phone and the TV, since
 Wi-Fi and the Chromecast add delay.
 
+### From Board Game Arena
+These have the name of the original game, so that they're easy to look up. Each one still needs its own name, theme and
+art. Check the original rules before building, and see the [list of games](https://boardgamearena.com/gamelist) for more.
+The order is a suggestion, and the players are those of the original.
+
+- **For Sale** (3-6): bid for houses, from a cardboard box to a castle, then sell them with secret bids that everybody
+  makes at once. The least work of all.
+- **Heat: Pedal to the Metal** (1-9): a car race. Everybody plays speed cards at once, but whoever is too fast in a corner
+  overheats. There is no real racing game yet.
+- **Survive the Island** (2-5): bring your people from a sinking island to safety, and send sharks to the others. Needs a
+  setting that is unlike Nobody Gets Off This Island.
+- **CATAN** (3-4): build roads and villages on an island. Two dice decide which places produce something, and you trade out
+  loud for what you lack. Play to 7 or 8 points instead of 10, to keep it short.
+  - **Needs:** a lot of work, and for 5 or 6 players a bigger island and something to do between turns.
+- **Hanabi** (2-5): co-op. You see everybody's cards except your own, and give each other a few clues to play them in order.
+- **The Gang** (3-6): co-op poker. Agree on who has the best hand without saying what you have.
+  - **Needs:** help on the phone for those who don't know poker, such as the name of your hand.
+- **Faraway** (2-7): everybody plays 8 cards in a row, one at a time, and then they score from the last to the first.
+- **Flip 7** (3-12): keep turning over cards, but a repeated number loses everything. One More Room already borrows from
+  it, so it needs a clear difference.
+
+### TV shows
+Also with the name of the original. We take the idea, never the names, music or look of the show.
+
+- **The Weakest Link** (3-8): build a chain of right answers, bank the money in time, and vote somebody out. Norbert is
+  the rude host. Whoever is out needs something to do.
+- **Pointless** (2-8): find a right answer that almost nobody would think of.
+  - **Needs:** complete lists of right answers, with how well known each one is.
+- **Countdown** (1-10): the longest word from 9 letters, or sums that reach a number. **Reuses:** the word list of One
+  Letter Off.
+- **Wheel of Fortune** (2-6): spin, guess letters and solve the phrase.
+
+### Classics
+- **Pictionary** (3-10): one player draws live, and the others race to guess. There is no game like it yet.
+  **Reuses:** the easel and `livePicture`.
+- **Cluedo** (3-6): work out who did it, where and with what, with a private notebook on the phone.
+- **Yahtzee** (1-8): roll, keep some dice and fill in a sheet, everybody at once. **Reuses:** the dice.
+- **Boggle** (1-10): find words in a grid of letters. **Reuses:** the word list of One Letter Off.
+
 ### Norbert as an opponent
 He takes a seat in games that you already have, such as **Liar's Dice**. That allows solo play, and adds a rival with 3
 players.
@@ -299,6 +339,23 @@ Every game should be fun to play again and again with as few repeated questions 
   what was played, even after a restart, and repeat nothing until everything has been used.
 - **Or make it random:** Ship Happens combines words into new controls, so it needs no list of questions.
 
+## Adding surveys to Ask Anybody
+
+The game has 250 surveys in `src/games/survey/surveys.ts`. All 9,945 questions of ProtoQA are in
+[docs/protoqa/surveys.txt](protoqa/README.md) in the same format, so there is nothing to download.
+
+1. Run `npm run surveys -- --count 50` for random ones that have the right size and aren't in the game yet, or
+   `npm run surveys -- animal` for questions with that word.
+2. Pick by hand. Leave out what is only for Americans, not for children, about celebrities or old TV shows, unkind to
+   somebody, almost the same as one that we have, or with answers that make no sense.
+3. Copy both lines to the end of the text in `surveys.ts`. Write the question like a sentence, with a full stop or a
+   question mark, and correct typos, but don't reword it: Norbert reads it out loud.
+4. Keep the id, the answers and the **original numbers**. The game varies them by up to 12% when a question loads.
+5. After an answer, add what else should count when nobody is the host, such as `sunscreen 36 = sun cream, lotion`.
+   Small typos, plurals, `-ing`, extra words and both halves of `pot/pan` already count, so add only other words. Think
+   of British and American ones.
+6. Run `npx tsx --test test/survey.test.ts`. It finds variations that would match another answer.
+
 ## Adding a game
 
 Shared parts: `src/server/timed.ts` (timed phases), `turns.ts` (one player at a time decides), `scoreboard.ts`,
@@ -317,9 +374,10 @@ to choose an amount, `ctx.stream` for real-time movement (see Sneaky Sheep), and
 photos from the phones (see Silly Tasks).
 
 1. Create `src/games/<id>/server.ts` that exports a `GameDefinition`, and add its id to `GameId` in
-   `src/shared/protocol.ts`. The lobby shows its `party` (who plays against whom), `tags` and `minutes`, how long it
-   usually takes, and the lead player can filter by them. Its `start` says the introduction and then calls
-   `this.step.hold` with the first round, which waits until the lead player is ready. Use `kids` or `dark` only if it's clearly one or the other.
+   `src/shared/protocol.ts`. The lobby shows the known game that it is `inspiredBy`, its `party` (who plays against
+   whom), `tags` and `minutes`, how long it usually takes, and the lead player can filter by them. Its `start` says
+   the introduction and then calls `this.step.hold` with the first round, which waits until the lead player is ready.
+   Use `kids` or `dark` only if it's clearly one or the other.
 2. Add it to `games` in `src/server/index.ts`. With `draft: true` in its definition, the lobby hides it until it's finished.
 3. Add its TV screens in `src/client/tv/<id>.ts` and phone screens in `src/client/phone/<id>.ts`, using `<id>:<scene>` as
    the key, with their styles in a CSS file next to each. Styles reach every game, so start their names with

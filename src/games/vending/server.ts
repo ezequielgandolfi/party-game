@@ -242,6 +242,7 @@ export const vending: GameDefinition<undefined> = {
   id: 'vending',
   name: 'The Vending Machine',
   tagline: 'Put a goose next to a trophy, and get rich.',
+  inspiredBy: 'Luck Be a Landlord',
   min: 1,
   max: 4,
   minutes: 12,

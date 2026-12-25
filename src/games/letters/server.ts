@@ -56,6 +56,7 @@ export const letters: GameDefinition<undefined> = {
   id: 'letters',
   name: 'One Letter Off',
   tagline: 'Turn a cat into a dog, one letter at a time.',
+  inspiredBy: 'word ladders',
   min: 1,
   max: 10,
   minutes: 9,

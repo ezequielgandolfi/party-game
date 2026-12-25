@@ -504,6 +504,7 @@ export const customs: GameDefinition = {
   id: 'customs',
   name: 'Nothing to Declare',
   tagline: 'Just cheese, officer. Heavy cheese.',
+  inspiredBy: 'Sheriff of Nottingham',
   min: 3,
   max: 6,
   minutes: 15,

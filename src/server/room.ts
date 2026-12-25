@@ -509,7 +509,8 @@ export class Room {
   });
 
   private gameInfo() {
-    return this.options.games.map(({ id, name, tagline, min, max, minutes, party, tags }) => ({ id, name, tagline, min, max, minutes, party, tags }));
+    return this.options.games.map(({ id, name, tagline, inspiredBy, min, max, minutes, party, tags }) => (
+      { id, name, tagline, inspiredBy, min, max, minutes, party, tags }));
   }
 
   /** The filters and what they leave. If the last game is filtered out, the next one after it is chosen instead. */

@@ -436,6 +436,7 @@ export const friends: GameDefinition = {
   id: 'friends',
   name: 'Friends in High Places',
   tagline: 'You know a banker. Or so you say.',
+  inspiredBy: 'Coup',
   min: 3,
   max: 6,
   minutes: 10,

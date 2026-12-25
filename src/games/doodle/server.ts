@@ -266,6 +266,7 @@ export const doodle: GameDefinition<Prompt[]> = {
   id: 'doodle',
   name: 'Doodle Bluff',
   tagline: 'Draw something odd. Fake its title.',
+  inspiredBy: 'Drawful',
   min: 3,
   max: MAX_PLAYERS,
   minutes: 15,

@@ -395,6 +395,7 @@ export const sheep: GameDefinition = {
   id: 'sheep',
   name: 'Sneaky Sheep',
   tagline: 'Hide among the sheep, and find the fake ones.',
+  inspiredBy: 'Hidden in Plain Sight',
   min: 3,
   max: 8,
   minutes: 10,

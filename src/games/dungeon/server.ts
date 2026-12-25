@@ -549,6 +549,7 @@ export const dungeon: GameDefinition = {
   id: 'dungeon',
   name: 'After You',
   tagline: 'You go first. I insist.',
+  inspiredBy: 'Welcome to the Dungeon',
   min: 2,
   max: 4,
   minutes: 15,

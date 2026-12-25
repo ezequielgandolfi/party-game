@@ -499,6 +499,7 @@ export const percent: GameDefinition<Content> = {
   id: 'percent',
   name: 'Percent Panic',
   tagline: 'Most people are wrong about most people.',
+  inspiredBy: 'Guesspionage',
   min: 2,
   max: 10,
   minutes: 10,

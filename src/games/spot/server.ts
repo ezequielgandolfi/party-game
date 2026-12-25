@@ -277,6 +277,7 @@ export const spot: GameDefinition<Room[]> = {
   id: 'spot',
   name: 'Something Is Different',
   tagline: 'Watch the cameras of an empty hotel. It should stay empty.',
+  inspiredBy: 'I\'m on Observation Duty',
   min: 1,
   max: 6,
   minutes: 7,

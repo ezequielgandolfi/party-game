@@ -177,6 +177,7 @@ export const bluff: GameDefinition<Fact[]> = {
   id: 'bluff',
   name: 'Bluff Facts',
   tagline: 'Invent a lie. Spot the truth.',
+  inspiredBy: 'Fibbage',
   min: 3,
   max: 10,
   minutes: 10,

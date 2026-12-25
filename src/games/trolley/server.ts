@@ -654,6 +654,7 @@ export const trolley: GameDefinition<Content> = {
   id: 'trolley',
   name: 'Wrong Track',
   tagline: 'Somebody has to go. Discuss.',
+  inspiredBy: 'Trial by Trolley',
   min: 3,
   max: 10,
   minutes: 20,

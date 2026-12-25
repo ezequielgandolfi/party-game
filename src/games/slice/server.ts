@@ -354,6 +354,7 @@ export const slice: GameDefinition<Content> = {
   id: 'slice',
   name: 'The Last Slice',
   tagline: 'One cuts the awful cake, the others choose first. Whoever holds the knife gets the rest.',
+  inspiredBy: 'I cut, you choose',
   min: 2,
   max: MAX,
   minutes: 8,

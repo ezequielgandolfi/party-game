@@ -236,6 +236,7 @@ export const town: GameDefinition<Content> = {
   id: 'town',
   name: 'Terrible Town Planning',
   tagline: 'The same bricks for everybody. The same excuses too.',
+  inspiredBy: 'Welcome To... and Railroad Ink',
   min: 1,
   max: 10,
   minutes: 7,

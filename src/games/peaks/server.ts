@@ -178,6 +178,7 @@ export const peaks: GameDefinition<undefined> = {
   id: 'peaks',
   name: 'Three Peaks',
   tagline: 'One higher or one lower, until the mountains are gone.',
+  inspiredBy: 'TriPeaks',
   min: 1,
   max: 6,
   minutes: 8,

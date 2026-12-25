@@ -652,6 +652,7 @@ export const fake: GameDefinition<Painting[]> = {
   id: 'fake',
   name: 'Fake Masterpiece',
   tagline: 'It is awful. What does it cost?',
+  inspiredBy: 'Modern Art',
   min: 3,
   max: 5,
   minutes: 15,

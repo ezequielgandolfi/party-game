@@ -271,6 +271,7 @@ export const knows: GameDefinition<Question[]> = {
   id: 'knows',
   name: 'How Well Do You Know Us?',
   tagline: 'Guess what the others said about themselves.',
+  inspiredBy: 'The Newlywed Game',
   min: 3,
   max: 10,
   minutes: 10,

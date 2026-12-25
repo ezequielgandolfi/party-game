@@ -370,6 +370,7 @@ export const dice: GameDefinition = {
   id: 'dice',
   name: "Liar's Dice",
   tagline: 'Hidden dice, big claims, and one liar.',
+  inspiredBy: 'Perudo',
   min: 2,
   max: 8,
   minutes: 15,

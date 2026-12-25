@@ -655,6 +655,7 @@ export const heist: GameDefinition = {
   id: 'heist',
   name: 'The Heist',
   tagline: 'The robbery went well. The sharing will not.',
+  inspiredBy: 'Cash \'n Guns',
   min: 4,
   max: 10,
   minutes: 15,

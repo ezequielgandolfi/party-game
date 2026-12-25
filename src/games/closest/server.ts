@@ -251,6 +251,7 @@ export const closest: GameDefinition<NumberQuestion[]> = {
   id: 'closest',
   name: 'Closest Wins',
   tagline: 'Guess a number. Then bet on a better guess.',
+  inspiredBy: 'Wits & Wagers',
   min: 3,
   max: 10,
   minutes: 10,

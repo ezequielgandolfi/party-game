@@ -459,6 +459,7 @@ export const quip: GameDefinition<Content> = {
   id: 'quip',
   name: 'Quip Battle',
   tagline: 'Be funny. Or be quick.',
+  inspiredBy: 'Quiplash',
   min: 3,
   max: 10,
   minutes: 15,

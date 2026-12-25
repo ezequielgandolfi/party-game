@@ -352,6 +352,7 @@ export const tunnel: GameDefinition<undefined> = {
   id: 'tunnel',
   name: 'The Wrong Tunnel',
   tagline: 'Dig to the gold together. Somebody is paid to miss it.',
+  inspiredBy: 'Saboteur',
   min: 3,
   max: 10,
   minutes: 15,

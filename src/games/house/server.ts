@@ -312,6 +312,7 @@ export const house: GameDefinition<undefined> = {
   id: 'house',
   name: 'The House Always Wins',
   tagline: 'Card game against a robot. He has very long sleeves.',
+  inspiredBy: 'Blackjack',
   min: 1,
   max: 8,
   minutes: 10,

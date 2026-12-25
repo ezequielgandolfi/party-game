@@ -744,6 +744,7 @@ export const rent: GameDefinition = {
   id: 'rent',
   name: 'Monster Rent',
   tagline: 'Big city. Bigger tenants.',
+  inspiredBy: 'King of Tokyo',
   min: 2,
   max: 6,
   minutes: 20,

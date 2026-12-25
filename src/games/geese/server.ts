@@ -212,6 +212,7 @@ export const geese: GameDefinition<undefined> = {
   id: 'geese',
   name: 'Mind the Geese',
   tagline: 'Cross the field together. Do not wake anybody with feathers.',
+  inspiredBy: 'Minesweeper',
   min: 1,
   max: 6,
   minutes: 8,

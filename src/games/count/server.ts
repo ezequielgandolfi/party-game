@@ -352,6 +352,7 @@ export const count: GameDefinition = {
   id: 'count',
   name: 'Quiet Countdown',
   tagline: 'Play your numbers in order. No talking.',
+  inspiredBy: 'The Mind',
   min: 2,
   max: 6,
   minutes: 10,

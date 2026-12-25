@@ -64,6 +64,7 @@ export const brakes: GameDefinition<undefined> = {
   id: 'brakes',
   name: 'No Brakes',
   tagline: 'Norbert slides until he hits something. Find the shortest way out.',
+  inspiredBy: 'Ricochet Robots',
   min: 1,
   max: 8,
   minutes: 10,

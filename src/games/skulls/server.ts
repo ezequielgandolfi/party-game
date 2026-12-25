@@ -406,6 +406,7 @@ export const skulls: GameDefinition = {
   id: 'skulls',
   name: 'Skulls',
   tagline: 'Flowers, skulls, and very straight faces.',
+  inspiredBy: 'Skull',
   min: 3,
   max: 6,
   minutes: 10,

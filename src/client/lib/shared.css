@@ -64,6 +64,10 @@
   --crime: #6b1f2b;
   --idea: #5d7f10;
   --tunnel: #8a5a34;
+  --bath: #2a6fa8;
+  --offer: #7a2f6b;
+  --oneword: #2f5f5a;
+  --survey: #3d5a9e;
   --slice: #a8385f;
   --lockedin: #5b6f9a;
   --disappoint: #2a2f86;
@@ -146,6 +150,10 @@
 [data-game=crime], [data-id=crime] { --game: var(--crime); }
 [data-game=idea], [data-id=idea] { --game: var(--idea); }
 [data-game=tunnel], [data-id=tunnel] { --game: var(--tunnel); }
+[data-game=bath], [data-id=bath] { --game: var(--bath); }
+[data-game=offer], [data-id=offer] { --game: var(--offer); }
+[data-game=oneword], [data-id=oneword] { --game: var(--oneword); }
+[data-game=survey], [data-id=survey] { --game: var(--survey); }
 [data-game=slice], [data-id=slice] { --game: var(--slice); }
 [data-game=lockedin], [data-id=lockedin] { --game: var(--lockedin); }
 [data-game=disappoint], [data-id=disappoint] { --game: var(--disappoint); }

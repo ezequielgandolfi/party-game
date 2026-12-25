@@ -1,4 +1,6 @@
 import { BRIBE_ART, GOLD_ART, kindArt } from '../lib/tunnel.ts';
+import { toySvg } from '../lib/bath.ts';
+import { boxArt } from '../lib/offer.ts';
 import { toppingArt } from '../lib/slice.ts';
 import { doorArt, itemArt, padlock } from '../lib/lockedin.ts';
 import { HELP_ART } from '../lib/disappoint.ts';
@@ -311,6 +313,17 @@ const ART: Record<GameId, string> = {
   lockedin: `<path d="M0 0h600v270H0z" fill="#5b6f9a"/><path d="M0 226h600v44H0z" fill="#3a2f4a"/>
     ${doorArt(false).replace('<svg ', '<svg x="205" y="6" width="190" height="258" ')}${padlock(false).replace('<svg ', '<svg x="240" y="96" width="96" height="112" ')}
     ${turned(-12, 104, 126, itemArt.redKey.replace('<svg ', '<svg x="-72" y="-72" width="144" height="144" '))}${turned(10, 494, 128, itemArt.light.replace('<svg ', '<svg x="-76" y="-76" width="152" height="152" '))}`,
+  bath: `<path d="M0 0h600v270H0z" fill="#bfe3f2"/><path d="M0 0h600v110H0z" fill="#d8f0f8"/><path d="M60 0v110M180 0v110M300 0v110M420 0v110M540 0v110M0 55h600" stroke="#fff" stroke-width="5"/>
+    <path d="M40 122h520q-6 128-90 128H130q-84 0-90-128z" fill="${PAPER}" stroke="${INK}" stroke-width="6"/><path d="M72 122q56-34 114-8t114-6 114 8 114 6z" fill="#3f9fd0" stroke="${INK}" stroke-width="5"/>
+    ${inset(toySvg(0), 66, 58, 210, 60)}${inset(toySvg(3), 424, 44, 118, 66)}${turned(24, 334, 82, inset(toySvg(1), -88, -34, 176, 62))}<path d="M330 18q8 22 5 36 14-18 26-12-14 10-16 26M330 18q-10 24-4 38-14-16-26-10 14 8 18 24" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="104" cy="126" r="17" fill="#fff"/><circle cx="130" cy="134" r="12" fill="#fff"/><circle cx="486" cy="128" r="17" fill="#fff"/><circle cx="462" cy="136" r="11" fill="#fff"/>`,
+  offer: `<path d="M0 0h600v270H0z" fill="#7a2f6b"/><path d="M300 0L60 270h480z" fill="#fff" opacity=".1"/><path d="M0 222h600v48H0z" fill="#4a1c42"/>${inset(PIECES[0].art, 20, 58, 180, 180)}
+    ${inset(boxArt(6), 402, 106, 172, 140)}${inset(boxArt(12), 262, 134, 138, 112)}${inset(boxArt(2), 342, 26, 132, 107)}${turned(-8, 236, 82, `<rect x="-62" y="-34" width="124" height="68" rx="8" fill="${MINT}" stroke="${INK}" stroke-width="5"/>${words(0, 14, 40, '250')}`)}`,
+  survey: `<path d="M0 0h600v270H0z" fill="#3d5a9e"/><path d="M0 214h600v56H0z" fill="#2c4379"/>${turned(-4, 230, 142, `<rect x="-176" y="-112" width="352" height="246" rx="16" fill="#a9713d" stroke="${INK}" stroke-width="6"/><path d="M-154-92h308v212h-308z" fill="${PAPER}" stroke="${INK}" stroke-width="4"/><rect x="-46" y="-126" width="92" height="38" rx="10" fill="#c3cad8" stroke="${INK}" stroke-width="5"/>
+    <path d="M-134-64h232v36h-232z" fill="${SUN}"/><path d="M-134-14h152v36h-152z" fill="${MINT}"/><path d="M-134 36h86v36h-86z" fill="${TOMATO}"/><path d="M-134 98h268" stroke="${INK}" stroke-width="5" stroke-dasharray="14 12"/>${words(122, -34, 32, '46')}${words(48, 16, 32, '31')}${words(-16, 66, 32, '9')}`)}${inset(PIECES[0].art, 420, 66, 168, 168)}
+    <path d="M412 18h72a18 18 0 0 1 18 18v28a18 18 0 0 1-18 18h-14l6 22-30-22h-34a18 18 0 0 1-18-18V36a18 18 0 0 1 18-18z" fill="${PAPER}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${words(448, 66, 44, '?')}`,
+  oneword: `<path d="M0 0h600v270H0z" fill="#2f5f5a"/><path d="M52 34h270a22 22 0 0 1 22 22v86a22 22 0 0 1-22 22H156l-52 48 6-48H52a22 22 0 0 1-22-22V56a22 22 0 0 1 22-22z" fill="${PAPER}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>${words(187, 119, 52, 'QUACK')}
+    <path d="M420 120h120a20 20 0 0 1 20 20v52a20 20 0 0 1-20 20h-20l8 34-46-34h-62a20 20 0 0 1-20-20v-52a20 20 0 0 1 20-20z" fill="${SUN}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>${words(480, 181, 36, 'DUCK')}`,
   slice: `<path d="M0 0h600v270H0z" fill="#f29bb5"/><path d="M0 190h600v80H0z" fill="#d8708f"/><ellipse cx="300" cy="196" rx="230" ry="56" fill="#fff" stroke="${INK}" stroke-width="5"/>
     <path d="M130 104v74a160 52 0 0 0 320 0v-74z" fill="#c98a4a" stroke="${INK}" stroke-width="5"/><path d="M130 134a160 52 0 0 0 320 0" fill="none" stroke="#fdf0d0" stroke-width="10"/><ellipse cx="290" cy="104" rx="160" ry="52" fill="#fdf0d0" stroke="${INK}" stroke-width="5"/>
     <path d="M290 104L180 142M290 104L372 148" stroke="${INK}" stroke-width="5"/>${[['sock', 170, 52], ['strawberry', 252, 34], ['sardine', 330, 44], ['pickle', 246, 98], ['egg', 372, 86]].map(([id, x, y]) => inset(toppingArt(String(id)), Number(x), Number(y), 56, 56)).join('')}

@@ -355,6 +355,7 @@ export const clues: GameDefinition = {
   id: 'clues',
   name: 'Clue Machine',
   tagline: 'Explain a secret with very silly tiles.',
+  inspiredBy: 'Blather Round',
   min: 3,
   max: 8,
   minutes: 15,

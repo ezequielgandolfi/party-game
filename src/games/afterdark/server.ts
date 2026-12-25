@@ -353,6 +353,7 @@ export const afterdark: GameDefinition<undefined> = {
   id: 'afterdark',
   name: 'Museum After Dark',
   tagline: 'The guards always walk the same way. You do not have to.',
+  inspiredBy: 'Burgle Bros.',
   min: 1,
   max: 4,
   minutes: 18,

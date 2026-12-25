@@ -57,6 +57,7 @@ input:not([type=checkbox]), textarea { width: 100%; padding: 16px 16px 12px; bor
 .found-game[aria-current] { border-color: var(--sun); }
 .found-game b { font-size: 19px; }
 .found-game em { margin-right: 6px; padding: 3px 7px 0; border-radius: 6px; background: var(--paper); color: var(--ink); font-style: normal; font-weight: 800; }
+.origin { display: block; opacity: .85; }
 .found-size { position: absolute; right: 10px; top: 10px; padding: 4px 9px 1px; border-radius: 8px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 15px; }
 .found-game.unfit .found-size { background: var(--ink); color: var(--paper); }
 .remote-card { min-height: 142px; padding: 14px 18px 10px; border-radius: 12px; background: var(--game); line-height: 1.25; touch-action: pan-y; }

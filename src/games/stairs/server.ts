@@ -297,6 +297,7 @@ export const stairs: GameDefinition<undefined> = {
   id: 'stairs',
   name: 'The Long Stairs',
   tagline: 'The lift is broken. Everybody on the stairs is angry.',
+  inspiredBy: 'Slay the Spire',
   min: 1,
   max: 1,
   minutes: 15,

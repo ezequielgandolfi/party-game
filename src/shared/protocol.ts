@@ -1,6 +1,7 @@
 export type GameId =
   | 'bluff' | 'ship' | 'brain' | 'doodle' | 'agents' | 'monster'
   | 'dial' | 'rooms' | 'count' | 'dice' | 'clues' | 'tasks' | 'defuse' | 'sheep'
+  | 'bath' | 'offer' | 'oneword' | 'survey'
   | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends' | 'gifts' | 'funeral' | 'queue' | 'dungeon' | 'lift' | 'quip' | 'story' | 'percent' | 'trolley' | 'snails' | 'train' | 'waiters' | 'board' | 'rent' | 'gremlin' | 'smell' | 'grandma' | 'manor' | 'island' | 'customs' | 'directors' | 'fake' | 'heist' | 'telephone' | 'oneline' | 'shirts' | 'impostor' | 'badnight' | 'village' | 'crime' | 'idea' | 'tunnel' | 'slice' | 'lockedin' | 'disappoint' | 'dogs' | 'nonsense' | 'thinking' | 'stairs' | 'potions' | 'afterdark' | 'desk' | 'overthrow' | 'removals' | 'cake' | 'vending' | 'solitaire' | 'house' | 'adventure' | 'letters' | 'roll' | 'geese' | 'peaks' | 'spot' | 'golf' | 'town' | 'brakes' | 'cellar';
 
 /** Who plays against whom. Every game has exactly one. */
@@ -65,6 +66,8 @@ export interface GameInfo {
   id: GameId;
   name: string;
   tagline: string;
+  /** The known game that this one resembles. It follows "Inspired by". */
+  inspiredBy: string;
   min: number;
   max: number;
   /** How long a game usually takes. */

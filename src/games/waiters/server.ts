@@ -384,6 +384,7 @@ export const waiters: GameDefinition<Place> = {
   id: 'waiters',
   name: 'Robot Waiters',
   tagline: 'Your soup is on its way. And on the floor.',
+  inspiredBy: 'Robo Rally',
   min: 2,
   max: 6,
   minutes: 20,

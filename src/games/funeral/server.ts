@@ -481,6 +481,7 @@ export const funeral: GameDefinition<Content> = {
   id: 'funeral',
   name: 'A Lovely Funeral',
   tagline: 'The saddest family wins.',
+  inspiredBy: 'Gloom',
   min: 3,
   max: 5,
   minutes: 20,

@@ -902,6 +902,7 @@ export const crime: GameDefinition<Content> = {
   id: 'crime',
   name: 'Crime Scene',
   tagline: 'An expert knows who did it, and may only give strange clues.',
+  inspiredBy: 'Deception: Murder in Hong Kong',
   min: 3,
   max: 10,
   minutes: 15,

@@ -687,6 +687,7 @@ export const badnight: GameDefinition<Content> = {
   id: 'badnight',
   name: 'One Bad Night',
   tagline: 'You went to bed innocent. Probably.',
+  inspiredBy: 'One Night Ultimate Werewolf',
   min: 3,
   max: 10,
   minutes: 15,

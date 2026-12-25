@@ -364,6 +364,7 @@ export const defuse: GameDefinition = {
   id: 'defuse',
   name: 'Defuse It',
   tagline: 'One bomb, many manuals. Talk fast.',
+  inspiredBy: 'Keep Talking and Nobody Explodes',
   min: 3,
   max: 6,
   minutes: 15,

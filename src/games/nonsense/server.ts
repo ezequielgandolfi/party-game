@@ -209,6 +209,7 @@ export const nonsense: GameDefinition<undefined> = {
   id: 'nonsense',
   name: 'The Nonsense Epidemic',
   tagline: 'Giggles, moustaches, yodelling and dancing. Cure them all, together.',
+  inspiredBy: 'Pandemic',
   min: 1,
   max: 4,
   minutes: 15,

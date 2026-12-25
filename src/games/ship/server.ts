@@ -389,6 +389,7 @@ export const ship: GameDefinition = {
   id: 'ship',
   name: 'Ship Happens',
   tagline: 'Shout orders. Save the spaceship.',
+  inspiredBy: 'Spaceteam',
   min: 2,
   max: 4,
   minutes: 10,

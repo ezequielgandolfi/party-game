@@ -196,6 +196,7 @@ export const cake: GameDefinition<undefined> = {
   id: 'cake',
   name: 'Who Ate the Cake?',
   tagline: 'Five cakes, five thieves, and one detective who can think.',
+  inspiredBy: 'logic grid puzzles',
   min: 1,
   max: 1,
   minutes: 20,

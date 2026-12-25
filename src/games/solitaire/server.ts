@@ -259,6 +259,7 @@ export const solitaire: GameDefinition<undefined> = {
   id: 'solitaire',
   name: "Norbert's Solitaire",
   tagline: 'The loneliest game in the world, now as a race.',
+  inspiredBy: 'Klondike',
   min: 1,
   max: 6,
   minutes: 10,

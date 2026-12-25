@@ -508,6 +508,7 @@ export const impostor: GameDefinition<Pair[]> = {
   id: 'impostor',
   name: 'The Impostor',
   tagline: 'Everybody got the same question. Nearly.',
+  inspiredBy: 'Fakin\' It and Spyfall',
   min: 4,
   max: 10,
   minutes: 15,

@@ -270,6 +270,7 @@ export const costume: GameDefinition<undefined> = {
   id: 'costume',
   name: 'Costume Party',
   tagline: 'Fool the fortune teller. Arrive in disguise.',
+  inspiredBy: 'Boo Party',
   min: 3,
   max: 8,
   minutes: 10,

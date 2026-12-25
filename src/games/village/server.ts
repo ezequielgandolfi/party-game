@@ -852,6 +852,7 @@ export const village: GameDefinition<Law[]> = {
   id: 'village',
   name: 'The Village Committee',
   tagline: 'Democracy, with hoods.',
+  inspiredBy: 'Secret Hitler',
   min: 5,
   max: 10,
   minutes: 20,

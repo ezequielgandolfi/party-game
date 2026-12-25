@@ -220,6 +220,7 @@ export const golf: GameDefinition<Hole[]> = {
   id: 'golf',
   name: 'Crazy Golf',
   tagline: 'Nine tiny holes. Everybody plays at once.',
+  inspiredBy: 'mini golf',
   min: 1,
   max: 6,
   minutes: 12,

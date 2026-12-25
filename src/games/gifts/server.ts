@@ -310,6 +310,7 @@ export const gifts: GameDefinition = {
   id: 'gifts',
   name: 'Regifting',
   tagline: 'A present for you. It is lovely. Honestly.',
+  inspiredBy: 'Cockroach Poker',
   min: 3,
   max: 6,
   minutes: 20,
