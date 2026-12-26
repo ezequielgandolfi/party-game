@@ -1,10 +1,10 @@
 export type Half = 'north' | 'south';
-export type PlaceId = 'wreck' | 'jungle' | 'cave' | 'lab' | 'nest' | 'beach' | 'river' | 'swamp' | 'meadow' | 'shop';
+export type PlaceId = 'wreck' | 'jungle' | 'cave' | 'lab' | 'nest' | 'beach' | 'river' | 'swamp' | 'meadow' | 'shop'
+  | 'geyser' | 'dentist' | 'canteen' | 'post' | 'cliff' | 'lost' | 'gym';
 
 export interface Place {
   id: PlaceId;
   name: string;
-  half: Half;
   /** Smell that you take away from there. */
   smell: number;
   /** For the map on the TV. */
@@ -14,19 +14,32 @@ export interface Place {
 }
 
 export const PLACES: Place[] = [
-  { id: 'wreck', name: 'The Wreck', half: 'north', smell: 1, short: 'Rescue +1', does: 'Repair the radio: the rescue moves 1 step, however many of you are here.' },
-  { id: 'jungle', name: 'The Jungle', half: 'north', smell: 1, short: 'Find a new place', does: 'Discover a new place. You get its card.' },
-  { id: 'cave', name: 'Snoring Cave', half: 'north', smell: 1, short: '+1 heart', does: 'Sleep among the bats, and get 1 heart back.' },
-  { id: 'lab', name: 'The Sad Lab', half: 'north', smell: 1, short: '2 trick cards', does: 'Search the empty laboratory: take 2 trick cards.' },
-  { id: 'nest', name: 'The Nest', half: 'north', smell: 2, short: 'Dinner goes back 1', does: 'Hide its spoons: the dinner track goes back 1 step.' },
-  { id: 'beach', name: 'Bone Beach', half: 'south', smell: 0, short: '1 trick card', does: 'Look through the luggage: take 1 trick card.' },
-  { id: 'river', name: 'Warm River', half: 'south', smell: 0, short: 'Wash, keep the card', does: 'Wash off all your smell. This card always comes back.' },
-  { id: 'swamp', name: 'Old Swamp', half: 'south', smell: 2, short: 'All cards back', does: 'Dig up all your other used cards.' },
-  { id: 'meadow', name: 'Soap Meadow', half: 'south', smell: 0, short: 'No trail tomorrow', does: 'The flowers hide every smell: tomorrow nobody leaves a trail.' },
-  { id: 'shop', name: 'The Gift Shop', half: 'south', smell: 1, short: 'All: 1 card back', does: 'Everybody takes back their oldest used card. No refunds.' },
+  { id: 'wreck', name: 'The Wreck', smell: 1, short: 'Rescue +1', does: 'Repair the radio: the rescue moves 1 step, however many of you are here.' },
+  { id: 'jungle', name: 'The Jungle', smell: 1, short: 'Find a new place', does: 'Discover a new place. You get its card.' },
+  { id: 'cave', name: 'Snoring Cave', smell: 1, short: '+1 heart', does: 'Sleep among the bats, and get 1 heart back.' },
+  { id: 'lab', name: 'The Sad Lab', smell: 1, short: '2 trick cards', does: 'Search the empty laboratory: take 2 trick cards.' },
+  { id: 'nest', name: 'The Nest', smell: 2, short: 'Dinner goes back 1', does: 'Hide its spoons: the dinner track goes back 1 step.' },
+  { id: 'beach', name: 'Bone Beach', smell: 0, short: '1 trick card', does: 'Look through the luggage: take 1 trick card.' },
+  { id: 'river', name: 'Warm River', smell: 0, short: 'Wash, keep the card', does: 'Wash off all your smell. This card always comes back.' },
+  { id: 'swamp', name: 'Old Swamp', smell: 2, short: 'All cards back', does: 'Dig up all your other used cards.' },
+  { id: 'meadow', name: 'Soap Meadow', smell: 0, short: 'No trail tomorrow', does: 'The flowers hide every smell: tomorrow nobody leaves a trail.' },
+  { id: 'shop', name: 'The Gift Shop', smell: 1, short: 'All: 1 card back', does: 'Everybody takes back their oldest used card. No refunds.' },
+  { id: 'geyser', name: 'Rude Geyser', smell: 0, short: 'All: 1 less smell', does: 'It rains on everybody: all passengers smell 1 less.' },
+  { id: 'dentist', name: 'The Dentist', smell: 1, short: 'Stops a hunt card', does: 'Send the creature an appointment: tomorrow it plays no hunt card.' },
+  { id: 'canteen', name: 'The Canteen', smell: 2, short: 'All: +1 heart', does: 'Garlic soup for all: every passenger gets 1 heart back.' },
+  { id: 'post', name: 'Post Office', smell: 1, short: 'Others: 1 trick card', does: 'Send parcels: every other passenger takes 1 trick card.' },
+  { id: 'cliff', name: 'Echo Cliff', smell: 1, short: 'Rescue +1 for two', does: 'If at least 2 of you shout here, the rescue moves 1 step.' },
+  { id: 'lost', name: 'Lost Property', smell: 0, short: '2 cards back', does: 'Take back your 2 oldest used cards. And somebody else\'s umbrella.' },
+  { id: 'gym', name: 'The Gym', smell: 2, short: 'Strong tomorrow', does: 'Lift some rocks: tomorrow a catch costs you no hearts.' },
 ];
 export const placeOf = (id: PlaceId) => PLACES.find((p) => p.id === id)!;
-export const START: PlaceId[] = ['wreck', 'jungle', 'beach', 'river', 'swamp'];
+/** Always on the map, and in every hand: the game does not work without them. */
+export const START: PlaceId[] = ['wreck', 'jungle', 'river', 'swamp'];
+/** At least one of these is on the map, or nobody would find more trick cards. */
+export const LUGGAGE: PlaceId[] = ['beach', 'lab', 'post'];
+export const HALF_SIZE = 5;
+/** The map lists the places of the north first. */
+export const halfOf = (map: PlaceId[], id: PlaceId): Half => (map.indexOf(id) < HALF_SIZE ? 'north' : 'south');
 
 export type TrickId = 'soap' | 'fan' | 'bar' | 'pack' | 'thoughts' | 'sandwich' | 'dead' | 'shield' | 'flare' | 'map' | 'radio' | 'tape';
 export interface Trick {

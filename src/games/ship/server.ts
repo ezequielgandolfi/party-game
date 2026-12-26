@@ -37,13 +37,13 @@ interface Order {
   /** Set while the clock runs; `left` holds the remainder while it is frozen. */
   endsAt: number;
   left: number;
-  timeout?: NodeJS.Timeout;
+  timeout?: number;
 }
 
 class ShipGame implements Game {
   private phase: Phase = 'intro';
-  private step = new Step();
-  private meteorStep = new Step();
+  private step: Step;
+  private meteorStep: Step;
   private sector = 0;
   private attempt = 0;
   private hull = MAX_HULL;
@@ -55,7 +55,10 @@ class ShipGame implements Game {
   private results = new Map<Player, { id: number; ok: boolean }>();
   private taps?: Map<Player, number>;
 
-  constructor(private ctx: GameContext) {}
+  constructor(private ctx: GameContext) {
+    this.step = new Step(ctx.clock);
+    this.meteorStep = new Step(ctx.clock);
+  }
 
   private get rules() {
     return SECTORS[this.sector];
@@ -122,17 +125,17 @@ class ShipGame implements Game {
   }
 
   private runClock(player: Player, order: Order) {
-    order.endsAt = Date.now() + order.left;
-    order.timeout = setTimeout(() => this.missed(player, order), order.left);
+    order.endsAt = this.ctx.clock.now() + order.left;
+    order.timeout = this.ctx.clock.setTimeout(() => this.missed(player, order), order.left);
   }
 
   private freezeClock(order: Order) {
-    clearTimeout(order.timeout);
-    order.left = Math.max(1000, order.endsAt - Date.now());
+    this.ctx.clock.clear(order.timeout);
+    order.left = Math.max(1000, order.endsAt - this.ctx.clock.now());
   }
 
   private dropOrder(player: Player) {
-    clearTimeout(this.orders.get(player)?.timeout);
+    this.ctx.clock.clear(this.orders.get(player)?.timeout);
     this.orders.delete(player);
   }
 
@@ -370,7 +373,7 @@ class ShipGame implements Game {
 
   playerView(player: Player): SceneView<ShipPhone> {
     const order = this.orders.get(player);
-    const endsIn = order && (this.taps ? order.left : Math.max(0, order.endsAt - Date.now()));
+    const endsIn = order && (this.taps ? order.left : Math.max(0, order.endsAt - this.ctx.clock.now()));
     return {
       scene: this.scene(),
       data: {

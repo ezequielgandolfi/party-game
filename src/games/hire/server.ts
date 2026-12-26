@@ -42,7 +42,7 @@ class HireGame extends TimedGame implements Game {
   private talker = -1;
   private votes = new Map<Player, Player>();
   private hired?: Player;
-  private flawStep?: NodeJS.Timeout;
+  private flawStep?: number;
   private scores: Scoreboard;
 
   constructor(ctx: GameContext, private content: Content) {
@@ -126,7 +126,7 @@ class HireGame extends TimedGame implements Game {
       return;
     }
     this.collect(TALK_MS + spoken, () => this.nextTalk(), false);
-    this.flawStep = setTimeout(() => this.showFlaw(applicant), spoken + FLAW_AFTER_MS);
+    this.flawStep = this.ctx.clock.setTimeout(() => this.showFlaw(applicant), spoken + FLAW_AFTER_MS);
   }
 
   private showFlaw(applicant: Applicant) {
@@ -138,7 +138,7 @@ class HireGame extends TimedGame implements Game {
 
   protected stop() {
     super.stop();
-    clearTimeout(this.flawStep);
+    this.ctx.clock.clear(this.flawStep);
   }
 
   private decide() {

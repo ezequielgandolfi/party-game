@@ -579,7 +579,7 @@ class VillageGame extends TurnGame implements Game {
 
   private haunt(ghost: Player, value: unknown) {
     const { what, at } = (value ?? {}) as { what?: Haunt; at?: unknown };
-    const now = Date.now();
+    const now = this.ctx.clock.now();
     if (!what || !Object.keys(HAUNTS).includes(what) || !this.timer() || now - (this.haunted.get(ghost) ?? -HAUNT_MS) < HAUNT_MS) return;
     const target = this.byId(at);
     if (what === 'boo' && (!target || this.banished.includes(target))) return;

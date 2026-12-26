@@ -5,7 +5,7 @@ import { pick, shuffle } from '../../server/random.ts';
 import { TimedGame } from '../../server/timed.ts';
 import type { DevAction, SceneView, Sfx } from '../../shared/protocol.ts';
 import { stalk, wander } from './brain.ts';
-import { HUNTS, huntOf, PLACES, placeOf, SCENTS, START, TRICKS, trickOf, type HuntId, type PlaceId, type TrickId } from './content.ts';
+import { HALF_SIZE, halfOf, HUNTS, huntOf, LUGGAGE, PLACES, placeOf, SCENTS, START, TRICKS, trickOf, type HuntId, type PlaceId, type TrickId } from './content.ts';
 import {
   DROOL_DAY, GOALS, HEARTS, HUNT_HAND, STINK, TRICK_HAND, type Award, type Beat, type SeatView, type Side, type SmellFinalPhone,
   type SmellFinalTv, type SmellPhase, type SmellPhone, type SmellShared, type SmellTv, type Trail, type WhoPhone, type WhoTv,
@@ -33,6 +33,8 @@ interface Seat {
   trick?: TrickId;
   detour?: PlaceId;
   spent: boolean;
+  strong: boolean;
+  strongTomorrow: boolean;
   ready: boolean;
   at?: PlaceId;
   fate?: 'caught' | 'saved';
@@ -44,14 +46,25 @@ interface Seat {
 }
 
 const list = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
-const has = <T extends { id: string }>(items: readonly T[], id: unknown): id is T['id'] => items.some((item) => item.id === id);
 const steps = (n: number) => `${n} step${n === 1 ? '' : 's'}`;
+
+/** The places of one game: those it needs, two in each half, and others from the pool. */
+export function drawMap(): PlaceId[] {
+  const pool = shuffle(PLACES.map((p) => p.id).filter((id) => !START.includes(id)));
+  const found = pool.find((id) => LUGGAGE.includes(id))!;
+  const extras = shuffle([found, ...pool.filter((id) => id !== found).slice(0, 2 * HALF_SIZE - START.length - 1)]);
+  const needed = shuffle(START);
+  const each = START.length / 2;
+  const half = () => shuffle([...needed.splice(0, each), ...extras.splice(0, HALF_SIZE - each)]);
+  return [...half(), ...half()];
+}
 
 class SmellGame extends TimedGame implements Game {
   private phase: 'intro' | 'who' | SmellPhase | 'final' = 'intro';
   private answers = new Map<Player, boolean>();
   private creature!: Player;
   private seats: Seat[] = [];
+  private readonly map = drawMap();
   private goals: { rescue: number; dinner: number };
   private rescue = 0;
   private dinner = 0;
@@ -66,8 +79,11 @@ class SmellGame extends TimedGame implements Game {
   private spill?: PlaceId;
   private hunting = false;
   private trails: Trail[] = [];
+  private lastTrail?: string;
   private calm = false;
   private calmTomorrow = false;
+  private toothache = false;
+  private toothacheTomorrow = false;
   private title = '';
   private note = '';
   private beat?: Beat;
@@ -84,6 +100,7 @@ class SmellGame extends TimedGame implements Game {
 
   private seatOf = (player: Player) => this.seats.find((s) => s.player === player);
   private handOf = (s: Seat) => s.known.filter((id) => !s.used.includes(id));
+  private isPlace = (id: unknown): id is PlaceId => this.map.some((place) => place === id);
   private names = (seats: Seat[]) => (seats.length > 3 ? `${seats.length} passengers` : list(seats.map((s) => s.player.name)));
 
   start() {
@@ -107,11 +124,11 @@ class SmellGame extends TimedGame implements Game {
     const others = this.ctx.players.filter((p) => p !== creature);
     this.seats = others.map((player, i) => ({
       player, scent: SCENTS[i], hearts: HEARTS, smell: 1, known: [...START], used: [], tricks: [],
-      spent: false, ready: false, caught: 0, helped: 0, stank: 0,
+      spent: false, strong: false, strongTomorrow: false, ready: false, caught: 0, helped: 0, stank: 0,
     }));
     for (const s of this.seats) {
       this.search(s, others.length === 2 ? 2 : 1);
-      if (others.length >= CROWD) this.discover(s, 1);
+      this.discover(s, others.length >= CROWD ? 2 : 1);
     }
     this.fillHunts();
     this.phase = 'creature';
@@ -153,7 +170,7 @@ class SmellGame extends TimedGame implements Game {
     for (const s of this.seats) {
       Object.assign(s, {
         pick: undefined, trick: undefined, detour: undefined, spent: false, ready: false, at: undefined,
-        fate: undefined, news: undefined, mine: undefined });
+        fate: undefined, news: s.strongTomorrow ? 'Strong today!' : undefined, mine: undefined, strong: s.strongTomorrow, strongTomorrow: false });
     }
     this.hunt = this.target = this.spill = this.beat = undefined;
     this.played = this.hunting = false;
@@ -161,6 +178,8 @@ class SmellGame extends TimedGame implements Game {
     this.trails = [];
     this.calm = this.calmTomorrow;
     this.calmTomorrow = false;
+    this.toothache = this.toothacheTomorrow;
+    this.toothacheTomorrow = false;
     this.phase = 'choose';
     const news = this.day === DROOL_DAY;
     this.title = news ? 'The creature starts to drool!' : 'Passengers, where do you hide?';
@@ -187,16 +206,23 @@ class SmellGame extends TimedGame implements Game {
     if (!this.ctx.talking()) this.ctx.say(line, ...who.map(nameOf));
   }
 
+  /** One of those who smell the most. */
   private smelliest(except: string[] = []) {
     const left = this.seats.filter((s) => s.smell > 0 && !except.includes(s.player.id));
     const most = Math.max(...left.map((s) => s.smell));
     const worst = left.filter((s) => s.smell === most);
-    return worst.length ? pick(worst) : undefined;
+    if (!worst.length) return undefined;
+    const one = pick(worst);
+    // A second chance for whoever left the last trail, so that it feels as random as it is.
+    return one.player.id === this.lastTrail ? pick(worst) : one;
   }
 
   private follow() {
     const s = this.smelliest(this.trails.map((t) => t.who));
-    if (s) this.trails.push({ who: s.player.id, scent: s.scent, half: placeOf(s.pick!).half });
+    if (s) {
+      this.trails.push({ who: s.player.id, scent: s.scent, half: halfOf(this.map, s.pick!) });
+      this.lastTrail = s.player.id;
+    }
     return s && this.trails[this.trails.length - 1];
   }
 
@@ -238,7 +264,7 @@ class SmellGame extends TimedGame implements Game {
       () => this.lurk(),
       () => this.pounce(),
       ...this.seats.map((s) => () => this.breakDown(s)),
-      ...PLACES.map((p) => () => this.help(p.id)),
+      ...this.map.map((id) => () => this.help(id)),
       ...this.seats.map((s) => () => this.lateTrick(s)),
       () => this.night(),
     ];
@@ -365,10 +391,10 @@ class SmellGame extends TimedGame implements Game {
     const extra = this.hunted('feast') ? 2 : 1;
     for (const s of caught) {
       s.caught++;
-      const dead = this.trickIs(s, 'dead');
-      if (dead) lucky.push(`${s.player.name} plays dead, and keeps all hearts.`);
+      const dead = this.trickIs(s, 'dead') ? 'plays dead' : s.strong ? 'is too strong' : undefined;
+      if (dead) lucky.push(`${s.player.name} ${dead}, and keeps all hearts.`);
       else s.hearts = Math.max(0, s.hearts - loss);
-      s.mine = dead ? 'Caught, but you played dead.' : `It caught you! You lose ${loss} heart${loss > 1 ? 's' : ''}.`;
+      s.mine = dead ? `Caught, but you ${s.strong ? 'are strong' : 'played dead'}. No hearts lost.` : `It caught you! You lose ${loss} heart${loss > 1 ? 's' : ''}.`;
       if (this.hunted('mud')) s.smell = STINK;
       if (this.hunted('fingers')) s.used.push(...shuffle(this.handOf(s).filter((id) => id !== 'river')).slice(0, 2));
       this.ctx.buzz(s.player, 600);
@@ -426,6 +452,23 @@ class SmellGame extends TimedGame implements Game {
       }
       notes.push('Everybody gets their oldest used card back.');
       sfx = 'coin';
+    } else if (id === 'geyser') {
+      for (const s of this.seats) s.smell = Math.max(0, s.smell - (twice ? 2 : 1));
+      notes.push(`Everybody smells ${twice ? 2 : 1} less.`);
+      sfx = 'splash';
+    } else if (id === 'canteen') {
+      for (const s of this.seats) s.hearts = Math.min(HEARTS, s.hearts + (twice ? 2 : 1));
+      notes.push('Soup for everybody, and hearts back.');
+      sfx = 'levelup';
+    } else if (id === 'cliff') {
+      const loud = here.length > 1;
+      if (loud) this.rescue = Math.min(this.goals.rescue, this.rescue + (twice ? 2 : 1));
+      notes.push(loud ? `The rescue ship is ${steps(twice ? 2 : 1)} closer.` : 'One voice is not enough. Only the echo answers.');
+      sfx = loud ? 'beep' : 'whoosh';
+    } else if (id === 'dentist') {
+      this.toothacheTomorrow = true;
+      notes.push('Tomorrow, the creature plays no hunt card.');
+      sfx = 'levelup';
     } else if (id === 'meadow') {
       this.calmTomorrow = true;
       notes.push('Tomorrow, nobody leaves a trail.');
@@ -434,6 +477,7 @@ class SmellGame extends TimedGame implements Game {
       const text: Record<string, [string, Sfx]> = {
         jungle: ['A new place to hide.', 'door'], cave: ['A good nap, and a heart back.', 'levelup'], lab: ['New trick cards, from a drawer.', 'paper'],
         beach: ['A trick card from a lost suitcase.', 'paper'], river: ['Clean again. Almost.', 'splash'], swamp: ['All the used cards are back.', 'slime'],
+        post: ['The others get a trick card each.', 'paper'], lost: ['Used cards are back, with an umbrella.', 'coin'], gym: ['Tomorrow, a catch costs no hearts.', 'good'],
       };
       notes.push(text[id][0]);
       sfx = text[id][1];
@@ -448,6 +492,7 @@ class SmellGame extends TimedGame implements Game {
   private helpOne(s: Seat, id: PlaceId, times: number) {
     s.mine ??= `${placeOf(id).name} helped you: ${placeOf(id).short.toLowerCase()}.`;
     if (id === 'jungle') this.discover(s, times);
+    if (id === 'post') for (const other of this.seats) if (other !== s) this.search(other, times);
     if (id === 'cave') s.hearts = Math.min(HEARTS, s.hearts + times);
     if (id === 'lab') this.search(s, 2 * times);
     if (id === 'beach') this.search(s, times);
@@ -456,10 +501,15 @@ class SmellGame extends TimedGame implements Game {
       s.used = s.used.filter((used) => used !== 'river');
     }
     if (id === 'swamp') s.used = ['swamp'];
+    if (id === 'lost') {
+      const back = s.used.filter((used) => used !== s.at).slice(0, 2 * times);
+      s.used = s.used.filter((used) => !back.includes(used));
+    }
+    if (id === 'gym') s.strongTomorrow = true;
   }
 
   private discover(s: Seat, times: number) {
-    const found = shuffle(PLACES.map((p) => p.id).filter((id) => !s.known.includes(id))).slice(0, times);
+    const found = shuffle(this.map.filter((id) => !s.known.includes(id))).slice(0, times);
     s.known.push(...found);
     if (found.length) s.mine = `You discovered ${list(found.map((id) => placeOf(id).name))}!`;
   }
@@ -539,7 +589,7 @@ class SmellGame extends TimedGame implements Game {
       if (id === 'soap') return s.smell > 0;
       if (id === 'bar') return s.hearts < HEARTS;
       if (id === 'pack') return s.used.length > 0;
-      if (id === 'map') return s.known.length < PLACES.length;
+      if (id === 'map') return s.known.length < this.map.length;
       return true;
     });
   }
@@ -560,7 +610,7 @@ class SmellGame extends TimedGame implements Game {
 
   private passengerActs(s: Seat, action: string, value: unknown) {
     const before = this.phase === 'choose';
-    if (action === 'go' && before && has(PLACES, value) && this.handOf(s).includes(value)) {
+    if (action === 'go' && before && this.isPlace(value) && this.handOf(s).includes(value)) {
       s.pick = value;
       s.ready = true;
       this.submitted();
@@ -571,7 +621,7 @@ class SmellGame extends TimedGame implements Game {
       this.tell(s, 'All cards back, for 1 heart');
       this.chat('smellRest', s.player);
     } else if (action === 'trick') this.playTrick(s, value);
-    else if (action === 'detour' && !before && s.trick === 'thoughts' && has(PLACES, value) && this.handOf(s).includes(value) && value !== s.pick) {
+    else if (action === 'detour' && !before && s.trick === 'thoughts' && this.isPlace(value) && this.handOf(s).includes(value) && value !== s.pick) {
       s.detour = value;
       s.ready = true;
       this.quietly();
@@ -623,14 +673,14 @@ class SmellGame extends TimedGame implements Game {
   }
 
   private creatureActs(action: string, value: unknown) {
-    if (action === 'hunt' && has(PLACES, value)) {
+    if (action === 'hunt' && this.isPlace(value)) {
       this.target = value;
       if (this.spill === value) this.spill = undefined;
       this.ctx.push();
-    } else if (action === 'drool' && this.drools && (value === null || (has(PLACES, value) && value !== this.target))) {
-      this.spill = has(PLACES, value) ? value : undefined;
+    } else if (action === 'drool' && this.drools && (value === null || (this.isPlace(value) && value !== this.target))) {
+      this.spill = this.isPlace(value) ? value : undefined;
       this.ctx.push();
-    } else if (action === 'card' && !this.played) {
+    } else if (action === 'card' && !this.played && !this.toothache) {
       if (value === null) this.hunt = undefined;
       const id = this.hunts.find((h) => h === value);
       if (id === 'nose') {
@@ -711,7 +761,7 @@ class SmellGame extends TimedGame implements Game {
       this.ctx.push();
     } else if (action === 'explore') {
       for (const s of this.seats) {
-        s.known = PLACES.map((p) => p.id);
+        s.known = [...this.map];
         this.search(s, TRICK_HAND);
       }
       this.ctx.push();
@@ -739,13 +789,14 @@ class SmellGame extends TimedGame implements Game {
 
   private seatView = (s: Seat): SeatView => ({
     id: s.player.id, scent: s.scent, hearts: s.hearts, smell: s.smell, hand: this.handOf(s), used: [...s.used], tricks: s.tricks.length,
-    ready: this.phase === 'choose' && s.ready, at: s.at, fate: s.fate, news: s.news,
+    ready: this.phase === 'choose' && s.ready, at: s.at, fate: s.fate, strong: s.strong, news: s.news,
   });
 
   private shared(): SmellShared {
     return {
       phase: this.phase as SmellPhase,
       day: this.day,
+      map: this.map,
       creature: this.creature.id,
       goals: this.goals,
       rescue: this.rescue,
@@ -753,6 +804,7 @@ class SmellGame extends TimedGame implements Game {
       seats: this.seats.map(this.seatView),
       trails: this.trails,
       calm: this.calm,
+      toothache: this.toothache,
       drools: this.drools,
       title: this.title,
       note: this.note,

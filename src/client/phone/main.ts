@@ -1,4 +1,5 @@
 import '../lib/old.ts';
+import { real } from '../lib/freeze.ts';
 import './phone.css';
 import { LOOK_COUNT, type PhoneState, type ToPhone } from '../../shared/protocol.ts';
 import { avatar } from '../lib/avatar.ts';
@@ -90,6 +91,7 @@ import { knowsScreens } from './knows.ts';
 import { lobby, waiting } from './lobby.ts';
 import { opening } from './opening.ts';
 import { lookPicker } from './looks.ts';
+import { endButton, PAUSE, pauseCover } from './paused.ts';
 import { monsterScreens } from './monster.ts';
 import { shipScreens } from './ship.ts';
 
@@ -105,6 +107,7 @@ export const store = {
   set: (key: string, value: string) => localStorage.setItem(`party:${key}`, value),
 };
 const app = document.getElementById('app')!;
+app.classList.add('freezes');
 const toast = h('div.toast');
 document.body.append(toast);
 
@@ -121,8 +124,8 @@ const tokenKey = () => `token:${room}`;
 function showToast(message: string, sticky = false) {
   toast.textContent = message;
   replay(toast, 'show');
-  clearTimeout(toastTimer);
-  if (!sticky) toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3500);
+  real.clearTimeout(toastTimer);
+  if (!sticky) toastTimer = real.setTimeout(() => toast.classList.remove('show'), 3500);
 }
 
 const socket = new Socket<ToPhone>(
@@ -163,7 +166,11 @@ const ctx: PhoneContext = {
       .then((r) => r.ok, () => false),
 };
 
+const cover = pauseCover(ctx);
+toast.before(cover.root);
+
 function joinForm() {
+  cover.update();
   current = 'join';
   document.body.classList.remove('full');
   document.body.dataset.game = 'lobby';
@@ -289,20 +296,9 @@ function vipMenu(state: PhoneState, spot: Element) {
   const wanted = !state.me.vip || state.game === 'lobby' || state.opening ? '' : state.canSkip ? 'skip' : 'end';
   if ((spot as HTMLElement).dataset.kind === wanted) return;
   (spot as HTMLElement).dataset.kind = wanted;
-  if (!wanted) replace(spot);
-  else if (wanted === 'skip') replace(spot, h('button.chip', { onclick: () => ctx.act('room:skip') }, 'Skip'));
-  else {
-    let armed = false;
-    const button = h('button.chip', {
-      onclick: () => {
-        if (armed) ctx.act('room:end');
-        armed = true;
-        button.textContent = 'Sure?';
-        setTimeout(() => { armed = false; button.textContent = 'End game'; }, 2500);
-      },
-    }, 'End game');
-    replace(spot, button);
-  }
+  if (!wanted) return replace(spot);
+  replace(spot, h('button.chip.pause', { 'aria-label': 'Pause the game', html: PAUSE, onclick: () => ctx.act('room:pause') }),
+    wanted === 'skip' ? h('button.chip', { onclick: () => ctx.act('room:skip') }, 'Skip') : endButton('button.chip', ctx));
 }
 
 function render(state: PhoneState) {
@@ -322,6 +318,7 @@ function render(state: PhoneState) {
   }
   vipMenu(state, app.querySelector('.menu-spot')!);
   update?.(state);
+  cover.update(state);
 }
 
 joinForm();

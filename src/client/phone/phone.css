@@ -10,7 +10,14 @@ small { display: block; font-size: 15px; }
 
 header { display: flex; align-items: center; min-height: 52px; margin-bottom: 10px; line-height: 1.1; }
 header .avatar { width: 46px; margin-right: 10px; }
-.menu-spot { margin-left: auto; }
+.menu-spot { flex: none; display: flex; margin-left: auto; padding-left: 8px; }
+.menu-spot .chip { padding: 10px 11px 7px; }
+.menu-spot .pause { display: flex; align-items: center; justify-content: center; width: 40px; margin-right: 6px; padding: 0; }
+.pause svg { flex: none; width: 18px; height: 18px; }
+.pause-cover { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 90; display: flex; padding: 16px; overflow-y: auto; background: var(--game, var(--lobby)); text-align: center; }
+.pause-cover > div { width: 100%; max-width: 420px; margin: auto; }
+.pause-cover h1 { font-size: 46px; color: var(--sun); }
+.pause-cover .lead { margin: 12px 0; font-size: 22px; }
 .chip { flex: none; white-space: nowrap; padding: 10px 16px 7px; border-radius: 10px; background: rgba(0, 0, 0, .28); font-size: 16px; }
 
 .join { padding-top: 6px; }
@@ -95,10 +102,12 @@ select.filter option { color: var(--ink); }
 .reading .remote-rules { background: var(--paper); color: var(--ink); }
 .junior { display: flex; align-items: center; margin: 20px 0; padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, .22); line-height: 1.2; }
 .junior input { width: 28px; height: 28px; margin-right: 14px; accent-color: var(--sun); flex: none; }
-.person { display: flex; align-items: center; margin-bottom: 8px; }
-.person .avatar { width: 40px; margin-right: 10px; }
+.person { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.person .avatar { flex: none; width: 40px; margin-right: 10px; }
 .voice-link { display: block; margin-top: 26px; padding: 8px; color: inherit; text-align: center; font-size: 16px; }
-.person .chip { margin-left: auto; }
+.person > span { flex: 1 0 auto; max-width: calc(100% - 50px); overflow-wrap: anywhere; line-height: 1.1; }
+.person-keys { flex: none; margin-left: auto; padding-left: 8px; white-space: nowrap; }
+.person-keys .chip { margin-left: 6px; padding: 10px 11px 7px; }
 
 .time-bar { height: 10px; margin-bottom: 14px; border-radius: 5px; background: rgba(0, 0, 0, .28); overflow: hidden; }
 .time-bar i { display: block; height: 100%; background: var(--mint); transform-origin: 0 0; }

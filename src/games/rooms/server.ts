@@ -39,7 +39,7 @@ class RoomsGame extends TimedGame implements Game {
   private choices = new Map<Player, 'leave' | 'stay'>();
   private leavers: Player[] = [];
   /** The sound of what is behind the door. */
-  private cue = new Step();
+  private cue = new Step(this.ctx.clock);
 
   constructor(ctx: GameContext) {
     super(ctx);

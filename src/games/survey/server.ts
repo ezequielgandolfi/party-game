@@ -7,7 +7,6 @@ import { typed } from '../../server/text.ts';
 import { TurnGame } from '../../server/turns.ts';
 import { markUsed, pickUnused } from '../../server/used.ts';
 import type { DevAction, SceneView } from '../../shared/protocol.ts';
-import { answerKey } from '../brain/match.ts';
 import type { PodiumPhone, PodiumTv } from '../common/view.ts';
 import { findMatch } from './match.ts';
 import { SURVEYS } from './surveys.ts';
@@ -19,7 +18,8 @@ const BUTTON_MS = 20_000;
 const ANSWER_MS = 22_000;
 const STEAL_MS = 35_000;
 const JUNIOR_MS = 10_000;
-const HOST_MS = 25_000;
+/** The host may think without a clock, but not forever. */
+const HOST_MS = 180_000;
 const CHOOSE_MS = 15_000;
 const SUSPENSE_MS = 1100;
 const SHOW_MS = 1700;
@@ -62,7 +62,6 @@ class SurveyGame extends TurnGame implements Game {
   private rows: (Answer & { by?: Player; open: boolean })[] = [];
   /** The rows in the order that the host sees, which says nothing about the numbers. */
   private sorted: number[] = [];
-  private wrong = new Set<string>();
   /** Not multiplied yet. */
   private bank = 0;
   private strikes = 0;
@@ -159,7 +158,6 @@ class SurveyGame extends TurnGame implements Game {
     const rows = vary(survey.answers).map((a) => ({ ...a, open: false }));
     this.rows = this.sudden ? rows.slice(0, 1) : rows;
     this.sorted = this.rows.map((_, i) => i).sort((a, b) => this.rows[a].text.localeCompare(this.rows[b].text));
-    this.wrong.clear();
     this.bank = this.strikes = this.pair = this.tries = 0;
     this.control = this.won = this.best = this.said = this.speaker = undefined;
     this.reason = 'duel';
@@ -210,7 +208,6 @@ class SurveyGame extends TurnGame implements Game {
     if (!text) return;
     const row = this.rows[findMatch(text, this.rows)];
     if (row?.open) this.ctx.reject(player, `${label(row.text)} is already on the board`);
-    else if (this.wrong.has(answerKey(text))) this.ctx.reject(player, 'That was already wrong');
     else {
       this.stop();
       this.said = { by: player, text };
@@ -220,7 +217,7 @@ class SurveyGame extends TurnGame implements Game {
         return;
       }
       this.stage = 'check';
-      this.waitFor(this.host, HOST_MS, () => this.suspense(this.guessRow(text)));
+      this.waitFor(this.host, HOST_MS, () => this.suspense(this.guessRow(text)), true);
     }
   }
 
@@ -248,7 +245,6 @@ class SurveyGame extends TurnGame implements Game {
       if (!at && this.reason !== 'steal') this.ctx.say('surveyTop', nameOf(said.by));
       else if (this.reason === 'play' && !this.ctx.talking() && Math.random() < 0.35) this.ctx.say('surveyGood');
     } else {
-      if (said.text) this.wrong.add(answerKey(said.text));
       if (this.reason === 'play') this.strikes++;
       this.ctx.sfx('damage');
       if (this.reason !== 'steal' && this.strikes < STRIKES && !this.ctx.talking() && Math.random() < 0.4) this.ctx.say(said.late ? 'surveySlow' : 'surveyWrong');
@@ -359,11 +355,27 @@ class SurveyGame extends TurnGame implements Game {
 
   /** The host can also decide about an answer that somebody said out loud, without waiting for the text. */
   private decide(action: string, value: unknown) {
-    if (action !== 'match' || (this.stage !== 'answer' && this.stage !== 'check')) return;
-    const { turn, id } = (value ?? {}) as { turn?: unknown; id?: unknown };
+    const { turn, id, stop } = (value ?? {}) as { turn?: unknown; id?: unknown; stop?: unknown };
     if (turn !== this.turn) return;
+    if (action === 'clock' && this.timer()) {
+      if (stop === this.paused) return;
+      if (stop) this.pauseClock();
+      else this.resumeClock();
+      this.ctx.sfx('beep');
+      this.ctx.push();
+    }
+    if (action !== 'match' || (this.stage !== 'answer' && this.stage !== 'check')) return;
     const row = id === NOWHERE ? NOWHERE : this.sorted[Number(id)];
     if (row !== undefined && !this.rows[row]?.open) this.suspense(row);
+  }
+
+  /** Without the host, nobody could start the clock again. */
+  presence(player: Player) {
+    if (player === this.host && !player.connected && this.paused) {
+      this.resumeClock();
+      this.ctx.push();
+    }
+    super.presence(player);
   }
 
   autoplay(player: Player) {
@@ -427,6 +439,7 @@ class SurveyGame extends TurnGame implements Game {
         duel: this.duel.map((p) => p.id), speaker: this.speaker?.id,
         said: this.said && { id: this.said.by.id, text: this.said.text, right: this.said.right, late: this.said.late },
         control: this.control, strikes: this.strikes, bank: this.bank * this.times, won: this.won, host: this.host?.id,
+        deciding: this.stage === 'check' && this.collecting,
       },
     };
   }
@@ -438,6 +451,7 @@ class SurveyGame extends TurnGame implements Game {
       options: this.sorted.flatMap((row, id) => (this.rows[row].open ? [] : [{ id, text: label(this.rows[row].text) }])),
       suggestion: current === undefined ? NOWHERE : this.sorted.indexOf(this.guessRow(current)),
       open: this.collecting && (this.stage === 'answer' || this.stage === 'check'),
+      clock: !this.timer() ? undefined : this.paused ? 'stopped' : 'running',
     };
   }
 
@@ -448,7 +462,7 @@ class SurveyGame extends TurnGame implements Game {
     if (this.phase === 'final') return isHost ? { scene: 'thanks', data: {} } : { scene: 'final', data: this.podium!.phone(player) };
     const asked = this.mayAct(player);
     const scene = `play-${this.round}`;
-    if (isHost) return { scene, timer: asked ? this.timer() : undefined, data: this.hostView() };
+    if (isHost) return { scene, timer: this.timer(), data: this.hostView() };
     const family = this.sideOf(player);
     const duel = this.duel.includes(player);
     return {

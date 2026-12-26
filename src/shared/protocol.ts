@@ -54,12 +54,15 @@ export interface PublicPlayer {
   junior: boolean;
   connected: boolean;
   vip: boolean;
+  /** Added in dev mode and played by the server. */
+  virtual?: boolean;
 }
 
 /** Remaining time instead of an absolute date, so device clocks never matter. */
 export interface TimerView {
   endsIn: number;
   total: number;
+  paused?: boolean;
 }
 
 export interface GameInfo {
@@ -131,6 +134,8 @@ export interface TvState extends Browse {
   /** Name of a game that waits a moment for its first recordings. */
   starting?: string;
   opening?: Opening;
+  /** The lead player paused the game, so nothing moves and nobody can act. */
+  paused: boolean;
   view: SceneView;
 }
 
@@ -145,6 +150,7 @@ export interface PhoneState extends Browse {
   rules: boolean;
   starting?: string;
   opening?: Opening;
+  paused: boolean;
   canSkip: boolean;
   view: SceneView;
 }

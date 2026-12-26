@@ -37,7 +37,7 @@ export class CountGame extends TimedGame implements Game {
   private raised = new Set<Player>();
   private reward?: 'life' | 'focus';
   private won = false;
-  private away = new Step();
+  private away = new Step(this.ctx.clock);
   private movedAt = 0;
 
   constructor(ctx: GameContext, private deck: () => number[] = () => shuffle(Array.from({ length: HIGHEST }, (_, i) => i + 1))) {
@@ -105,7 +105,7 @@ export class CountGame extends TimedGame implements Game {
 
   /** Something happened in the level: it may be over, or stuck because of a missing phone. */
   private moved() {
-    this.movedAt = Date.now();
+    this.movedAt = this.ctx.clock.now();
     if (!this.holders.length) {
       this.levelDone();
       return;
@@ -123,7 +123,7 @@ export class CountGame extends TimedGame implements Game {
     if (missing) this.waitForAway();
     else {
       this.away.cancel();
-      this.movedAt = Date.now();
+      this.movedAt = this.ctx.clock.now();
     }
   }
 
@@ -266,7 +266,7 @@ export class CountGame extends TimedGame implements Game {
     const behind = this.holders.some((p) => p.virtual && this.hand(p)[0] < card);
     if (behind && Math.random() < 0.95) return;
     const gap = card - (this.top?.card ?? 0);
-    if (Date.now() - this.movedAt >= gap * BOT_PACE_MS) this.putDown(player, card);
+    if (this.ctx.clock.now() - this.movedAt >= gap * BOT_PACE_MS) this.putDown(player, card);
   }
 
   devActions(): DevAction[] {

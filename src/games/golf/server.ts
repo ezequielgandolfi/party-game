@@ -57,7 +57,7 @@ class GolfGame extends TimedGame implements Game {
     markUsed('golf-holes', [this.hole]);
     this.map = flip(this.hole.map, Math.random() < 0.5, Math.random() < 0.5);
     const [at] = findAll(this.map, 'T');
-    for (const p of this.ctx.players) this.balls.set(p, { at, strokes: 0, done: false, holed: false, rolling: new Step() });
+    for (const p of this.ctx.players) this.balls.set(p, { at, strokes: 0, done: false, holed: false, rolling: new Step(this.ctx.clock) });
     this.board.newRound();
     this.ctx.music('island');
     this.ctx.sfx('whoosh');

@@ -39,7 +39,7 @@ class DogsGame extends TimedGame implements Game {
   private brought = new Map<Player, number>();
   private won = false;
   private records: string[] = [];
-  private ticker?: NodeJS.Timeout;
+  private ticker?: number;
 
   constructor(ctx: GameContext, private levels: Level[]) {
     super(ctx);
@@ -84,14 +84,14 @@ class DogsGame extends TimedGame implements Game {
     this.ctx.sfx('whistle');
     for (const p of this.ctx.players) this.ctx.buzz(p, 200);
     this.total = this.herd.level.seconds * 1000 + this.tries * EXTRA_MS;
-    this.endsAt = Date.now() + this.total;
+    this.endsAt = this.ctx.clock.now() + this.total;
     this.collect(this.total, () => this.close(), false);
-    this.ticker = setInterval(() => this.tick(), TICK_MS);
+    this.ticker = this.ctx.clock.setInterval(() => this.tick(), TICK_MS);
   }
 
   protected stop() {
     super.stop();
-    clearInterval(this.ticker);
+    this.ctx.clock.clear(this.ticker);
     this.ticker = undefined;
   }
 
@@ -99,7 +99,7 @@ class DogsGame extends TimedGame implements Game {
     const { herd } = this;
     const arrived = herd.tick();
     this.ctx.stream(this.positions());
-    if (!this.hurried && this.endsAt - Date.now() < HURRY_AT) {
+    if (!this.hurried && this.endsAt - this.ctx.clock.now() < HURRY_AT) {
       this.hurried = true;
       if (!this.ctx.talking() && !this.finishing) this.ctx.say('dogsHurry');
     }
@@ -108,7 +108,7 @@ class DogsGame extends TimedGame implements Game {
     if (herd.home === herd.sheep.length) {
       if (!this.finishing) {
         this.finishing = true;
-        const left = this.endsAt - Date.now();
+        const left = this.endsAt - this.ctx.clock.now();
         this.step.after(LAST_MS, () => this.close(left));
       }
     } else if (herd.home >= needed(herd.sheep.length) && herd.home - arrived < needed(herd.sheep.length)) {

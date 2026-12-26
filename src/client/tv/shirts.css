@@ -94,10 +94,6 @@
 .shirts-centre .shirts-arrow.flip { animation-name: shirts-point-right; }
 @keyframes shirts-point { 50% { transform: translateX(-24px); } }
 @keyframes shirts-point-right { 0%, 100% { transform: scaleX(-1); } 50% { transform: translateX(24px) scaleX(-1); } }
-.shirts-sheet { position: relative; width: 410px; padding: 26px 20px 18px; border: 8px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink); }
-.shirts-sheet::before { content: ''; position: absolute; left: -48px; top: 90px; border: 24px solid transparent; border-right-color: var(--ink); }
-.shirts-sheet.flip::before { left: auto; right: -48px; border-color: transparent; border-left-color: var(--ink); }
-.shirts-sheet-title { margin-bottom: 14px; font-weight: 800; font-size: 34px; line-height: 1; }
 .shirts-credit { display: flex; align-items: center; margin-bottom: 12px; text-align: left; line-height: 1.05; }
 .shirts-credit .avatar, .shirts-nobody { flex: none; width: 104px; height: 104px; margin-right: 18px; }
 .shirts-nobody { padding-top: 32px; border: 7px dashed rgba(29, 26, 47, .35); border-radius: 20px; font-size: 48px; text-align: center; line-height: .8; }

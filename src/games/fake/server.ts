@@ -156,7 +156,7 @@ class FakeGame extends TurnGame implements Game {
   private openBids(asked?: number) {
     this.stop();
     this.phase = 'bid';
-    this.bidSince = Date.now();
+    this.bidSince = this.ctx.clock.now();
     const { kind, artist } = this.card!;
     if (kind === 'open') {
       this.ctx.sfx('ding');
@@ -447,7 +447,7 @@ class FakeGame extends TurnGame implements Game {
         this.high = player;
         this.bids.set(player, amount);
         this.ctx.sfx('coin');
-        this.step.after(Date.now() - this.bidSince > LONG_MS ? HASTY_MS : REBID_MS, () => this.hammer());
+        this.step.after(this.ctx.clock.now() - this.bidSince > LONG_MS ? HASTY_MS : REBID_MS, () => this.hammer());
         this.ctx.push();
         this.settle();
       }

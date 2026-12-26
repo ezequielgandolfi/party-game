@@ -169,7 +169,9 @@ export const lobby: Screen = (root, _first, ctx) => {
     else {
       replace(people, others.length > 0 && h('h2', {}, 'Players'),
         ...others.map((p) => h('div.person', {}, avatar(p), h('span', {}, `${p.name}${p.connected ? '' : ' (away)'}`),
-          h('button.chip', { onclick: () => ctx.act('room:kick', p.id) }, 'Remove'))),
+          h('div.person-keys', {},
+            p.connected && !p.virtual && h('button.chip', { 'aria-label': `Make ${p.name} the host`, onclick: () => ctx.act('room:lead', p.id) }, 'Make host'),
+            h('button.chip', { 'aria-label': `Remove ${p.name}`, onclick: () => ctx.act('room:kick', p.id) }, 'Remove')))),
         h('a.voice-link', { href: '/voice', target: '_blank' }, "Change Norbert's voice"));
     }
     control.update(state);

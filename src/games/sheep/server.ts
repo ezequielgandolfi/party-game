@@ -52,7 +52,7 @@ class SheepGame extends TimedGame implements Game {
   private caught: CaughtView[] = [];
   private news?: string;
   private bellUntil = 0;
-  private ticker?: NodeJS.Timeout;
+  private ticker?: number;
 
   constructor(ctx: GameContext) {
     super(ctx);
@@ -84,12 +84,12 @@ class SheepGame extends TimedGame implements Game {
     const spoken = this.ctx.say(this.round === 0 ? 'sheepRound' : this.round === 1 ? 'sheepDog' : 'sheepBell');
     for (const p of this.ctx.players) this.ctx.buzz(p, 200);
     this.collect(ROUND_MS + spoken, () => this.reveal(), false);
-    this.ticker = setInterval(() => this.tick(), TICK_MS);
+    this.ticker = this.ctx.clock.setInterval(() => this.tick(), TICK_MS);
   }
 
   protected stop() {
     super.stop();
-    clearInterval(this.ticker);
+    this.ctx.clock.clear(this.ticker);
     this.ticker = undefined;
   }
 

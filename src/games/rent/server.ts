@@ -230,12 +230,12 @@ class RentGame extends TurnGame implements Game {
     for (const i of this.moved) this.dice[i].face = Math.floor(Math.random() * FACES.length);
     this.rolled++;
     this.throws++;
-    this.landsAt = Date.now() + TUMBLE_MS;
+    this.landsAt = this.ctx.clock.now() + TUMBLE_MS;
     this.ctx.sfx('dice');
   }
 
   private roll() {
-    if (this.rolled && Date.now() < this.landsAt) return;
+    if (this.rolled && this.ctx.clock.now() < this.landsAt) return;
     if (this.rolled && this.dice.every((die) => die.kept)) this.count();
     else {
       this.throwDice();
@@ -257,7 +257,7 @@ class RentGame extends TurnGame implements Game {
     this.stop();
     this.phase = 'landed';
     this.beats = [() => this.earn(), () => this.gather(), () => this.roar(), () => this.moveInto(), () => this.nothing(), () => this.openShop()];
-    this.step.after(Math.max(600, this.landsAt - Date.now() + 1000), () => this.go());
+    this.step.after(Math.max(600, this.landsAt - this.ctx.clock.now() + 1000), () => this.go());
     this.ctx.push();
   }
 
@@ -558,11 +558,11 @@ class RentGame extends TurnGame implements Game {
   private fling(player: Player, kind: unknown) {
     if ((kind !== 'tomato' && kind !== 'flower') || player === this.turn) return;
     const last = this.flung.get(player) ?? { at: 0, tomatoes: 0 };
-    if (Date.now() - last.at < FLING_MS) return;
-    this.flung.set(player, { at: Date.now(), tomatoes: last.tomatoes + (kind === 'tomato' ? 1 : 0) });
+    if (this.ctx.clock.now() - last.at < FLING_MS) return;
+    this.flung.set(player, { at: this.ctx.clock.now(), tomatoes: last.tomatoes + (kind === 'tomato' ? 1 : 0) });
     this.ctx.stream({ kind, by: player.id, at: this.turn.id } satisfies Fling);
-    if (Date.now() - this.crowdAt < CROWD_MS) return;
-    this.crowdAt = Date.now();
+    if (this.ctx.clock.now() - this.crowdAt < CROWD_MS) return;
+    this.crowdAt = this.ctx.clock.now();
     this.ctx.sfx(kind === 'tomato' ? 'boo' : 'applause');
     if (kind === 'tomato' && Math.random() < 0.2) this.chat('rentTomato');
   }

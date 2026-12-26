@@ -110,10 +110,11 @@ test('the winner stays a secret until it is champion, and every job is paid', ()
     game.action(players[0], 'vote', 5);
     players.forEach((p) => game.action(p, 'vote', 1));
     game.action(players[0], 'vote', 0);
-    until(stageIs(tv, 'out'));
+    until(stageIs(tv, 'result'));
     const [loser, winner] = tv().ring!.fighters;
     assert.deepEqual([loser.votes, winner.votes, winner.won], [0, 3, true]);
-    assert.ok(loser.credits && !winner.credits && winner.points === undefined);
+    assert.ok([loser, winner].every((f) => !f.credits && f.points === undefined));
+    assert.ok(players.every((_, i) => !phone(i).jobs));
     champion = winner.id;
   }
   until(() => scene(0).startsWith('champion'));

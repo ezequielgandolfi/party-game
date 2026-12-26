@@ -76,7 +76,7 @@ class FuneralGame extends TurnGame implements Game {
   private stage?: FuneralTv['stage'];
   /** When the card on the TV has been read, so the next one may come. */
   private readyAt = 0;
-  private waiting = new Step();
+  private waiting = new Step(this.ctx.clock);
   private queued = false;
   private cards = 0;
   private over?: FuneralTv['over'];
@@ -167,7 +167,7 @@ class FuneralGame extends TurnGame implements Game {
   /** People may choose while Norbert is still reading, but their card waits for him. */
   private whenRead(next: () => void) {
     this.stop();
-    const ms = this.readyAt - Date.now();
+    const ms = this.readyAt - this.ctx.clock.now();
     if (ms <= 0) {
       next();
       return;
@@ -182,7 +182,7 @@ class FuneralGame extends TurnGame implements Game {
 
   private present(show: Omit<ShowView, 'n' | 'by'>, said: number) {
     this.show = { ...show, n: ++this.cards, by: this.turn.id };
-    this.readyAt = Date.now() + Math.max(SHOW_MS, said + 300);
+    this.readyAt = this.ctx.clock.now() + Math.max(SHOW_MS, said + 300);
   }
 
   private spend(card: Card, plays = 1) {

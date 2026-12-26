@@ -48,7 +48,7 @@ export class TasksGame extends TimedGame implements Game {
   private votes = new Map<Player, string[]>();
   private revealed = false;
   private leftAt = new Map<Player, number>();
-  private camera = new Step();
+  private camera = new Step(this.ctx.clock);
   private scores: Scoreboard;
   private tasks: Task[];
 
@@ -221,7 +221,7 @@ export class TasksGame extends TimedGame implements Game {
   /** Whoever just left may only have the camera open. */
   protected advance() {
     if (this.phase === 'shoot') {
-      const since = Date.now() - CAMERA_MS;
+      const since = this.ctx.clock.now() - CAMERA_MS;
       const away = this.ctx.players.filter((p) => !p.connected && !this.isDone(p)).map((p) => this.leftAt.get(p) ?? 0);
       const recent = away.filter((at) => at > since);
       if (recent.length) {
@@ -234,7 +234,7 @@ export class TasksGame extends TimedGame implements Game {
   }
 
   presence(player: Player) {
-    if (!player.connected) this.leftAt.set(player, Date.now());
+    if (!player.connected) this.leftAt.set(player, this.ctx.clock.now());
     super.presence(player);
   }
 

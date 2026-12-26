@@ -32,8 +32,8 @@ interface Page {
 
 class DefuseGame implements Game {
   private phase: Phase = 'intro';
-  private step = new Step();
-  private hurry = new Step();
+  private step: Step;
+  private hurry: Step;
   private level = 0;
   private bombs = 0;
   private strikes = 0;
@@ -46,6 +46,8 @@ class DefuseGame implements Game {
   private won = false;
 
   constructor(private ctx: GameContext) {
+    this.step = new Step(ctx.clock);
+    this.hurry = new Step(ctx.clock);
     // Juniors have seen how it's done before their turn.
     this.queue = shuffle(ctx.players).sort((a, b) => Number(a.junior) - Number(b.junior));
     this.defuser = this.queue[0];

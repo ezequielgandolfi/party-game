@@ -1,4 +1,4 @@
-import { huntOf, PLACES, placeOf, trickOf, type HuntId, type PlaceId, type TrickId } from '../../games/smell/content.ts';
+import { HALF_SIZE, halfOf, huntOf, placeOf, trickOf, type HuntId, type PlaceId, type TrickId } from '../../games/smell/content.ts';
 import { HEARTS, type SeatView, type SmellFinalPhone, type SmellPhone, type WhoPhone } from '../../games/smell/view.ts';
 import type { PhoneState } from '../../shared/protocol.ts';
 import { avatar } from '../lib/avatar.ts';
@@ -38,7 +38,7 @@ type Choice = { place?: PlaceId; card?: string };
 const couldBe = (d: SmellPhone, id: PlaceId) => d.seats.filter((s) => {
   if (d.phase === 'show') return s.at === id;
   const trail = d.trails.find((t) => t.who === s.id);
-  return s.hand.includes(id) && (!trail || trail.half === placeOf(id).half);
+  return s.hand.includes(id) && (!trail || trail.half === halfOf(d.map, id));
 }).length;
 
 function heading(d: SmellPhone, me: SeatView | undefined): [string, string] {
@@ -48,7 +48,7 @@ function heading(d: SmellPhone, me: SeatView | undefined): [string, string] {
   }
   if (d.phase === 'choose') {
     if (!me) return d.pick ? [`You wait at ${placeOf(d.pick).name}`, 'You can still move after the sniff.'] : ['Where do you hunt?', 'The numbers say how many could be there.'];
-    return d.done ? [`You go to ${placeOf(d.pick!).name}`, 'You can change it until everybody is ready.'] : ['Where do you hide?', 'Tap a place to see how it helps you.'];
+    return d.done ? [`You go to ${placeOf(d.pick!).name}`, 'You can change it until everybody is ready.'] : ['Where do you hide?', me.strong ? 'You are strong: today a catch costs no hearts.' : 'Tap a place to see how it helps you.'];
   }
   if (d.phase === 'trail') {
     if (!me) return [d.title, d.done ? 'Off you go. Look at the TV.' : 'Choose where to pounce.'];
@@ -67,7 +67,7 @@ function grid(d: SmellPhone, me: SeatView | undefined, chosen: Choice, choose: (
       h('i', { html: placeArt(id) }), h('span', {}, placeOf(id).name.replace('The ', '')), !me && h('b', { class: count ? '' : 'smell-zero' }, String(count)));
   };
   const half = (name: 'north' | 'south') => h('div', { class: `smell-row ${d.phase === 'trail' && d.trails.some((t) => t.half === name) ? 'trailed' : ''}` }, h('small', {}, name),
-    ...PLACES.filter((p) => p.half === name).map((p) => tile(p.id)));
+    ...(name === 'north' ? d.map.slice(0, HALF_SIZE) : d.map.slice(HALF_SIZE)).map(tile));
   return h('div.smell-grid', {}, half('north'), half('south'));
 }
 
@@ -75,13 +75,13 @@ function grid(d: SmellPhone, me: SeatView | undefined, chosen: Choice, choose: (
 const table = (state: PhoneState, d: SmellPhone) => h('div.smell-grid.smell-table', { 'data-count': d.seats.length }, ...d.seats.map((s) => {
   const p = state.players.find((x) => x.id === s.id)!;
   return h('div.smell-line', {}, avatar(p), h('div.smell-of', {}, h('b', {}, p.name), h('span', {}, hearts(s.hearts, HEARTS), stink(s.smell))),
-    h('div.smell-minis', {}, ...PLACES.map((place) => h('i', { class: s.hand.includes(place.id) ? 'open' : s.used.includes(place.id) ? 'used' : 'unknown', html: placeArt(place.id) }))));
+    h('div.smell-minis', {}, ...d.map.map((id) => h('i', { class: s.hand.includes(id) ? 'open' : s.used.includes(id) ? 'used' : 'unknown', html: placeArt(id) }))));
 }));
 
 function strip(d: SmellPhone, me: SeatView | undefined, chosen: Choice, choose: (c: Choice) => void) {
   const cards = me ? d.tricks.map((id) => ({ id: id as string, name: trickOf(id).name, art: trickArt(id), on: d.trick === id, off: !!d.usable.length && !d.usable.includes(id) }))
-    : d.hunts.map((id) => ({ id: id as string, name: huntOf(id).name, art: huntArt(id), on: d.hunt === id, off: false }));
-  if (!cards.length) return h('p.smell-none', {}, 'No trick cards. The beach has some.');
+    : d.hunts.map((id) => ({ id: id as string, name: huntOf(id).name, art: huntArt(id), on: d.hunt === id, off: d.toothache }));
+  if (!cards.length) return h('p.smell-none', {}, 'You have no trick cards.');
   return h('div.smell-strip', {}, ...cards.map((c) => h('button', { class: `smell-chip ${c.on ? 'played' : ''} ${c.off ? 'off' : ''} ${chosen.card === c.id ? 'chosen' : ''}`, onclick: () => choose({ card: c.id }) },
     h('i', { html: c.art }), h('span', {}, c.name))));
 }
@@ -96,7 +96,7 @@ function detail(d: SmellPhone, me: SeatView | undefined, chosen: Choice): [strin
     const { name, does } = me ? trickOf(chosen.card as TrickId) : huntOf(chosen.card as HuntId);
     return [name, does];
   }
-  if (!me) return [`Dinner: ${d.dinner} of ${d.goals.dinner}`, d.drools ? 'You hunt in one place, and drool in another. You may play one card a day.' : 'You hunt in one place, and may play one card a day.'];
+  if (!me) return [`Dinner: ${d.dinner} of ${d.goals.dinner}`, d.toothache ? 'You have a toothache, so you play no hunt card today.' : d.drools ? 'You hunt in one place, and drool in another. You may play one card a day.' : 'You hunt in one place, and may play one card a day.'];
   return [`Rescue: ${d.rescue} of ${d.goals.rescue}`, d.phase === 'choose' && !d.done ? 'The creature sees your used cards. The smelliest of you leaves a trail.' : 'Stay calm. It smells fear, and everything else.'];
 }
 
@@ -109,7 +109,7 @@ function buttons(d: SmellPhone, me: SeatView | undefined, chosen: Choice, ctx: P
     const nose = card === 'nose';
     return [
       !!card && !d.played && (d.hunt === card ? button('Take it back', () => ctx.act('card', null), 'plain')
-        : button(nose ? (before ? 'Only after the sniff' : 'Sniff again now') : 'Play it today', () => ctx.act('card', card), 'plain', nose && (before || d.calm))),
+        : button(d.toothache ? 'Toothache' : nose ? (before ? 'Only after the sniff' : 'Sniff again now') : 'Play it today', () => ctx.act('card', card), 'plain', d.toothache || (nose && (before || d.calm)))),
       !!place && d.drools && place !== d.pick && button(place === d.spill ? 'No drool' : 'Drool here', () => ctx.act('drool', place === d.spill ? null : place), 'slime'),
       !!place && place !== d.pick && button('Hunt here', () => ctx.act('hunt', place)),
       !before && (!place || place === d.pick) && button(d.pick ? `Pounce: ${placeOf(d.pick).name}` : 'Choose a place', () => ctx.act('ready'), 'red', !d.pick),

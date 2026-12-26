@@ -1,4 +1,5 @@
 import type { Player } from '../../server/game.ts';
+import type { PausableClock } from '../../shared/pausable.ts';
 import { shuffle } from '../../server/random.ts';
 import { isHard, KIND_IDS, makeChallenge } from '../five/challenges.ts';
 import type { Challenge, Result, Way } from '../five/view.ts';
@@ -36,6 +37,7 @@ interface Score {
 }
 
 interface Setup {
+  clock: PausableClock;
   players: Player[];
   format: FormatId;
   leader: Player;
@@ -113,7 +115,7 @@ export class Contest {
 
   begin(stage: 'play' | 'race') {
     this.stage = stage;
-    this.startedAt = Date.now();
+    this.startedAt = this.setup.clock.now();
   }
 
   bet(p: Player, value: unknown) {
@@ -138,14 +140,14 @@ export class Contest {
   finish(p: Player, value: unknown) {
     const s = this.of(p);
     if (this.isDone(p)) return false;
-    const time = (Date.now() - this.startedAt) / (p.junior ? JUNIOR_TIME : 1);
+    const time = (this.setup.clock.now() - this.startedAt) / (p.junior ? JUNIOR_TIME : 1);
     if (this.stage === 'race') {
       const { at, result } = (value ?? {}) as { at?: number; result?: Result };
       if (at !== s.at || (result !== 'win' && result !== 'fail')) return false;
       s.at++;
       s.result = result;
       if (result === 'win') s.wins++;
-      if (s.wins >= this.goal(p)) s.finishedAt = Date.now() - this.startedAt;
+      if (s.wins >= this.goal(p)) s.finishedAt = this.setup.clock.now() - this.startedAt;
       return true;
     }
     if (this.stage !== 'play' || (value !== 'win' && value !== 'fail')) return false;

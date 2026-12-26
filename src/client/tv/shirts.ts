@@ -156,12 +156,11 @@ function corner(name: string) {
         shown = f.votes ?? -1;
         replace(votes, ...Array.from({ length: Math.max(0, shown) }, (_, i) => h('div.shirts-vote', { html: ROSETTE, style: `animation-delay:${0.2 + i * 0.22}s` })));
       }
-      const streak = f.won && stage !== 'result' && stage !== 'out' ? 0 : f.streak;
+      const streak = f.won && stage !== 'result' ? 0 : f.streak;
       wins.textContent = streak ? `${streak} ${streak === 1 ? 'win' : 'wins'}` : '';
       wins.classList.toggle('on', streak > 0);
       el.classList.toggle('won', !!f.won);
       el.classList.toggle('lost', f.won === false);
-      el.classList.toggle('out', stage === 'out' && f.won === false);
     },
   };
 }
@@ -171,7 +170,7 @@ function boutTitle(ring: RingView, round: number) {
   return `Tournament ${round + 1}`;
 }
 
-function middle(state: TvState, ring: RingView): (Node | string | false)[] {
+function middle(ring: RingView): (Node | string | false)[] {
   const [left] = ring.fighters;
   switch (ring.stage) {
     case 'open': return [];
@@ -181,11 +180,6 @@ function middle(state: TvState, ring: RingView): (Node | string | false)[] {
     case 'count': return [h('div.shirts-call.display', {}, 'The votes')];
     case 'judge': return [h('div.shirts-call.display', {}, left.votes ? 'A tie!' : 'No votes!'), h('div.shirts-note', {}, 'Norbert has to decide')];
     case 'result': return [h('div.shirts-arrow', { class: `shirts-arrow ${left.won ? '' : 'flip'}` }), h('div.shirts-call.display', {}, ring.kind === 'final' ? 'Champion!' : 'Winner!')];
-    case 'out': {
-      const loser = left.won ? ring.fighters[1] : left;
-      return [h('div.shirts-sheet', { class: `shirts-sheet ${left.won ? 'flip' : ''}` }, h('div.shirts-sheet-title', {}, 'Who made the loser?'), creditList(state, loser.credits!),
-        h('div.shirts-paid', {}, loser.points ? `+${loser.points} for each job` : 'No points at all'))];
-    }
   }
 }
 
@@ -213,7 +207,7 @@ const ringScene: Scene = (root, first) => {
     if (key === shown) return;
     const fresh = !shown.startsWith(`${ring.number}${ring.stage}`);
     shown = key;
-    replace(centre, ...middle(state, ring));
+    replace(centre, ...middle(ring));
     centre.classList.toggle('still', !fresh);
     if (fresh && ring.stage === 'result') confetti(root, ring.kind === 'final' ? 80 : 24);
     if (ring.stage === 'show') root.querySelectorAll('.confetti').forEach((c) => c.remove());

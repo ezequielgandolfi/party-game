@@ -20,6 +20,9 @@
 .survey-note b { color: var(--sun); }
 .survey-note em { margin-left: 22px; padding: 7px 16px 2px; border-radius: 12px; background: var(--tomato); font-style: normal; font-weight: 800; }
 .survey-note span { margin-left: 26px; }
+.survey-note .survey-decides { padding: 7px 16px 2px; border-radius: 12px; background: var(--sun); color: var(--ink); font-weight: 800; }
+.scene[data-scene=survey-play] .timer.paused { opacity: .55; animation: none; }
+.scene[data-scene=survey-play] .timer.paused::after { content: 'Stopped'; position: absolute; left: -10px; right: -10px; bottom: -20px; padding: 6px 0 1px; border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 24px; font-weight: 800; line-height: 1; text-align: center; }
 .survey-question { position: absolute; left: 392px; top: 66px; width: 1010px; height: 116px; display: flex; align-items: center; font-weight: 800; font-size: 46px; line-height: 1.1; }
 .survey-soon { opacity: .6; }
 .survey-sheet { --row: calc(526px / var(--rows)); position: absolute; left: 390px; top: 206px; width: 1140px; height: 566px; padding: 28px 24px 0 16px; border: 6px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 10px 0 rgba(0, 0, 0, .3); }

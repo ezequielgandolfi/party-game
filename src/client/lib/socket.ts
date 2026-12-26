@@ -1,4 +1,5 @@
 import type { FromClient } from '../../shared/protocol.ts';
+import { real } from './freeze.ts';
 
 export class Socket<In> {
   private ws?: WebSocket;
@@ -18,7 +19,7 @@ export class Socket<In> {
 
   connect() {
     this.stopped = false;
-    clearTimeout(this.timer);
+    real.clearTimeout(this.timer);
     this.ws?.close();
     const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
     this.ws = ws;
@@ -33,13 +34,13 @@ export class Socket<In> {
       if (this.ws !== ws) return;
       this.onStatus(false, e.code);
       if (this.stopped) return;
-      this.timer = window.setTimeout(() => this.connect(), Math.min(4000, 400 * 2 ** this.retry++));
+      this.timer = real.setTimeout(() => this.connect(), Math.min(4000, 400 * 2 ** this.retry++));
     };
   }
 
   stop() {
     this.stopped = true;
-    clearTimeout(this.timer);
+    real.clearTimeout(this.timer);
   }
 
   send(msg: FromClient) {

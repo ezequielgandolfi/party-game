@@ -53,8 +53,9 @@ const play: Scene = (root, first) => {
   const strikes = Array.from({ length: STRIKES }, () => h('i.display', {}, 'X'));
   const status = h('div.survey-status');
   const host = d.host && byId(first, d.host);
+  const judge = host && h('span');
   root.append(
-    h('div.survey-note', {}, h('b', {}, d.sudden ? 'Sudden death' : `Question ${d.round}`), d.times > 1 && h('em', {}, `Points x${d.times}`), host && h('span', {}, 'Host: ', host.nick)),
+    h('div.survey-note', {}, h('b', {}, d.sudden ? 'Sudden death' : `Question ${d.round}`), d.times > 1 && h('em', {}, `Points x${d.times}`), judge),
     h('div.survey-question', {}, question),
     h('div.survey-sheet', { style: `--rows:${Math.max(4, d.rows.length)}` }, h('div.survey-clip'), ...rows.map((r) => r.el), versus, cross),
     h('div.survey-strip', {}, h('div.survey-strikes', {}, ...strikes), status, h('div.survey-bank', {}, h('span', {}, 'At stake'), bank)),
@@ -93,6 +94,10 @@ const play: Scene = (root, first) => {
       crossed = key;
       cross.textContent = wrong ? 'X'.repeat(now.reason === 'play' ? now.strikes : 1) : '';
       cross.classList.toggle('survey-bam', wrong);
+    }
+    if (host && judge) {
+      judge.textContent = now.deciding ? `${host.nick} decides...` : `Host: ${host.nick}`;
+      judge.classList.toggle('survey-decides', now.deciding);
     }
     strikes.forEach((el, i) => el.classList.toggle('survey-lit', i < now.strikes));
     bank.textContent = String(now.bank);

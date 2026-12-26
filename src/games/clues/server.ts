@@ -44,7 +44,7 @@ class CluesGame extends TimedGame implements Game {
   private missed = new Map<Player, { text: string; count: number }>();
   private found = new Map<Player, { points: number; speed: number }>();
   private spokeAt = 0;
-  private away?: ReturnType<typeof setTimeout>;
+  private away?: number;
   private scores: Scoreboard;
 
   constructor(ctx: GameContext) {
@@ -101,7 +101,7 @@ class CluesGame extends TimedGame implements Game {
     this.secret ??= pick(this.choices);
     markUsed('clues', [this.secret]);
     this.phase = 'play';
-    this.spokeAt = Date.now();
+    this.spokeAt = this.ctx.clock.now();
     this.clearDraft();
     this.ctx.sfx('whoosh');
     this.collect(BUILD_MS + this.ctx.say('cluesStart'), () => this.reveal(), false);
@@ -155,9 +155,9 @@ class CluesGame extends TimedGame implements Game {
     this.missed.set(player, { text, count: (last?.count ?? 0) + 1 });
     this.addGuess({ player: player.id, text });
     this.ctx.sfx('pop');
-    if (!this.ctx.talking() && Date.now() - this.spokeAt > QUIET_MS) {
+    if (!this.ctx.talking() && this.ctx.clock.now() - this.spokeAt > QUIET_MS) {
       this.ctx.say('cluesWrong');
-      this.spokeAt = Date.now();
+      this.spokeAt = this.ctx.clock.now();
     }
     this.ctx.push();
   }
@@ -178,7 +178,7 @@ class CluesGame extends TimedGame implements Game {
     // The last one gets no line, because the reveal follows at once.
     if (this.found.size < this.guessers.filter((p) => p.connected).length && !this.ctx.talking()) {
       this.ctx.say(this.found.size === 1 ? 'cluesFirst' : 'cluesFound', nameOf(player));
-      this.spokeAt = Date.now();
+      this.spokeAt = this.ctx.clock.now();
     }
     this.ctx.push();
     this.advance();
@@ -191,7 +191,7 @@ class CluesGame extends TimedGame implements Game {
   }
 
   private reveal() {
-    clearTimeout(this.away);
+    this.ctx.clock.clear(this.away);
     this.stop();
     this.phase = 'reveal';
     for (const [p, { points }] of this.found) this.scores.award(p, points);
@@ -235,14 +235,14 @@ class CluesGame extends TimedGame implements Game {
 
   /** Without a knower there are no clues to wait for. */
   private watchKnower() {
-    clearTimeout(this.away);
+    this.ctx.clock.clear(this.away);
     if (!this.knower.connected && this.ctx.players.some((p) => p.connected)) {
-      this.away = setTimeout(() => this.reveal(), AWAY_MS);
+      this.away = this.ctx.clock.setTimeout(() => this.reveal(), AWAY_MS);
     }
   }
 
   dispose() {
-    clearTimeout(this.away);
+    this.ctx.clock.clear(this.away);
     super.dispose();
   }
 
@@ -285,7 +285,7 @@ class CluesGame extends TimedGame implements Game {
       if (player !== this.knower) this.guess(player, this.secret!.text);
     } else if (action === 'stop') this.reveal();
     else if (action === 'game' && player) {
-      clearTimeout(this.away);
+      this.ctx.clock.clear(this.away);
       this.stop();
       this.scores.fakeRound(player, 1000);
       this.scores.putFirst(player, 100);

@@ -52,7 +52,7 @@ class AgentsGame extends TimedGame implements Game {
   private guessesLeft = 0;
   private clue?: ClueView;
   private pointing = new Map<Player, number>();
-  private lock = new Step();
+  private lock = new Step(this.ctx.clock);
   private locking?: number;
   private winner?: TeamId | 'nobody';
   private trapped = false;

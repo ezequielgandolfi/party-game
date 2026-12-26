@@ -40,7 +40,7 @@ class SolitaireGame extends TimedGame implements Game {
   private hands = new Map<Player, Hand>();
   private first?: Player;
   private startedAt = 0;
-  private chat = new Step();
+  private chat = new Step(this.ctx.clock);
   private leader?: Player;
   private board: Scoreboard;
   private ending: Ending;
@@ -64,7 +64,7 @@ class SolitaireGame extends TimedGame implements Game {
     for (const p of this.ctx.players) {
       this.hands.set(p, { table: copy(table), past: [], state: 'playing', regrets: 0, bonus: 0, halfway: false, seen: new Set(), idle: 0 });
     }
-    this.startedAt = Date.now();
+    this.startedAt = this.ctx.clock.now();
     this.ctx.music('lounge');
     this.ctx.sfx('card');
     this.ctx.say('solitaireDeal');
@@ -161,7 +161,7 @@ class SolitaireGame extends TimedGame implements Game {
     table.stock = [];
     table.waste = [];
     hand.state = 'done';
-    hand.took = Math.round((Date.now() - this.startedAt) / 1000);
+    hand.took = Math.round((this.ctx.clock.now() - this.startedAt) / 1000);
     hand.bonus = DONE_POINTS + Math.max(0, Math.floor((DEAL_MS / 1000 - hand.took) / SECONDS_PER_POINT));
     this.ctx.sfx('levelup');
     if (this.first || this.ctx.players.length === 1) {

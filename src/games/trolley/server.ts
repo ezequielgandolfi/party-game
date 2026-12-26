@@ -86,7 +86,7 @@ class TrolleyGame extends TimedGame implements Game {
   private pinned = 0;
   private turn = 0;
   private mayStop = false;
-  private heard = new Step();
+  private heard = new Step(this.ctx.clock);
   private enough = false;
   private objections: Player[] = [];
   private guesses = new Map<Player, Side>();
@@ -440,8 +440,8 @@ class TrolleyGame extends TimedGame implements Game {
       this.mood = mood;
       this.submitted();
     } else if (action === 'bell' && ['board', 'detail', 'pin'].includes(this.stage)) {
-      if (Date.now() - this.lastBell < BELL_MS) return;
-      this.lastBell = Date.now();
+      if (this.ctx.clock.now() - this.lastBell < BELL_MS) return;
+      this.lastBell = this.ctx.clock.now();
       this.ctx.sfx('tram');
       this.stream({ bell: true });
     } else if (action === 'finish' && this.stage === 'talk' && this.mayStop) this.nextTalk(this.turn + 1);
@@ -458,8 +458,8 @@ class TrolleyGame extends TimedGame implements Game {
     const before = Math.sign(this.lever);
     this.lever = Math.min(1, Math.max(-1, value));
     this.stream({ lever: this.lever });
-    if (Math.sign(this.lever) === before || Date.now() - this.lastClang < CLANG_MS) return;
-    this.lastClang = Date.now();
+    if (Math.sign(this.lever) === before || this.ctx.clock.now() - this.lastClang < CLANG_MS) return;
+    this.lastClang = this.ctx.clock.now();
     this.ctx.sfx('clang');
   }
 

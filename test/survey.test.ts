@@ -158,6 +158,45 @@ test('the host decides, also about what is said out loud, without a sign of the 
   assert.deepEqual([tv().stage, tv().speaker], ['choose', tv().duel[1]]);
 });
 
+test('the host stops the clock, which also waits while the host looks for the answer', () => {
+  const { game, players, tv, by, phone, speaker, settle } = begin(3, true);
+  const [host] = players;
+  const clock = () => game.tvView().timer;
+  game.action(by(tv().duel[0]), 'press', undefined);
+  const { turn } = phone(host);
+  wait(5);
+  game.action(speaker(), 'clock', { turn, stop: true });
+  assert.ok(!clock()!.paused);
+  game.action(host, 'clock', { turn, stop: true });
+  const left = clock()!.endsIn;
+  wait(60);
+  assert.deepEqual([tv().stage, clock()!.endsIn, phone(host).clock], ['answer', left, 'stopped']);
+  game.action(host, 'clock', { turn, stop: false });
+  wait(3);
+  assert.equal(clock()!.endsIn, left - 3000);
+  game.action(host, 'clock', { turn, stop: true });
+  game.action(speaker(), 'answer', 'cat');
+  wait(60);
+  assert.deepEqual([tv().stage, tv().deciding, clock()], ['check', true, undefined]);
+  game.action(host, 'match', { turn, id: -1 });
+  settle();
+  assert.equal(tv().speaker, tv().duel[1]);
+  game.action(host, 'clock', { turn: turn + 1, stop: true });
+  host.connected = false;
+  game.presence(host);
+  assert.ok(!clock()!.paused);
+});
+
+test('the same wrong answer again is another mistake', () => {
+  const { game, tv, by, say } = begin(2);
+  const player = by(tv().duel[0]);
+  game.action(player, 'press', undefined);
+  say('dog');
+  game.action(player, 'choose', true);
+  ['cat', 'cat', 'cats'].forEach(say);
+  assert.deepEqual([tv().strikes, tv().reason], [3, 'steal']);
+});
+
 test('without the host, the game goes on by itself', () => {
   const { game, players, tv, by, speaker, settle } = begin(3, true);
   game.action(by(tv().duel[0]), 'press', undefined);

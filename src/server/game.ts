@@ -1,4 +1,5 @@
 import type { DevAction, GameInfo, Music, SceneView, Sfx } from '../shared/protocol.ts';
+import type { PausableClock } from '../shared/pausable.ts';
 import type { LineKey } from '../narration/lines.ts';
 import type { Part } from './narrator.ts';
 
@@ -16,6 +17,8 @@ export interface Player {
 
 export interface GameContext {
   players: Player[];
+  /** For everything that depends on time, because the lead player can pause the game. */
+  clock: PausableClock;
   push(): void;
   /** Plays narration on the TV after whatever is being said, and returns the ms until all of it ends. */
   say(...parts: Part[]): number;
@@ -70,23 +73,40 @@ export interface GameDefinition<T = any> extends GameInfo {
 
 /** One pending step at a time: starting a new one replaces the previous. */
 export class Step {
-  private handle?: NodeJS.Timeout;
+  private handle?: number;
   private fn?: () => void;
   private endsAt = 0;
   private total = 0;
+  /** The ms that were left when it was paused. */
+  private left?: number;
+
+  constructor(private clock: PausableClock) {}
 
   after(ms: number, fn: () => void) {
     this.cancel();
     this.fn = fn;
     this.total = ms;
-    this.endsAt = Date.now() + ms;
-    this.handle = setTimeout(() => this.fire(), ms);
+    this.endsAt = this.clock.now() + ms;
+    this.handle = this.clock.setTimeout(() => this.fire(), ms);
   }
 
   /** Waits for `fire`, however long it takes. For the introduction, which ends when the lead player is ready. */
   hold(fn: () => void) {
     this.cancel();
     this.fn = fn;
+  }
+
+  pause() {
+    if (!this.handle || this.left !== undefined) return;
+    this.left = Math.max(0, this.endsAt - this.clock.now());
+    this.clock.clear(this.handle);
+  }
+
+  resume() {
+    if (this.left === undefined) return;
+    this.endsAt = this.clock.now() + this.left;
+    this.handle = this.clock.setTimeout(() => this.fire(), this.left);
+    this.left = undefined;
   }
 
   fire() {
@@ -96,11 +116,12 @@ export class Step {
   }
 
   cancel() {
-    clearTimeout(this.handle);
-    this.fn = undefined;
+    this.clock.clear(this.handle);
+    this.handle = this.left = this.fn = undefined;
   }
 
   view() {
-    return { endsIn: Math.max(0, this.endsAt - Date.now()), total: this.total };
+    const paused = this.left !== undefined;
+    return { endsIn: this.left ?? Math.max(0, this.endsAt - this.clock.now()), total: this.total, ...(paused && { paused }) };
   }
 }

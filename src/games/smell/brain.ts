@@ -1,4 +1,4 @@
-import { PLACES, placeOf, type Half, type PlaceId } from './content.ts';
+import { halfOf, placeOf, type Half, type PlaceId } from './content.ts';
 import { HEARTS, TRICK_HAND, type SeatView, type SmellShared } from './view.ts';
 
 /** How much a passenger wants to go somewhere. It uses only what everybody can see. */
@@ -7,7 +7,7 @@ function wish(seat: SeatView, id: PlaceId, d: SmellShared): number {
   const near = d.dinner / d.goals.dinner;
   const value: Record<PlaceId, number> = {
     wreck: 3.2,
-    jungle: seat.hand.length + used < PLACES.length ? 1.9 : 0,
+    jungle: seat.hand.length + used < d.map.length ? 1.9 : 0,
     cave: seat.hearts < HEARTS ? 2.4 : 0,
     lab: seat.tricks < TRICK_HAND - 1 ? 2.6 : 0.8,
     nest: d.dinner ? 2.4 + near * 2 : 0,
@@ -16,6 +16,13 @@ function wish(seat: SeatView, id: PlaceId, d: SmellShared): number {
     swamp: used * 0.75,
     meadow: 1 + near,
     shop: d.seats.filter((s) => s.used.length).length * 0.6,
+    geyser: d.seats.reduce((sum, s) => sum + Math.min(1, s.smell), 0) * 0.5,
+    dentist: 1.2 + near,
+    canteen: d.seats.filter((s) => s.hearts < HEARTS).length * 1.2,
+    post: 0.4 + d.seats.filter((s) => s !== seat && s.tricks < TRICK_HAND).length * 0.6,
+    cliff: d.seats.filter((s) => s.hand.includes('cliff')).length > 1 ? 2.2 : 0,
+    lost: Math.min(2, used) * 0.8,
+    gym: seat.hearts < HEARTS ? 1.6 : 0.9,
   };
   return value[id] - placeOf(id).smell * 0.3;
 }
@@ -34,13 +41,12 @@ function draw(options: Odds): PlaceId {
   return [...options.keys()][0];
 }
 
-const ALL = PLACES.map((p) => p.id);
 /** How much a passenger fears a place where the creature surely goes. */
 const FEAR = 6;
 
 function hunger(d: SmellShared, plans: Odds[], except?: PlaceId): Odds {
   const hope = (id: PlaceId) => d.seats.reduce((sum, seat, i) => sum + (plans[i].get(id) ?? 0) * (seat.hearts === 1 ? 1.4 : 1), 0);
-  return odds(ALL.filter((id) => id !== except), (id) => 6 * hope(id));
+  return odds(d.map.filter((id) => id !== except), (id) => 6 * hope(id));
 }
 
 /** Where everybody probably goes, if they think about the creature, and it thinks about them. */
@@ -64,7 +70,7 @@ export function wander(seat: SeatView, d: SmellShared, except?: PlaceId): PlaceI
 export function stalk(d: SmellShared, except?: PlaceId): PlaceId {
   const plans = guess(d, d.seats.map((s) => s.hand)).map((plan, i) => {
     const half: Half | undefined = d.trails.find((t) => t.who === d.seats[i].id)?.half;
-    return odds([...plan.keys()].filter((id) => !half || placeOf(id).half === half), (id) => Math.log(plan.get(id)!));
+    return odds([...plan.keys()].filter((id) => !half || halfOf(d.map, id) === half), (id) => Math.log(plan.get(id)!));
   });
   return draw(hunger(d, plans, except));
 }

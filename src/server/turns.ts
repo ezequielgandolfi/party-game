@@ -10,22 +10,34 @@ export abstract class TurnGame extends TimedGame {
   protected active?: Player;
   /** `collect` stops the previous step first, so this is who becomes active after that. */
   private upNext?: Player;
-  private grace = new Step();
+  private grace = new Step(this.ctx.clock);
 
   /** Waits for one player to decide. The action has to call `stop`. Without one in time, `otherwise` decides. */
-  protected waitFor(player: Player, ms: number, otherwise: () => void) {
+  protected waitFor(player: Player, ms: number, otherwise: () => void, clockless = false) {
     this.upNext = player;
     this.ctx.buzz(player, 200);
-    this.collectCalmly(ms + this.ctx.talking(), () => {
+    const next = () => {
       this.stop();
       otherwise();
-    });
+    };
+    if (clockless) this.collect(ms, next, false, true);
+    else this.collectCalmly(ms + this.ctx.talking(), next);
     if (!player.connected) this.giveUpSoon();
   }
 
   /** Nobody has to wait for a player who is alone, so a phone that sleeps decides nothing. */
   private giveUpSoon() {
-    if (this.ctx.players.length > 1) this.grace.after(GRACE_MS, () => this.step.fire());
+    if (this.ctx.players.length > 1 && !this.paused) this.grace.after(GRACE_MS, () => this.step.fire());
+  }
+
+  protected pauseClock() {
+    super.pauseClock();
+    this.grace.cancel();
+  }
+
+  protected resumeClock() {
+    super.resumeClock();
+    if (this.active && !this.active.connected) this.giveUpSoon();
   }
 
   /** Whether this player can decide now. */

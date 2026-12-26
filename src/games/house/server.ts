@@ -43,7 +43,7 @@ class HouseGame extends TimedGame implements Game {
   private act: HouseView['act'] = { n: 0 };
   private victim?: Seat;
   /** What his arm does while the others play. */
-  private aside = new Step();
+  private aside = new Step(this.ctx.clock);
   private board: Scoreboard;
   private ending: Ending;
 

@@ -4,6 +4,7 @@ import { NICKNAMES, type LineKey } from '../narration/lines.ts';
 import {
   LOOK_COUNT, type Browse, type DevAction, type FromClient, type Opening, type PublicPlayer, type SceneView, type Sfx, type ToPhone, type ToTv, type UpdateView,
 } from '../shared/protocol.ts';
+import { PausableClock } from '../shared/pausable.ts';
 import { readFavorites, saveFavorite } from './favorites.ts';
 import type { Game, GameContext, GameDefinition, Player, Prepared } from './game.ts';
 import { linesOf, nameOf, nickname, type Narrator, type Part } from './narrator.ts';
@@ -41,24 +42,30 @@ export class Room {
   private players: Player[] = [];
   private tvs = new Set<WebSocket>();
   private devTvs = new WeakSet<WebSocket>();
+  /** Everything that a pause has to stop runs on this. */
+  private clock = new PausableClock();
   private quietAt = 0;
   private phones = new Map<string, WebSocket>();
   private game?: { def: GameDefinition; run: Game; players: Player[]; lines: string[] };
   private starting?: string;
   private prepared = new Map<GameDefinition, Prepared<unknown>>();
   private newcomers: Player[] = [];
+  /** Who got the remote from the previous lead player. Without them, it's the first who is here. */
+  private lead?: Player;
+  /** Who was here when the game was paused, and what phones sent just before they knew. */
+  private paused?: { here: Player[]; late: (() => void)[] };
   private greeting = false;
   private gameCount = 0;
   private browsed?: string;
   /** Whether the game waits for the lead player before its first round. */
   private introducing = false;
-  private explained?: NodeJS.Timeout;
+  private explained?: number;
   private rules = false;
   private onlyFavorites = false;
   private onlyPlayable = false;
   private boredom?: NodeJS.Timeout;
   private jokes = 0;
-  private autoplay?: NodeJS.Timeout;
+  private autoplay?: number;
 
   constructor(private options: RoomOptions) {
     this.code = options.code;
@@ -230,6 +237,7 @@ export class Room {
 
   private devActions(): DevAction[] {
     if (this.starting) return [];
+    if (this.paused) return [{ id: 'end', label: 'Back to the lobby' }];
     if (this.game) {
       const skip = this.game.run.canSkip() ? [{ id: 'skip', label: 'Skip' }] : [];
       return [...skip, ...this.game.run.devActions(), { id: 'end', label: 'Back to the lobby' }];
@@ -292,7 +300,7 @@ export class Room {
   }
 
   private presence(player: Player) {
-    if (this.game?.players.includes(player)) this.game.run.presence(player);
+    if (!this.paused && this.game?.players.includes(player)) this.game.run.presence(player);
     this.push();
   }
 
@@ -307,11 +315,17 @@ export class Room {
       case 'room:end':
         if (vip && this.game) this.exitGame();
         return;
+      case 'room:pause':
+        if (vip && this.game && !this.introducing && !this.paused) this.pause();
+        return;
+      case 'room:resume':
+        if (vip) this.resume();
+        return;
       case 'room:ready':
         if (vip && this.introducing) this.skip();
         return;
       case 'room:skip':
-        if (vip && this.game?.run.canSkip()) this.skip();
+        if (vip && !this.paused && this.game?.run.canSkip()) this.skip();
         return;
       case 'room:browse': {
         if (!vip || this.playing || (value !== 1 && value !== -1)) return;
@@ -380,9 +394,38 @@ export class Room {
         }
         return;
       }
+      case 'room:lead': {
+        const target = this.players.find((p) => p.id === value);
+        if (!vip || this.playing || !target || target === player || !this.canLead(target)) return;
+        this.lead = target;
+        this.sfx('ding');
+        this.toPhone(target, { t: 'buzz', ms: 200 });
+        this.push();
+        return;
+      }
       default:
-        if (this.game?.players.includes(player)) this.game.run.action(player, action, value);
+        if (this.paused) this.paused.late.push(() => this.act(player, action, value));
+        else if (this.game?.players.includes(player)) this.game.run.action(player, action, value);
     }
+  }
+
+  private pause() {
+    this.paused = { here: this.game!.players.filter((p) => p.connected), late: [] };
+    this.clock.pause();
+    this.push();
+  }
+
+  private resume() {
+    if (!this.paused) return;
+    const { here, late } = this.paused;
+    this.paused = undefined;
+    this.clock.resume();
+    // First, so the TV has its sound back for what follows.
+    this.push();
+    // A phone that slept during the pause and is back never left the game.
+    for (const p of this.game!.players) if (here.includes(p) !== p.connected) this.game?.run.presence(p);
+    for (const act of late) act();
+    this.push();
   }
 
   private show(id: string) {
@@ -419,6 +462,7 @@ export class Room {
     const prepared = this.prepared.get(def);
     const ctx: GameContext = {
       players,
+      clock: this.clock,
       push: () => this.push(),
       say: (...parts) => this.say(...parts),
       talking: () => this.talking(),
@@ -433,24 +477,24 @@ export class Room {
     this.prepare(def);
     this.gameCount++;
     this.game = { def, run, players, lines: prepared?.lines ?? [] };
-    this.autoplay = setInterval(() => players.forEach((p) => p.virtual && run.autoplay(p)), 1000);
+    this.autoplay = this.clock.setInterval(() => players.forEach((p) => p.virtual && run.autoplay(p)), 1000);
     this.interrupt();
     this.introducing = true;
     run.start();
     this.push();
-    this.explained = setTimeout(() => this.push(), this.talking());
+    this.explained = this.clock.setTimeout(() => this.push(), this.talking());
     this.options.narrator.studio.wake();
   }
 
   private endIntroduction() {
     this.introducing = false;
     this.rules = false;
-    clearTimeout(this.explained);
+    this.clock.clear(this.explained);
   }
 
   upload(token: string, photo: Buffer) {
     const player = this.game?.players.find((p) => p.token === token);
-    if (!player || !this.game?.run.upload) return false;
+    if (!player || this.paused || !this.game?.run.upload) return false;
     this.lastActive = Date.now();
     this.game.run.upload(player, photo);
     return true;
@@ -463,6 +507,12 @@ export class Room {
   private exitGame() {
     this.dispose();
     this.game = undefined;
+    if (this.paused) {
+      this.paused = undefined;
+      this.clock.resume();
+      // The TV has to wake up before it hears the rest.
+      this.push();
+    }
     this.toTvs({ t: 'music', name: 'lobby' });
     this.interrupt('backToLobby');
     this.wakeUp();
@@ -472,21 +522,24 @@ export class Room {
 
   private remove(player: Player) {
     this.players = this.players.filter((p) => p !== player);
+    if (this.lead === player) this.lead = undefined;
     const ws = this.phones.get(player.id);
     this.phones.delete(player.id);
     ws?.close(4001, 'removed');
   }
 
   dispose() {
-    clearInterval(this.autoplay);
+    this.clock.clear(this.autoplay);
     this.endIntroduction();
     clearTimeout(this.boredom);
     this.game?.run.dispose();
   }
 
   private vip() {
-    return this.players.find((p) => p.connected && !p.virtual);
+    return this.lead && this.canLead(this.lead) ? this.lead : this.players.find(this.canLead);
   }
+
+  private canLead = (p: Player) => p.connected && !p.virtual;
 
   private openingView(): Opening | undefined {
     if (!this.introducing) return undefined;
@@ -506,6 +559,7 @@ export class Room {
     junior: p.junior,
     connected: p.connected,
     vip: this.vip() === p,
+    virtual: p.virtual,
   });
 
   private gameInfo() {
@@ -552,6 +606,7 @@ export class Room {
       rules: this.showRules,
       starting: this.starting,
       opening: this.openingView(),
+      paused: Boolean(this.paused),
       view: this.game ? this.scoped(this.game.run.tvView()) : { scene: 'lobby', data: {} },
     };
   }
@@ -570,6 +625,7 @@ export class Room {
       rules: this.showRules,
       starting: this.starting,
       opening: this.openingView(),
+      paused: Boolean(this.paused),
       canSkip: this.vip() === player && Boolean(this.game?.run.canSkip()),
       view: playing ? this.scoped(this.game!.run.playerView(player)) : { scene: this.game ? 'waiting' : 'lobby', data: {} },
     };
@@ -584,7 +640,7 @@ export class Room {
   }
 
   private talking() {
-    return Math.max(0, this.quietAt - Date.now());
+    return Math.max(0, this.quietAt - this.clock.now());
   }
 
   private say(...parts: Part[]): number {
@@ -600,7 +656,7 @@ export class Room {
   }
 
   private speak(msg: Extract<ToTv, { t: 'say' }>) {
-    this.quietAt = Date.now() + this.talking() + msg.clips.reduce((sum, c) => sum + c.ms, 0);
+    this.quietAt = this.clock.now() + this.talking() + msg.clips.reduce((sum, c) => sum + c.ms, 0);
     this.toTvs(msg);
   }
 

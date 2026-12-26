@@ -6,6 +6,7 @@ type Listener = (leftMs: number, total: number) => void;
 export class Clock {
   private endsAt = 0;
   private total = 1;
+  private held?: number;
   private interval: number;
 
   constructor(private owner: HTMLElement, private listener: Listener) {
@@ -16,6 +17,8 @@ export class Clock {
     if (!timer) return;
     this.endsAt = Date.now() + timer.endsIn;
     this.total = timer.total;
+    this.held = timer.paused ? timer.endsIn : undefined;
+    this.owner.classList.toggle('paused', !!timer.paused);
     this.listener(timer.endsIn, this.total);
   }
 
@@ -24,6 +27,6 @@ export class Clock {
       if (this.endsAt) clearInterval(this.interval);
       return;
     }
-    if (this.endsAt) this.listener(Math.max(0, this.endsAt - Date.now()), this.total);
+    if (this.endsAt) this.listener(this.held ?? Math.max(0, this.endsAt - Date.now()), this.total);
   }
 }

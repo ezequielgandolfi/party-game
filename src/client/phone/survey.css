@@ -14,7 +14,10 @@
 .survey-options .survey-none { grid-column: 1 / -1; background: rgba(0, 0, 0, .5); }
 .survey-options .survey-likely { border-color: var(--sun); }
 .survey-options button:disabled { opacity: .55; }
-.survey-reveal { flex: none; align-self: center; margin-top: calc(10px * var(--fit)); min-height: 38px; padding: 6px 26px 2px; border-radius: 10px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: calc(19px * var(--fit)); }
+.survey-deciding { flex: none; display: flex; justify-content: center; margin-top: calc(10px * var(--fit)); }
+.survey-clock + .survey-reveal:not([hidden]) { margin-left: 8px; }
+.survey-clock { min-height: 38px; padding: 6px 14px 2px; border-radius: 10px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: calc(17px * var(--fit)); }
+.survey-reveal { min-height: 38px; padding: 6px 14px 2px; border-radius: 10px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: calc(19px * var(--fit)); }
 .survey-reveal:disabled { opacity: .35; }
 .survey-f0 { --side: #ff9a8a; }
 .survey-f1 { --side: #6fd6a8; }

@@ -56,7 +56,7 @@ class MonsterGame extends TimedGame implements Game {
   private fates = new Map<Player, Fate>();
   private runners = new Map<Player, Runner>();
   private monster = MONSTER_START;
-  private beasts = new Set<NodeJS.Timeout>();
+  private beasts = new Set<number>();
   private winners: Player[] = [];
 
   constructor(ctx: GameContext, private questions: Content) {
@@ -227,7 +227,7 @@ class MonsterGame extends TimedGame implements Game {
   }
 
   private later(ms: number, fn: () => void) {
-    const timeout = setTimeout(() => {
+    const timeout = this.ctx.clock.setTimeout(() => {
       this.beasts.delete(timeout);
       fn();
     }, ms);
@@ -297,7 +297,7 @@ class MonsterGame extends TimedGame implements Game {
 
   protected stop() {
     super.stop();
-    for (const timeout of this.beasts) clearTimeout(timeout);
+    for (const timeout of this.beasts) this.ctx.clock.clear(timeout);
     this.beasts.clear();
   }
 

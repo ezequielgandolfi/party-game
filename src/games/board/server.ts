@@ -671,6 +671,7 @@ class BoardGame extends TimedGame implements Game {
     }
     const format = wanted ?? this.formats.pop()!;
     this.contest = new Contest({
+      clock: this.ctx.clock,
       players, format, leader: this.ranking[0], level: Math.min(3, Math.floor((this.round - 1) / 2)), double: this.double, duels: this.duels, coinsOf: (p) => this.seat(p).coins,
     });
     this.phase = 'contest';

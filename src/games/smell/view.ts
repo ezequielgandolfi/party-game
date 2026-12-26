@@ -7,13 +7,17 @@ export const HUNT_HAND = 3;
 /** The day when the creature starts to drool. */
 export const DROOL_DAY = 4;
 
-/** Steps to the end of each track, by the number of players. Balanced with simulated games. */
+/**
+ * Steps to the end of each track, by the number of players. The rescue moves almost every day by itself, and the dinner
+ * only after a catch, so it is much shorter. In simulated games, a perfect creature wins 9 of 10, and one that only
+ * counts cards wins 2 or 3 of 10. People are in between.
+ */
 export const GOALS: Record<number, { rescue: number; dinner: number }> = {
-  3: { rescue: 13, dinner: 11 },
-  4: { rescue: 14, dinner: 11 },
-  5: { rescue: 15, dinner: 12 },
-  6: { rescue: 15, dinner: 12 },
-  7: { rescue: 16, dinner: 13 },
+  3: { rescue: 13, dinner: 8 },
+  4: { rescue: 14, dinner: 8 },
+  5: { rescue: 15, dinner: 8 },
+  6: { rescue: 16, dinner: 8 },
+  7: { rescue: 17, dinner: 8 },
 };
 
 export type Side = 'passengers' | 'creature';
@@ -32,6 +36,8 @@ export interface SeatView {
   /** Only from the reveal on. */
   at?: PlaceId;
   fate?: 'caught' | 'saved';
+  /** Today a catch costs no hearts. */
+  strong: boolean;
   /** What they did in front of everybody today. */
   news?: string;
 }
@@ -57,6 +63,8 @@ export interface Trail {
 export interface SmellShared {
   phase: SmellPhase;
   day: number;
+  /** This game's places. The first half of the list is the north. */
+  map: PlaceId[];
   creature: string;
   goals: { rescue: number; dinner: number };
   rescue: number;
@@ -65,6 +73,8 @@ export interface SmellShared {
   trails: Trail[];
   /** Nobody leaves a trail today. */
   calm: boolean;
+  /** The creature cannot play a hunt card today. */
+  toothache: boolean;
   /** The creature has its second token. */
   drools: boolean;
   title: string;

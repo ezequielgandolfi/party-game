@@ -1,4 +1,5 @@
 import '../lib/old.ts';
+import '../lib/freeze.ts';
 import './tv.css';
 import type { FromClient, ToTv, TvState } from '../../shared/protocol.ts';
 import { h, sceneName } from '../lib/dom.ts';
@@ -93,6 +94,7 @@ import { lobby } from './lobby.ts';
 import { opening } from './opening.ts';
 import { monsterScenes } from './monster.ts';
 import { logo, stream, type Scene } from './scenes.ts';
+import { pauseCover } from './paused.ts';
 import { shipClear, shipFly, shipIntro, shipLost, shipWon } from './ship.ts';
 import { updatePanel } from './update.ts';
 
@@ -190,14 +192,15 @@ const SCENES: Record<string, Scene> = {
 const ROOM_KEY = 'party-room';
 
 const stage = h('div.stage');
-const scenes = h('div.scenes');
+const scenes = h('div.scenes.freezes');
 const bubble = h('div.bubble');
-const host = h('div.host', {}, h('div.norbert', { html: NORBERT }), bubble);
+const host = h('div.host.freezes', {}, h('div.norbert', { html: NORBERT }), bubble);
 const offline = h('div.offline', {}, 'Looking for the server...');
 const notice = h('div.offline');
 const roomTag = h('div.room-tag');
+const cover = pauseCover();
 const updates = updatePanel(() => socket.send({ t: 'update' }));
-stage.append(h('div.hills', { html: HILLS }), scenes, host, roomTag, updates.root, notice, offline);
+stage.append(h('div.hills', { html: HILLS }), scenes, host, roomTag, cover.root, updates.root, notice, offline);
 const app = document.getElementById('app')!;
 app.append(stage);
 const dev = devBar((a, v) => socket.send({ t: 'dev', a, v }));
@@ -243,6 +246,7 @@ function render(state: TvState) {
     update = wait ? (s) => { draw?.(s); wait(s); } : draw;
   }
   update?.(state);
+  cover.render(state);
 }
 
 const socket = new Socket<ToTv>(

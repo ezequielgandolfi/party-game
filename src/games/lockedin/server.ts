@@ -141,7 +141,7 @@ class LockedGame extends TimedGame implements Game {
   private enter(player: Player, { spot: id, code }: { spot: number; code: string }) {
     const spot = id === DOOR ? undefined : this.closedSpot(player, id);
     const lock = id === DOOR ? this.room.door : spot?.code;
-    if (!lock || code.length !== lock.code.length || (this.jammed.get(player) ?? 0) > Date.now()) return false;
+    if (!lock || code.length !== lock.code.length || (this.jammed.get(player) ?? 0) > this.ctx.clock.now()) return false;
     if (code === lock.code) {
       if (spot) this.unlock(player, spot);
       else {
@@ -151,7 +151,7 @@ class LockedGame extends TimedGame implements Game {
       return true;
     }
     this.wrong++;
-    this.jammed.set(player, Date.now() + JAM_MS);
+    this.jammed.set(player, this.ctx.clock.now() + JAM_MS);
     this.ctx.reject(player, 'Wrong code. Wait a moment.');
     this.ctx.buzz(player, 300);
     this.ctx.sfx('damage');

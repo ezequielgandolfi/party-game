@@ -104,7 +104,7 @@ class GeeseGame extends TimedGame implements Game {
       if (!this.signs.delete(cell)) this.signs.add(cell);
       this.ctx.sfx('pop');
       this.ctx.push();
-    } else if (action === 'walk' && !this.signs.has(cell) && (this.locked.get(player) ?? 0) <= Date.now()) {
+    } else if (action === 'walk' && !this.signs.has(cell) && (this.locked.get(player) ?? 0) <= this.ctx.clock.now()) {
       if (geese.has(cell)) this.bite(player, cell);
       else this.walk(player, cell);
     }
@@ -126,7 +126,7 @@ class GeeseGame extends TimedGame implements Game {
     this.hearts--;
     this.bites.set(player, (this.bites.get(player) ?? 0) + 1);
     this.board.award(player, -Math.min(BITE_POINTS, this.board.of(player)));
-    this.locked.set(player, Date.now() + LOCK_MS);
+    this.locked.set(player, this.ctx.clock.now() + LOCK_MS);
     this.bitten = { n: (this.bitten?.n ?? 0) + 1, who: player.id };
     this.ctx.sfx('damage');
     this.ctx.buzz(player, 400);
@@ -203,7 +203,7 @@ class GeeseGame extends TimedGame implements Game {
     if (this.phase === 'final') return { scene: 'final', data: this.ending.phone(player) };
     return {
       scene: `field-${this.round}`, timer: this.timer(),
-      data: { ...this.common(), score: this.board.of(player), locked: Math.max(0, (this.locked.get(player) ?? 0) - Date.now()) },
+      data: { ...this.common(), score: this.board.of(player), locked: Math.max(0, (this.locked.get(player) ?? 0) - this.ctx.clock.now()) },
     };
   }
 }

@@ -35,6 +35,20 @@ function load(url: string) {
 export const unlocked = () => ctx.state === 'running';
 export const unlock = () => ctx.resume();
 
+let held = false;
+let waking = false;
+/** Whether a sound that starts now will be heard. A context that is about to run again keeps it until then. */
+const audible = () => !held && (waking || unlocked());
+
+/** Stops all sound where it is, or goes on from there. */
+export function hold(on: boolean) {
+  if (on === held) return;
+  held = on;
+  waking = !on;
+  if (on) void ctx.suspend();
+  else void ctx.resume().then(() => (waking = false));
+}
+
 const EFFECTS: Sfx[] = [
   'join', 'leave', 'tick', 'tock', 'timeup', 'submit', 'whoosh', 'pop', 'drumroll', 'stamp', 'truth',
   'fanfare', 'fall', 'piano', 'start', 'good', 'damage', 'alarm', 'boom', 'warp', 'levelup',
@@ -52,7 +66,7 @@ export const preload = () => EFFECTS.forEach((name) => load(`/audio/sfx/${name}.
 
 export async function sfx(name: Sfx) {
   const buffer = await load(`/audio/sfx/${name}.mp3`);
-  if (!buffer || !unlocked()) return;
+  if (!buffer || !audible()) return;
   const source = ctx.createBufferSource();
   source.buffer = buffer;
   source.connect(sfxGain);
@@ -123,7 +137,7 @@ async function speak(clips: Clip[], id: number, onClip: (text: string | undefine
   for (let i = 0; i < clips.length; i++) {
     const buffer = await loaded[i];
     if (id !== speech) return;
-    if (buffer && unlocked()) {
+    if (buffer && audible()) {
       voice = ctx.createBufferSource();
       voice.buffer = buffer;
       voice.connect(ctx.destination);

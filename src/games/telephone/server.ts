@@ -221,7 +221,7 @@ class TelephoneGame extends TimedGame implements Game {
 
   private show(page: Page) {
     this.stage = 'shown';
-    this.shownAt = Date.now();
+    this.shownAt = this.ctx.clock.now();
     this.ctx.sfx(page.kind === 'drawing' ? 'pencil' : page.author ? 'pop' : 'ding');
     const spoken = page.kind === 'text' && !page.author ? this.ctx.say({ text: page.text }) : 0;
     this.step.after(patience(this.ctx.players.length) + spoken, () => this.turn());
@@ -375,7 +375,7 @@ class TelephoneGame extends TimedGame implements Game {
   /** Those who are done may throw paper at those who are not. */
   private throwBall(player: Player, value: unknown) {
     const target = this.ctx.players.find((p) => p.id === value);
-    const now = Date.now();
+    const now = this.ctx.clock.now();
     if (!target || this.isDone(target) || now - (this.lastThrow.get(player) ?? 0) < THROW_MS) return;
     this.lastThrow.set(player, now);
     this.ctx.sfx('crumple');
@@ -384,7 +384,7 @@ class TelephoneGame extends TimedGame implements Game {
 
   private react(player: Player, value: unknown) {
     const kind = value as Reaction;
-    const now = Date.now();
+    const now = this.ctx.clock.now();
     if (!REACTIONS.includes(kind) || now - (this.lastReaction.get(player) ?? 0) < REACT_MS) return;
     this.lastReaction.set(player, now);
     const at = this.stage === 'shown' ? this.at : this.at - 1;
@@ -401,7 +401,7 @@ class TelephoneGame extends TimedGame implements Game {
     if (this.phase === 'work') this.work(player, action, value);
     else if (action === 'react' && this.phase !== 'intro' && this.phase !== 'final') this.react(player, value);
     else if (action === 'next' && this.phase === 'book' && this.stage === 'shown') {
-      if (player === this.turner && Date.now() - this.shownAt >= LOOK_MS) this.turn();
+      if (player === this.turner && this.ctx.clock.now() - this.shownAt >= LOOK_MS) this.turn();
     } else if (action === 'vote' && this.stage === 'vote' && this.phase === 'verdict' && !this.votes.has(player)) {
       const page = this.votable(player).find((p) => this.book.pages.indexOf(p) === value);
       if (!page) return;

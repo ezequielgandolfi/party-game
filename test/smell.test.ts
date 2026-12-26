@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, mock, test } from 'node:test';
-import type { HuntId, PlaceId, TrickId } from '../src/games/smell/content.ts';
-import { smell } from '../src/games/smell/server.ts';
+import { halfOf, LUGGAGE, PLACES, START, type HuntId, type PlaceId, type TrickId } from '../src/games/smell/content.ts';
+import { drawMap, smell } from '../src/games/smell/server.ts';
 import { DROOL_DAY, GOALS } from '../src/games/smell/view.ts';
 import { crew, endsAtEverySize, fakeContext } from './helpers.ts';
 
@@ -10,14 +10,18 @@ beforeEach(() => {
   mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'] });
 });
 
-/** The first player is the creature. */
-function begin(count: number) {
+const MAP: PlaceId[] = ['wreck', 'jungle', 'cave', 'lab', 'nest', 'beach', 'river', 'swamp', 'meadow', 'shop'];
+
+/** The first player is the creature. Everybody knows the needed places and the last one, on the same map every time. */
+function begin(count: number, map = MAP, known: PlaceId = 'beach') {
   const players = crew(count);
   const { ctx } = fakeContext(players);
   const game = smell.create(ctx, undefined);
   const inside = game as any;
+  inside.map.splice(0, 10, ...map);
   game.start();
   game.dev('creature', players[0]);
+  inside.seats.forEach((s: any) => (s.known = [...START, known]));
   const [creature, ...others] = players;
   const data = () => game.tvView().data as any;
   const phone = (p: any) => game.playerView(p).data as any;
@@ -149,6 +153,48 @@ test('the drool comes later, and takes the help away without a catch', () => {
   hunt('swamp');
   sleep();
   assert.deepEqual([data().rescue, data().dinner, seat(0).hearts, seat(0).smell], [1, 0, 3, 2]);
+});
+
+test('every map has the needed places, two in each half, and some trick cards', () => {
+  const seen = new Set<PlaceId>();
+  for (let i = 0; i < 300; i++) {
+    const map = drawMap();
+    map.forEach((id) => seen.add(id));
+    assert.equal(new Set(map).size, 10);
+    assert.equal(START.filter((id) => halfOf(map, id) === 'north').length, 2);
+    assert.equal(START.filter((id) => halfOf(map, id) === 'south').length, 2);
+    assert.ok(LUGGAGE.some((id) => map.includes(id)));
+  }
+  assert.equal(seen.size, PLACES.length);
+});
+
+test('each place from the pool helps in its own way', () => {
+  const visit = (id: PlaceId, together = false) => {
+    const t = begin(3, [...START, id, 'cave', 'lab', 'nest', 'meadow', 'shop'], id);
+    for (const s of t.inside.seats) Object.assign(s, { hearts: 1, smell: 3, used: ['jungle', 'swamp', 'wreck'] });
+    t.go(id, together ? id : 'river');
+    t.hunt('shop');
+    t.sleep();
+    return t;
+  };
+  assert.equal(visit('geyser').seat(0).smell, 2);
+  assert.deepEqual([0, 1].map((i) => visit('canteen').seat(i).hearts), [2, 2]);
+  assert.deepEqual([0, 1].map((i) => visit('post').seat(i).tricks), [0, 1]);
+  assert.deepEqual(visit('lost').seat(0).used, ['wreck', 'lost']);
+  assert.deepEqual([visit('cliff').data().rescue, visit('cliff', true).data().rescue], [1, 2]);
+
+  const sore = visit('dentist');
+  sore.game.action(sore.creature, 'card', 'burp');
+  assert.deepEqual([sore.data().toothache, sore.phone(sore.creature).hunt], [true, undefined]);
+  sore.go('river', 'river');
+  sore.sleep();
+  assert.equal(sore.data().toothache, false);
+
+  const fit = visit('gym');
+  fit.go('river', 'river');
+  fit.hunt('river');
+  fit.sleep();
+  assert.deepEqual([fit.seat(0).hearts, fit.data().dinner, fit.seat(0).strong], [1, 2, false]);
 });
 
 test('whoever reaches the end of a track first wins', () => {

@@ -34,7 +34,7 @@ class SkullsGame extends TimedGame implements Game {
   private passed = new Set<Player>();
   private trap?: Player;
   private podium?: Podium;
-  private grace = new Step();
+  private grace = new Step(this.ctx.clock);
 
   constructor(ctx: GameContext) {
     super(ctx);

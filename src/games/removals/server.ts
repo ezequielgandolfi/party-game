@@ -65,7 +65,7 @@ class RemovalsGame extends TimedGame implements Game {
     const width = PLATFORMS[this.floor];
     this.floor++;
     for (const p of this.ctx.players) {
-      this.lifts.set(p, { width: width + (p.junior ? JUNIOR_EXTRA : 0), pile: [], height: 0, placed: 0, broken: 0, closed: false, falling: new Step(), praised: false });
+      this.lifts.set(p, { width: width + (p.junior ? JUNIOR_EXTRA : 0), pile: [], height: 0, placed: 0, broken: 0, closed: false, falling: new Step(this.ctx.clock), praised: false });
     }
     this.board.newRound();
     this.ctx.music('lounge');

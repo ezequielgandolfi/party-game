@@ -74,6 +74,8 @@ export interface SurveyView {
   /** Who got the points, at the end of the round. */
   won?: Side;
   host?: string;
+  /** The host looks for the answer on the list. */
+  deciding: boolean;
 }
 
 export type Wish = Side | 'host';
@@ -121,6 +123,8 @@ export interface HostPhone {
   suggestion: number;
   /** Can decide now, also about something that was said out loud. */
   open: boolean;
+  /** Nothing if no clock runs that the host could stop. */
+  clock?: 'running' | 'stopped';
 }
 
 const SHORT = /\b(tv|dvd|dmv|gps|ufo|vcr|cd|suv)(s?)\b/g;

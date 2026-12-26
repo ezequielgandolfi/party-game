@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { mock } from 'node:test';
+import { PausableClock } from '../src/shared/pausable.ts';
 import type { GameContext, GameDefinition, Player } from '../src/server/game.ts';
 
 /** A TV or a phone that keeps what a `Room` sent to it. */
@@ -32,6 +33,7 @@ export function fakeContext(players: Player[], speech = 0) {
   const talking = () => Math.max(0, quietAt - Date.now());
   const ctx: GameContext = {
     players,
+    clock: new PausableClock(),
     push() {},
     say: () => {
       if (!speech) return 1000;

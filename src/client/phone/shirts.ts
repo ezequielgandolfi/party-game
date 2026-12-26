@@ -193,11 +193,11 @@ const watch = (idle: string, winner: string): Screen => (root) => {
   const paid = h('div.shirts-earned.display');
   root.append(head, paid);
   return (state) => {
-    const { jobs = [], earned, won } = data(state);
+    const { jobs = [], earned } = data(state);
     if (jobs.length) {
       const all = jobs.map((job) => DID[job]);
       const did = all.length > 1 ? `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}` : all[0];
-      head.textContent = won === false ? `That shirt was yours. You ${did}. It fought bravely.` : `You ${did}. ${winner}`;
+      head.textContent = `You ${did}. ${winner}`;
     } else head.textContent = idle;
     paid.textContent = jobs.length && earned ? `+${earned}` : '';
   };

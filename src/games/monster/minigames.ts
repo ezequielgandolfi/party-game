@@ -273,7 +273,7 @@ class StopClock extends Minigame {
   private stopped = new Map<Player, number>();
 
   start() {
-    this.startedAt = Date.now();
+    this.startedAt = this.host.ctx.clock.now();
     this.host.collect(13_000, () => this.host.finish());
   }
 
@@ -282,7 +282,7 @@ class StopClock extends Minigame {
 
   action(player: Player, action: string) {
     if (action !== 'stop' || this.isDone(player)) return;
-    const ms = Date.now() - this.startedAt;
+    const ms = this.host.ctx.clock.now() - this.startedAt;
     // An accidental tap right after the button appears doesn't count.
     if (ms < 1000) return;
     this.stopped.set(player, ms);
@@ -292,10 +292,10 @@ class StopClock extends Minigame {
   }
 
   autoplay(player: Player) {
-    if (Date.now() - this.startedAt > 5800 && Math.random() < 0.5) this.action(player, 'stop');
+    if (this.host.ctx.clock.now() - this.startedAt > 5800 && Math.random() < 0.5) this.action(player, 'stop');
   }
 
-  tv = (): ClockTv => ({ target: CLOCK_TARGET, running: Date.now() - this.startedAt, stopped: [...this.stopped.keys()].map((p) => p.id) });
+  tv = (): ClockTv => ({ target: CLOCK_TARGET, running: this.host.ctx.clock.now() - this.startedAt, stopped: [...this.stopped.keys()].map((p) => p.id) });
   phone = (p: Player): ClockPhone => ({ target: CLOCK_TARGET, stopped: this.stopped.has(p) });
 }
 
@@ -311,11 +311,11 @@ class Sneak extends Minigame {
   private holding = new Set<Player>();
   private ms = new Map<Player, number>();
   private out = new Set<Player>();
-  private ticker?: NodeJS.Timeout;
+  private ticker?: number;
 
   start() {
-    this.changesAt = Date.now() + 3000;
-    this.ticker = setInterval(() => this.tick(), TICK_MS);
+    this.changesAt = this.host.ctx.clock.now() + 3000;
+    this.ticker = this.host.ctx.clock.setInterval(() => this.tick(), TICK_MS);
     this.host.collect(SNEAK_MS, () => this.host.finish());
   }
 
@@ -324,7 +324,7 @@ class Sneak extends Minigame {
   isDone = (p: Player) => !this.players.includes(p) || this.out.has(p) || this.safe.has(p);
 
   private tick() {
-    const now = Date.now();
+    const now = this.host.ctx.clock.now();
     if (now >= this.changesAt) {
       if (this.eyes === 'shut') {
         this.eyes = 'stirring';
@@ -373,7 +373,7 @@ class Sneak extends Minigame {
   }
 
   stop() {
-    clearInterval(this.ticker);
+    this.host.ctx.clock.clear(this.ticker);
   }
 
   tv = (): SneakTv => ({

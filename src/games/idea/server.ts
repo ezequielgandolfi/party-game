@@ -106,7 +106,7 @@ class IdeaGame extends TimedGame implements Game {
 
   private play() {
     this.stage = 'play';
-    this.playingSince = Date.now();
+    this.playingSince = this.ctx.clock.now();
     this.ctx.sfx('beep');
     this.collect(Math.max(...this.ctx.players.map((p) => this.timeFor(p))) + GRACE_MS, () => this.judge(), false);
   }
@@ -129,8 +129,8 @@ class IdeaGame extends TimedGame implements Game {
     this.gained.set(player, gained);
     this.board.award(player, gained);
     if (result === 'win') this.ctx.sfx('good');
-    else if (Date.now() - this.lastSfx > SFX_GAP_MS) {
-      this.lastSfx = Date.now();
+    else if (this.ctx.clock.now() - this.lastSfx > SFX_GAP_MS) {
+      this.lastSfx = this.ctx.clock.now();
       this.ctx.sfx(minigame(this.turn.kind).sfx);
     }
   }
@@ -163,7 +163,7 @@ class IdeaGame extends TimedGame implements Game {
     const { result, left } = (value ?? {}) as { result?: unknown; left?: unknown };
     if (result !== 'win' && result !== 'fail' && result !== 'wrong') return;
     // A phone can't have more time left than there is.
-    const most = 1 - (Date.now() - this.playingSince - DELAY_MS) / this.timeFor(player);
+    const most = 1 - (this.ctx.clock.now() - this.playingSince - DELAY_MS) / this.timeFor(player);
     this.settle(player, result, Math.max(0, Math.min(1, most, typeof left === 'number' && left > 0 ? left : 0)));
     this.ctx.push();
     this.advance();

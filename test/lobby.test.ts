@@ -39,7 +39,7 @@ async function lobby() {
     mock.timers.tick(1000);
   }
   said.length = 0;
-  return { tv, ana, ben, said };
+  return { room, tv, ana, ben, said };
 }
 const errors = (screen: Screen) => screen.got.filter((m) => m.t === 'error').map((m) => m.message);
 
@@ -152,4 +152,60 @@ test('Norbert tells jokes only while nobody does anything, and then gives up', a
   assert.equal(jokes(), 16);
   assert.equal(tv.state.game, 'lobby');
   assert.ok(LINES.lobbyJoke.length >= 150);
+});
+
+test('the lead player pauses the game, and until it goes on nothing moves and nobody can act', async () => {
+  const { tv, ana, ben } = await lobby();
+  ana.act('room:start', 'dice');
+  await settle();
+  ana.act('room:pause');
+  assert.equal(tv.state.paused, false, 'the introduction waits anyway');
+  ana.act('room:ready');
+  ben.act('room:pause');
+  assert.equal(tv.state.paused, false);
+  ana.act('room:pause');
+  assert.deepEqual([tv, ana, ben].map((s) => s.state.paused), [true, true, true]);
+  const before = JSON.stringify(tv.state.view);
+  ana.act('room:skip');
+  ben.act('room:resume');
+  ben.act('room:end');
+  mock.timers.tick(3_600_000);
+  assert.equal(JSON.stringify(tv.state.view), before);
+  ana.act('room:resume');
+  assert.deepEqual([tv.state.paused, JSON.stringify(tv.state.view)], [false, before]);
+  for (let i = 0; i < 120; i++) mock.timers.tick(1000);
+  assert.notEqual(JSON.stringify(tv.state.view), before);
+});
+
+test('a paused game can end, and the next one is not paused', async () => {
+  const { tv, ana, ben } = await lobby();
+  ana.act('room:start', 'dice');
+  await settle();
+  ana.act('room:ready');
+  ana.act('room:pause');
+  ana.close();
+  assert.equal(ben.state.me.vip, true, 'somebody can always go on');
+  ben.act('room:end');
+  assert.deepEqual([tv.state.game, tv.state.paused], ['lobby', false]);
+  const lastPause = tv.got.findLastIndex((m) => m.paused);
+  const goodbye = tv.got.findLastIndex((m) => m.t === 'say');
+  assert.ok(tv.got.slice(lastPause, goodbye).some((m) => m.paused === false), 'the TV wakes up before Norbert speaks');
+});
+
+test('the lead player makes somebody else the host, also after both reconnect', async () => {
+  const { room, tv, ana, ben } = await lobby();
+  const { me } = ben.state;
+  ben.act('room:lead', me.id);
+  assert.equal(ben.state.me.vip, false);
+  ana.act('room:lead', me.id);
+  assert.deepEqual([ana.state.me.vip, ben.state.me.vip], [false, true]);
+  ana.act('room:start', 'dice');
+  await settle();
+  assert.equal(tv.state.game, 'lobby');
+  ben.close();
+  assert.equal(ana.state.me.vip, true);
+  const token = ben.got.find((m) => m.t === 'joined').token;
+  const back = new Screen();
+  room.join(back as unknown as WebSocket, undefined, token);
+  assert.equal(back.state.me.vip, true);
 });

@@ -32,8 +32,7 @@ const MIX_START_MS = 20_000;
 const VOTE_MS = 18_000;
 const SHOW_MS = 3400;
 const COUNT_MS = 1900;
-const WON_MS = 2000;
-const OUT_MS = 4200;
+const WON_MS = 3500;
 /** An unfinished drawing with fewer points than this is an accident. */
 const LEAST_INK = 12;
 const POOL = 90;
@@ -345,7 +344,7 @@ class ShirtsGame extends TimedGame implements Game {
     this.award(winner, bout.kind === 'final' ? FINAL_POINTS : WIN_POINTS);
     this.ctx.sfx('punch');
     if (bout.kind === 'final') {
-      this.step.after(3500, () => this.showHall());
+      this.step.after(WON_MS, () => this.showHall());
       this.ctx.push();
       return;
     }
@@ -353,12 +352,7 @@ class ShirtsGame extends TimedGame implements Game {
     const votes = this.votesFor(side);
     const spoken = bout.tie ? 0 : this.ctx.say(
       votes >= 3 && votes === bout.votes.size ? 'shirtsKnockout' : upset ? 'shirtsUpset' : winner.streak >= 3 ? 'shirtsStreak' : 'shirtsWin');
-    this.step.after(WON_MS, () => {
-      this.stage = 'out';
-      this.ctx.sfx('crumple');
-      this.step.after(Math.max(OUT_MS, spoken - WON_MS + 800), () => this.nextBout());
-      this.ctx.push();
-    });
+    this.step.after(Math.max(WON_MS, spoken + 800), () => this.nextBout());
     this.ctx.push();
   }
 
@@ -606,7 +600,6 @@ class ShirtsGame extends TimedGame implements Game {
       id: shirt.id, shirt: this.shirtView(shirt), model: shirt.model, streak: shirt.streak,
       votes: counted ? this.votesFor(side) : undefined,
       won: winner === undefined ? undefined : winner === side,
-      ...(stage === 'out' && winner !== side && { credits: this.credits(shirt), points: shirt.points }),
     };
   }
 
@@ -694,12 +687,9 @@ class ShirtsGame extends TimedGame implements Game {
         data: { shirts: bout!.sides.map(this.shirtView), judge: this.judges().includes(player), voted: bout!.votes.get(player) },
       };
     }
-    if (phase === 'ring') {
-      const loser = stage === 'out' && bout!.sides[1 - bout!.winner!];
-      return { scene: this.scene(), data: loser ? { ...this.share(player, loser), won: false } : {} };
-    }
-    if (phase === 'champion') return { scene: this.scene(), data: { ...this.share(player, this.champions[this.round], this.known), won: true } };
-    if (phase === 'hall') return { scene: phase, data: { ...this.share(player, this.best), won: true } };
+    if (phase === 'ring') return { scene: this.scene(), data: {} };
+    if (phase === 'champion') return { scene: this.scene(), data: this.share(player, this.champions[this.round], this.known) };
+    if (phase === 'hall') return { scene: phase, data: this.share(player, this.best) };
     return { scene: phase, data: phase === 'scores' || phase === 'final' ? this.scores.phone(player) : {} };
   }
 

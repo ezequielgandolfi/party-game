@@ -51,6 +51,8 @@ Nothing may be cut off or need zooming, whatever the screen.
 
 - The server decides everything and sends each screen its view. Clients only draw it and send actions.
 - Something that moves all the time goes to the TV with `ctx.stream`, never `ctx.push`, which sends the whole state.
+- The lead player can pause any game, so game code on the server uses `ctx.clock` (`now`, `setTimeout`, `setInterval`,
+  `clear`), never `Date.now` or the global timers. Screens need nothing: `src/client/lib/freeze.ts` stops the whole page.
 - We're mostly 3 players, sometimes 6, rarely 10. A game must be good at its minimum.
 - Avoid repeats, even after a restart: 200+ items per game, picked with `pickUnused` and `markUsed`.
 - No loading between rounds: pick content in `prepare` and list all of it in `lines`, so it's recorded early. A line

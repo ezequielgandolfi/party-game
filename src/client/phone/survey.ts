@@ -74,7 +74,10 @@ function host(root: HTMLElement, _first: HostPhone, ctx: PhoneContext) {
   const answer = h('div.survey-answer');
   const options = h('div.survey-options');
   const confirm = h('button.survey-reveal', { onclick: () => ctx.act('match', { turn, id: chosen }) }, 'Show it on the TV') as HTMLButtonElement;
-  root.append(h('div.survey-body', {}, question, title, answer, options, confirm));
+  const stopClock = (stop: boolean) => ctx.act('clock', { turn, stop });
+  let running = false;
+  const clock = h('button.survey-clock', { onclick: () => stopClock(running) }) as HTMLButtonElement;
+  root.append(h('div.survey-body', {}, question, title, answer, options, h('div.survey-deciding', {}, clock, confirm)));
   const fit = fitScreen(root, '.survey-body, .survey-options button');
   let turn = 0;
   let chosen: number | undefined;
@@ -91,11 +94,15 @@ function host(root: HTMLElement, _first: HostPhone, ctx: PhoneContext) {
       class: `${extra} ${id === chosen ? 'survey-likely' : ''}`, disabled: !d.open,
       onclick: () => {
         chosen = id;
+        if (running) stopClock(true);
         draw(d, state);
       },
     }, text);
     options.hidden = !d.question || !d.options.length;
     replace(options, ...d.options.map((o) => option(o.id, o.text)), option(NOWHERE, 'Not on the list', 'survey-none'));
+    running = d.clock === 'running';
+    clock.hidden = !d.clock;
+    clock.textContent = running ? 'Stop the timer' : 'Start the timer';
     confirm.hidden = !d.question || !d.options.length;
     confirm.disabled = !d.open || chosen === undefined;
     fit();
@@ -104,10 +111,10 @@ function host(root: HTMLElement, _first: HostPhone, ctx: PhoneContext) {
     const key = JSON.stringify(d);
     if (key === shown) return;
     shown = key;
+    turn = d.turn;
     const now = `${d.turn}${d.current}${d.open}`;
     if (now !== about) {
       about = now;
-      turn = d.turn;
       chosen = d.current === undefined ? undefined : d.suggestion;
     }
     draw(d, state);

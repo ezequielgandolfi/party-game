@@ -60,7 +60,7 @@ class CustomsGame extends TurnGame implements Game {
   private desk?: Desk;
   private queue: Player[] = [];
   private heard = false;
-  private unlock = new Step();
+  private unlock = new Step(this.ctx.clock);
   private moves: Move[] = [];
   private settled = false;
   private stall?: { player: Player; open: boolean };

@@ -42,7 +42,7 @@ class FriendsGame extends TimedGame implements Game {
   private afterLoss?: () => void;
   private keep = 0;
   private podium?: Podium;
-  private grace = new Step();
+  private grace = new Step(this.ctx.clock);
 
   constructor(ctx: GameContext) {
     super(ctx);

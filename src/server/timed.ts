@@ -9,13 +9,17 @@ const BREATH_MS = 400;
 
 /** The base of games where players answer at the same time, against a clock that stops once all are done. */
 export abstract class TimedGame {
-  protected step = new Step();
-  private hurry = new Step();
-  private closing = new Step();
+  protected step: Step;
+  private hurry: Step;
+  private closing: Step;
   private next?: () => void;
   private clockless = false;
 
-  constructor(protected ctx: GameContext) {}
+  constructor(protected ctx: GameContext) {
+    this.step = new Step(ctx.clock);
+    this.hurry = new Step(ctx.clock);
+    this.closing = new Step(ctx.clock);
+  }
 
   protected abstract isDone(player: Player): boolean;
 
@@ -36,6 +40,20 @@ export abstract class TimedGame {
   protected collectCalmly(ms: number, next: () => void) {
     if (this.ctx.players.length > 1) this.collect(ms, next);
     else this.collect(CALM_MS, next, false, true);
+  }
+
+  protected pauseClock() {
+    this.step.pause();
+    this.hurry.pause();
+  }
+
+  protected resumeClock() {
+    this.step.resume();
+    this.hurry.resume();
+  }
+
+  protected get paused() {
+    return !!this.timer()?.paused;
   }
 
   private nag() {

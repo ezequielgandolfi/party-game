@@ -81,7 +81,7 @@ class DeskGame extends TimedGame implements Game {
   private nextGuest() {
     this.stage = 'guest';
     this.answer = undefined;
-    this.since = Date.now();
+    this.since = this.ctx.clock.now();
     this.ctx.sfx('ding');
     this.wait();
   }
@@ -140,7 +140,7 @@ class DeskGame extends TimedGame implements Game {
   }
 
   private late() {
-    return Math.min(1, (Date.now() - this.since) / TIP_MS);
+    return Math.min(1, (this.ctx.clock.now() - this.since) / TIP_MS);
   }
 
   action(_player: Player, action: string, value: unknown) {

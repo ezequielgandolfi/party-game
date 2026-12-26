@@ -34,7 +34,7 @@ class DiceGame extends TimedGame implements Game {
   private counted = 0;
   private verdict?: { wasTrue: boolean; loser: Player; dice: number };
   private podium?: Podium;
-  private grace = new Step();
+  private grace = new Step(this.ctx.clock);
 
   constructor(ctx: GameContext) {
     super(ctx);

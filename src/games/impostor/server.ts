@@ -61,7 +61,7 @@ class ImpostorGame extends TimedGame implements Game {
   /** In the order in which the answers appear, and later in which the light points at people. */
   private order: Player[] = [];
   private shown = 0;
-  private lampStep = new Step();
+  private lampStep = new Step(this.ctx.clock);
   private lamp?: Player;
   private ready = new Set<Player>();
   private tips = new Map<Player, string>();

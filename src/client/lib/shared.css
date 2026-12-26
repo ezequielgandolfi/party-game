@@ -217,3 +217,5 @@ body { font-family: Grandstander, sans-serif; font-weight: 600; color: var(--ink
 @keyframes sulk { 0%, 100% { transform: scale(1.08, .86) rotate(-3deg); } 50% { transform: scale(1.12, .8) rotate(3deg); } }
 @keyframes panic { 0%, 100% { transform: translateX(-4px) rotate(-3deg); } 50% { transform: translateX(4px) rotate(3deg); } }
 @keyframes dart { 0% { transform: translate(-8px, -4px); } 33% { transform: translate(8px, 4px); } 66% { transform: translate(6px, -6px); } }
+
+.frozen .freezes *, .frozen .freezes *::before, .frozen .freezes *::after { animation-play-state: paused !important; }

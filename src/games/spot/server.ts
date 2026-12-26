@@ -37,9 +37,9 @@ interface Camera {
 
 class SpotGame implements Game {
   private phase: 'intro' | 'tour' | 'night' | 'morning' | 'final' = 'intro';
-  private step = new Step();
-  private viewing = new Step();
-  private trouble = new Step();
+  private step: Step;
+  private viewing: Step;
+  private trouble: Step;
   private cameras: Camera[];
   private camera = 0;
   private cut = 0;
@@ -54,6 +54,9 @@ class SpotGame implements Game {
   private ending: Ending;
 
   constructor(private ctx: GameContext, rooms: Room[]) {
+    this.step = new Step(ctx.clock);
+    this.viewing = new Step(ctx.clock);
+    this.trouble = new Step(ctx.clock);
     this.cameras = rooms.map((room) => ({ room, things: furnish(room), troubles: [] }));
     this.board = new Scoreboard(ctx.players);
     this.ending = new Ending(ctx, this.board, 'spot');
@@ -126,7 +129,7 @@ class SpotGame implements Game {
   }
 
   private report(player: Player, index: number, change: Change) {
-    const now = Date.now();
+    const now = this.ctx.clock.now();
     if ((this.locked.get(player) ?? 0) > now) return;
     const camera = this.cameras[index];
     const at = camera.troubles.findIndex((t) => t.kind === change);
@@ -186,8 +189,8 @@ class SpotGame implements Game {
 
   action(player: Player, action: string, value: unknown) {
     if (this.phase !== 'night') return;
-    if (action === 'watch' && isCamera(value) && value !== this.camera && Date.now() >= this.switchAt) {
-      this.switchAt = Date.now() + SWITCH_MS;
+    if (action === 'watch' && isCamera(value) && value !== this.camera && this.ctx.clock.now() >= this.switchAt) {
+      this.switchAt = this.ctx.clock.now() + SWITCH_MS;
       this.view(value, CHOSEN_MS);
     } else if (action === 'report' && Array.isArray(value) && isCamera(value[0]) && CHANGE_KINDS.includes(value[1])) this.report(player, value[0], value[1]);
   }
@@ -260,7 +263,7 @@ class SpotGame implements Game {
   playerView(player: Player): SceneView<SpotPhone | FinalPhone | object> {
     if (this.phase === 'final') return { scene: 'final', data: this.ending.phone(player) };
     if (this.phase !== 'night') return { scene: this.phase, data: {} };
-    const now = Date.now();
+    const now = this.ctx.clock.now();
     return {
       scene: 'watch', timer: this.step.view(),
       data: {

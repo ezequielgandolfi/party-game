@@ -1,4 +1,4 @@
-import { huntOf, PLACES, trickOf, type PlaceId } from '../../games/smell/content.ts';
+import { HALF_SIZE, halfOf, huntOf, placeOf, trickOf, type PlaceId } from '../../games/smell/content.ts';
 import { HEARTS, type SeatView, type SmellFinalTv, type SmellTv, type WhoTv } from '../../games/smell/view.ts';
 import { avatar, setMood, type Mood } from '../lib/avatar.ts';
 import { h, replace, replay } from '../lib/dom.ts';
@@ -30,7 +30,10 @@ const who: Scene = (root, first) => {
 };
 
 /** The centre of each place on the map. */
-const SPOTS = new Map(PLACES.map((p, i): [PlaceId, Spot] => [p.id, { x: 125 + (i % 5) * 240, y: (i < 5 ? 86 : 484) + [6, -4, 4, -6, 2][i % 5] }]));
+const spotAt = (map: PlaceId[], id: PlaceId): Spot => {
+  const i = map.indexOf(id);
+  return { x: 125 + (i % HALF_SIZE) * 240, y: (i < HALF_SIZE ? 86 : 484) + [6, -4, 4, -6, 2][i % HALF_SIZE] };
+};
 const DEN: Spot = { x: 1100, y: 304 };
 const HOME = [-1, 1, -2, 2, -3, 3].map((k): Spot => ({ x: 590 + k * 92, y: 312 }));
 
@@ -38,7 +41,7 @@ function spotOf(d: SmellTv, seat: SeatView): Spot {
   const home = !seat.at || d.beat?.kind === 'night';
   if (home) return HOME[d.seats.indexOf(seat)];
   const here = d.seats.filter((s) => s.at === seat.at);
-  const { x, y } = SPOTS.get(seat.at!)!;
+  const { x, y } = spotAt(d.map, seat.at!);
   return { x: x + (here.indexOf(seat) - (here.length - 1) / 2) * Math.min(76, 190 / here.length), y: y + 4 };
 }
 
@@ -75,8 +78,9 @@ const planet: Scene = (root, first) => {
   const note = h('div.smell-note');
   const rescue = track('rescue', 'Rescue', RESCUE_SHIP);
   const dinner = track('dinner', 'Dinner', DINNER);
-  const places = PLACES.map((p) => {
-    const { x, y } = SPOTS.get(p.id)!;
+  const places = start.map.map((id) => {
+    const p = placeOf(id);
+    const { x, y } = spotAt(start.map, id);
     return { ...p, el: h('div.smell-place', { style: `left:${x - 115}px;top:${y - 74}px` }, h('div.smell-art', { html: placeArt(p.id) }), h('b', {}, p.name), h('span', {}, p.short)) };
   });
   const halves = { north: h('div.smell-half.north'), south: h('div.smell-half.south') };
@@ -99,7 +103,7 @@ const planet: Scene = (root, first) => {
     const p = byId(first, s.id);
     const face = avatar(p);
     const info = h('div.smell-info');
-    const tiles = PLACES.map((place) => ({ id: place.id, half: place.half, el: h('div.smell-tile', { html: placeArt(place.id) }) }));
+    const tiles = start.map.map((id) => ({ id, half: halfOf(start.map, id), el: h('div.smell-tile', { html: placeArt(id) }) }));
     const news = h('div.smell-news');
     const el = h('div.smell-seat', { style: `height:${height - 10}px` }, face, h('div.smell-who', {}, h('div.smell-name', {}, p.name), info), h('div.smell-tiles', {}, ...tiles.map((t) => t.el)), news);
     return { id: s.id, face, info, tiles, news, el, shown: '' };
@@ -128,7 +132,7 @@ const planet: Scene = (root, first) => {
     dinner.set(d.dinner, d.goals.dinner);
     const kind = d.phase === 'show' ? d.beat?.kind : undefined;
     root.dataset.beat = kind ?? d.phase;
-    mouth.textContent = d.drools ? 'Hunts and drools' : 'Hunts every day';
+    mouth.textContent = d.toothache ? 'Toothache: no hunt card' : d.drools ? 'Hunts and drools' : 'Hunts every day';
 
     const key = `${d.day} ${d.phase} ${d.beat?.n}`;
     const fresh = key !== beat;
@@ -147,7 +151,7 @@ const planet: Scene = (root, first) => {
       p.el.classList.toggle('acts', kind === 'help' && d.beat!.place === p.id);
       p.el.classList.toggle('hit', kind === 'pounce' && d.beat!.place === p.id);
     }
-    const wet = d.drool && SPOTS.get(d.drool)!;
+    const wet = d.drool && spotAt(d.map, d.drool);
     puddle.className = `smell-puddle ${wet && kind !== 'night' ? 'on' : ''}`;
     if (wet) puddle.style.cssText = `left:${wet.x - 95}px;top:${wet.y - 10}px`;
 
@@ -177,7 +181,7 @@ const planet: Scene = (root, first) => {
     });
 
     const goal = kind === 'pounce' || kind === 'broken' || kind === 'help' || kind === 'trick' ? d.target : undefined;
-    const to = goal ? { x: SPOTS.get(goal)!.x, y: SPOTS.get(goal)!.y - 32 } : DEN;
+    const to = goal ? { x: spotAt(d.map, goal).x, y: spotAt(d.map, goal).y - 32 } : DEN;
     if (fresh && kind === 'sniff' && live) {
       void walk(beast, [den, { x: 640, y: 290 }, { x: 330, y: 304 }, { x: 760, y: 304 }], { ms: 700, hop: 30 });
       den = { x: 760, y: 304 };

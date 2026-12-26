@@ -8,7 +8,7 @@ export const FONT_COUNT = 4;
 export const MODEL_COUNT = 8;
 
 export type Task = 'draw' | 'write' | 'mix';
-export type RingStage = 'open' | 'show' | 'vote' | 'count' | 'judge' | 'result' | 'out';
+export type RingStage = 'open' | 'show' | 'vote' | 'count' | 'judge' | 'result';
 export type BoutKind = 'heat' | 'belt' | 'final';
 export type Job = 'drew' | 'wrote' | 'made';
 
@@ -34,6 +34,7 @@ export interface FighterView {
   streak: number;
   votes?: number;
   won?: boolean;
+  /** Only for a champion. */
   credits?: CreditsView;
   /** What each of its makers earned with it. */
   points?: number;
@@ -96,5 +97,4 @@ export interface ShirtsPhone extends Partial<ScorePhone> {
   /** What this player did for the shirt that the TV has just revealed. */
   jobs?: Job[];
   earned?: number;
-  won?: boolean;
 }

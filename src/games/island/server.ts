@@ -108,7 +108,7 @@ class IslandGame extends TimedGame implements Game {
   private beat?: Beat;
   private shows: (() => ShowView | undefined)[] = [];
   private show?: ShowView;
-  private showing = new Step();
+  private showing = new Step(this.ctx.clock);
   private after?: () => void;
   private keys = 0;
   private raft = false;

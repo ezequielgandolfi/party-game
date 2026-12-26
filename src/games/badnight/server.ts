@@ -88,7 +88,7 @@ class BadnightGame extends TimedGame implements Game {
   private event = -1;
   private up: Slot[] = [];
   /** What runs next to the clock: the show at night, and a remark during the argument. */
-  private aside = new Step();
+  private aside = new Step(this.ctx.clock);
 
   constructor(ctx: GameContext, private content: Content) {
     super(ctx);
@@ -437,8 +437,8 @@ class BadnightGame extends TimedGame implements Game {
     if (value === null) this.claims.delete(player);
     else if (this.dealt.includes(value as Role)) this.claims.set(player, value as Role);
     else return;
-    if (Date.now() - this.claimSoundAt > CLAIM_SOUND_MS) {
-      this.claimSoundAt = Date.now();
+    if (this.ctx.clock.now() - this.claimSoundAt > CLAIM_SOUND_MS) {
+      this.claimSoundAt = this.ctx.clock.now();
       this.ctx.sfx('paper');
     }
     if (!this.doubled && value !== null && this.phase === 'talk' && this.crowded(value as Role) && !this.ctx.talking() && (this.timer()?.endsIn ?? 0) > 20_000) {
