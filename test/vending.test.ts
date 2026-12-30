@@ -91,6 +91,8 @@ test('without enough coins, Norbert takes the best object, or closes the machine
     const game = vending.create(fakeContext(players).ctx, undefined);
     game.start();
     game.skip!();
+    // In a whole week, a lucky object could earn enough on its own.
+    game.dev('week');
     game.action(players[0], 'put', { offer: 0, place: 5 });
     if (count > 1) game.action(players[1], 'nothing', undefined);
     const seat = () => (game.tvView().data as any).seats[0];

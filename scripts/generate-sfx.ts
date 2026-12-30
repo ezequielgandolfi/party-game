@@ -317,6 +317,12 @@ const effects: Record<Sfx, () => Track> = {
   },
   build: () => new Track(0.6).add({ len: 0.16, from: 420, to: 170, wave: 'tri', decay: 7, vol: 0.9 }).add({ len: 0.05, wave: 'noise', dull: 0.4, decay: 7, vol: 0.7 })
     .add({ at: 0.17, len: 0.18, from: 520, to: 210, wave: 'tri', decay: 7, vol: 1 }).add({ at: 0.17, len: 0.05, wave: 'noise', dull: 0.4, decay: 7, vol: 0.8 }).add({ at: 0.3, len: 0.25, from: hz(84), decay: 6, vol: 0.2 }),
+  nibble: () => new Track(0.08).add({ len: 0.07, from: 210, to: 420, wave: 'tri', decay: 5, vol: 0.45 }).add({ len: 0.03, wave: 'noise', dull: 0.5, decay: 7, vol: 0.3 }),
+  slurp: () => new Track(0.75).add({ len: 0.5, from: 160, to: 1250, wave: 'saw', dull: 0.65, attack: 0.05, decay: 0.8, vibrato: 0.08, vol: 0.9 }).add({ len: 0.5, wave: 'noise', dull: 0.7, attack: 0.25, decay: 1, vol: 0.9 })
+    .add({ at: 0.5, len: 0.2, from: 420, to: 90, decay: 5, vol: 1 }),
+  meow: () => new Track(0.85).add({ len: 0.26, from: 480, to: 860, wave: 'saw', dull: 0.72, attack: 0.05, decay: 0.3, vibrato: 0.01, vol: 1 }).add({ at: 0.24, len: 0.56, from: 860, to: 430, wave: 'saw', dull: 0.74, attack: 0.01, decay: 1.8, vibrato: 0.02, vol: 1.2 }),
+  hiss: () => new Track(1.4).add({ len: 0.6, wave: 'noise', attack: 0.04, dull: 0.05, decay: 2.2, vol: 0.7 }).add({ at: 0.1, len: 0.5, from: 700, to: 1150, wave: 'saw', dull: 0.6, attack: 0.04, decay: 1.2, vibrato: 0.09, vol: 0.8 })
+    .add({ at: 0.55, len: 0.8, from: 420, to: 45, wave: 'saw', dull: 0.6, decay: 1.8, vol: 0.8 }),
   howl: () => new Track(2.6).add({ len: 0.7, from: 270, to: 590, wave: 'tri', attack: 0.12, decay: 0.2, vibrato: 0.01, vol: 0.55 })
     .add({ at: 0.66, len: 1.1, from: 590, to: 560, wave: 'tri', attack: 0.04, decay: 0.4, vibrato: 0.022, vol: 0.55 })
     .add({ at: 1.72, len: 0.85, from: 545, to: 230, wave: 'tri', attack: 0.04, decay: 1.8, vibrato: 0.02, vol: 0.42 })

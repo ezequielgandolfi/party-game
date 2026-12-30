@@ -1,0 +1,18 @@
+.crumbs-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.crumbs-text { flex: none; min-height: 60px; text-align: center; }
+.crumbs-text b { display: block; font-size: 21px; line-height: 1.2; }
+.crumbs-text span { display: flex; justify-content: center; margin-top: 4px; }
+.crumbs-text i { width: 28px; height: 28px; margin: 0 3px; }
+.crumbs-text svg { display: block; }
+.crumbs-area { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; touch-action: none; }
+.crumbs-area .stick { width: 260px; height: 260px; }
+.crumbs-mark { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -10px 0 0 -16px; border: 16px solid transparent; border-top: 0; border-bottom: 20px solid var(--paper); opacity: .55; pointer-events: none; }
+.crumbs-up { top: 9%; }
+.crumbs-down { top: 91%; transform: rotate(180deg); }
+.crumbs-left { left: 9%; transform: rotate(-90deg); }
+.crumbs-right { left: 91%; transform: rotate(90deg); }
+.crumbs-on { border-bottom-color: var(--sun); opacity: 1; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .crumbs-body { flex-direction: row; }
+  .crumbs-text { align-self: center; width: 190px; }
+}

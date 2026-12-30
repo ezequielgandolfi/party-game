@@ -77,6 +77,7 @@ import { overthrow } from '../games/overthrow/server.ts';
 import { desk } from '../games/desk/server.ts';
 import { afterdark } from '../games/afterdark/server.ts';
 import { potions } from '../games/potions/server.ts';
+import { crumbs } from '../games/crumbs/server.ts';
 import { stairs } from '../games/stairs/server.ts';
 import { thinking } from '../games/thinking/server.ts';
 import { nonsense } from '../games/nonsense/server.ts';
@@ -122,7 +123,7 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
 };
 
-const games = [bath, offer, oneword, survey, bluff, knows, five, idea, tunnel, slice, lockedin, disappoint, dogs, nonsense, thinking, stairs, potions, afterdark, desk, overthrow, removals, cake, vending, solitaire, house, adventure, letters, roll, geese, peaks, spot, golf, town, brakes, cellar, doodle, brain, dial, costume, alibi, clues, closest, hire, agents, monster, haunted, dice, skulls, friends, tasks, sheep, count, defuse, ship, gifts, funeral, queue, dungeon, lift, quip, story, percent, trolley, snails, train, waiters, board, rent, gremlin, smell, grandma, manor, island, customs, directors, fake, heist, telephone, oneline, shirts, impostor, badnight, village, crime].filter((game: GameDefinition) => !game.draft);
+const games = [crumbs, bath, offer, oneword, survey, bluff, knows, five, idea, tunnel, slice, lockedin, disappoint, dogs, nonsense, thinking, stairs, potions, afterdark, desk, overthrow, removals, cake, vending, solitaire, house, adventure, letters, roll, geese, peaks, spot, golf, town, brakes, cellar, doodle, brain, dial, costume, alibi, clues, closest, hire, agents, monster, haunted, dice, skulls, friends, tasks, sheep, count, defuse, ship, gifts, funeral, queue, dungeon, lift, quip, story, percent, trolley, snails, train, waiters, board, rent, gremlin, smell, grandma, manor, island, customs, directors, fake, heist, telephone, oneline, shirts, impostor, badnight, village, crime].filter((game: GameDefinition) => !game.draft);
 const rooms = new Map<string, Room>();
 const studio = new VoiceStudio({
   data: VOICE_DATA,

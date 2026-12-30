@@ -1342,6 +1342,27 @@ export const RULES: Record<GameId, Rules> = {
     win: ['Finding something is worth 5 points, and opening a lock 20.', 'Leaving a room gives everybody 100 points, and 10 more for each full minute that is left.', 'Each wrong code takes 10 from that prize, and each hint 20.'],
     know: ['The TV shows which locks need a code (blue) and which need a thing (yellow).', 'After a wrong code, that phone has to wait 4 seconds.', 'Alone there is no clock.', 'If somebody leaves, another player gets their furniture and notes.'],
   },
+  crumbs: {
+    goal: 'Clean every room with your vacuum cleaner, and do not let the cats catch you.',
+    play: [
+      'Steer with the stick on your phone: up, down, left or right. You keep going until you hit a wall, also after you let go.',
+      'Steer early: the turn happens at the next corner.',
+      'Clean up all crumbs to get to the next room. Every room is new, and the cats get faster.',
+      'A battery makes you stronger than the cats for a few seconds. Then you can suck them up.',
+    ],
+    win: [
+      'A crumb gives 10 points, a battery 50, and a clean room 500.',
+      'With one battery, the first cat gives 200 points, then 400, 800 and 1600.',
+      'Twice in each room, something lost appears below the basket for 10 seconds. It gives 100 points in the first room, and up to 3000 later.',
+    ],
+    know: [
+      'You start with 3 vacuum cleaners, and get another one every 10,000 points, but never more than 5.',
+      'Ginger follows you, Duchess waits ahead of you, the Professor tries to surround you, and Potato gives up when he is near.',
+      'The openings at the sides lead to the other side. Cats are slow there.',
+      'When a cat blinks, the battery is almost empty.',
+      'The game is only for one player.',
+    ],
+  },
   bath: {
     goal: 'Sink the toys in all the other bathtubs before they sink yours.',
     play: [

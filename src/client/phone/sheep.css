@@ -10,8 +10,7 @@
 .sheep-note { min-height: 20px; font-size: 15px; line-height: 1.2; color: var(--sun); }
 .sheep-controls { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: space-between; }
 .sheep-controls.off { opacity: .35; pointer-events: none; }
-.sheep-pad { position: relative; flex: none; width: calc(210px * var(--fit)); height: calc(210px * var(--fit)); border-radius: 50%; background: rgba(0, 0, 0, .28); touch-action: none; }
-.sheep-pad i { position: absolute; left: 50%; top: 50%; width: 40%; height: 40%; margin: -20% 0 0 -20%; border-radius: 50%; background: var(--paper); box-shadow: 0 6px 0 rgba(0, 0, 0, .3); pointer-events: none; }
+.sheep-controls .stick { width: calc(210px * var(--fit)); height: calc(210px * var(--fit)); }
 .sheep-buttons { flex: 1; margin-left: 14px; }
 .sheep-buttons button { display: block; width: 100%; height: calc(84px * var(--fit)); border-radius: 14px; color: var(--ink); font-weight: 800; font-size: 24px; line-height: 1.1; box-shadow: 0 6px 0 rgba(0, 0, 0, .3); touch-action: none; }
 .sheep-buttons small { font-size: 14px; }
@@ -26,13 +25,13 @@
 .sheep-picker .quiet { flex: none; margin: 8px auto 0; padding: 10px 24px 7px; }
 
 @media (max-height: 520px) {
-  .sheep-pad { width: calc(156px * var(--fit)); height: calc(156px * var(--fit)); }
+  .sheep-controls .stick { width: calc(156px * var(--fit)); height: calc(156px * var(--fit)); }
   .sheep-buttons button { height: calc(62px * var(--fit)); font-size: 21px; }
   .sheep-eat { margin-bottom: calc(12px * var(--fit)); }
 }
 @media (orientation: landscape) and (max-height: 500px) {
   .sheep-main { flex-direction: row; }
   .sheep-info { width: 44%; margin-right: 16px; }
-  .sheep-pad { width: calc(190px * var(--fit)); height: calc(190px * var(--fit)); }
+  .sheep-controls .stick { width: calc(190px * var(--fit)); height: calc(190px * var(--fit)); }
   .sheep-numbers { grid-template-columns: repeat(10, 1fr); }
 }

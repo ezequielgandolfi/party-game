@@ -7,6 +7,7 @@ import { HELP_ART } from '../lib/disappoint.ts';
 import { SHEEP as WOOLLY } from '../lib/sheep.ts';
 import { BAD_SHEEP, dogArt } from '../lib/dogs.ts';
 import { groupArt } from '../lib/nonsense.ts';
+import { BATTERY, catArt, VACUUM } from '../lib/crumbs.ts';
 import { foeArt as stairFoe } from '../lib/stairs.ts';
 import { effectArt, FLASK, ingredientArt } from '../lib/potions.ts';
 import { gadgetArt, GUARD, PAINTING } from '../lib/afterdark.ts';
@@ -313,6 +314,8 @@ const ART: Record<GameId, string> = {
   lockedin: `<path d="M0 0h600v270H0z" fill="#5b6f9a"/><path d="M0 226h600v44H0z" fill="#3a2f4a"/>
     ${doorArt(false).replace('<svg ', '<svg x="205" y="6" width="190" height="258" ')}${padlock(false).replace('<svg ', '<svg x="240" y="96" width="96" height="112" ')}
     ${turned(-12, 104, 126, itemArt.redKey.replace('<svg ', '<svg x="-72" y="-72" width="144" height="144" '))}${turned(10, 494, 128, itemArt.light.replace('<svg ', '<svg x="-76" y="-76" width="152" height="152" '))}`,
+  crumbs: `<path d="M0 0h600v270H0z" fill="#2b2550"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 30h180M250 30h370M-20 240h330M400 240h220M250 30v30M400 240v-30" stroke="#c9bdff" stroke-width="28"/><path d="M-20 30h180M250 30h370M-20 240h330M400 240h220M250 30v30M400 240v-30" stroke="#7f6fd0" stroke-width="18"/></g>
+    <g fill="#ffe2a6">${[290, 340, 390].map((x) => `<circle cx="${x}" cy="136" r="9"/>`).join('')}</g>${inset(VACUUM, 100, 62, 148, 148)}${inset(avatarSvg(0).replace('<svg ', '<svg data-mood="happy" '), 114, 22, 96, 104)}${inset(catArt(0), 446, 62, 136, 136)}${inset(catArt(2), -24, 82, 112, 112)}${inset(BATTERY, 322, 164, 60, 60)}`,
   bath: `<path d="M0 0h600v270H0z" fill="#bfe3f2"/><path d="M0 0h600v110H0z" fill="#d8f0f8"/><path d="M60 0v110M180 0v110M300 0v110M420 0v110M540 0v110M0 55h600" stroke="#fff" stroke-width="5"/>
     <path d="M40 122h520q-6 128-90 128H130q-84 0-90-128z" fill="${PAPER}" stroke="${INK}" stroke-width="6"/><path d="M72 122q56-34 114-8t114-6 114 8 114 6z" fill="#3f9fd0" stroke="${INK}" stroke-width="5"/>
     ${inset(toySvg(0), 66, 58, 210, 60)}${inset(toySvg(3), 424, 44, 118, 66)}${turned(24, 334, 82, inset(toySvg(1), -88, -34, 176, 62))}<path d="M330 18q8 22 5 36 14-18 26-12-14 10-16 26M330 18q-10 24-4 38-14-16-26-10 14 8 18 24" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>

@@ -5,11 +5,11 @@ import { Clock } from '../lib/clock.ts';
 import { finalScreen, introScreen, scoresScreen, timeBar } from './common.ts';
 import { fitScreen } from './fit.ts';
 import type { PhoneContext, Screen } from './main.ts';
+import { stick } from './stick.ts';
 import './sheep.css';
 
 const data = (s: PhoneState) => s.view.data as SheepPhone;
 const SEND_MS = 100;
-const DEAD_ZONE = 0.18;
 
 /** Sends only the latest value, and never too often. */
 function throttled(send: (value: number) => void) {
@@ -28,36 +28,6 @@ function throttled(send: (value: number) => void) {
     value = next;
     if (!timer) timer = window.setTimeout(flush, Math.max(0, SEND_MS - (Date.now() - sent)));
   };
-}
-
-function joystick(ctx: PhoneContext) {
-  const knob = h('i');
-  const pad = h('div.sheep-pad', { 'aria-label': 'Walk' }, knob);
-  const steer = throttled((direction) => ctx.act('move', direction));
-  let finger: number | undefined;
-  const follow = (e: PointerEvent) => {
-    const box = pad.getBoundingClientRect();
-    const [x, y] = [(e.clientX - box.left) / box.width - 0.5, (e.clientY - box.top) / box.height - 0.5];
-    const far = Math.hypot(x, y);
-    const reach = Math.min(1, 0.32 / (far || 1));
-    knob.style.transform = `translate(${x * reach * box.width}px, ${y * reach * box.height}px)`;
-    steer(far < DEAD_ZONE / 2 ? 0 : ((Math.round(Math.atan2(y, x) / (Math.PI / 4)) + 8) % 8) + 1);
-  };
-  const release = (e: PointerEvent) => {
-    if (e.pointerId !== finger) return;
-    finger = undefined;
-    knob.style.transform = '';
-    steer(0);
-  };
-  pad.addEventListener('pointerdown', (e) => {
-    if (finger !== undefined) return;
-    finger = e.pointerId;
-    pad.setPointerCapture(e.pointerId);
-    follow(e);
-  });
-  pad.addEventListener('pointermove', (e) => e.pointerId === finger && follow(e));
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(type, release as EventListener);
-  return pad;
 }
 
 function eatButton(ctx: PhoneContext) {
@@ -87,7 +57,7 @@ const play: Screen = (root, first, ctx) => {
   });
   const note = h('div.sheep-note');
   const tag = h('button.sheep-tag', { onclick: () => choose(true) }) as HTMLButtonElement;
-  const controls = h('div.sheep-controls', {}, joystick(ctx), h('div.sheep-buttons', {}, eatButton(ctx), tag));
+  const controls = h('div.sheep-controls', {}, stick({ label: 'Walk', sides: 8, onMove: throttled((direction) => ctx.act('move', direction)) }), h('div.sheep-buttons', {}, eatButton(ctx), tag));
   const info = h('div.sheep-info', {}, me, ...jobs.map((j) => j.el), note);
   const main = h('div.sheep-main', {}, info, controls);
 

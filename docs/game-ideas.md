@@ -370,7 +370,7 @@ files for TV and phone screens, `src/client/phone/easel.ts` for drawing, also on
 also works with 1 player, `src/server/accusation.ts` with the `accuse.ts` files for TV and phone to vote for a suspect,
 `src/client/phone/secret.ts` for a secret card that only shows while held, `src/client/phone/map.ts` to pick a place on
 a map, or to fit any drawing on a phone, `src/server/deals.ts` for money and private offers, `src/client/phone/cash.ts`
-to choose an amount, `ctx.stream` for real-time movement (see Sneaky Sheep), and `upload` and `photo` in a `Game` for
+to choose an amount, `src/client/phone/stick.ts` to steer with the thumb, `ctx.stream` for real-time movement (see Sneaky Sheep), and `upload` and `photo` in a `Game` for
 photos from the phones (see Silly Tasks).
 
 1. Create `src/games/<id>/server.ts` that exports a `GameDefinition`, and add its id to `GameId` in

@@ -1,7 +1,7 @@
 export type GameId =
   | 'bluff' | 'ship' | 'brain' | 'doodle' | 'agents' | 'monster'
   | 'dial' | 'rooms' | 'count' | 'dice' | 'clues' | 'tasks' | 'defuse' | 'sheep'
-  | 'bath' | 'offer' | 'oneword' | 'survey'
+  | 'crumbs' | 'bath' | 'offer' | 'oneword' | 'survey'
   | 'knows' | 'five' | 'costume' | 'closest' | 'skulls' | 'hire' | 'alibi' | 'friends' | 'gifts' | 'funeral' | 'queue' | 'dungeon' | 'lift' | 'quip' | 'story' | 'percent' | 'trolley' | 'snails' | 'train' | 'waiters' | 'board' | 'rent' | 'gremlin' | 'smell' | 'grandma' | 'manor' | 'island' | 'customs' | 'directors' | 'fake' | 'heist' | 'telephone' | 'oneline' | 'shirts' | 'impostor' | 'badnight' | 'village' | 'crime' | 'idea' | 'tunnel' | 'slice' | 'lockedin' | 'disappoint' | 'dogs' | 'nonsense' | 'thinking' | 'stairs' | 'potions' | 'afterdark' | 'desk' | 'overthrow' | 'removals' | 'cake' | 'vending' | 'solitaire' | 'house' | 'adventure' | 'letters' | 'roll' | 'geese' | 'peaks' | 'spot' | 'golf' | 'town' | 'brakes' | 'cellar';
 
 /** Who plays against whom. Every game has exactly one. */
@@ -174,7 +174,8 @@ export type Sfx =
   | 'pencil' | 'crumple' | 'sewing'
   | 'howl' | 'church' | 'heartbeat' | 'rooster' | 'siren'
   | 'boing' | 'buzzing' | 'sizzle' | 'zap'
-  | 'skid' | 'putt' | 'cup' | 'static' | 'build';
+  | 'skid' | 'putt' | 'cup' | 'static' | 'build'
+  | 'nibble' | 'slurp' | 'meow' | 'hiss';
 
 export type Music = 'lobby' | 'think' | 'ship' | 'spooky' | 'calm' | 'tense' | 'farm' | 'race' | 'west' | 'sneak' | 'island' | 'swing' | 'lounge' | 'studio' | 'night' | 'noir' | 'mayhem' | 'none';
 

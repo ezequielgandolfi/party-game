@@ -68,7 +68,7 @@ async function play(count: number) {
   const keep = (map: Map<string, Moment>) => (state: any) => {
     if (state.game !== id) return;
     const key = shapeOf(state);
-    const size = JSON.stringify(state.view.data).length;
+    const size = JSON.stringify(state.view.data ?? {}).length;
     if (size > (map.get(key)?.size ?? -1)) map.set(key, { name: `${count}p ${key}`, state, size });
   };
   mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'], now: 1e12 });

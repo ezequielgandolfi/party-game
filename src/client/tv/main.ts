@@ -82,6 +82,7 @@ import { nonsenseScenes } from './nonsense.ts';
 import { dogsScenes } from './dogs.ts';
 import { disappointScenes } from './disappoint.ts';
 import { lockedinScenes } from './lockedin.ts';
+import { crumbsScenes } from './crumbs.ts';
 import { bathScenes } from './bath.ts';
 import { offerScenes } from './offer.ts';
 import { onewordScenes } from './oneword.ts';
@@ -124,6 +125,7 @@ const SCENES: Record<string, Scene> = {
   ...crimeScenes,
   ...ideaScenes,
   ...tunnelScenes,
+  ...crumbsScenes,
   ...bathScenes,
   ...offerScenes,
   ...onewordScenes,

@@ -80,6 +80,7 @@ import { nonsenseScreens } from './nonsense.ts';
 import { dogsScreens } from './dogs.ts';
 import { disappointScreens } from './disappoint.ts';
 import { lockedinScreens } from './lockedin.ts';
+import { crumbsScreens } from './crumbs.ts';
 import { bathScreens } from './bath.ts';
 import { offerScreens } from './offer.ts';
 import { onewordScreens } from './oneword.ts';
@@ -226,6 +227,7 @@ const SCREENS: Record<string, Screen> = {
   ...crimeScreens,
   ...ideaScreens,
   ...tunnelScreens,
+  ...crumbsScreens,
   ...bathScreens,
   ...offerScreens,
   ...onewordScreens,
