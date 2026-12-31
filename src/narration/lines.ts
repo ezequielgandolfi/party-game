@@ -55,6 +55,7 @@ import { deskLines } from './games/desk.ts';
 import { afterdarkLines } from './games/afterdark.ts';
 import { potionsLines } from './games/potions.ts';
 import { crumbsLines } from './games/crumbs.ts';
+import { wordsLines } from './games/words.ts';
 import { stairsLines } from './games/stairs.ts';
 import { thinkingLines } from './games/thinking.ts';
 import { nonsenseLines } from './games/nonsense.ts';
@@ -1748,6 +1749,7 @@ export const LINES = {
   ...ideaLines,
   ...tunnelLines,
   ...crumbsLines,
+  ...wordsLines,
   ...bathLines,
   ...offerLines,
   ...onewordLines,
@@ -1828,6 +1830,7 @@ export const BUNDLED: LineKey[] = [
   'ideaIntro',
   'tunnelIntro',
   'crumbsIntro',
+  'wordsIntro',
   'bathIntro',
   'offerIntro',
   'onewordIntro',

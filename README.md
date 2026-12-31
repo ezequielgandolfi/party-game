@@ -80,6 +80,7 @@ Party games on the TV, with phones as controllers. Norbert, a robot who would ra
 | **Who Ate the Cake?** | 1 | Logic grid puzzles | Five logic puzzles. Read the clues, fill in the grid and name the thief |
 | **The Long Stairs** | 1 | Slay the Spire | Climb twelve floors with a small deck of cards, and pick a new card after each fight |
 | **Crumbs!** | 1 | Pac-Man | Ride a vacuum cleaner through a maze of crumbs, away from four cats. With a battery, you hunt them |
+| **Words Fail Me** | 2-6 | Scrabble | Cross words with letter magnets on Norbert's fridge. Play one by one, or all at once where only the best word stays, with or without tricks such as passing on all your letters. Words from [SCOWL](src/games/words/COPYRIGHT.txt) |
 | **Potion Shop** | 1 | Potion Craft and Mastermind | Mix ingredients, and work out what each one does before the customers leave |
 | **Wobbly Removals** | 1-8 | Tricky Towers | Stack absurd furniture in your lift, then survive the ride |
 | **Good Dog, Bad Sheep** | 1-6 | Sheepdog trials | Co-op: every phone is a dog. Drive the flock home before the time is up |

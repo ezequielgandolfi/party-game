@@ -20,6 +20,8 @@ export interface GameContext {
   /** For everything that depends on time, because the lead player can pause the game. */
   clock: PausableClock;
   push(): void;
+  /** Whether this is the lead player now, for a choice before the first round. */
+  leads(player: Player): boolean;
   /** Plays narration on the TV after whatever is being said, and returns the ms until all of it ends. */
   say(...parts: Part[]): number;
   /** The ms until Norbert is quiet. */

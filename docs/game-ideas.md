@@ -19,8 +19,8 @@ Solitaire** (1-6), **Overthrow** (1-4), **The House Always Wins** (1-8), **Museu
 Epidemic** (1-4), **Norbert Is Thinking of Something** (1-10), **Locked In With Norbert** (1-6), **The Vending Machine**
 (1-4), **Who Wants to Disappoint Norbert?** (1-10), **The Front Desk** (1), **Who Ate the Cake?** (1), **The Long
 Stairs** (1), **Potion Shop** (1), **Wobbly Removals** (1-8), **Good Dog, Bad Sheep** (1-6), **The Wrong Tunnel** (3-10),
-**The Last Slice** (2-8), **War in the Bathtub** (2-6), **Norbert's Best Offer** (1-8), **In One Word** (3-10)
-and **Ask Anybody** (2-10).
+**The Last Slice** (2-8), **War in the Bathtub** (2-6), **Norbert's Best Offer** (1-8), **In One Word** (3-10),
+**Ask Anybody** (2-10) and **Words Fail Me** (2-6).
 
 We usually play with 3 people, sometimes 6, and rarely 10. Themes stay free of sexual content. What players type is up
 to them. What is left are extras for those games, and the ideas in [Next games](#next-games).
@@ -309,8 +309,8 @@ Also with the name of the original. We take the idea, never the names, music or 
   the rude host. Whoever is out needs something to do.
 - **Pointless** (2-8): find a right answer that almost nobody would think of.
   - **Needs:** complete lists of right answers, with how well known each one is.
-- **Countdown** (1-10): the longest word from 9 letters, or sums that reach a number. **Reuses:** the word list of One
-  Letter Off.
+- **Countdown** (1-10): the longest word from 9 letters, or sums that reach a number. **Reuses:** the 115,000 words
+  and `commonWords` in `src/games/words/dictionary.ts`.
 - **Wheel of Fortune** (2-6): spin, guess letters and solve the phrase.
 
 ### Classics
@@ -318,7 +318,7 @@ Also with the name of the original. We take the idea, never the names, music or 
   **Reuses:** the easel and `livePicture`.
 - **Cluedo** (3-6): work out who did it, where and with what, with a private notebook on the phone.
 - **Yahtzee** (1-8): roll, keep some dice and fill in a sheet, everybody at once. **Reuses:** the dice.
-- **Boggle** (1-10): find words in a grid of letters. **Reuses:** the word list of One Letter Off.
+- **Boggle** (1-10): find words in a grid of letters. **Reuses:** the words and `findMoves` of Words Fail Me.
 
 ### Norbert as an opponent
 He takes a seat in games that you already have, such as **Liar's Dice**. That allows solo play, and adds a rival with 3

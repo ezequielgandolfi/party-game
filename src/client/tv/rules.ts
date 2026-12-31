@@ -1363,6 +1363,34 @@ export const RULES: Record<GameId, Rules> = {
       'The game is only for one player.',
     ],
   },
+  words: {
+    goal: 'Cross words with letter magnets on Norbert\'s fridge, and get the most points.',
+    play: [
+      'Choose on the phone. One by One: everybody plays a word in their own turn. All at Once: everybody plays a word in every round and gets its points, but only the best word stays.',
+      'You can also switch off the timer, and then everybody takes as long as they want.',
+      'You can switch on the tricks in both: a surprise every 2 or 3 turns, or every 1 or 2 rounds.',
+      'Everybody has 7 magnets. Lay some of them in one line, so that they touch a word that is already there.',
+      'Tap a place on the fridge and then your letters, or drag them there. Tap the same place again to write downwards.',
+      'Your phone says what your word is worth, and whether it exists. Everything that touches has to be a word.',
+      'One by One: plan your word while the others play. All at Once: you can change your word until everybody is ready.',
+      'No idea? Press Hint for a simple word with your magnets. It is free, but it is not the best word.',
+      'Instead of playing, you can swap some of your magnets for new ones, or pass.',
+    ],
+    win: [
+      'Each letter has its own value, and you get the points of every word that you make or change.',
+      'Under new magnets, jam gives 3 more points and honey 6. Coffee doubles the word, and ketchup triples it.',
+      '5 new magnets in one turn give 5 more points, 6 give 12, 7 give 25, and 8 give 30.',
+    ],
+    know: [
+      'A stain counts only once, for whoever covers it.',
+      'A wild magnet can be any letter, but gives no points.',
+      'One by One has 10 rounds with 2 players, 8 with 3, 6 with 4, 5 with 5, and 4 with 6. All at Once always has 10.',
+      'One by One gives you 75 seconds, 60 with 4 players, and 45 with more. All at Once gives you 90. If your word is ready when the time is up, it still counts.',
+      'All at Once: with equal points, the word of whoever was ready first stays. Everybody gets new magnets for the ones that they used.',
+      'Some tricks last until everybody has had one turn.',
+      'British and American spelling are both fine. Names are not, unless they are also a word.',
+    ],
+  },
   bath: {
     goal: 'Sink the toys in all the other bathtubs before they sink yours.',
     play: [

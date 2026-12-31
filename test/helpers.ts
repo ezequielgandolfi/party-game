@@ -35,6 +35,7 @@ export function fakeContext(players: Player[], speech = 0) {
     players,
     clock: new PausableClock(),
     push() {},
+    leads: (player) => player === players[0],
     say: () => {
       if (!speech) return 1000;
       quietAt = Date.now() + talking() + speech;

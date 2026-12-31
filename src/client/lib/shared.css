@@ -65,6 +65,7 @@
   --idea: #5d7f10;
   --tunnel: #8a5a34;
   --crumbs: #3a3f8f;
+  --words: #2b6b78;
   --bath: #2a6fa8;
   --offer: #7a2f6b;
   --oneword: #2f5f5a;
@@ -152,6 +153,7 @@
 [data-game=idea], [data-id=idea] { --game: var(--idea); }
 [data-game=tunnel], [data-id=tunnel] { --game: var(--tunnel); }
 [data-game=crumbs], [data-id=crumbs] { --game: var(--crumbs); }
+[data-game=words], [data-id=words] { --game: var(--words); }
 [data-game=bath], [data-id=bath] { --game: var(--bath); }
 [data-game=offer], [data-id=offer] { --game: var(--offer); }
 [data-game=oneword], [data-id=oneword] { --game: var(--oneword); }

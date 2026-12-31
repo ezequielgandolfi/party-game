@@ -464,6 +464,7 @@ export class Room {
       players,
       clock: this.clock,
       push: () => this.push(),
+      leads: (p) => this.vip() === p,
       say: (...parts) => this.say(...parts),
       talking: () => this.talking(),
       sfx: (name) => this.sfx(name),

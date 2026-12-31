@@ -19,6 +19,9 @@ for (const [pkg, file] of [
   cpSync(`node_modules/@fontsource/${pkg}/files/${file}.woff2`, `${out}/web/fonts/${file}.woff2`);
 }
 
+// Its licence asks for a copy next to the words, which are inside server.js.
+cpSync('src/games/words/COPYRIGHT.txt', `${out}/word-list-copyright.txt`);
+
 let child;
 const restart = {
   name: 'restart',
